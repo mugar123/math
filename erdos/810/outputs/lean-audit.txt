@@ -1,0 +1,59 @@
+def Rainbow.RainbowC4 : {X Z : Type} → SimpleGraph X → (X → X → Z) → Prop :=
+fun {X Z} G f =>
+  (∀ (a b : X), G.Adj a b → f a b = f b a) ∧
+    ∀ (a b c d : X),
+      Rainbow.Distinct a b c d ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a →
+        Rainbow.Distinct (f a b) (f b c) (f c d) (f d a)
+def Rainbow.Distinct : {α : Type} → α → α → α → α → Prop :=
+fun {α} a b c d => a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d
+def Rainbow.count : {X : Type} → (X → X → Prop) → Finset X → Finset X → ℕ :=
+fun {X} E S U => {p ∈ S ×ˢ U | E p.1 p.2}.card
+def Rainbow.threshold : ℕ → ℕ → ℕ :=
+fun C K => Rainbow.tower (17 * C * K) (32 * C * K ^ 2)
+def Rainbow.tower : ℕ → ℕ → ℕ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → ℕ) x Rainbow.tower._f x_1
+def Rainbow.logStar : ℕ → ℕ :=
+fun n => Nat.find ⋯
+def Rainbow.Table.classSize : {X Z : Type} → [Fintype X] → Rainbow.Table X Z → Z → ℕ :=
+fun {X Z} [Fintype X] T z => {p ∈ {p | T.has p.1 p.2} | T.color p.1 p.2 = z}.card
+Rainbow.Table.local_bound {X Z : Type} [Fintype X] (T : Rainbow.Table X Z) (S U : Finset X) [Fintype Z] {C K : ℕ}
+  (hC : 1 ≤ C) (hK : 1 ≤ K) (pal : Fintype.card Z ≤ C * Fintype.card X)
+  (large : Rainbow.threshold C K ≤ Fintype.card X) :
+  ↑(Rainbow.count T.has S U) < ↑S.card * ↑U.card / 2 + 2 * ↑(Fintype.card X) ^ 2 / ↑K
+Rainbow.graph_bound {X Z : Type} (G : SimpleGraph X) {f : X → X → Z} [Fintype X] [Fintype Z] {C K : ℕ} (hC : 1 ≤ C)
+  (hK : 1 ≤ K) (pal : Fintype.card Z ≤ C * Fintype.card X) (large : Rainbow.threshold C K ≤ Fintype.card X)
+  (h : Rainbow.RainbowC4 G f) :
+  (∀ (S U : Finset X), ↑(Rainbow.count G.Adj S U) < ↑S.card * ↑U.card / 2 + 2 * ↑(Fintype.card X) ^ 2 / ↑K) ∧
+    ↑G.edgeSet.ncard < (1 / 4 + 1 / ↑K) * ↑(Fintype.card X) ^ 2
+Rainbow.erdos810_upper {n K : ℕ} (hK : 1 ≤ K) (hn : Rainbow.threshold 1 K ≤ n) (H : SimpleGraph (Fin n))
+  (col : Fin n → Fin n → Fin n) (h : Rainbow.RainbowC4 H col) : ↑H.edgeSet.ncard < (1 / 4 + 1 / ↑K) * ↑n ^ 2
+Rainbow.Table.log_bound {X Z : Type} [Fintype X] [Fintype Z] (T : Rainbow.Table X Z) (S U : Finset X) {C : ℝ}
+  (hC : 1 ≤ C) (hn : 2 ≤ Fintype.card X) (pal : ↑(Fintype.card Z) ≤ C * ↑(Fintype.card X)) :
+  ↑(Rainbow.count T.has S U) ≤
+    ↑S.card * ↑U.card / 2 + 168 * C * ↑(Fintype.card X) ^ 2 / ↑(Rainbow.logStar (Fintype.card X))
+Rainbow.graph_log_bound {X Z : Type} [Fintype X] [Fintype Z] (G : SimpleGraph X) {f : X → X → Z}
+  (h : Rainbow.RainbowC4 G f) {C : ℝ} (hC : 1 ≤ C) (hn : 2 ≤ Fintype.card X)
+  (pal : ↑(Fintype.card Z) ≤ C * ↑(Fintype.card X)) :
+  (∀ (S U : Finset X),
+      ↑(Rainbow.count G.Adj S U) ≤
+        ↑S.card * ↑U.card / 2 + 168 * C * ↑(Fintype.card X) ^ 2 / ↑(Rainbow.logStar (Fintype.card X))) ∧
+    ↑G.edgeSet.ncard ≤ (1 / 4 + 84 * C / ↑(Rainbow.logStar (Fintype.card X))) * ↑(Fintype.card X) ^ 2
+Rainbow.many_colors {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (m : ℕ) (H : SimpleGraph (Fin n)) (f : Fin n → Fin n → Fin m),
+      Rainbow.RainbowC4 H f → (1 / 4 + ε) * ↑n ^ 2 ≤ ↑H.edgeSet.ncard → ε / 84 * ↑n * ↑(Rainbow.logStar n) ≤ ↑m
+Rainbow.Table.equal_classes {X Z : Type} [Fintype X] [Fintype Z] (T : Rainbow.Table X Z) {c : ℝ} (hc : 0 < c)
+  (hu : c ≤ 1) (hn : 2 ≤ Fintype.card X) (he : ∀ (z : Z), ↑(T.classSize z) = c * ↑(Fintype.card X)) :
+  ↑(Fintype.card Z) / ↑(Fintype.card X) ≤ 1 / (2 * c) + 168 / (c ^ 2 * ↑(Rainbow.logStar (Fintype.card X)))
+Rainbow.coefficient_difference {c : ℝ} (hc : 2 / 3 < c) : 1 / c - 1 / 2 - 1 / (2 * c) = (1 - c) / (2 * c)
+Rainbow.erdos810_density {ε : ℝ}
+  (hex : ∀ᶠ (n : ℕ) in Filter.atTop, ∃ G f, ε * ↑n ^ 2 ≤ ↑G.edgeSet.ncard ∧ Rainbow.RainbowC4 G f) : ε ≤ 1 / 4
+'Rainbow.Table.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.erdos810_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.Table.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.graph_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.many_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.Table.equal_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.coefficient_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.erdos810_density' depends on axioms: [propext, Classical.choice, Quot.sound]

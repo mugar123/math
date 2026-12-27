@@ -1,0 +1,4 @@
+3 by 3: 115975 patterns, 10601 rainbow, 53005 partitions
+9 by 9: K=1, repeated and heavy counts (2, 4)
+9 by 9: K=2, repeated and heavy counts (2, 0)
+Simple labeled graphs of orders 1 through 6: 33867

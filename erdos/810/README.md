@@ -1,0 +1,47 @@
+# Erdős problem 810 · Rainbow four-cycles
+
+**Partial result.** A simple graph on $n$ vertices with at most $Cn$ colours, all of whose four-cycles are rainbow, has at most $(1/4+o(1))n^2$ edges for any fixed $C\ge1$. The argument also bounds the number of ordered adjacent pairs between every two vertex sets. It allows colours to repeat at a vertex.
+
+[Read the paper (PDF)](paper/rainbow.pdf) · [LaTeX](paper/rainbow.tex) · [Lean 4 verification](lean/README.md) · [Review and responses](review/responses.md) · [Research log](RESEARCH.md)
+
+**Nicolás Muñoz García** initiated and directed this project. OpenAI Codex (GPT-6) developed the mathematical argument, wrote the paper and implemented the experiments and Lean proofs. A separate Codex agent reviewed the manuscript. Human peer review and independent assessment of priority are still needed.
+
+## Question and result
+
+[Problem 810](https://erdosproblemaday.com/problem/810) asks whether some constant $\varepsilon>0$ works for **every** sufficiently large order $n$. The requirement is a simple graph with at least $\varepsilon n^2$ edges, a palette of at most $n$ colours and four distinct edge colours on each four-cycle, including cycles with chords. See the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/43e3765f4d82ffb28063d87c8baa201f2f010031/FormalConjectures/ErdosProblems/810.lean).
+
+Let $e(S,U)$ count ordered adjacent pairs in $S\times U$. The explicit version proved in Lean gives, for $n\ge2$,
+
+$$
+e(S,U)\le \frac{|S||U|}{2}+\frac{168 C n^2}{\log^* n}.
+$$
+
+Taking both sets to be the entire vertex set counts each edge twice. For problem 810 this forces $\varepsilon\le1/4$. **The existence of a positive $\varepsilon$ remains open.**
+
+In a balanced bipartite graph, take $n$ to be the size of one part. If each of $t$ colours occurs on $cn$ edges with $0<c\le1$, the theorem gives
+
+$$
+\frac{t}{n}\le \frac{1}{2c}+\frac{168}{c^2\log^*n}.
+$$
+
+For $2/3<c<1$ the first term improves the limiting coefficient obtained from [Gyárfás and Sárközy, Theorem 2.2](https://doi.org/10.1556/012.2023.01539) by $(1-c)/(2c)$. The paper explains the comparison and its range.
+
+## Reproduction
+
+Run these commands from this problem directory. The mathematical proof is independent of the experiments.
+
+| Task | Command | Requirements |
+| --- | --- | --- |
+| Compile and replay formal proofs | `cd lean && lake exe cache get && bash check.sh` | [Elan](https://lean-lang.org/install/) |
+| Check the integer counts and examples | `bash experiments/reproduce.sh` | Python 3 and NumPy |
+| Run just the referee's exhaustive check | `python3 -B review/referee-1-check.py` | Python 3 with assertions enabled |
+| Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
+
+The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.
+
+## Research materials
+
+- [Research log](RESEARCH.md) and [team assignments](AGENTS.md) record the search in Spanish. [Source instructions](sources/README.md) give the pinned catalogue revisions. Third-party paper caches and build dependencies are omitted.
+- [Team notes](team/810/PLAN.md) and [operator experiments](notes/operator.md) record approaches to the full problem. They include preliminary claims, failed attempts and unresolved questions. The review covers the paper. The formal proof does not depend on these notes.
+- [The first report](review/referee-1.md), [its test program](review/referee-1-check.py) and [the follow-up](review/referee-1-followup.md) document what was checked. The [first draft](review/versions/referee-1-input.tex) is preserved to identify the exact review input.
+- The initial screening also covered other problems. Files named `carry_check`, `hall_ideas`, `644` and `rosen` belong to that preliminary search.

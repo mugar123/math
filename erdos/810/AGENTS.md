@@ -1,0 +1,35 @@
+# Equipo de investigación de problemas de Erdős
+
+Este archivo rige el proyecto bajo este directorio. Se busca una demostración o refutación original del enunciado completo de un problema abierto de Paul Erdős. El usuario ha pedido que un agente orquestador analice el problema y lo divida en subproblemas para los investigadores. Si cambia el problema, actualizar el reparto y conservar el historial.
+
+## Enunciado que guía el reparto
+
+El [problema 810](https://erdosproblemaday.com/problem/810) pregunta si existe ε positivo, independiente de n, tal que para todo n suficientemente grande haya un grafo simple de n vértices con al menos ε n² aristas, coloreadas con a lo sumo n colores, en el que cada ciclo de longitud cuatro tenga cuatro colores distintos. Se incluyen ciclos con cuerdas. La coloración propia y la bipartición son hipótesis adicionales que hay que justificar si se usan para la refutación. Para negar la pregunta basta una sucesión no acotada de órdenes con densidad máxima tendiendo a cero. La existencia en una sucesión arbitrariamente espaciada de órdenes no basta para una respuesta afirmativa.
+
+## Reparto acordado el 27 de diciembre de 2026
+
+| Responsable | Pregunta que debe resolver | Entregable |
+|---|---|---|
+| Orquestador, `/root/orquestador` | ¿Qué exigen simultáneamente las proyecciones y las orientaciones de los emparejamientos? ¿Cómo se combinan las demás vías? | `team/810/PLAN.md` y notas de entropía, límites y permutaciones en `team/810/orquestador/` |
+| Investigador, `/root/orquestador/construccion` | ¿Pueden los productos, las elevaciones, los diseños o la geometría dar densidad positiva uniforme? | Familia explícita y prueba de extensión a todos los órdenes, o un obstáculo concreto en `team/810/construccion/` |
+| Investigador, `/root/orquestador/obstruccion` | ¿Fuerzan la regularidad, la eliminación o la propagación de configuraciones una repetición de color? | Reducción tripartita y lemas sobre la configuración de cuatro ternas en siete vértices en `team/810/obstruccion/` |
+| Agente principal, `/root` | ¿Qué impone el espectro del operador de cruces? ¿Bastan los lemas obtenidos para contestar el enunciado? | Pruebas y verificadores en `notes/` y `experiments/`. Integra el proyecto, conserva la vía independiente de 711 y gestiona revisión y publicación |
+
+El orquestador asigna y reorienta las tareas, trabaja en su propio ángulo y contrasta los resultados. Recibe avisos de bloqueos y avances en cuanto se producen. Debe comprobar que los lemas usan la misma noción de densidad y admiten los mismos órdenes. Los investigadores no delegan de nuevo. El primer balance está previsto antes de las 13.38 UTC del 27 de diciembre. Es un punto de coordinación, sin dar por terminado el trabajo.
+
+## Registro y verificación
+
+1. Leer `RESEARCH.md` y la formulación original o formal. Al cambiar de objetivo cotejar primero [Erdős Problem a Day](https://erdosproblemaday.com/board), [teorth/erdosproblems](https://github.com/teorth/erdosproblems), prepublicaciones e historiales recientes. Una solución anterior convincente obliga a cambiar de problema.
+2. Separar resultados previos, deducciones nuevas, conjeturas, experimentos e intentos fallidos. Si hay solo un avance parcial, indicar qué queda abierto y en qué mejora lo conocido.
+3. Guardar comandos, versiones o semillas relevantes, salidas y métodos de verificación. Preferir certificados exactos y verificadores independientes. Las simulaciones y los redondeos sin control de error no acreditan un teorema. Cada investigador escribe en archivos propios. El principal mantiene `RESEARCH.md`, `AGENTS.md`, `paper/`, `review/` y las revisiones de Git.
+4. Ante una vía agotada anotar el fallo exacto y cambiar de estrategia. Si hay un bloqueo real, dejar en `RESEARCH.md` las líneas descartadas, las referencias y el siguiente experimento o lema necesario. No confundir un límite de una técnica con una refutación.
+
+## Revisión adversarial y publicación
+
+En cuanto haya prueba candidata, el principal reserva una plaza y encarga a un agente que no sea autor una revisión sin heredar el diálogo. Proporciona el enunciado, el manuscrito y los materiales necesarios sin comunicar un veredicto ni sugerir la respuesta. El revisor intenta invalidar cada paso, examina el alcance y las fuentes, y reproduce los cálculos esenciales.
+
+Conservar en `review/` la versión examinada, cada objeción y su resolución. Volver a revisar los pasos modificados. Antes de publicar comprobar otra vez la prioridad y la correspondencia con el enunciado. Ninguna objeción debe quedar pendiente. Solo el principal gestiona la difusión por un canal autorizado, sin atribuir identidades o afiliaciones no confirmadas. Registrar la URL o el impedimento efectivo de publicación.
+
+## Integración del primer resultado parcial
+
+El revisor independiente `/root/revision_810` realizó el primer arbitraje interno sin compartir el contexto de investigación. El seguimiento del 27 de diciembre de 2026 cerró las objeciones al teorema cuantitativo y a su comparación bibliográfica. El agente principal mantiene la prueba formal en `lean/`, la salida de la auditoría y las instrucciones de compilación. El orquestador coordina la búsqueda del enunciado completo. Para separar borradores y resultados, `team/810/` reúne las notas de trabajo y `paper/` contiene la versión revisada. Tratar cada resultado nuevo como candidato hasta una revisión independiente.

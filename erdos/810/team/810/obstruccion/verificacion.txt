@@ -1,0 +1,5 @@
+Seed: 810271226. Finite checks, not a proof of the asymptotic statements.
+A5: 1200 exact Schur coefficient identities.
+Box: 60 exact changes of variables and 60 positive inequalities.
+S3: the two chart-counting identities.
+A4: 18 exact rectangle counts; observed range 0.048611–0.152199.

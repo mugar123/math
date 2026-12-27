@@ -1,0 +1,14 @@
+sources/*
+!sources/README.md
+outputs/scratch/
+__pycache__/
+*.aux
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.o
+*.exe
+!sources/fetch.sh
+lean/.lake/

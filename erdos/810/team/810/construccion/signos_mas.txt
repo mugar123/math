@@ -1,0 +1,14 @@
+3ddd order=32
+  failed z=1 before_filter=(0, True, 204)
+3dddd order=64
+  failed z=1 before_filter=(0, True, 801)
+3ddddd order=128
+  failed z=1 before_filter=(0, True, 3551)
+3dddddd order=256
+  failed z=1 before_filter=(0, True, 17641)
+7dd order=32
+  failed z=1 before_filter=(0, True, 205)
+7ddd order=64
+  failed z=1 before_filter=(0, True, 809)
+11dd order=48
+  failed z=1 before_filter=(0, True, 618)

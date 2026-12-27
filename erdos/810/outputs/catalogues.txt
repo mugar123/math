@@ -1,0 +1,3 @@
+Erdős Ledger, problems, https://erdosledger.com/api/problems (as of 2026-12-26, release 9bb162059bdbf36ddfdc4f097f2b4684fc78dcbc).
+[1221, 1221, 1221] diferencias set() set()
+Counter({('proved', 'settled'): 420, ('open', 'open'): 352, ('disproved', 'settled'): 189, ('solved', 'settled'): 131, ('claimed', 'claimed'): 84, ('partial', 'open'): 39, ('independent', 'settled'): 6})
