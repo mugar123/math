@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "facdc97f16f8eb5849a3eadbddc7b11dc561c880fa872d6659cfb04d23a79c47",
+  "status": "pass",
+  "stdout_bytes": 271,
+  "stdout_sha256": "9db86efe1d5288413c4a01d7e2e19298bf2ed55d4edbb9505f55b3ccc50ac39e",
+  "stdout_tail": "CONTROL_OK fases (325, 12745, 550, 2295, 1) espectro (135, 45, 45) niveles (180, 174, 174, 120) ra\u00edz (17280000, 8388608, 214, 30, 90, 8, 9, 2, 5) potencias (290, -8) sobrantes (33866, 305, (1, 3, 3, 4, 5)) bloques (10752, 3688, 7040, 7680, 21) libres (10240, 877, 9897)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.971
+}

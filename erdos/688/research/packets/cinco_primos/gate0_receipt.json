@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "728407571bf32762045ef279d7c5979d0357294660ff772070c6ba1548bebb9b",
+  "status": "pass",
+  "stdout_bytes": 354,
+  "stdout_sha256": "0641910a10b29ff433410b57692b4ccfc7f00de425ecadb7aacf5a24f10a92f3",
+  "stdout_tail": "CONTROL_OK proyecciones (32834, 110, [11, 13, 17]) incidencias ([(3, 9, 36, 18), (5, 25, 150, 100), (7, 49, 392, 294), (11, 121, 1452, 1210)], 4) conflictos (398, 367, 377) sitios (274877906944, 16384, 1024, 825, 16411, 480, 411, ((18433, 19763), (19051, 21067), (18839, 22751), (18947, 22481)), (174859877851, 192646776091, 205730938171, 204454818811))\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.07
+}

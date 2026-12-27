@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "90b09d6f4b23ff55c166cb88687854948984f05478bda37861d42d920343b149",
+  "status": "pass",
+  "stdout_bytes": 74,
+  "stdout_sha256": "198e2b26c5d6f003bc8b1e69140808a94d2f88b651ce9841c252dd203b446ab0",
+  "stdout_tail": "CONTROL_OK esquinas=112 m\u00e1rgenes=1000 grupos=72 lisos=10 frontera=55/108\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.117
+}

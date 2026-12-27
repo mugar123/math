@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "ad473fdde227156c2b6620ae224f394d636eac0d2e61175d1142038ccde797a8",
+  "status": "pass",
+  "stdout_bytes": 217,
+  "stdout_sha256": "fdd453ea8d35e1d6f3a0967629f3f6fd59a82c552ebacd8eb601686a43534846",
+  "stdout_tail": "m\u00e1rgenes 3/50 3/200 11/100 4/25 decimales 0.06 0.015 0.11 0.16\nCONTROL_OK locales 1981 CRT 726 criba 171 varianza 210 intervalos 6660 filas [(4, 1), (5, 1), (2, 4), (5, 1), (4, 4), (6, 1), (11, 2), (11, 1), (12, 1)]\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.871
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "b912a571c827ed828a811dc639448c35c322222cda0551440fa0830710aa5c6e",
+  "status": "pass",
+  "stdout_bytes": 270,
+  "stdout_sha256": "442b614bb52063e8f22f4a791e96edf4f65a3cbb3ebcc003f06eded916739643",
+  "stdout_tail": "cota de perdida por millon, al alza 663088\nmargen por millon, a la baja 3081\ncruces, exclusiones y productos en las cajas 648 388 981\nmascaras, cuadrados, ampliaciones, tras cierre, sobre nivel, desiguales 8192 2877272 537 549 1059 986\nprimeros aciertos 5120\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.83
+}

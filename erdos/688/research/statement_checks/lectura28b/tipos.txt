@@ -1,0 +1,186 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+PrimeBridge.lean · Erdos688.PrimeBridge · Admissible classMembers
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+Overlap.lean · Erdos688 · pairs
+Energy.lean · Erdos688.Energy · degree
+Bands.lean · Erdos688.Bands · band
+OverlapKernel.lean · Erdos688.Sync · hit charge weight diag together
+RepairGreedy.lean · Erdos688.Repair · Hit missed
+WeightedRows.lean · Erdos688.Weighted · row load Mixture single
+Fractional.lean · Erdos688.Fractional · Feasible Certificate
+FractionalBand.lean · Erdos688.Fractional · Covers exponent
+GapHoles.lean · Erdos688.Gap · holes
+MixLarge.lean · Erdos688.Mix · cut
+MixTrim.lean · Erdos688.Mix · trimmed
+MobileCount.lean · Erdos688.Mobile · dyadic
+MobileBounds.lean · Erdos688.Mobile · base
+MobileSupport.lean · Erdos688.Mobile · lower upper
+MobileWindow.lean · Erdos688.Mobile · width allowance
+PassWindow.lean · Erdos688.Pass · Cost Admits
+EdgePower.lean · Erdos688.Edge · cost endpoint separation
+EdgeCoeff.lean · Erdos688.Edge · coefficient coefficient_pos with_coefficient scaled
+EdgeResult.lean · Erdos688.Edge · positive witness
+EdgeTrim.lean · Erdos688.Edge · from_triples
+
+def IsPrime (p : Nat) : Prop :=
+  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+def Admissible (n p : Nat) : Prop :=
+  IsPrime p ∧ n ^ 9 < p ^ 25 ∧ p ≤ n
+
+def classMembers (n p r : Nat) : List Nat :=
+  (List.range' 1 n).filter (fun m => r % p == m % p)
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+def pairs (d : Nat) : Nat := d * (d - 1)
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+noncomputable def hit (a : ℕ → ℕ) (m p : ℕ) : ℝ :=
+  if a p % p = m % p then 1 else 0
+
+noncomputable def charge (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) : ℝ :=
+  (↑(degree S a m - 1) : ℝ)
+
+noncomputable def weight (S : Finset ℕ) : ℝ := ∑ p ∈ S, (p:ℝ)⁻¹
+
+noncomputable def diag (S : Finset ℕ) : ℝ := ∑ p ∈ S, ((p:ℝ)⁻¹)^2
+
+noncomputable def together (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  ∑ m ∈ interval n, ((degree S a m:ℝ) * (degree T a m:ℝ) - degree (S ∩ T) a m)
+
+def Hit (P : Finset ℕ) (g : ℕ → ℕ) (i : ℕ) : Prop :=
+  ∃ p ∈ P, g p % p = i % p
+
+noncomputable def missed (X P : Finset ℕ) (g : ℕ → ℕ) := by
+  classical
+  exact X.filter fun i => ¬ Hit P g i
+
+def row (X : Finset ℕ) (w : ℕ → ℝ) (p a : ℕ) : ℝ :=
+  ∑ x ∈ X, if x % p = a then w x else 0
+
+def load (P : Finset ℕ) (μ : ℕ → ℕ → ℝ) (x : ℕ) : ℝ :=
+  ∑ p ∈ P, μ p (x % p)
+
+structure Mixture (P : Finset ℕ) (μ : ℕ → ℕ → ℝ) : Prop where
+  pos : ∀ p ∈ P, 0 < p
+  prob : ∀ p ∈ P, ∀ a ∈ range p, 0 ≤ μ p a
+  total : ∀ p ∈ P, ∑ a ∈ range p, μ p a = 1
+
+def single (c : ℕ → ℕ) (p a : ℕ) : ℝ :=
+  if a = c p % p then 1 else 0
+
+def Feasible (P X : Finset ℕ) (t : ℝ) : Prop :=
+  ∃ μ, Mixture P μ ∧ ∀ x ∈ X, t ≤ load P μ x
+
+structure Certificate (P X : Finset ℕ) (t : ℝ) (w M : ℕ → ℝ) : Prop where
+  nonneg : ∀ x ∈ X, 0 ≤ w x
+  mass : ∑ x ∈ X, w x = 1
+  cap : ∀ p ∈ P, ∀ a ∈ range p, row X w p a ≤ M p
+  tight : ∀ p ∈ P, ∃ a ∈ range p, row X w p a = M p
+  strict : ∑ p ∈ P, M p < t
+
+def Covers (n : ℕ) (c : ℝ) : Prop :=
+  Feasible (band n c 1) (Icc 1 n) 1
+
+noncomputable def exponent (n : ℕ) : ℝ := sSup {c : ℝ | Covers n c}
+
+noncomputable def holes (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  missed (Icc 1 n) P a
+
+def cut (S : Finset ℕ) (a : ℕ → ℕ) (i : ℕ) : ℕ :=
+  if (degree S a i)^2 ≤ 4*S.card then degree S a i else 0
+
+def trimmed (n : ℕ) (S : Finset ℕ) (a : ℕ → ℕ) : ℕ :=
+  ∑ i ∈ Icc 1 n, pairs (cut S a i) * (cut S a i - 2)
+
+noncomputable def dyadic (P : ℝ) : Finset ℕ :=
+  (⌊2*P⌋₊).primesLE \ (⌊P⌋₊).primesLE
+
+noncomputable def base (n : ℕ) : ℝ := (n:ℝ)^(exponent n)
+
+noncomputable def lower (n : ℕ) := dyadic (base n)
+
+noncomputable def upper (n : ℕ) := band n (38/100) (43/100)
+
+noncomputable def width (n : ℕ) := ⌈(n:ℝ)^(83/100:ℝ)⌉₊
+
+noncomputable def allowance (n : ℕ) : ℝ := (n:ℝ)^2 / (20000000000 * (base n)^3)
+
+def Cost (n : ℕ) : Prop :=
+  ∀ d v : ℝ, 1 < n → 40 ≤ Real.log n → d ≤ 1 → 0 < v → v * Real.log n ≤ 1/8 →
+    (n:ℝ)^(1/5:ℝ) ≤ (n:ℝ)^d * v * Real.log n → ∀ a : ℕ → ℕ,
+    ((holes n (band n d 1) a).card:ℝ) ≤
+      ((holes n (band n (d-v) 1) a).card:ℝ) + 640 * (n:ℝ) * v
+
+def Admits (n : ℕ) (V : ℝ) : Prop :=
+  (n:ℝ)^(-(3/20:ℝ)) ≤ V ∧ 12 * V * Real.log n ≤ 1
+
+theorem cost (n : ℕ) : Pass.Cost n
+
+theorem endpoint :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)^(2 - 3*Real.exp (-1)) / 80000000000000000 <
+        ((holes n (band n (exponent n) 1) a).card:ℝ)
+
+theorem separation :
+    ∀ᶠ n : ℕ in atTop,
+      (1/10^20) * (n:ℝ)^(1 - 3*Real.exp (-1)) < exponent n - epsilonFunction n ∧
+      ∀ c : ℝ, exponent n - (3/2)*((1/10^20)*(n:ℝ)^(1 - 3*Real.exp (-1))) ≤ c →
+        ∀ a : ℕ → ℕ, 40 * (1/10^20) * (n:ℝ)^(2 - 3*Real.exp (-1)) <
+          ((holes n (band n c 1) a).card:ℝ)
+
+noncomputable def coefficient : ℝ :=
+  Real.exp (-(3 * (3 + Real.log 4 + Real.exp (-1)))) / 20000000000000
+
+theorem coefficient_pos : 0 < coefficient
+
+theorem with_coefficient {A : ℝ} (ha : 0 < A) (ha' : A < coefficient) :
+    ∀ᶠ n : ℕ in atTop,
+      A * (n:ℝ)^(1 - 3*Real.exp (-1)) < exponent n - epsilonFunction n ∧
+      ∀ c : ℝ, exponent n - (3/2)*(A*(n:ℝ)^(1 - 3*Real.exp (-1))) ≤ c →
+        ∀ a : ℕ → ℕ, 40 * A * (n:ℝ)^(2 - 3*Real.exp (-1)) <
+          ((holes n (band n c 1) a).card:ℝ)
+
+theorem scaled {A : ℝ} (ha : 0 < A) (ha' : A < coefficient) :
+    ∀ᶠ n : ℕ in atTop, A <
+      (n:ℝ)^(3*Real.exp (-1) - 1) * (exponent n - epsilonFunction n)
+
+theorem positive :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (1/10^20) * (n:ℝ)^(1 - 3*Real.exp (-1)) <
+        sSup {c : ℝ | 0 < c ∧ Covers n c} - sSup {c : ℝ | 0 < c ∧ Erdos688Prop n c} ∧
+      ∀ c : ℝ, exponent n - (1/10^20) * (n:ℝ)^(1 - 3*Real.exp (-1)) ≤ c →
+        c < exponent n → 0 < c ∧ Covers n c ∧ ¬ Erdos688Prop n c ∧
+        ∀ a : ℕ → ℕ, ∃ U : Finset ℕ,
+          40 * (1/10^20) * (n:ℝ)^(2 - 3*Real.exp (-1)) < (U.card:ℝ) ∧
+          ∀ x ∈ U, 1 ≤ x ∧ x ≤ n ∧ ∀ p : ℕ, p.Prime → (n:ℝ)^c < p → p ≤ n →
+            ¬ a p ≡ x [MOD p]
+
+theorem witness :
+    ∀ᶠ n : ℕ in atTop, ∃ c : ℝ,
+      c = exponent n - (1/10^20) * (n:ℝ)^(1 - 3*Real.exp (-1)) ∧
+      0 < c ∧ Covers n c ∧ ¬ Erdos688Prop n c ∧
+      ∀ a : ℕ → ℕ, ∃ U : Finset ℕ,
+        40 * (1/10^20) * (n:ℝ)^(2 - 3*Real.exp (-1)) < (U.card:ℝ) ∧
+        ∀ x ∈ U, 1 ≤ x ∧ x ≤ n ∧ ∀ p : ℕ, p.Prime → (n:ℝ)^c < p → p ≤ n →
+          ¬ a p ≡ x [MOD p]
+
+theorem from_triples :
+    ∀ᶠ n : ℕ in atTop, ∀ L V : ℝ, (n:ℝ) ≤ L → Pass.Admits n V →
+      (∀ a : ℕ → ℕ, (Mix.trimmed n (lower n) a:ℝ) ≤ L) →
+      20000000000000 * V * (base n)^3 * L ≤ (n:ℝ) * ((lower n).card:ℝ)^3 →
+      V < exponent n - epsilonFunction n ∧
+      ∀ c : ℝ, exponent n - (3/2)*V ≤ c → ∀ a : ℕ → ℕ,
+        40 * (n:ℝ) * V < ((holes n (band n c 1) a).card:ℝ)

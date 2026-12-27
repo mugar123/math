@@ -1,0 +1,5 @@
+# Revisión de cuarto.md
+
+Dictamen favorable. El numerador centrado $t$ de la frecuencia expandida existe con el denominador producto aunque haya primos repetidos. Tras multiplicar por $r$ se obtiene la congruencia indicada. En $[-M/4,M/4]$ hay a lo sumo un representante de cada clase, y si es no nulo su número de divisores posibles admite la cota requerida. En la diagonal hay que cambiar al denominador libre de cuadrados para excluir una aparición única, como ya se hace. La suma de los pesos de tres fracciones y el arco disponible para la cuarta dan los dos términos no diagonales del enunciado.
+
+Para el paso a máscaras arbitrarias sobre clases de índices la cuarta potencia del coste de Fourier se paga con $t$ multiplicado por una suma de $t$ cuartas potencias. Al sumar sobre los módulos hasta $n^\eta$ resulta $O(n^{3\eta})$. Se usan $O(n)$ pares de origen y paso al volver a medias absolutas. Recalculé los tres valores $0.0005,0.2405,0.2639$ de $\gamma$. El control de marcas usa $d\le2(d-1)$ cuando $d\ge2$ y al descartar grados hasta $D_n$ se usa $d(d-1)\le D_n(d-1)$, suficiente para que el borrado cueste $o(nK)$ incidencias.

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "c6b0e706edac94ba48c6789e00eb5f88ac8b0d5a781c8c0e0202e67da2916481",
+  "status": "pass",
+  "stdout_bytes": 84,
+  "stdout_sha256": "66ddc2a214f2944efc84d4029a90ba5ab69c557da259532b274127a75b4d1b0c",
+  "stdout_tail": "CONTROL_OK plano 1023 formas 6156 1024 84 progresiones 21 1344 924 12 36 borde 3534\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.367
+}

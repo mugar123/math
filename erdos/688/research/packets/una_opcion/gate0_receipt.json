@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "e807717c56cb266e746336a3656bb20e37ac7a789114aae7600d0071c459659c",
+  "status": "pass",
+  "stdout_bytes": 237,
+  "stdout_sha256": "a41ee980f719744c8457c68f69b37b64e21f812f78f40a43e038a1b0c506a80d",
+  "stdout_tail": "CONTROL_OK m\u00e1rgenes 6 rect\u00e1ngulos (1400, 0) (168, 16) cortes (19, 122) vecindades (511, 304) criba 360 bloques (36, 8712, 101, 288, 5, 101) hojas (156, 12) cupo ([105, 106, 105, 104, 105], 1) momentos 6 partici\u00f3n (168, 15, 9, 28, 29)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.819
+}

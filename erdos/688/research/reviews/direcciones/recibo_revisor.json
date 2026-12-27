@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "68663c9b21153d01afa20d0035f938438ad6c00ba7e6868fc2fd1625dcb0dfc4",
+  "status": "pass",
+  "stdout_bytes": 152,
+  "stdout_sha256": "b21c74790a0d85d086b5e9250f5d1034f89064137efe435e640bd03efd66899a",
+  "stdout_tail": "acarreos 8775 y colisiones exactas\nproductos 1023 familias\netiquetas 115128 casos\nretornos 7948 casos\nbeta 0.641 corte 0.359 brecha 0.044032\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.671
+}

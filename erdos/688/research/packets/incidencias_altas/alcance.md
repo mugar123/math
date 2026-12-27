@@ -1,0 +1,9 @@
+# B-218 · Qué falta para ganar una potencia
+
+Acepto la [prueba del autor](informe.md) con los límites de la [revisión independiente](../../reviews/lectura_incidencias/informe.md). Se reprodujeron los controles de [autor](verificar.py) y [revisor](../../reviews/lectura_incidencias/control.py) y el rechazo de las mutaciones. Es una prueba escrita para una clase por primo sin exigir cobertura.
+
+Para $P=n^u$, $1/e\le u\le0{,}37$, $b>1$ fijo y $S=(P,bP]\cap\mathbb P$, sobre cada pareja $e$ de primos de $S$ se enumeran los términos de la clase común de paso $M_e$ igual a su producto. Se cuentan las llegadas de un tercer primo en los términos de grado a lo sumo $2\sqrt{|S|}$. En (2) las filas y los puntos son distintos. Los costes de la retirada son por término. El promedio (8) recupera las marcas del recorte de (1) con un error aditivo $o(B)$. En (11) se permite una retirada global después de elegir los representantes y antes de asignar las etiquetas.
+
+La novedad de (16a) es que el recuento pendiente $R_\beta$ exige **dos sitios distintos** a la vez que el mismo índice en las dos filas, dos productos iguales módulo el quinto primo y los tres filtros de §6.5. Como explica el revisor, en cada grupo final las parejas forman ya un emparejamiento. Si compartieran un primo $p$, la diferencia de productos sería un múltiplo no nulo de $pr>P^2$ dentro de una sola celda de anchura a lo sumo $P^2$. Esta precisión del dictamen refuerza el argumento de grado acotado y no aporta el ahorro de potencia para los sitios distintos.
+
+La constante de (17) para $u=1/e$ está entre $0{,}30980826$ y $0{,}30980827$. Multiplica $n^{(3-3/e)/2}/\sqrt{\log n}$ en una cota inferior del exceso, con un error de orden menor. Para (18) con la banda sola se pierde otro factor $\log n$. Se mejoran las constantes explícitas y las restricciones sobre la forma de las intersecciones. Sigue abierta una cota inferior proporcional a $n$.

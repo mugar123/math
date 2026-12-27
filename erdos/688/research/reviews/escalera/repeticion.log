@@ -1,0 +1,31 @@
+OK    identidad cúbica como polinomio
+OK    telescopado F como polinomio
+OK    telescopado del momento como polinomio
+OK    identidad del segundo momento
+OK    derivada de log t - 2(t-1)/(t+1)
+OK    x>0 y x+2y=819 k=0
+OK    cotas 2/x y 2k/y k=0
+OK    cotas 2/x y 2k/y k=1
+OK    cotas 2/x y 2k/y k=33
+OK    x>0 y x+2y=819 k=49
+OK    cotas 2/x y 2k/y k=49
+OK    suma mínima = 100/1521
+OK    momento 166600
+L = 0.0664551914665413  cota mínima = 0.0657462195923734  mejorada = 0.0659861660793668
+OK    L > mejora > 100/1521
+OK    escalera = {i+j<=50}
+OK    extremos suman 870
+OK    exp(t) > 5/3 (alta precisión)
+OK    3(2t-1+1/50000) = 6516/100000
+OK    saldo 31907/76050000
+3r real = 0.0650137425959  margen real con L: 0.00127478220393
+OK    log(17/12) < 5/12
+umbral del grado: n > 10^1511.6
+OK    13/100 > 87/700
+OK    n=1000000 retiradas=5 2ΣV=0.058380 >= 0.052236
+OK    n=1000000 retiradas=6 2ΣV=0.058821 >= 0.051924
+OK    n=1000000 retiradas=5 2ΣV=0.058860 >= 0.052608
+OK    n=100000000 retiradas=66 2ΣV=0.058509 >= 0.051426
+OK    n=100000000 retiradas=73 2ΣV=0.057118 >= 0.049770
+OK    n=100000000 retiradas=69 2ΣV=0.058686 >= 0.051473
+FALLOS: 0

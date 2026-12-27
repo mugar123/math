@@ -1,0 +1,30 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "11c2c11f41244ba96f4ed083f0d646bd222cc4f213b407e3013d693558d25d84",
+  "status": "pass",
+  "stdout_bytes": 396,
+  "stdout_sha256": "c432b058f3d21e862560e07b4675adf149e15e632017de32985f22d1457fb555",
+  "stdout_tail": "sondas de malla [601, 636, 719, 721, 899, 901, 1199, 1201, 1799, 1801, 2700, 3599] cruces 5\nsondas de residuos y signos 6480\ntramos 540 A 1799999861/1800 B 703264339/600 techo_M 1155615883507/500000 cota 466005491733/409090877500 1.139124623313068\nmargen 7025439/10227271937500000 6.869318663797386e-10\nsha256 de tramos f97651fc92fae636163d57f0adc8d382c191194eb6452e875947b80903887ca5\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 2.264,
+  "fuzz_checks": [
+    {
+      "name": "malla",
+      "regime": "N=60, 60T en 601,636,719,721,899,901,1199,1201,1799,1801,2700,3599",
+      "status": "pass"
+    },
+    {
+      "name": "envolventes",
+      "regime": "K entero de 2 a 6, cruce sim\u00e9trico y dos rectas constantes",
+      "status": "pass"
+    },
+    {
+      "name": "residuos",
+      "regime": "60 fases, 6 anclas y todos los sitios compatibles, ambos signos, 16 unidades",
+      "status": "pass"
+    }
+  ]
+}

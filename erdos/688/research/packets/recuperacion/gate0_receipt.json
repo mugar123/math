@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "eccf626dfb4c42961a0d86298c485ba411281a36caee80f9b8f58c70bcca0e7e",
+  "status": "pass",
+  "stdout_bytes": 149,
+  "stdout_sha256": "f228e7ee729f7bc03cf3fc5c99d7c634f5c31d969ff914f02a360b4a6fca0b40",
+  "stdout_tail": "CONTROL_OK perfiles= 1001 pasos,v\u00e9rtices,opciones= [(4, 4, 18), (4, 4, 25), (4, 4, 19), (4, 4, 19), (2, 2, 13), (3, 3, 16), (2, 2, 13), (5, 5, 19)]\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.266
+}

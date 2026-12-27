@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "50e40dfc0bbec03c3ec3a622215d940d9666e0f7c81215ea718becf15811501b",
+  "status": "pass",
+  "stdout_bytes": 111,
+  "stdout_sha256": "98307ffa6013c33d87d17773d8a569d4774eb7360db5f1bf3e2524af9a422c17",
+  "stdout_tail": "CONTROL_OK cubo 2000464759 15000017 7567866353888271900500 24 varianzas 438 143 2 proyecciones 44 44 pasos 108\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.118
+}

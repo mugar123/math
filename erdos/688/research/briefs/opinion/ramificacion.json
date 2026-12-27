@@ -1,0 +1,10 @@
+{
+  "state": "failed",
+  "agent": "claude",
+  "startedAt": 1798253515000,
+  "settledAt": 1798253532985,
+  "report": {
+    "subject": "R92 interrumpida por rechazo de seguridad",
+    "body": "Comprobé que SHA256SUMS tiene el digest c5bd9059bf6b52ef71f6d9b62a58bc7192846133974f5b75399a04cb250bc5aa y que sha256sum -c da OK para los nueve ficheros desde la raíz del trabajo, y leí paquete/informe.md. Un clasificador de seguridad detuvo mi respuesta y, según la instrucción del encargo, la revisión se interrumpe sin reformularla ni cambiar de modelo. No escribí informe.md en research/reviews/ramificacion/ y quedan pendientes el self-test, packet_gate run y check y todo el juicio matemático, así que hace falta reasignar la revisión."
+  }
+}

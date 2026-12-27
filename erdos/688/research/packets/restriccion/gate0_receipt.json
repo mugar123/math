@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "edcc01f7ea6fa76001ffc69789e78d919a14d67b054fc802742fe6c16474702f",
+  "status": "pass",
+  "stdout_bytes": 122,
+  "stdout_sha256": "4f4890710b6e3fe82a2a3101edc0239d90a8ba4756d60dc687a9e616804926b0",
+  "stdout_tail": "CONTROL_OK {'fibras': 1536, 'perfiles': 27304, 'ternas': 80, 'intervalos': 3024, 'Jensen': 339, 'parejas de clases': 466}\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.571
+}

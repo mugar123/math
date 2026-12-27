@@ -1,0 +1,18 @@
+# Transferencia entre cortes y familias de sumas sin cruces
+
+26 de diciembre de 2026, 07:07 UTC. Se revisaron las búsquedas de [#688](revision-0424.md) y [muestreo de primos altos](muestreo-y-primos-altos.md). El contraste adicional usó los índices de OpenAlex y arXiv y las fichas de DataCite. Incluyó las expresiones «covering an interval primes residue classes Erdős», «large primes one residue class», «uncovered sieved sets», «prime differences rainbow matching», «arithmetic matchings», «prime distance graphs» y «arithmetic triangle removal». La consulta directa a la API de Zenodo agotó el tiempo de respuesta. Los identificadores y resúmenes de los registros considerados se cotejaron por DataCite. Es un contraste parcial. No se afirma novedad.
+
+## Cobertura completa frente a cobertura parcial
+
+* [Voskresenskii, 10.5281/zenodo.25460631](https://doi.org/10.5281/zenodo.25460631), con [versión consultada en la búsqueda anterior](https://doi.org/10.5281/zenodo.25460632), estudia el problema relajado asociado al #687. En la notación de su resumen, $R(y,x)$ usa todos los primos hasta $x$. El problema en esta carpeta permite los primos por **encima** de un corte y hasta el final del intervalo. Cambiar el extremo inferior permite liberar clases altas ya asignadas.
+* [Yoon, 10.5281/zenodo.25373124](https://doi.org/10.5281/zenodo.25373124), también sobre #687, estudia cotas de longitud de intervalos y la función de Jacobsthal. No se puede presuponer aquí la presencia de las clases pequeñas.
+* La descripción de [Erdős #278](https://doi.org/10.5281/zenodo.22874486) se refiere a densidad máxima en los enteros, con módulos distintos y un caso particular de módulos no coprimos. En #688 importan el intervalo finito y los módulos primos. Tampoco basta la densidad ordinaria en un período completo.
+* La comparación básica de reparación usa solo la media de las ocupaciones de las clases, el teorema de los números primos y las estimaciones de Mertens. Es razonable esperar que argumentos de este tipo aparezcan en varios contextos. La comprobación importante es si las implicaciones se aplican con los cuantificadores del #688.
+
+## Qué se necesita de las familias aditivas
+
+* [Aaronson, arXiv:1612.04172](https://arxiv.org/abs/1612.04172) estudia el vínculo entre emparejamientos y eliminación de triángulos en grupos abelianos. En la [reducción de B-114](../packets/aristascoste/alcance.md) se necesitaría, además de la exclusión de densidad absoluta positiva, una ganancia suficiente para que el tamaño sea $o(n/\log n)$ con una lista compuesta solo por primos de la mitad superior.
+* [Kelley y Meka, arXiv:2302.05537v6, teorema 1.2](https://arxiv.org/pdf/2302.05537v6#page=2) proporciona el recuento de progresiones de longitud tres que permite elegir los cinco desplazamientos de [B-117](../packets/subgrupos/informe.md). Para [B-116](../packets/ciclosprimos/alcance.md) basta la cota sin progresiones de [Bloom y Sisask, arXiv:2302.07211v3, teorema 1](https://arxiv.org/pdf/2302.07211v3#page=1). Esos resultados se aplican a un único conjunto. Un emparejamiento aditivo impone condiciones sobre tres listas distintas.
+* [Laison, Starr y Walker, *Finite Prime Distance Graphs*](https://arxiv.org/abs/2106.02177) estudian etiquetados con diferencias primas en las aristas. La [extensión B-118](../packets/todosaltos/alcance.md) se ocupa además de las diferencias que quedan **prohibidas** entre extremos de grupos distintos y de la reasignación de todos los primos altos disponibles.
+
+No hay un resultado en las fuentes aquí examinadas que permita concluir la cota solicitada en H-01 o decidir las dos preguntas originales.

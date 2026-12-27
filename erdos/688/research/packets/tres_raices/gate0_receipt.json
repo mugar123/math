@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "2f0dd41b69aa70d566a98e52ce1e7eec9a3c416d4c94a90f8c0c2930e2609196",
+  "status": "pass",
+  "stdout_bytes": 143,
+  "stdout_sha256": "58c806c8e1808c1e03e4017435b828aad5ea36a02d8ead32266369733bcb3efc",
+  "stdout_tail": "CONTROL_OK l\u00edmites 1400 banda (26061, 26351, 5, 15, 2, 222, 6, (222, 62, 28), (222, 62, 318), (3, 11850, 11865)) r\u00e9plicas (360, 85, 239, 10)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.772
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verify.py",
+  "script_sha256": "931441857149bc8ea1ad55f2327989c07c1292a49a0e8635c5566a3f8771d87a",
+  "status": "pass",
+  "stdout_bytes": 366,
+  "stdout_sha256": "dd223f293c6a32b42cb22c8a3b081e511c607eaf794433e95517905637bcd5fa",
+  "stdout_tail": "Margen exacto 764430653227/27132384000000000 \u2248 2.81741056454e-05\n{\"K\": \"282629/250000\", \"capacidad\": true, \"datos\": \"f8e45742309ae5d58aeb57646749f76a4225a3d5a90326e554f60f3d3d89b77c\", \"formas\": 727, \"geometria\": true, \"kappa\": \"22609/20000\", \"margen\": \"764430653227/27132384000000000\", \"masa_B\": \"26049180491/1200000000000\", \"registros\": 766, \"uniformidad\": true}\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.167
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "8f164267ce033aedd41dbd87457f1db2031a84579e45894374f3fa1adbe972bf",
+  "status": "pass",
+  "stdout_bytes": 114,
+  "stdout_sha256": "a31d12e0f79a645e8e7dac2bf2307974ec9bcf5e939cf5f3a452981f057e7897",
+  "stdout_tail": "CONTROL_OK 6240 extensiones, \u00faltimo peso 3619/207672 corte medio 33/4072 margen de la media 0.003747496051465773\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.522
+}

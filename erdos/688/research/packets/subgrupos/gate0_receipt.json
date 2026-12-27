@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "450ae40dbd2b10ac21941f09c0a01f403fd804b21e82e917049224bc02152c95",
+  "status": "pass",
+  "stdout_bytes": 214,
+  "stdout_sha256": "771c3a3735588cc6177e2d997236a0c22e17784e47037635a5ea506b13caf2f6",
+  "stdout_tail": "comparaciones de cifras 7996\nn 1700000 cardinal 18 primos 10 entero 16 fraccionario 18\nn 2600000 cardinal 18 primos 10 entero 16 fraccionario 18\nn 3150000 cardinal 18 primos 10 entero 16 fraccionario 18\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.068
+}

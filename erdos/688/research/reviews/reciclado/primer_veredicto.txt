@@ -1,0 +1,16 @@
+Primer veredicto (antes de leer cualquier otro material del paquete)
+Fecha/hora: 2026-12-26T07:06:22Z
+Revisor: Claude (familia Anthropic), revisión ciega R119.
+Digest del manifiesto SHA256SUMS: 9de5f4b6acab51f16b0ac0f54332fb6c4e11a3b00bf52a978e82c05b3ab9c75d
+
+Leído hasta ahora: SKILL.md de blind-review, SHA256SUMS, paquete/informe.md,
+paquete/verificar.py, paquete/gate0_receipt.json, enunciado.txt (-RealBridge.lean),
+documentacion.txt.
+
+Veredicto inicial: sin objeción a los teoremas 1 y 3 ni al corolario 2 tal como
+están enunciados. La cadena (5) -> (4) -> (6) -> (1) me parece correcta; el punto
+delicado de (7) (uso del error relativo en s/r y no de un error aditivo frente a
+H_n(y)/Q no acotado) me parece correcto. Objeciones candidatas pendientes de
+comprobar: uniformidad del o(1) de (6) sobre pares (z,y) variables; rango y>n^{1/2}
+excluido de D_n (la consecuencia solo vale para a<=1/2); cota k_p<=ceil(n/p) y su
+dirección; aplicabilidad de Mertens con error relativo cuando log z/log y -> 0.

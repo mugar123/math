@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "210d9a4587c57ae2e50565227659a5d959cd6ac4603208fb738e7c85fee2ec6f",
+  "status": "pass",
+  "stdout_bytes": 245,
+  "stdout_sha256": "657f0de310c56ee92e1e9e4786e6707f1ef19fa0b9d1b91e4ae274e6c429cb0a",
+  "stdout_tail": "CONTROL_OK m\u00e1rgenes 1/42 64841533/15682947840 acarreos ((33, 129), 0, 0) ((11, 27), 10, 30) rango (42, 49, 6, 49) pesos 552 rectas (3125, 125, 500, 5) pendientes (17, 5, 0) (23, 6, 6) grados ((3, 6, 9, 11, 13), 43) tangentes (8, 125) cortes OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.822
+}

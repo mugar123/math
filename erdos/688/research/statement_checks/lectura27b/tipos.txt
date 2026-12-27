@@ -1,0 +1,341 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+PrimeBridge.lean · Erdos688.PrimeBridge · Admissible classMembers
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+Overlap.lean · Erdos688 · pairs
+Energy.lean · Erdos688.Energy · degree
+Bands.lean · Erdos688.Bands · band
+OverlapKernel.lean · Erdos688.Sync · hit charge weight diag together
+RepairGreedy.lean · Erdos688.Repair · Hit missed
+WeightedRows.lean · Erdos688.Weighted · row load Mixture single
+Fractional.lean · Erdos688.Fractional · Feasible Certificate
+FractionalBand.lean · Erdos688.Fractional · Covers exponent
+GapMoment.lean · Erdos688.GapMoment · force_charge
+GapTranslate.lean · Erdos688.GapTranslate · pick
+GapPrices.lean · Erdos688.Gap · single_site cap_by_size charge_bounded
+GapRepetitions.lean · Erdos688.Gap · point_balance balance charge_le_holes
+GapHoles.lean · Erdos688.Gap · holes mem_holes subset_holes shift_subset shift_card integer_empty
+GapShift.lean · Erdos688.Gap · finite_shift
+GapBudget.lean · Erdos688.Gap · old_holes slice_card slice_class slice_cost
+GapFinite.lean · Erdos688.Gap · weight_cap critical_holes pass_holes integer_upper
+GapUniform.lean · Erdos688.Gap · uniform_cover constant_price nominal_price
+GapRange.lean · Erdos688.Gap · exp_range above at_most tendsto_fractional
+GapTail.lean · Erdos688.Gap · power_small band_mass_card tail_size
+GapCost.lean · Erdos688.Gap · smaller_scale exp_linear small_increment
+GapScales.lean · Erdos688.Gap · cost_scale reduce_scale
+GapBand.lean · Erdos688.Gap · band_admissible band_max pairs_limit room_pairs
+GapWindow.lean · Erdos688.Gap · window_bound square_size window_pairs
+GapPowers.lean · Erdos688.Gap · cost_identity power_cost
+GapBound.lean · Erdos688.Gap · band_holes choose_band endpoint_holes
+GapProof.lean · Erdos688.Gap · near_holes separation integer_positive_sup
+GapResult.lean · Erdos688.Gap · separation_positive separated_cut witness numerical
+
+def IsPrime (p : Nat) : Prop :=
+  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+def Admissible (n p : Nat) : Prop :=
+  IsPrime p ∧ n ^ 9 < p ^ 25 ∧ p ≤ n
+
+def classMembers (n p r : Nat) : List Nat :=
+  (List.range' 1 n).filter (fun m => r % p == m % p)
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+def pairs (d : Nat) : Nat := d * (d - 1)
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+noncomputable def hit (a : ℕ → ℕ) (m p : ℕ) : ℝ :=
+  if a p % p = m % p then 1 else 0
+
+noncomputable def charge (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) : ℝ :=
+  (↑(degree S a m - 1) : ℝ)
+
+noncomputable def weight (S : Finset ℕ) : ℝ := ∑ p ∈ S, (p:ℝ)⁻¹
+
+noncomputable def diag (S : Finset ℕ) : ℝ := ∑ p ∈ S, ((p:ℝ)⁻¹)^2
+
+noncomputable def together (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  ∑ m ∈ interval n, ((degree S a m:ℝ) * (degree T a m:ℝ) - degree (S ∩ T) a m)
+
+def Hit (P : Finset ℕ) (g : ℕ → ℕ) (i : ℕ) : Prop :=
+  ∃ p ∈ P, g p % p = i % p
+
+noncomputable def missed (X P : Finset ℕ) (g : ℕ → ℕ) := by
+  classical
+  exact X.filter fun i => ¬ Hit P g i
+
+def row (X : Finset ℕ) (w : ℕ → ℝ) (p a : ℕ) : ℝ :=
+  ∑ x ∈ X, if x % p = a then w x else 0
+
+def load (P : Finset ℕ) (μ : ℕ → ℕ → ℝ) (x : ℕ) : ℝ :=
+  ∑ p ∈ P, μ p (x % p)
+
+structure Mixture (P : Finset ℕ) (μ : ℕ → ℕ → ℝ) : Prop where
+  pos : ∀ p ∈ P, 0 < p
+  prob : ∀ p ∈ P, ∀ a ∈ range p, 0 ≤ μ p a
+  total : ∀ p ∈ P, ∑ a ∈ range p, μ p a = 1
+
+def single (c : ℕ → ℕ) (p a : ℕ) : ℝ :=
+  if a = c p % p then 1 else 0
+
+def Feasible (P X : Finset ℕ) (t : ℝ) : Prop :=
+  ∃ μ, Mixture P μ ∧ ∀ x ∈ X, t ≤ load P μ x
+
+structure Certificate (P X : Finset ℕ) (t : ℝ) (w M : ℕ → ℝ) : Prop where
+  nonneg : ∀ x ∈ X, 0 ≤ w x
+  mass : ∑ x ∈ X, w x = 1
+  cap : ∀ p ∈ P, ∀ a ∈ range p, row X w p a ≤ M p
+  tight : ∀ p ∈ P, ∃ a ∈ range p, row X w p a = M p
+  strict : ∑ p ∈ P, M p < t
+
+def Covers (n : ℕ) (c : ℝ) : Prop :=
+  Feasible (band n c 1) (Icc 1 n) 1
+
+noncomputable def exponent (n : ℕ) : ℝ := sSup {c : ℝ | Covers n c}
+
+theorem force_charge {n : ℕ} {S : Finset ℕ} (a : ℕ → ℕ) {w : ℕ → ℝ} {b κ : ℝ}
+    (hs : ∀ p ∈ S, Admissible n p) (hw : ∀ m ∈ Icc 1 n, 0 ≤ w m)
+    (hu : ∀ m ∈ Icc 1 n, w m ≤ b) (hb : 0 ≤ b) (hk : 0 < κ)
+    (hp : κ ≤ ∑ m ∈ Icc 1 n, w m * (pairs (degree S a m) : ℝ)) :
+    κ^2 ≤ (∑ m ∈ Icc 1 n, w m * charge S a m) * (b * (S.card : ℝ)^3 + 2*κ)
+
+theorem pick {n h : ℕ} {S : Finset ℕ} (a : ℕ → ℕ) {w : ℕ → ℝ} {κ : ℝ}
+    (hh : 1 ≤ h) (hs : ∀ p ∈ S, p.Prime)
+    (hw : ∀ m ∈ Icc 1 n, 0 ≤ w m) (hm : ∑ m ∈ Icc 1 n, w m = 1)
+    (hk : (S.card : ℝ)^2 ≤ h * (weight S * weight S - Sync.diag S - κ)) :
+    ∃ j ∈ Icc 1 h, κ ≤ ∑ m ∈ Icc 1 n, w m * (pairs (degree S (fun p => a p + j) m) : ℝ)
+
+theorem single_site {X : Finset ℕ} {w : ℕ → ℝ} (hw : ∀ i ∈ X, 0 ≤ w i)
+    {i : ℕ} (hi : i ∈ X) (p : ℕ) :
+    w i ≤ row X w p (i % p)
+
+theorem cap_by_size {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p)
+    {w M : ℕ → ℝ} (hc : Certificate P X 1 w M)
+    {i : ℕ} (hi : i ∈ X) :
+    (P.card : ℝ) * w i < 1
+
+theorem charge_bounded {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p)
+    {w M : ℕ → ℝ} (hc : Certificate P X 1 w M)
+    (a : ℕ → ℕ) :
+    ∑ i ∈ X, w i * (degree P a i : ℝ) < 1
+
+theorem point_balance {P X : Finset ℕ} {a : ℕ → ℕ} {i : ℕ} (hi : i ∈ X)
+    (w : ℝ) :
+    w + w * charge P a i =
+      w * (degree P a i : ℝ) + (if i ∈ missed X P a then w else 0)
+
+theorem balance {P X : Finset ℕ} (a : ℕ → ℕ) {w : ℕ → ℝ} (hm : ∑ i ∈ X, w i = 1) :
+    1 + ∑ i ∈ X, w i * charge P a i =
+      (∑ i ∈ X, w i * (degree P a i : ℝ)) + ∑ i ∈ missed X P a, w i
+
+theorem charge_le_holes {P X S : Finset ℕ} (pos : ∀ p ∈ P, 0 < p) (sub : S ⊆ P)
+    {w M : ℕ → ℝ} (hc : Certificate P X 1 w M)
+    {b : ℝ} (hu : ∀ i ∈ X, w i ≤ b) (a : ℕ → ℕ) :
+    ∑ i ∈ X, w i * charge S a i < b * (missed X P a).card
+
+noncomputable def holes (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  missed (Icc 1 n) P a
+
+theorem mem_holes {n x : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} :
+    x ∈ holes n P a ↔ (1 ≤ x ∧ x ≤ n) ∧ ¬ Hit P a x
+
+theorem subset_holes (n : ℕ) {P Q : Finset ℕ} (h : Q ⊆ P) (a : ℕ → ℕ) :
+    holes n P a ⊆ holes n Q a
+
+theorem shift_subset (n j : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :
+    holes n P (fun p => a p + j) ⊆
+      Icc 1 j ∪ (holes n P a).image (fun i => i + j)
+
+theorem shift_card (n j : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :
+    (holes n P (fun p => a p + j)).card ≤ j + (holes n P a).card
+
+theorem integer_empty {n : ℕ} {c : ℝ} (h : Erdos688Prop n c) :
+    ∃ a : ℕ → ℕ, holes n (band n c 1) a = ∅
+
+theorem finite_shift {n h : ℕ} {S P : Finset ℕ}
+    (a : ℕ → ℕ) {w M : ℕ → ℝ} {b κ : ℝ} (hh : 1 ≤ h)
+    (hs : ∀ p ∈ S, PrimeBridge.Admissible n p) (sub : S ⊆ P)
+    (pos : ∀ p ∈ P, 0 < p) (hc : Certificate P (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) (hk : 0 < κ)
+    (hround : (S.card:ℝ)^2 ≤ h * (weight S * weight S - Sync.diag S - κ)) :
+    κ^2 < b * (h + ((holes n P a).card:ℝ)) * (b * (S.card:ℝ)^3 + 2*κ)
+
+theorem old_holes {n : ℕ} {c d : ℝ} (a : ℕ → ℕ) :
+    (holes n (band n d 1) a).card ≤ (holes n (band n c 1) a).card +
+      ∑ p ∈ band n c d, (classMembers n p (a p)).length
+
+theorem slice_card {n : ℕ} (hn : 1 ≤ n) {c d : ℝ} (hcd : c ≤ d) :
+    ((band n c d).card:ℝ) ≤ (n:ℝ)^d - (n:ℝ)^c + 1
+
+theorem slice_class {n : ℕ} (hn : 1 ≤ n) {c d : ℝ} (hd : d ≤ 1) (a : ℕ → ℕ)
+    {p : ℕ} (hp : p ∈ band n c d) :
+    ((classMembers n p (a p)).length:ℝ) ≤ (2:ℝ)*n / (n:ℝ)^c
+
+theorem slice_cost {n : ℕ} (hn : 1 ≤ n) {c d : ℝ} (hcd : c ≤ d) (hd : d ≤ 1)
+    (a : ℕ → ℕ) :
+    ((holes n (band n d 1) a).card:ℝ) ≤ (holes n (band n c 1) a).card +
+      2 * (n:ℝ) * ((n:ℝ)^(d-c) - 1 + (n:ℝ)^(-c))
+
+theorem weight_cap {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p)
+    {w M : ℕ → ℝ} (hc : Certificate P X 1 w M)
+    {b : ℝ} (hb : 1 ≤ (P.card:ℝ) * b) :
+    ∀ i ∈ X, w i ≤ b
+
+theorem critical_holes {n h : ℕ} (hn : 1 < n) (hh : 1 ≤ h)
+    {S : Finset ℕ} (hs : ∀ p ∈ S, PrimeBridge.Admissible n p)
+    (sub : S ⊆ band n (exponent n) 1) {b κ H : ℝ}
+    (hb : 0 ≤ b) (hsize : 1 ≤ ((band n (exponent n) 1).card:ℝ) * b)
+    (hk : 0 < κ)
+    (hround : (S.card:ℝ)^2 ≤ h * (weight S * weight S - Sync.diag S - κ))
+    (hcost : b * (h + H) * (b * (S.card:ℝ)^3 + 2*κ) ≤ κ^2) :
+    ∀ a : ℕ → ℕ, H < ((holes n (band n (exponent n) 1) a).card:ℝ)
+
+theorem pass_holes {n : ℕ} (hn : 1 ≤ n) {c d H L : ℝ} (hcd : c ≤ d) (hd : d ≤ 1)
+    (hh : ∀ a : ℕ → ℕ, H < ((holes n (band n d 1) a).card:ℝ))
+    (hb : L + 2 * (n:ℝ) * ((n:ℝ)^(d-c) - 1 + (n:ℝ)^(-c)) ≤ H) :
+    ∀ e : ℝ, c ≤ e → ∀ a : ℕ → ℕ, L < ((holes n (band n e 1) a).card:ℝ)
+
+theorem integer_upper {n : ℕ} (hn : 1 ≤ n) {c L : ℝ} (hc : 0 ≤ c) (hl : 0 ≤ L)
+    (hh : ∀ a : ℕ → ℕ, L < ((holes n (band n c 1) a).card:ℝ)) :
+    epsilonFunction n ≤ c
+
+theorem uniform_cover {n : ℕ} {u : ℝ} (h : 1 ≤ Sync.weight (band n u 1)) :
+    Fractional.Covers n u
+
+theorem constant_price {n p r : ℕ} (hr : r ∈ range p) :
+    row (Icc 1 n) (fun _ => 1) p r ≤ (((n+p-1)/p:ℕ):ℝ)
+
+theorem nominal_price {n : ℕ} {u : ℝ} (h : Fractional.Covers n u) :
+    n ≤ ((band n u 1).toList.map (fun p => (n+p-1)/p)).sum
+
+theorem exp_range : 9/25 < Real.exp (-1) ∧ Real.exp (-1) < 3/8
+
+theorem above {c : ℝ} (hc : 0 < c) (h : c < Real.exp (-1)) :
+    ∀ᶠ n : ℕ in atTop, c < exponent n
+
+theorem at_most {c : ℝ} (h : Real.exp (-1) < c) (hc1 : c < 1) :
+    ∀ᶠ n : ℕ in atTop, exponent n ≤ c
+
+theorem tendsto_fractional : Tendsto exponent atTop (𝓝 (Real.exp (-1)))
+
+theorem power_small {t : ℝ} (ht : t < 0) :
+    Tendsto (fun n : ℕ => (n:ℝ)^t) atTop (𝓝 0)
+
+theorem band_mass_card (n : ℕ) (u v : ℝ) :
+    (n:ℝ)^u * weight (band n u v) ≤ ((band n u v).card:ℝ)
+
+theorem tail_size {η : ℝ} (he : 0 < η) (he' : η < 1) :
+    ∀ᶠ n : ℕ in atTop, 1 ≤ ((band n (exponent n) 1).card:ℝ) * (n:ℝ)^(η-1)
+
+theorem smaller_scale {a b : ℝ} (h : a < b) :
+    ∀ᶠ n : ℕ in atTop, (n:ℝ)^a ≤ (n:ℝ)^b / 8
+
+theorem exp_linear {x : ℝ} (hx : 0 ≤ x) (hb : x ≤ 1/2) :
+    Real.exp x - 1 ≤ 2*x
+
+theorem small_increment {τ ρ : ℝ} (ht : 0 < τ) (hr : τ < ρ) :
+    ∀ᶠ n : ℕ in atTop, (n:ℝ)^((n:ℝ)^(-ρ)) - 1 ≤ (n:ℝ)^(-τ) / 8
+
+theorem cost_scale {τ ρ : ℝ} (ht : 0 < τ) (ht' : τ < 1/4) (hr : τ < ρ) :
+    ∀ᶠ n : ℕ in atTop, ∀ c d : ℝ, 1/4 ≤ c → d-c = (n:ℝ)^(-ρ) →
+      (n:ℝ)^(1-ρ) + 2*n*((n:ℝ)^(d-c)-1+(n:ℝ)^(-c)) ≤ (n:ℝ)^(1-τ)
+
+theorem reduce_scale {τ ρ : ℝ} (ht : 0 < τ) (ht' : τ < 1/4) (hr : τ < ρ)
+    (hh : ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)^(1-τ) < ((holes n (band n (exponent n) 1) a).card:ℝ)) :
+    ∀ᶠ n : ℕ in atTop, (n:ℝ)^(-ρ) ≤ exponent n - epsilonFunction n ∧
+      ∀ c : ℝ, exponent n - (n:ℝ)^(-ρ) ≤ c → ∀ a : ℕ → ℕ,
+        (n:ℝ)^(1-ρ) < ((holes n (band n c 1) a).card:ℝ)
+
+theorem band_admissible {n : ℕ} (hn : 1 ≤ n) {u v : ℝ} (hu : 9/25 ≤ u)
+    (hv : v ≤ 1) : ∀ p ∈ band n u v, PrimeBridge.Admissible n p
+
+theorem band_max (n : ℕ) (u v : ℝ) : ((band n u v).card:ℝ) ≤ (n:ℝ)^v
+
+theorem pairs_limit {u v : ℝ} (hu : 0 < u) (huv : u < v) :
+    Tendsto (fun n : ℕ => weight (band n u v) * weight (band n u v) -
+      Sync.diag (band n u v)) atTop (𝓝 (Real.log (v/u)^2))
+
+theorem room_pairs {u v : ℝ} (hu : 0 < u) (huv : u < v) :
+    ∃ κ : ℝ, 0 < κ ∧ ∀ᶠ n : ℕ in atTop,
+      κ ≤ weight (band n u v) * weight (band n u v) - Sync.diag (band n u v) - κ
+
+theorem window_bound {n : ℕ} (hn : 1 ≤ n) {t : ℝ} (ht : 0 ≤ t) :
+    1 ≤ ⌈(n:ℝ)^t⌉₊ ∧ (⌈(n:ℝ)^t⌉₊:ℝ) ≤ 2*(n:ℝ)^t
+
+theorem square_size {v t κ : ℝ} (u : ℝ) (hv : 2*v < t) (hk : 0 < κ) :
+    ∀ᶠ n : ℕ in atTop, ((band n u v).card:ℝ)^2 ≤ (⌈(n:ℝ)^t⌉₊:ℝ)*κ
+
+theorem window_pairs {u v t : ℝ} (hu : 0 < u) (huv : u < v) (hv : 2*v < t) :
+    ∃ κ : ℝ, 0 < κ ∧ ∀ᶠ n : ℕ in atTop, ((band n u v).card:ℝ)^2 ≤
+      (⌈(n:ℝ)^t⌉₊:ℝ) *
+        (weight (band n u v) * weight (band n u v) - Sync.diag (band n u v) - κ)
+
+theorem cost_identity {x : ℝ} (hx : 0 < x) (v η τ κ : ℝ) :
+    x^(η-1) * (3*x^(1-τ)) * (x^(η-1)*(x^v)^3 + 2*κ) =
+      3*x^(3*v-1+2*η-τ) + (6*κ)*x^(η-τ)
+
+theorem power_cost (u : ℝ) {v η τ κ : ℝ} (hk : 0 < κ)
+    (ht : τ ≤ 1) (he : η < τ) (hv : 3*v-1+2*η < τ) :
+    ∀ᶠ n : ℕ in atTop,
+      (n:ℝ)^(η-1) * ((⌈(n:ℝ)^(1-τ)⌉₊:ℝ)+(n:ℝ)^(1-τ)) *
+        ((n:ℝ)^(η-1) * ((band n u v).card:ℝ)^3 + 2*κ) ≤ κ^2
+
+theorem band_holes {u v η τ : ℝ} (hu : Real.exp (-1) < u) (huv : u < v)
+    (ht : τ ≤ 1) (he : 0 < η) (he' : η < τ)
+    (hv : 3*v-1+2*η < τ) (hs : 2*v < 1-τ) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)^(1-τ) < ((holes n (band n (exponent n) 1) a).card:ℝ)
+
+theorem choose_band {τ : ℝ} (ht : 3*Real.exp (-1)-1 < τ) (hs : τ < 1/8) :
+    ∃ u v η : ℝ, Real.exp (-1) < u ∧ u < v ∧ 0 < η ∧ η < τ ∧
+      3*v-1+2*η < τ ∧ 2*v < 1-τ
+
+theorem endpoint_holes {τ : ℝ} (ht : 3*Real.exp (-1)-1 < τ) (hs : τ < 1/8) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)^(1-τ) < ((holes n (band n (exponent n) 1) a).card:ℝ)
+
+theorem near_holes {ρ : ℝ} (hr : 3*Real.exp (-1)-1 < ρ) :
+    ∀ᶠ n : ℕ in atTop, (n:ℝ)^(-ρ) ≤ exponent n - epsilonFunction n ∧
+      ∀ c : ℝ, exponent n - (n:ℝ)^(-ρ) ≤ c → ∀ a : ℕ → ℕ,
+        (n:ℝ)^(1-ρ) < ((holes n (band n c 1) a).card:ℝ)
+
+theorem separation {ρ : ℝ} (hr : 3*Real.exp (-1)-1 < ρ) :
+    ∀ᶠ n : ℕ in atTop, (n:ℝ)^(-ρ) < exponent n - epsilonFunction n ∧
+      ∀ c : ℝ, exponent n - (n:ℝ)^(-ρ) ≤ c → ∀ a : ℕ → ℕ,
+        (n:ℝ)^(1-ρ) < ((holes n (band n c 1) a).card:ℝ)
+
+theorem integer_positive_sup {n : ℕ} (hn : 1 < n) :
+    epsilonFunction n = sSup {c : ℝ | 0 < c ∧ Erdos688Prop n c}
+
+theorem separation_positive {ρ : ℝ} (hr : 3*Real.exp (-1)-1 < ρ) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (n:ℝ)^(-ρ) < sSup {c : ℝ | 0 < c ∧ Covers n c} -
+        sSup {c : ℝ | 0 < c ∧ Erdos688Prop n c}
+
+theorem separated_cut {ρ : ℝ} (hr : 3*Real.exp (-1)-1 < ρ) :
+    ∀ᶠ n : ℕ in atTop, ∀ c : ℝ, exponent n - (n:ℝ)^(-ρ) ≤ c → c < exponent n →
+      0 < c ∧ Covers n c ∧ ¬ Erdos688Prop n c ∧
+      ∀ a : ℕ → ℕ, (n:ℝ)^(1-ρ) < ((holes n (band n c 1) a).card:ℝ)
+
+theorem witness {ρ : ℝ} (hr : 3*Real.exp (-1)-1 < ρ) :
+    ∀ᶠ n : ℕ in atTop, ∃ c : ℝ, c = exponent n - (n:ℝ)^(-ρ) ∧
+      0 < c ∧ Covers n c ∧ ¬ Erdos688Prop n c ∧
+      ∀ a : ℕ → ℕ, ∃ U : Finset ℕ, (n:ℝ)^(1-ρ) < (U.card:ℝ) ∧
+        ∀ x ∈ U, 1 ≤ x ∧ x ≤ n ∧ ∀ p : ℕ, p.Prime → (n:ℝ)^c < p → p ≤ n →
+          ¬ a p ≡ x [MOD p]
+
+theorem numerical :
+    ∀ᶠ n : ℕ in atTop, (n:ℝ)^(-(0.10364:ℝ)) < exponent n - epsilonFunction n ∧
+      ∀ c : ℝ, exponent n - (n:ℝ)^(-(0.10364:ℝ)) ≤ c → ∀ a : ℕ → ℕ,
+        (n:ℝ)^(0.89636:ℝ) < ((holes n (band n c 1) a).card:ℝ)

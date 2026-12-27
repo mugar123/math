@@ -1,0 +1,11 @@
+# B-294 · Volver a un cruce con un solo paso primo
+
+27 de diciembre de 2026 UTC. Tras el [dictamen independiente de Codex](../../reviews/lectura_paso/informe.md), se admite como prueba escrita el [informe de autor](informe.md), (1)–(24), con las precisiones que siguen. Se han vuelto a ejecutar los controles de [autor](verificar.py) y [revisor](../../reviews/lectura_paso/control.py), incluidos los casos de fallo en Python con y sin optimización.
+
+Para una clase por primo de una banda fija $1/e<u<v<3/8$, $w$ es la pérdida dividida por $n$. El sitio $x$ se elige con peso proporcional al número de cruces ordenados $D(x)(D(x)-1)$.
+
+* Con la fila previamente fijada según la ley (2) y el sorteo de §1.1, para $L\ge5$ fijo la probabilidad $J_L$ de encontrar otro sitio múltiple con el mismo resto es comparable a $w$, con constantes que pueden depender de $L,u,v$. La comparación es para ese suceso. El error mínimo en la reconstrucción es otra magnitud.
+* Con el sorteo común de §1.2 y $B$ entero fijo hay, con probabilidad separada de cero, una etiqueta del sitio cuyo salto conduce a otro punto múltiple de grado a lo sumo el inicial. Si $w\to0$, (6) permite pedir al menos $cB$ etiquetas distintas y un grado de llegada al menos del orden de $1/w$. La constante puede tomarse independiente de $B$ fijo. Se permite escoger la etiqueta después de ver el paso, incluso en cualquier subfamilia de masa recíproca fija elegida antes del sitio y después del paso. La probabilidad se estima para cada subfamilia, sin exigir el mismo conjunto de sitios para todas.
+* En (21) se cuentan en $N'$ solo los primos $p\in S_x$ que aciertan en el origen. El §5 del dictamen refuta la lectura sin ese requisito. En (22a) se mantiene el umbral alto de §5.3. La minoración de (24) usa pasos enteros, sin exigir primalidad ni el recorte por el grado de origen.
+
+El modelo de §6 distingue los dos órdenes de consulta y no cumple (24). El anexo A del revisor sobre $B$ creciente, la media de (24) y los valores de $L$ menores que cinco requiere revisión aparte. Se necesita una fracción fija de las etiquetas en la prueba de fila previa con $L$ fijo. No tenemos esa minoración, una mejora de $1/e$ ni formalización en Lean de lo nuevo.

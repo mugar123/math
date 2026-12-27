@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "e27267f4d5db23eb71ff49fe9290fafcca627d05f17503f6045265ed9c7153ef",
+  "status": "pass",
+  "stdout_bytes": 374,
+  "stdout_sha256": "560d3ec8e33d666abbe675e0f43a52fefd0d8f2f6839c975c19c2dd0d1b62f58",
+  "stdout_tail": "4 clases, 20 etiquetas por clase, 1520 cruces dirigidos\nal a\u00f1adir 3 se conservan 36968 huecos\nz0=3 lisos=208 n=1000000 D=10000 g=2 m=36960 F=36968 I=36966 aristas=16 impar=1 especiales=224\nal a\u00f1adir 5 se conservan 70447 huecos\nal a\u00f1adir 3 se conservan 70447 huecos\nz0=5 lisos=801 n=2000000 D=25641 g=3 m=70435 F=70447 I=70444 aristas=24 impar=1 especiales=825\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.268
+}

@@ -1,0 +1,8 @@
+# B-333 · Familias de filas con pocas funciones afines compatibles
+
+El [dictamen independiente de lectura_rectas333](../../reviews/lectura_rectas333/informe.md) es favorable a (1)–(32) del [informe](informe.md), integrado en 4243eb48917d1498c4c8a347a64e156155fe38c0. Copia de lectura e2d8f70b0d4e953d3b387e4be411a6586a363f49, dictamen integrado en aa814828efd513ccb0d475c8a39422e121be47c5. Se incorpora el [control independiente](../../reviews/lectura_rectas333/control.py) a la regresión. Prueba escrita.
+
+* Los §§2–6 distinguen varios obstáculos para representar las progresiones de enteros por rectas de un campo finito. Los límites de representación requieren las condiciones específicas de cada sección. No dan una unión escasa de clases.
+* Para $1/(e-1)<a<b\le 2/3$, si la unión de las filas para los primos de $(M^a,M^b]$ es $o(M)$ en $[1,M]$, casi toda la masa de incidencias está en grupos de filas con las propiedades de §8.3. La dimensión racional del espacio (25) de funciones afines por fila compatibles en los sitios marcados es dos o tres después de los borrados indicados. En $b=2/3$ es indispensable el ahorro logarítmico de la cuenta de primos.
+* La mejora sobre los borrados del §8.5 fija el espacio de (30) **antes** de podar. En (32) se preserva el índice de cada fila y se distinguen los sitios enteros, aun con imágenes iguales. La dimensión de la reducción modular puede aumentar. El dictamen reproduce la distinción con $M=149$.
+* Queda por excluir estos grupos en la aritmética original. La transferencia del §1 requiere una densidad positiva de la unión para una franja fija. La descomposición por sí sola no prueba esa densidad ni mejora $1/e$.

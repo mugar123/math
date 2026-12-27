@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "9cbb11c121a12e7e0ee36f9f5475c116a4f9f29d99d73247b2fd36e2d51532db",
+  "status": "pass",
+  "stdout_bytes": 111,
+  "stdout_sha256": "1e27621670153177c02d5a6c76a7d280bb1e5ec9fc4fbcffec92ebf6c6ddeeec",
+  "stdout_tail": "CONTROL_OK arcos (1864, 7467, 14) ret\u00edculo (15048, 8236, 7524, 7524) cribas 36 marcas (2187, '16351/1885218')\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 2.826
+}

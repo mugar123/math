@@ -1,0 +1,7 @@
+# B-223 · Qué gana el centro común en un modelo con prefijo congelado
+
+Acepto (1)–(11) y la **implicación** del §7 de [la nota](../frontera_mensaje/centro.md), con los cuantificadores del [dictamen independiente de Codex](informe.md). Los ensayos de las cuatro fuentes se han cotejado. La [falsación](control.py) distingue las instrucciones que se pueden preparar antes de conocer las filas largas de las que aprovechan esa información.
+
+En la notación de la nota, $L=\log n$, $S=n/L$, $t=\log K$, $K\ge L^4$ y $t=o(L)$. Se fijan de modo independiente y uniforme las clases de los primos en $(n^u,n/K]$. Se elige una continuación prefijada entre las permitidas por el presupuesto de lectura. Para $t=o(L/\log L)$ se obtiene la expansión (1) a error $o(S)$. En el régimen general se obtiene (3) con error $o((1+t^2/L)S)$. Cuando $t\sim\lambda\sqrt L$, frente al término principal $G_0 S$, la corrección del óptimo es $(3u\lambda^2/2+o(1))S$. Restringir las filas de $(n/K,n/L^4]$ a clases independientes uniformes, comunes a cada palabra, cuesta $(u\lambda^2/2+o(1))S$. El método con centro alcanza la precisión indicada para el óptimo. No se afirma que venza a cualquier estrategia a tamaño fijo.
+
+Estas cantidades solo describen los huecos nuevos cubiertos por encima de $n/K$ en ese modelo aleatorio. El presupuesto nulo admite (11) a error $o(S)$ en todo el régimen. La propiedad de las listas de (12) sigue abierta. No se usa un teorema sobre esa propiedad para promover ninguna cota con clases libres.

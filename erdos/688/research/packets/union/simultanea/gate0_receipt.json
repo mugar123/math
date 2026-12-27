@@ -1,0 +1,35 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "conjunto.py",
+  "script_sha256": "0b7654811c5195cab61a2e8b2dc414135c06f0a50892ddc1cfc084e8a6247a0d",
+  "status": "pass",
+  "stdout_bytes": 338,
+  "stdout_sha256": "965ec034420daf5f38b50ce04f6fe841fc98dfdc91fe6d76cc23200ea45e4b0a",
+  "stdout_tail": "{\"C\": {\"cota\": \"1099911/40000000\", \"cuadruplas\": 5984, \"decimal\": 0.027497775, \"densidad\": 0.12504198079913975}, \"D\": [[0.15622647498756778, 0.033358269495724666], [0.12839822908164725, 0.02355955665185652], [0.06299761161944963, 0.0005310886524630532]], \"dual\": [[1, 34, \"3781/576\"], [6, 48, \"5/4\"], [35, 42, \"263/48\"]], \"nucleo\": 8400}\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.429,
+  "fuzz_checks": [
+    {
+      "name": "nucleo",
+      "status": "pass",
+      "regime": "8400 coeficientes con D=1,6,35,210"
+    },
+    {
+      "name": "dual",
+      "status": "pass",
+      "regime": "Período 60, z=6, D=1,6,35"
+    },
+    {
+      "name": "C",
+      "status": "pass",
+      "regime": "5984 cuádruplas y malla U=20000, V=2000"
+    },
+    {
+      "name": "D",
+      "status": "pass",
+      "regime": "Beta=6/25,7/25,9/25"
+    }
+  ]
+}

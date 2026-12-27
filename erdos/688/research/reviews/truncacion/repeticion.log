@@ -1,0 +1,4 @@
+81: 13.0 14.0 3 4.0
+n<=6: instancias con T<W (tope 1/4): 240
+CONTROL_OK {'inst': 400, 'branch': 5870, 'gap': 39}
+exit=0

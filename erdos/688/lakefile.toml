@@ -1,0 +1,1553 @@
+name = "erdos688"
+version = "0.1.0"
+defaultTargets = ["WideExact", "WideLast", "WideMiddle", "WideThirteen", "WidePrice", "TableExact", "TablePrices", "TableEleven", "TableSeven", "SevenExact", "SevenPrices", "SevenCovers", "PriceMore", "PriceBranch", "PriceLift", "PriceExact", "PriceBlocks", "PriceCover", "PriceWindow", "PriceLeaf", "PricePrime", "PriceOrder", "PriceCyclic", "PricePack", "CoverRecords", "CoverData", "CoverCut", "CoverMask", "ArcLine", "ArcModel", "ArcCounts", "ArcRigidity", "ArcParameters", "EdgeTrim", "SieveSlice", "CutEstimateScale", "PassRange", "MobileTrim", "SieveMass", "ShortSieve", "AbelPrime", "PrimeMass", "JumpPrice", "MixTransfer", "GapResult", "DualCut", "UpperWitnessNumbers", "HarmonyBarrier", "FirstTarget", "PriceTarget", "RecoverCriterion", "MenuTarget", "SieveConclusion", "AnchorCriterion", "AnchorTail", "AnchorTranslation", "ElevenSets", "TenSets", "CrossCut", "RowMass", "DilationNumber", "ScaleFrequency", "RecycleThreshold", "UpperGap", "WeightedLimit", "OutsideBalance", "ShiftLimit", "DenseResult", "ParityLimit", "TierResult", "ForecastChoice", "ProposalRounds", "SampleChain", "RampResult", "GridNeighbor", "CenterUniform", "CenterParity", "CriticalMiddle", "Exact71", "BandLoss", "TripleUnion", "LongUnion", "APModerate", "Baseline", "EnergyColor", "FixedExample", "FixedLower", "FixedUnion", "LocalReduction", "LocalThreshold", "MomentBarrier", "RedundancyBound", "SixCenters", "TripleBound", "concentracion.Aligned", "concentracion.TriangleCRT"]
+
+[[lean_lib]]
+name = "Overlap"
+
+[[lean_lib]]
+name = "Blueprint"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "PrimeBridge"
+
+[[lean_lib]]
+name = "RealBridge"
+
+[[lean_lib]]
+name = "CutBridge"
+
+[[lean_lib]]
+name = "concentracion.Triangle"
+
+[[lean_lib]]
+name = "PairCount"
+
+[[lean_lib]]
+name = "Peak"
+
+[[lean_lib]]
+name = "Capacity"
+
+[[lean_lib]]
+name = "concentracion.Aligned"
+
+[[lean_lib]]
+name = "concentracion.TriangleCRT"
+
+[[lean_lib]]
+name = "ErrorTerm"
+
+[[lean_lib]]
+name = "MassLower"
+
+[[lean_lib]]
+name = "concentracion.Centers"
+
+[[lean_lib]]
+name = "Dispersion"
+
+[[lean_lib]]
+name = "Perturbation"
+
+[[lean_lib]]
+name = "Results"
+
+[[lean_lib]]
+name = "Rectangle"
+
+[[lean_lib]]
+name = "Bands"
+
+[[lean_lib]]
+name = "ThreeFinite"
+
+[[lean_lib]]
+name = "ThreeCenters"
+
+[[lean_lib]]
+name = "ColorPairs"
+
+[[lean_lib]]
+name = "ExtraBand"
+
+[[lean_lib]]
+name = "Energy"
+
+[[lean_lib]]
+name = "BandLimit"
+
+[[lean_lib]]
+name = "FourFinite"
+
+[[lean_lib]]
+name = "FourCenters"
+
+[[lean_lib]]
+name = "PairLimit"
+
+[[lean_lib]]
+name = "EnergyPeak"
+
+[[lean_lib]]
+name = "BandProducts"
+
+[[lean_lib]]
+name = "MomentLaw"
+
+[[lean_lib]]
+name = "MomentBarrier"
+
+[[lean_lib]]
+name = "EnergyColor"
+
+[[lean_lib]]
+name = "MomentPrimes"
+
+[[lean_lib]]
+name = "Staircase"
+
+[[lean_lib]]
+name = "StairLocal"
+
+[[lean_lib]]
+name = "StairNumbers"
+
+[[lean_lib]]
+name = "Eleven"
+
+[[lean_lib]]
+name = "StairEnergy"
+
+[[lean_lib]]
+name = "SixColor"
+
+[[lean_lib]]
+name = "ColorTight"
+
+[[lean_lib]]
+name = "Crowded"
+
+[[lean_lib]]
+name = "SixCenters"
+
+[[lean_lib]]
+name = "Rows"
+
+[[lean_lib]]
+name = "FewColors"
+
+[[lean_lib]]
+name = "RowTriples"
+
+[[lean_lib]]
+name = "RowOrder"
+
+[[lean_lib]]
+name = "RowCost"
+
+[[lean_lib]]
+name = "TripleBound"
+
+[[lean_lib]]
+name = "SmallWindow"
+
+[[lean_lib]]
+name = "UpperPairs"
+
+[[lean_lib]]
+name = "WindowBound"
+
+[[lean_lib]]
+name = "Moderate"
+
+[[lean_lib]]
+name = "Redundancy"
+
+[[lean_lib]]
+name = "Dyadic"
+
+[[lean_lib]]
+name = "RedundancyBound"
+
+[[lean_lib]]
+name = "Baseline"
+
+[[lean_lib]]
+name = "Varnavides"
+
+[[lean_lib]]
+name = "Steps"
+
+[[lean_lib]]
+name = "RowBlock"
+
+[[lean_lib]]
+name = "ChainCount"
+
+[[lean_lib]]
+name = "KatzTao"
+
+[[lean_lib]]
+name = "RowPartition"
+
+[[lean_lib]]
+name = "ProjectionCost"
+
+[[lean_lib]]
+name = "APMass"
+
+[[lean_lib]]
+name = "APScales"
+
+[[lean_lib]]
+name = "APModerate"
+
+[[lean_lib]]
+name = "LocalRow"
+
+[[lean_lib]]
+name = "LocalProblem"
+
+[[lean_lib]]
+name = "LocalReduction"
+
+[[lean_lib]]
+name = "LocalFloor"
+
+[[lean_lib]]
+name = "FixedUnion"
+
+[[lean_lib]]
+name = "LocalThreshold"
+
+[[lean_lib]]
+name = "FixedBlocks"
+
+[[lean_lib]]
+name = "FixedScale"
+
+[[lean_lib]]
+name = "FixedLower"
+
+[[lean_lib]]
+name = "FixedExample"
+
+[[lean_lib]]
+name = "KatzFive"
+
+[[lean_lib]]
+name = "ProgressionBlocks"
+
+[[lean_lib]]
+name = "LongUnion"
+
+[[lean_lib]]
+name = "KatzTen"
+
+[[lean_lib]]
+name = "CenterWeights"
+
+[[lean_lib]]
+name = "CenterDistribution"
+
+[[lean_lib]]
+name = "CenterPrimes"
+
+[[lean_lib]]
+name = "CenterLimit"
+
+[[lean_lib]]
+name = "SixPattern"
+
+[[lean_lib]]
+name = "RothTwice"
+
+[[lean_lib]]
+name = "RothPattern"
+
+[[lean_lib]]
+name = "PatternCost"
+
+[[lean_lib]]
+name = "CenterMatching"
+
+[[lean_lib]]
+name = "CenterSmooth"
+
+[[lean_lib]]
+name = "CenterMoves"
+
+[[lean_lib]]
+name = "TripleScale"
+
+[[lean_lib]]
+name = "TripleWindow"
+
+[[lean_lib]]
+name = "TripleIncidence"
+
+[[lean_lib]]
+name = "TripleUnion"
+
+[[lean_lib]]
+name = "TripleSparse"
+
+[[lean_lib]]
+name = "TripleRow"
+
+[[lean_lib]]
+name = "TripleBands"
+
+[[lean_lib]]
+name = "TripleMass"
+
+[[lean_lib]]
+name = "WeightedPairs"
+
+[[lean_lib]]
+name = "CriticalLoad"
+
+[[lean_lib]]
+name = "CriticalMiddle"
+
+[[lean_lib]]
+name = "CenterConstruction"
+
+[[lean_lib]]
+name = "CenterExample"
+
+[[lean_lib]]
+name = "Exact71"
+
+[[lean_lib]]
+name = "BandLoss"
+
+[[lean_lib]]
+name = "FanDefinitions"
+
+[[lean_lib]]
+name = "FanSparse"
+
+[[lean_lib]]
+name = "FanEnergy"
+
+[[lean_lib]]
+name = "FanScales"
+
+[[lean_lib]]
+name = "FanFiber"
+
+[[lean_lib]]
+name = "FanTotals"
+
+[[lean_lib]]
+name = "FanLower"
+
+[[lean_lib]]
+name = "FanRow"
+
+[[lean_lib]]
+name = "FanMass"
+
+[[lean_lib]]
+name = "CenterParity"
+
+[[lean_lib]]
+name = "CenterCuts"
+
+[[lean_lib]]
+name = "CenterUniform"
+
+[[lean_lib]]
+name = "OverlapKernel"
+
+[[lean_lib]]
+name = "OverlapMoment"
+
+[[lean_lib]]
+name = "OverlapSync"
+
+[[lean_lib]]
+name = "OverlapLimit"
+
+[[lean_lib]]
+name = "OverlapAgreement"
+
+[[lean_lib]]
+name = "JointPower"
+
+[[lean_lib]]
+name = "JointSupport"
+
+[[lean_lib]]
+name = "JointScale"
+
+[[lean_lib]]
+name = "JointLimit"
+
+[[lean_lib]]
+name = "JointBands"
+
+[[lean_lib]]
+name = "CoreEnergy"
+
+[[lean_lib]]
+name = "CoreBound"
+
+[[lean_lib]]
+name = "CoreScale"
+
+[[lean_lib]]
+name = "CoreLimit"
+
+[[lean_lib]]
+name = "CoreThreshold"
+
+[[lean_lib]]
+name = "PackBase"
+
+[[lean_lib]]
+name = "PackWeights"
+
+[[lean_lib]]
+name = "PackDiagonal"
+
+[[lean_lib]]
+name = "PackLower"
+
+[[lean_lib]]
+name = "PackDivisors"
+
+[[lean_lib]]
+name = "PackStep"
+
+[[lean_lib]]
+name = "PackCollision"
+
+[[lean_lib]]
+name = "PackApart"
+
+[[lean_lib]]
+name = "PackFourth"
+
+[[lean_lib]]
+name = "PackWalk"
+
+[[lean_lib]]
+name = "PackReal"
+
+[[lean_lib]]
+name = "PackScale"
+
+[[lean_lib]]
+name = "PackEnergy"
+
+[[lean_lib]]
+name = "PackThreshold"
+
+[[lean_lib]]
+name = "PackResult"
+
+[[lean_lib]]
+name = "BandFusion"
+
+[[lean_lib]]
+name = "BandPressure"
+
+[[lean_lib]]
+name = "BandSparse"
+
+[[lean_lib]]
+name = "LossSlice"
+
+[[lean_lib]]
+name = "LossUniform"
+
+[[lean_lib]]
+name = "LossEndpoint"
+
+[[lean_lib]]
+name = "LossTail"
+
+[[lean_lib]]
+name = "LossDyad"
+
+[[lean_lib]]
+name = "LossTest"
+
+[[lean_lib]]
+name = "EightLinks"
+
+[[lean_lib]]
+name = "EightRows"
+
+[[lean_lib]]
+name = "EightCost"
+
+[[lean_lib]]
+name = "EightAfter"
+
+[[lean_lib]]
+name = "EightSelect"
+
+[[lean_lib]]
+name = "EightMatching"
+
+[[lean_lib]]
+name = "ReturnBlock"
+
+[[lean_lib]]
+name = "ReturnScale"
+
+[[lean_lib]]
+name = "ReturnPairs"
+
+[[lean_lib]]
+name = "ReturnBudget"
+
+[[lean_lib]]
+name = "ReturnMass"
+
+[[lean_lib]]
+name = "ReturnLaunch"
+
+[[lean_lib]]
+name = "ReturnMany"
+
+[[lean_lib]]
+name = "ReturnSteps"
+
+[[lean_lib]]
+name = "ReturnProjection"
+
+[[lean_lib]]
+name = "ReturnStarts"
+
+[[lean_lib]]
+name = "ReturnSix"
+
+[[lean_lib]]
+name = "ReturnShape"
+
+[[lean_lib]]
+name = "ReturnFive"
+
+[[lean_lib]]
+name = "ReturnCover"
+
+[[lean_lib]]
+name = "GridBase"
+
+[[lean_lib]]
+name = "GridSparse"
+
+[[lean_lib]]
+name = "GridPeel"
+
+[[lean_lib]]
+name = "GridMass"
+
+[[lean_lib]]
+name = "GridBudget"
+
+[[lean_lib]]
+name = "GridCore"
+
+[[lean_lib]]
+name = "GridShape"
+
+[[lean_lib]]
+name = "GridMatch"
+
+[[lean_lib]]
+name = "GridAugment"
+
+[[lean_lib]]
+name = "GridFour"
+
+[[lean_lib]]
+name = "GridSupport"
+
+[[lean_lib]]
+name = "GridStar"
+
+[[lean_lib]]
+name = "GridResult"
+
+[[lean_lib]]
+name = "GridSwitch"
+
+[[lean_lib]]
+name = "GridContact"
+
+[[lean_lib]]
+name = "GridGraph"
+
+[[lean_lib]]
+name = "GridCycle"
+
+[[lean_lib]]
+name = "GridNeighbor"
+
+[[lean_lib]]
+name = "CycleTrace"
+
+[[lean_lib]]
+name = "CycleMoment"
+
+[[lean_lib]]
+name = "CyclePaint"
+
+[[lean_lib]]
+name = "CycleConflict"
+
+[[lean_lib]]
+name = "CyclePaths"
+
+[[lean_lib]]
+name = "CycleMark"
+
+[[lean_lib]]
+name = "CycleBill"
+
+[[lean_lib]]
+name = "CycleFind"
+
+[[lean_lib]]
+name = "CycleNormalize"
+
+[[lean_lib]]
+name = "CycleGraph"
+
+[[lean_lib]]
+name = "CyclePeel"
+
+[[lean_lib]]
+name = "RampNumber"
+
+[[lean_lib]]
+name = "RampBands"
+
+[[lean_lib]]
+name = "RampLoss"
+
+[[lean_lib]]
+name = "RampSize"
+
+[[lean_lib]]
+name = "RampSwap"
+
+[[lean_lib]]
+name = "RampSource"
+
+[[lean_lib]]
+name = "RampBudget"
+
+[[lean_lib]]
+name = "RampContact"
+
+[[lean_lib]]
+name = "RampGraph"
+
+[[lean_lib]]
+name = "RampCircuit"
+
+[[lean_lib]]
+name = "RampResult"
+
+[[lean_lib]]
+name = "SampleMass"
+
+[[lean_lib]]
+name = "SampleMean"
+
+[[lean_lib]]
+name = "SampleStep"
+
+[[lean_lib]]
+name = "SampleChain"
+
+[[lean_lib]]
+name = "ProposalMass"
+
+[[lean_lib]]
+name = "ProposalFirst"
+
+[[lean_lib]]
+name = "ProposalBudget"
+
+[[lean_lib]]
+name = "ProposalScore"
+
+[[lean_lib]]
+name = "ProposalFalse"
+
+[[lean_lib]]
+name = "ProposalRounds"
+
+[[lean_lib]]
+name = "ForecastLog"
+
+[[lean_lib]]
+name = "ForecastPlay"
+
+[[lean_lib]]
+name = "ForecastBalance"
+
+[[lean_lib]]
+name = "ForecastRent"
+
+[[lean_lib]]
+name = "ForecastLedger"
+
+[[lean_lib]]
+name = "ForecastTest"
+
+[[lean_lib]]
+name = "ForecastMenu"
+
+[[lean_lib]]
+name = "ForecastPlain"
+
+[[lean_lib]]
+name = "ForecastResult"
+
+[[lean_lib]]
+name = "ForecastHistory"
+
+[[lean_lib]]
+name = "ForecastChoice"
+
+[[lean_lib]]
+name = "TierWeights"
+
+[[lean_lib]]
+name = "TierMass"
+
+[[lean_lib]]
+name = "TierBook"
+
+[[lean_lib]]
+name = "TierLegal"
+
+[[lean_lib]]
+name = "TierTests"
+
+[[lean_lib]]
+name = "TierCharge"
+
+[[lean_lib]]
+name = "TierPast"
+
+[[lean_lib]]
+name = "TierResult"
+
+[[lean_lib]]
+name = "ParitySide"
+
+[[lean_lib]]
+name = "ParityPopulation"
+
+[[lean_lib]]
+name = "ParityCapacity"
+
+[[lean_lib]]
+name = "ParityEntropy"
+
+[[lean_lib]]
+name = "ParityMargin"
+
+[[lean_lib]]
+name = "ParityLimit"
+
+[[lean_lib]]
+name = "DenseMargin"
+
+[[lean_lib]]
+name = "DenseDivisor"
+
+[[lean_lib]]
+name = "DenseRange"
+
+[[lean_lib]]
+name = "DensePrime"
+
+[[lean_lib]]
+name = "DenseResult"
+
+[[lean_lib]]
+name = "ShiftChoice"
+
+[[lean_lib]]
+name = "ShiftProduct"
+
+[[lean_lib]]
+name = "ShiftList"
+
+[[lean_lib]]
+name = "ShiftCapacity"
+
+[[lean_lib]]
+name = "ShiftMargin"
+
+[[lean_lib]]
+name = "ShiftLimit"
+
+[[lean_lib]]
+name = "SieveBand"
+
+[[lean_lib]]
+name = "SieveExpand"
+
+[[lean_lib]]
+name = "SieveTransfer"
+
+[[lean_lib]]
+name = "OutsideRows"
+
+[[lean_lib]]
+name = "OutsideResidue"
+
+[[lean_lib]]
+name = "OutsideProducts"
+
+[[lean_lib]]
+name = "OutsideCharge"
+
+[[lean_lib]]
+name = "OutsideSieve"
+
+[[lean_lib]]
+name = "OutsideBalance"
+
+[[lean_lib]]
+name = "WeightedRows"
+
+[[lean_lib]]
+name = "WeightedBalance"
+
+[[lean_lib]]
+name = "WeightedCover"
+
+[[lean_lib]]
+name = "WeightedLimit"
+
+[[lean_lib]]
+name = "WeightedHalves"
+
+[[lean_lib]]
+name = "UpperConflict"
+
+[[lean_lib]]
+name = "UpperExample"
+
+[[lean_lib]]
+name = "UpperGap"
+
+[[lean_lib]]
+name = "RecycleBands"
+
+[[lean_lib]]
+name = "RecycleFinish"
+
+[[lean_lib]]
+name = "RecycleLimit"
+
+[[lean_lib]]
+name = "RecyclePlay"
+
+[[lean_lib]]
+name = "RecycleScore"
+
+[[lean_lib]]
+name = "RecycleStep"
+
+[[lean_lib]]
+name = "RecycleThreshold"
+
+[[lean_lib]]
+name = "RecycleTotals"
+
+[[lean_lib]]
+name = "RepairGreedy"
+
+[[lean_lib]]
+name = "RepairLimit"
+
+[[lean_lib]]
+name = "RepairReserve"
+
+[[lean_lib]]
+name = "RepairScale"
+
+[[lean_lib]]
+name = "ScaleDensity"
+
+[[lean_lib]]
+name = "ScaleDrop"
+
+[[lean_lib]]
+name = "ScaleFrequency"
+
+[[lean_lib]]
+name = "ScaleLocal"
+
+[[lean_lib]]
+name = "ScaleMean"
+
+[[lean_lib]]
+name = "ScaleSequence"
+
+[[lean_lib]]
+name = "DilationBound"
+
+[[lean_lib]]
+name = "DilationDeal"
+
+[[lean_lib]]
+name = "DilationLayers"
+
+[[lean_lib]]
+name = "DilationNumber"
+
+[[lean_lib]]
+name = "DilationPart"
+
+[[lean_lib]]
+name = "DilationThreshold"
+
+[[lean_lib]]
+name = "RowMass"
+
+[[lean_lib]]
+name = "CrossCut"
+
+[[lean_lib]]
+name = "TenGrid"
+
+[[lean_lib]]
+name = "TenCost"
+
+[[lean_lib]]
+name = "TenBands"
+
+[[lean_lib]]
+name = "TenLocal"
+
+[[lean_lib]]
+name = "TenMass"
+
+[[lean_lib]]
+name = "TenGroups"
+
+[[lean_lib]]
+name = "TenSets"
+
+[[lean_lib]]
+name = "ElevenPrefix"
+
+[[lean_lib]]
+name = "ElevenColumns"
+
+[[lean_lib]]
+name = "ElevenCost"
+
+[[lean_lib]]
+name = "ElevenNumber"
+
+[[lean_lib]]
+name = "ElevenStair"
+
+[[lean_lib]]
+name = "ElevenBandCost"
+
+[[lean_lib]]
+name = "ElevenMass"
+
+[[lean_lib]]
+name = "ElevenSets"
+
+[[lean_lib]]
+name = "AnchorTriples"
+
+[[lean_lib]]
+name = "AnchorTranslation"
+
+[[lean_lib]]
+name = "AnchorTail"
+
+[[lean_lib]]
+name = "AnchorFibers"
+
+[[lean_lib]]
+name = "AnchorAverage"
+
+[[lean_lib]]
+name = "AnchorSelect"
+
+[[lean_lib]]
+name = "AnchorPair"
+
+[[lean_lib]]
+name = "AnchorCriterion"
+
+[[lean_lib]]
+name = "SieveGrid"
+
+[[lean_lib]]
+name = "SievePerturb"
+
+[[lean_lib]]
+name = "SieveNodes"
+
+[[lean_lib]]
+name = "SieveMenus"
+
+[[lean_lib]]
+name = "SieveQuadratic"
+
+[[lean_lib]]
+name = "SieveConclusion"
+
+[[lean_lib]]
+name = "MenuScale"
+
+[[lean_lib]]
+name = "MenuData"
+
+[[lean_lib]]
+name = "MenuLimits"
+
+[[lean_lib]]
+name = "MenuMargin"
+
+[[lean_lib]]
+name = "MenuLoss"
+
+[[lean_lib]]
+name = "MenuCapacity"
+
+[[lean_lib]]
+name = "MenuNumber"
+
+[[lean_lib]]
+name = "MenuTarget"
+
+[[lean_lib]]
+name = "RecoverScore"
+
+[[lean_lib]]
+name = "RecoverChoice"
+
+[[lean_lib]]
+name = "RecoverMix"
+
+[[lean_lib]]
+name = "RecoverStop"
+
+[[lean_lib]]
+name = "RecoverRows"
+
+[[lean_lib]]
+name = "RecoverBound"
+
+[[lean_lib]]
+name = "RecoverTransfer"
+
+[[lean_lib]]
+name = "RecoverField"
+
+[[lean_lib]]
+name = "RecoverExtend"
+
+[[lean_lib]]
+name = "RecoverCeiling"
+
+[[lean_lib]]
+name = "RecoverDeficit"
+
+[[lean_lib]]
+name = "RecoverCriterion"
+
+[[lean_lib]]
+name = "PriceWeights"
+
+[[lean_lib]]
+name = "PricePoint"
+
+[[lean_lib]]
+name = "PriceSquare"
+
+[[lean_lib]]
+name = "PriceBound"
+
+[[lean_lib]]
+name = "PriceSites"
+
+[[lean_lib]]
+name = "PriceCRT"
+
+[[lean_lib]]
+name = "PricePenalty"
+
+[[lean_lib]]
+name = "PriceQuery"
+
+[[lean_lib]]
+name = "PriceMean"
+
+[[lean_lib]]
+name = "PriceStop"
+
+[[lean_lib]]
+name = "PriceFactor"
+
+[[lean_lib]]
+name = "PriceFamily"
+
+[[lean_lib]]
+name = "PriceLimit"
+
+[[lean_lib]]
+name = "PriceTarget"
+
+[[lean_lib]]
+name = "FirstSite"
+
+[[lean_lib]]
+name = "FirstIdentity"
+
+[[lean_lib]]
+name = "FirstRound"
+
+[[lean_lib]]
+name = "FirstBound"
+
+[[lean_lib]]
+name = "FirstChoice"
+
+[[lean_lib]]
+name = "FirstFinite"
+
+[[lean_lib]]
+name = "FirstLoss"
+
+[[lean_lib]]
+name = "FirstInteger"
+
+[[lean_lib]]
+name = "FirstCost"
+
+[[lean_lib]]
+name = "FirstRatio"
+
+[[lean_lib]]
+name = "FirstLimit"
+
+[[lean_lib]]
+name = "FirstBands"
+
+[[lean_lib]]
+name = "FirstTarget"
+
+[[lean_lib]]
+name = "HarmonySite"
+
+[[lean_lib]]
+name = "HarmonyUpper"
+
+[[lean_lib]]
+name = "HarmonySharp"
+
+[[lean_lib]]
+name = "HarmonySum"
+
+[[lean_lib]]
+name = "HarmonyScore"
+
+[[lean_lib]]
+name = "HarmonyPick"
+
+[[lean_lib]]
+name = "HarmonyBands"
+
+[[lean_lib]]
+name = "HarmonyFrame"
+
+[[lean_lib]]
+name = "HarmonyLimit"
+
+[[lean_lib]]
+name = "HarmonyCut"
+
+[[lean_lib]]
+name = "HarmonyTarget"
+
+[[lean_lib]]
+name = "HarmonyRange"
+
+[[lean_lib]]
+name = "HarmonyGreedy"
+
+[[lean_lib]]
+name = "HarmonyReach"
+
+[[lean_lib]]
+name = "HarmonyBarrier"
+
+[[lean_lib]]
+name = "UpperWitnessDeal"
+
+[[lean_lib]]
+name = "UpperWitnessPairs"
+
+[[lean_lib]]
+name = "UpperWitnessPrice"
+
+[[lean_lib]]
+name = "UpperWitnessGain"
+
+[[lean_lib]]
+name = "UpperWitnessFinite"
+
+[[lean_lib]]
+name = "UpperWitnessBands"
+
+[[lean_lib]]
+name = "UpperWitnessLimit"
+
+[[lean_lib]]
+name = "UpperWitnessNumbers"
+
+[[lean_lib]]
+name = "Fractional"
+
+[[lean_lib]]
+name = "FractionalBand"
+
+[[lean_lib]]
+name = "FractionalCut"
+
+[[lean_lib]]
+name = "FractionalStep"
+
+[[lean_lib]]
+name = "DualSpace"
+
+[[lean_lib]]
+name = "DualBox"
+
+[[lean_lib]]
+name = "DualLevels"
+
+[[lean_lib]]
+name = "DualRows"
+
+[[lean_lib]]
+name = "DualPrice"
+
+[[lean_lib]]
+name = "DualStrict"
+
+[[lean_lib]]
+name = "DualCut"
+
+[[lean_lib]]
+name = "GapMoment"
+
+[[lean_lib]]
+name = "GapTranslate"
+
+[[lean_lib]]
+name = "GapPrices"
+
+[[lean_lib]]
+name = "GapRepetitions"
+
+[[lean_lib]]
+name = "GapHoles"
+
+[[lean_lib]]
+name = "GapShift"
+
+[[lean_lib]]
+name = "GapBudget"
+
+[[lean_lib]]
+name = "GapFinite"
+
+[[lean_lib]]
+name = "GapUniform"
+
+[[lean_lib]]
+name = "GapRange"
+
+[[lean_lib]]
+name = "GapTail"
+
+[[lean_lib]]
+name = "GapCost"
+
+[[lean_lib]]
+name = "GapScales"
+
+[[lean_lib]]
+name = "GapBand"
+
+[[lean_lib]]
+name = "GapWindow"
+
+[[lean_lib]]
+name = "GapPowers"
+
+[[lean_lib]]
+name = "GapBound"
+
+[[lean_lib]]
+name = "GapProof"
+
+[[lean_lib]]
+name = "GapResult"
+
+[[lean_lib]]
+name = "MixHolder"
+
+[[lean_lib]]
+name = "MixCharges"
+
+[[lean_lib]]
+name = "MixCubic"
+
+[[lean_lib]]
+name = "MixSupport"
+
+[[lean_lib]]
+name = "MixTranslate"
+
+[[lean_lib]]
+name = "MixShift"
+
+[[lean_lib]]
+name = "MixFinite"
+
+[[lean_lib]]
+name = "MixLarge"
+
+[[lean_lib]]
+name = "MixDiscard"
+
+[[lean_lib]]
+name = "MixTrim"
+
+[[lean_lib]]
+name = "MixTest"
+
+[[lean_lib]]
+name = "MixScale"
+
+[[lean_lib]]
+name = "MixPower"
+
+[[lean_lib]]
+name = "MixTransfer"
+
+[[lean_lib]]
+name = "JumpPriceFinite"
+
+[[lean_lib]]
+name = "JumpPrice"
+
+[[lean_lib]]
+name = "PrimeMassFactorial"
+
+[[lean_lib]]
+name = "PrimeMass"
+
+[[lean_lib]]
+name = "AbelPrime"
+
+[[lean_lib]]
+name = "ShortSieveWeights"
+
+[[lean_lib]]
+name = "ShortSieveKernel"
+
+[[lean_lib]]
+name = "ShortSieveInterval"
+
+[[lean_lib]]
+name = "ShortSieve"
+
+[[lean_lib]]
+name = "SieveMass"
+
+[[lean_lib]]
+name = "MobileCount"
+
+[[lean_lib]]
+name = "MobileBounds"
+
+[[lean_lib]]
+name = "MobileSupport"
+
+[[lean_lib]]
+name = "MobileWindow"
+
+[[lean_lib]]
+name = "MobileInput"
+
+[[lean_lib]]
+name = "MobileHoles"
+
+[[lean_lib]]
+name = "MobileTrim"
+
+[[lean_lib]]
+name = "PassWindow"
+
+[[lean_lib]]
+name = "PassStep"
+
+[[lean_lib]]
+name = "PassScale"
+
+[[lean_lib]]
+name = "PassRange"
+
+[[lean_lib]]
+name = "CutEstimateMass"
+
+[[lean_lib]]
+name = "CutEstimateFinite"
+
+[[lean_lib]]
+name = "CutEstimatePower"
+
+[[lean_lib]]
+name = "CutEstimateLimit"
+
+[[lean_lib]]
+name = "CutEstimateScale"
+
+[[lean_lib]]
+name = "SieveSliceCount"
+
+[[lean_lib]]
+name = "SieveSlice"
+
+[[lean_lib]]
+name = "EdgePower"
+
+[[lean_lib]]
+name = "EdgeCoeff"
+
+[[lean_lib]]
+name = "EdgeResult"
+
+[[lean_lib]]
+name = "EdgeTrim"
+
+[[lean_lib]]
+name = "ArcParameters"
+
+[[lean_lib]]
+name = "ArcRigidity"
+
+[[lean_lib]]
+name = "ArcCounts"
+
+[[lean_lib]]
+name = "ArcModel"
+
+[[lean_lib]]
+name = "ArcLine"
+
+[[lean_lib]]
+name = "CoverMask"
+
+[[lean_lib]]
+name = "CoverCut"
+
+[[lean_lib]]
+name = "CoverData"
+
+[[lean_lib]]
+name = "CoverRecords"
+
+[[lean_lib]]
+name = "PricePack"
+
+[[lean_lib]]
+name = "PriceCyclic"
+
+[[lean_lib]]
+name = "PriceOrder"
+
+[[lean_lib]]
+name = "PricePrime"
+
+[[lean_lib]]
+name = "PriceLeaf"
+
+[[lean_lib]]
+name = "PriceWindow"
+
+[[lean_lib]]
+name = "PriceCover"
+
+[[lean_lib]]
+name = "PriceBlocks"
+
+[[lean_lib]]
+name = "PriceExact"
+
+[[lean_lib]]
+name = "PriceLift"
+
+[[lean_lib]]
+name = "PriceBranch"
+
+[[lean_lib]]
+name = "PriceMore"
+
+[[lean_lib]]
+name = "SevenCovers"
+
+[[lean_lib]]
+name = "SevenPrices"
+
+[[lean_lib]]
+name = "SevenExact"
+
+[[lean_lib]]
+name = "TableSeven"
+
+[[lean_lib]]
+name = "TableEleven"
+
+[[lean_lib]]
+name = "TablePrices"
+
+[[lean_lib]]
+name = "TableExact"
+
+[[lean_lib]]
+name = "WidePrice"
+
+[[lean_lib]]
+name = "WideThirteen"
+
+[[lean_lib]]
+name = "WideMiddle"
+
+[[lean_lib]]
+name = "WideLast"
+
+[[lean_lib]]
+name = "WideExact"

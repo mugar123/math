@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "9bd5a4d0077673b184da4e900466b7eb1bf47ae988d39c84682087c385cd3466",
+  "status": "pass",
+  "stdout_bytes": 359,
+  "stdout_sha256": "194f9477e0b9350f418f1be7b765c60631437e529ff9708275eefad178034b5e",
+  "stdout_tail": "ra\u00edz [730637329, 734107327, 738726943, 740728687, 741030403, 744087073, 748652257, 757076923] r 758577571 destinos 28 grados [8] bosques ordenados 1321205760\nm\u00e1rgenes /1000 {'average': 2, 'clique': 9, 'large': 8, 'absorption': 29, 'fixed': 52, 'planting': 50, 'gain_twice': 1} ganancia 0.0005\nprefijos comprobados 550160\ngrafos comprobados 23400\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.119
+}

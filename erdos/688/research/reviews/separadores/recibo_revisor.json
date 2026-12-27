@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "ff822ef552c3fe20ecffb2c9d5e044240287fb362d8e31dbdcd46b12d7356a0c",
+  "status": "pass",
+  "stdout_bytes": 233,
+  "stdout_sha256": "0e9be5c4bf5754daeed2856cac33784aed71a87d53a651eaeee8d1c4bb02d742",
+  "stdout_tail": "n 100000 primos 4459 ciclos 6 entero 4468 fraccionario 4471 brecha 3\nn 2000000 primos 70435 ciclos 10 entero 70450 fraccionario 70455 brecha 5\nn 30000000 primos 887155 ciclos 20 entero 887185 fraccionario 887195 brecha 10\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.467
+}

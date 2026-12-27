@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "2414b477404c2c41903e1532db28f7f68872f90669b5af8c2d039ab15690c294",
+  "status": "pass",
+  "stdout_bytes": 103,
+  "stdout_sha256": "5c01f2fbbd981bb4f826d995c60f07da7f199b7f1dfba564ba039e12b9b56eea",
+  "stdout_tail": "partidas 36 marcas distintas por partida, sumadas 350779\nnodos con pasos 489 tangentes 2927\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.24
+}

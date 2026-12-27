@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "f6045a9d464e0304501f9814e8f289e43c05e5fdb9a786a05527ac4045efb9ae",
+  "status": "pass",
+  "stdout_bytes": 180,
+  "stdout_sha256": "ac97e3674a353a4b82750adeb10202df0598f4e3c70d0ff9af92b7f1e9d25980",
+  "stdout_tail": "configuraciones 10800 posiciones 912156 originales 195402 rescatadas 49250 adicionales 62702 supervivientes 43474 productos con repetici\u00f3n 3078\nniveles de productos 25\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.031
+}

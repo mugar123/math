@@ -1,0 +1,5 @@
+hipotesis etiquetas=False coloracion=False (ambas deberían ser False)
+VIOLATION: planted norma colores g=1: 256.000 > 16.000
+VIOLATION: planted norma simbolos g=2: 272.000 > 128.000
+VIOLATION: planted norma colores g=2: 4096.000 > 256.000
+VIOLATION: planted norma colores g=3: 65536.000 > 4096.000

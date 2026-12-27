@@ -1,0 +1,73 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+Overlap.lean · Erdos688 · testPrime hits total
+PrimeBridge.lean · Erdos688.PrimeBridge · Admissible primes Covers capacity
+Peak.lean · Erdos688.Peak · holes
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+Energy.lean · Erdos688.Energy · degree
+WindowBound.lean · Erdos688.Window · interval
+Bands.lean · Erdos688.Bands · band
+BandLoss.lean · Erdos688.Redundancy · lost
+Rows.lean · Erdos688.Rows · redundancy
+CrossCut.lean · Erdos688.CrossCut · low left right point low_le_lost lost_le_total low_le_budget eventual_cover_bound eventual_holes eventual_sup_of_low limsup_of_low split_disjoint split_subset limsup_of_split
+RowMass.lean · Erdos688.RowMass · coefficient low_degree
+OverlapMoment.lean · Erdos688.Sync · degree_add degree_mono
+EnergyPeak.lean · Erdos688.Energy · degree_hits
+PrimeBridge.lean · Erdos688.PrimeBridge · primes_nodup testPrime_iff mem_primes
+Rows.lean · Erdos688.Rows · redundancy_le
+Eleven.lean · Erdos688.Stair · zero_holes
+ColorTight.lean · Erdos688.Color · eventually_capacity_precise
+CutBridge.lean · Erdos688.PrimeBridge · exists_covers_iff_prop exists_covers_iff_lt_sup
+RealBridge.lean · Erdos688 · sup_nonneg admissible_bounded admissible_iff_lt_sup prime_iff_isPrime
+BandLimit.lean · Erdos688.Bands · primes_eq_band
+Bands.lean · Erdos688.Bands · mem_band
+
+def coefficient (T : ℝ) : ℝ := T^2 / (4 * (T - 1))
+
+theorem low_degree {T : ℝ} (hT : 2 ≤ T) (j k : ℕ) (h : ((j+k : ℕ) : ℝ) ≤ T) :
+    (j : ℝ) * k ≤ coefficient T * ↑(j+k-1)
+
+theorem degree_add (S T : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :
+    degree (S ∪ T) a m + degree (S ∩ T) a m = degree S a m + degree T a m
+
+theorem degree_mono {S T : Finset ℕ} (h : S ⊆ T) (a : ℕ → ℕ) (m : ℕ) :
+    degree S a m ≤ degree T a m
+
+theorem degree_hits {ps : List ℕ} (a : ℕ → ℕ) (m : ℕ) (hnd : ps.Nodup) :
+    degree ps.toFinset a m = (hits ps a m).length
+
+theorem primes_nodup (n : Nat) : (primes n).Nodup
+
+theorem testPrime_iff (p : Nat) : testPrime p = true ↔ IsPrime p
+
+theorem mem_primes (n p : Nat) : p ∈ primes n ↔ Admissible n p
+
+theorem redundancy_le (n : ℕ) (a : ℕ → ℕ) :
+    redundancy n a + n ≤ capacity n + (holes n a).length
+
+theorem zero_holes {n : ℕ} {a : ℕ → ℕ} (h : Covers n a) : holes n a = []
+
+theorem eventually_capacity_precise :
+    ∀ᶠ n : ℕ in atTop, 1000000000 * capacity n ≤ 1021651248 * n
+
+theorem exists_covers_iff_prop (n : ℕ) :
+    (∃ a, Covers n a) ↔ Erdos688Prop n ((9 : ℝ) / 25)
+
+theorem exists_covers_iff_lt_sup {n : ℕ} (hn : 1 < n) :
+    (∃ a, Covers n a) ↔ (9 : ℝ) / 25 < epsilonFunction n
+
+theorem sup_nonneg {n : ℕ} (hn : 1 ≤ n) : 0 ≤ epsilonFunction n
+
+theorem admissible_bounded {n : ℕ} (hn : 1 ≤ n) :
+    BddAbove {ε : ℝ | Erdos688Prop n ε}
+
+theorem admissible_iff_lt_sup {n : ℕ} (hn : 1 < n) {c : ℝ} (hc : 0 ≤ c) :
+    Erdos688Prop n c ↔ c < epsilonFunction n
+
+theorem prime_iff_isPrime (p : ℕ) : p.Prime ↔ Blueprint.IsPrime p
+
+theorem primes_eq_band (n : ℕ) (_hn : 1 < n) :
+    (primes n).toFinset = band n (9 / 25) 1
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime

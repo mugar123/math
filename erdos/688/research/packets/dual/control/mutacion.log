@@ -1,0 +1,4 @@
+cobertura si se permiten los pequeños 982 tamaños
+balances de reserva 324
+VIOLATION: {"capacidad": "4/15", "carga": "11/40", "caso": "exceso_tras_engrosar", "s": "1/2"}
+exit_code=10

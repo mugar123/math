@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "dad3cfc12982246d832199ec875508be5e3c6f3920b3ec8f7d126a9721c08cb3",
+  "status": "pass",
+  "stdout_bytes": 142,
+  "stdout_sha256": "8a3d039d96d77e31cbe8581e1ed9e9c0645bce75d94ad6d5095d35495e05561b",
+  "stdout_tail": "juegos \u00b7 n, recorridos, turnos, carga, repeticiones, huecos, dobles (4, 612, 1836, 9153, 2772, 2892, 978)\nCONTROL_OK constantes y pasos 1014\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.317
+}

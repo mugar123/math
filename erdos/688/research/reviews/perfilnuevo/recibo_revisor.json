@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "9336a9702470f23c9cf41b84e53b0b4b9026b874e1a4ab2c5f5d4539e28c8878",
+  "status": "pass",
+  "stdout_bytes": 128,
+  "stdout_sha256": "7636b837bd3e8acd58247f9c462b0083439a987e2e1a1555afa5141dceb01e17",
+  "stdout_tail": "eventos 239380 masa 10000000.1402 cola 2.558401033305257e-05 coste 0.14923040452188516\nCONTROL_OK 30 J<0.14923041 J/e<0.0548988\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 5.129
+}

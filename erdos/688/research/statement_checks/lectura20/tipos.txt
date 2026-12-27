@@ -1,0 +1,97 @@
+Espacios de nombres de las definiciones y declaraciones
+Overlap.lean · Erdos688 · testPrime hits total
+PrimeBridge.lean · Erdos688.PrimeBridge · primes
+Peak.lean · Erdos688.Peak · holes
+WindowBound.lean · Erdos688.Window · interval
+Bands.lean · Erdos688.Bands · band
+TenBands.lean · Erdos688.Ten · lower middle upper
+TenGrid.lean · Erdos688.Ten · rank good corners
+TenLocal.lean · Erdos688.Ten · incident points
+TenGroups.lean · Erdos688.Ten · GroupPair groups tips collections sites
+TenMass.lean · Erdos688.Ten · eventual_margin eventual_corners
+TenGroups.lean · Erdos688.Ten · eventual_groups eventual_sites
+TenSets.lean · Erdos688.Ten · eventual_ten_sets
+
+def testPrime (p : Nat) : Bool :=
+  2 ≤ p && (List.range' 2 (p-2)).all (fun j => p % j != 0)
+
+def hits (ps : List Nat) (a : Nat → Nat) (m : Nat) : List Nat :=
+  ps.filter (fun p => a p % p == m % p)
+
+def total (ps : List Nat) (a : Nat → Nat) (m : Nat) :=
+  (hits ps a m).length
+
+def primes (n : Nat) : List Nat :=
+  (List.range (n + 1)).filter (fun p => testPrime p && decide (n ^ 9 < p ^ 25))
+
+def holes (n : ℕ) (a : ℕ → ℕ) : List ℕ :=
+  (List.range' 1 n).filter fun m => total (primes n) a m == 0
+
+def interval (n : ℕ) := (List.range' 1 n).toFinset
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+noncomputable def lower (n : ℕ) := band n (9/25) (89/200)
+
+noncomputable def middle (n : ℕ) := band n (89/200) (1/2)
+
+noncomputable def upper (n : ℕ) := band n (89/200) (16/25)
+
+def rank (A : Finset ℕ) (p : ℕ) := (A.filter fun q => q ≤ p).card
+
+def good (i h : ℕ) : Prop := 4 ≤ i ∧ 4 ≤ h ∧ 10 ≤ i+h
+
+def corners (n : ℕ) (A B : Finset ℕ) := (A ×ˢ B).filter fun e =>
+  good (rank A e.1) (rank B e.2) ∧ e.1*e.2 ≤ n
+
+def incident (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  S.filter (fun p => a p % p = m % p)
+
+noncomputable def points (n : ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  corners n (incident (lower n) a m) (incident (upper n) a m)
+
+abbrev GroupPair := Finset ℕ × Finset ℕ
+
+noncomputable def groups (n : ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  ((incident (lower n) a m).powerset ×ˢ (incident (upper n) a m).powerset).filter
+    (fun g => 4 ≤ g.1.card ∧ 4 ≤ g.2.card ∧ g.1.card+g.2.card = 10 ∧
+      ∀ p ∈ g.1, ∀ q ∈ g.2, p*q ≤ n)
+
+def tips (g : GroupPair) := (g.1.sup id,g.2.sup id)
+
+noncomputable def collections (n : ℕ) (a : ℕ → ℕ) (Z : Finset ℕ) :=
+  (interval n \ Z).biUnion (groups n a)
+
+noncomputable def sites (n : ℕ) (a : ℕ → ℕ) :=
+  (interval n).filter (fun m => 0 < (groups n a m).card)
+
+theorem eventual_margin (K : ℕ) :
+    ∀ᶠ n : ℕ in atTop, ∀ (a : ℕ → ℕ) (Z : Finset ℕ), (∀ m ∈ Z, m ≤ n) →
+      Z.card*Z.card ≤ K*K*n →
+      53*n ≤ 10000*(90*(holes n a).length +
+        56*(∑ m ∈ interval n \ Z, (points n a m).card))
+
+theorem eventual_corners (K : ℕ) :
+    ∀ᶠ n : ℕ in atTop, ∀ (a : ℕ → ℕ) (Z : Finset ℕ), (∀ m ∈ Z, m ≤ n) →
+      Z.card*Z.card ≤ K*K*n → 50000*(holes n a).length ≤ n →
+      n ≤ 16000*(∑ m ∈ interval n \ Z, (points n a m).card)
+
+theorem eventual_groups (K : ℕ) :
+    ∀ᶠ n : ℕ in atTop, ∀ (a : ℕ → ℕ) (Z : Finset ℕ), (∀ m ∈ Z, m ≤ n) →
+      Z.card*Z.card ≤ K*K*n → 50000*(holes n a).length ≤ n →
+      n ≤ 16000*(collections n a Z).card
+
+theorem eventual_sites (K : ℕ) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ, 50000*(holes n a).length ≤ n →
+      K*K*n < (sites n a).card*(sites n a).card
+
+theorem eventual_ten_sets (K : ℕ) :
+    ∀ᶠ n : ℕ in atTop, ∀ (a : ℕ → ℕ) (Z : Finset ℕ), (∀ m ∈ Z, m ≤ n) →
+      Z.card*Z.card ≤ K*K*n → 50000*(holes n a).length ≤ n →
+      ∃ T : Finset (Finset ℕ), n ≤ 16000*T.card ∧ ∀ P ∈ T,
+        P.card = 10 ∧ (∃ m ∈ Icc 1 n, m ∉ Z ∧ ∀ p ∈ P, a p % p = m % p) ∧
+        ∃ U V : Finset ℕ, P = U ∪ V ∧ 4 ≤ U.card ∧ 4 ≤ V.card ∧
+          (∀ p ∈ U, p.Prime ∧ (n:ℝ)^((9:ℝ)/25) < p ∧ (p:ℝ) ≤ (n:ℝ)^((89:ℝ)/200)) ∧
+          (∀ q ∈ V, q.Prime ∧ (n:ℝ)^((89:ℝ)/200) < q ∧ (q:ℝ) ≤ (n:ℝ)^((16:ℝ)/25)) ∧
+          (∀ p ∈ U, ∀ q ∈ V, p*q ≤ n)

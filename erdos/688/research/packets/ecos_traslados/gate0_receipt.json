@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "1464685e334be69ed2d314d1f1b7d997f2a1953c8a0b5af1993bde523510e5b5",
+  "status": "pass",
+  "stdout_bytes": 244,
+  "stdout_sha256": "af65a90b9fb92a4ac53182ed18bebe64e320d55b6fee81d1ab98dda2edd07243",
+  "stdout_tail": "CONTROL_OK perfiles (142, 12185, 8983, 1132) afines (186, 52) cajas (16, 35300) ciclos 29403 margen ('15187/20000', 1649, '7448/1649') enteros 2208 modelos [(3, 18, 216, 0), (5, 75, 4500, 3125)] puntas 19 covarianzas (58, 8) emparejamientos 23\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 2.484
+}

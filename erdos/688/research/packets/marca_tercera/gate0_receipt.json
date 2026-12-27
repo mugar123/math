@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "dde96d494b4e78dbf9cbef7e32d032c216faffb64bd5803436c838e291e0a404",
+  "status": "pass",
+  "stdout_bytes": 183,
+  "stdout_sha256": "ef09a9ca31ec1a90918b8484d865d14504e3f850c842e4ec1eca58817c73d53e",
+  "stdout_tail": "CONTROL_OK ra\u00edces=27954 frecuencias=26320 perfiles=770 cajas=107800 \u00edndices=37884 marcas=165 rec\u00edprocos=90784 arcos=266088 m\u00faltiples=1352 cribas=30 modelo=2129 intercambios=35400\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.845
+}

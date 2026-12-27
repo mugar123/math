@@ -1,0 +1,73 @@
+Espacios de nombres de las definiciones y declaraciones
+Bands.lean · Erdos688.Bands · mem_band
+PrimeBridge.lean · Erdos688.PrimeBridge · mem_classMembers
+RealBridge.lean · Erdos688 · prime_iff_isPrime
+Redundancy.lean · Erdos688.Redundancy · triple_moment
+Energy.lean · Erdos688.Energy · energy_bound
+OverlapKernel.lean · Erdos688.Sync · together_round
+OverlapMoment.lean · Erdos688.Sync · degree_add degree_mono
+RepairGreedy.lean · Erdos688.Repair · mem_missed
+FractionalBand.lean · Erdos688.Fractional · modules_pos
+GapHoles.lean · Erdos688.Gap · mem_holes shift_card
+GapPrices.lean · Erdos688.Gap · charge_bounded
+GapRepetitions.lean · Erdos688.Gap · charge_le_holes
+GapFinite.lean · Erdos688.Gap · weight_cap
+DualCut.lean · Erdos688.Fractional · critical_certificate
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem mem_classMembers (n p r m : Nat) :
+    m ∈ classMembers n p r ↔ (1 ≤ m ∧ m ≤ n) ∧ r % p = m % p
+
+theorem prime_iff_isPrime (p : ℕ) : p.Prime ↔ Blueprint.IsPrime p
+
+theorem triple_moment {n : ℕ} {S : Finset ℕ} (a : ℕ → ℕ)
+    (hs : ∀ p ∈ S, Admissible n p) :
+    (∑ m ∈ (List.range' 1 n).toFinset,
+      pairs (degree S a m) * (degree S a m - 2)) ≤ S.card^3
+
+theorem energy_bound {n : ℕ} {S H : Finset ℕ} (a : ℕ → ℕ)
+    (hs : ∀ p ∈ S, Admissible n p) (hh : ∀ m ∈ H, m ≤ n) :
+    ∑ m ∈ H, (degree S a m)^2 ≤ S.card * (S.card + 2 * H.card)
+
+theorem together_round (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ)
+    (hs : ∀ p ∈ S, p.Prime) (ht : ∀ q ∈ T, q.Prime) :
+    |together n S T a - (n:ℝ)*(weight S*weight T - diag (S ∩ T))| ≤
+      (S.card:ℝ) * T.card
+
+theorem degree_add (S T : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :
+    degree (S ∪ T) a m + degree (S ∩ T) a m = degree S a m + degree T a m
+
+theorem degree_mono {S T : Finset ℕ} (h : S ⊆ T) (a : ℕ → ℕ) (m : ℕ) :
+    degree S a m ≤ degree T a m
+
+theorem mem_missed {X P : Finset ℕ} {g : ℕ → ℕ} {i : ℕ} :
+    i ∈ missed X P g ↔ i ∈ X ∧ ¬ Hit P g i
+
+theorem modules_pos (n : ℕ) (c : ℝ) : ∀ p ∈ band n c 1, 0 < p
+
+theorem mem_holes {n x : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} :
+    x ∈ holes n P a ↔ (1 ≤ x ∧ x ≤ n) ∧ ¬ Hit P a x
+
+theorem shift_card (n j : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :
+    (holes n P (fun p => a p + j)).card ≤ j + (holes n P a).card
+
+theorem charge_bounded {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p)
+    {w M : ℕ → ℝ} (hc : Certificate P X 1 w M)
+    (a : ℕ → ℕ) :
+    ∑ i ∈ X, w i * (degree P a i : ℝ) < 1
+
+theorem charge_le_holes {P X S : Finset ℕ} (pos : ∀ p ∈ P, 0 < p) (sub : S ⊆ P)
+    {w M : ℕ → ℝ} (hc : Certificate P X 1 w M)
+    {b : ℝ} (hu : ∀ i ∈ X, w i ≤ b) (a : ℕ → ℕ) :
+    ∑ i ∈ X, w i * charge S a i < b * (missed X P a).card
+
+theorem weight_cap {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p)
+    {w M : ℕ → ℝ} (hc : Certificate P X 1 w M)
+    {b : ℝ} (hb : 1 ≤ (P.card:ℝ) * b) :
+    ∀ i ∈ X, w i ≤ b
+
+theorem critical_certificate {n : ℕ} (hn : 1 < n) :
+    ∃ w M : ℕ → ℝ,
+      Certificate (band n (exponent n) 1) (Icc 1 n) 1 w M

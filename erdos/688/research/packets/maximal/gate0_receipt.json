@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "24f3fd66e4c9ef9bfa58763e54b1d6d7b645264d2ccade5d02675bc570aaae04",
+  "status": "pass",
+  "stdout_bytes": 273,
+  "stdout_sha256": "4e00cc2d779a9dba4d2636c40db371f7f8807be0e398cb53c9a3658c419adc46",
+  "stdout_tail": "momentos 423 dilataciones 10656\npares CRT 27\nlistas 66 filas 238 centros [1, 2004, 4007] excepciones 1 carga 2\nb 0.89 umbral del exponente de K 0.14\nb 0.9 umbral del exponente de K 0.16\nb 0.95 umbral del exponente de K 0.26\nb 0.99 umbral del exponente de K 0.34\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.869
+}

@@ -1,0 +1,28 @@
+theorem primes_nodup (n : Nat) : (primes n).Nodup
+
+def smallPrimes (n : Nat) : List Nat :=
+  (primes n).filter (fun p => p * p ≤ n)
+
+theorem smallPrimes_nodup (n : ℕ) : (smallPrimes n).Nodup
+
+def leftPrimes (n : Nat) := (smallPrimes n).filter (fun p => decide (p^100 ≤ n^43))
+
+def rightPrimes (n : Nat) := (primes n).filter (fun p => decide (n < p*p ∧ p^100 ≤ n^57))
+
+def rect (n : Nat) := (leftPrimes n).flatMap (fun p =>
+  (rightPrimes n).map (fun q => (p,q)))
+
+def extraLeft (n : ℕ) := (smallPrimes n).filter (fun p => decide (p^5 ≤ n^2))
+
+def extraRight (n : ℕ) :=
+  (primes n).filter (fun p => decide (n < p*p ∧ n^57 < p^100 ∧ p^5 ≤ n^3))
+
+def extraRect (n : ℕ) := (extraLeft n).flatMap (fun p =>
+  (extraRight n).map (fun q => (p,q)))
+
+def crosses (n : ℕ) := rect n ++ extraRect n
+
+Finset, mathlib 4.36.0, Mathlib/Data/Finset/Dedup.lean
+c9269f0f665730d613570e0cb9df81f5a14e7cad4ee2d33d71a96d99340e26f8
+theorem nodup_toList (s : Finset α) : s.toList.Nodup
+theorem toList_toFinset [DecidableEq α] (s : Finset α) : s.toList.toFinset = s

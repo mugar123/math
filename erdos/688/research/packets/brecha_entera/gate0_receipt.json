@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "59cfa15c4f98b46691d5ece41b63fa7427238cb8f4f4ef542617035084c70dc0",
+  "status": "pass",
+  "stdout_bytes": 250,
+  "stdout_sha256": "5e652a33871b7678a8101240b4a0762c4bee632535f6747fa7742da3c49bedb0",
+  "stdout_tail": "CONTROL_OK pesos 5992 saltos 360 n23 ('74394429/74364290', '0/2/6') niveles (1004, 5856) filas (189, 1, 317, 1596, 1465, 23) criba [(28, 1960), (85, 20018), (199, 135760), (316, 367528)] brechas (1114117, '9520/100000', '8171/100000', '3510/100000')\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.323
+}

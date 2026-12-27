@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "0f0430da0396ac37ff316b3578174c240d4f01d94aaf35d151b3cb03fd3a74ad",
+  "status": "pass",
+  "stdout_bytes": 171,
+  "stdout_sha256": "0c63e4e06c3f50c8665d82521190eb34e7cbc5f2376face7d8fe8251eae82e20",
+  "stdout_tail": "CONTROL_OK Hamming (44100, 12600, ['856/8575', '856/8575', '856/8575', '112136/25725']) s\u00edndromes (1396052, 1023, '1023/4096') diferencias 8640 recorte (58, 11484, 7548)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.477
+}

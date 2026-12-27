@@ -1,0 +1,8 @@
+# Revisión de rigidez
+
+Intervalos, ronda 5. Dictamen favorable para [rigidez.md](../rigidez.md), §§1–6. No veo errores relevantes.
+
+* En §2 usar representantes centrados de $k$ garantiza que, con $k$ fijo, la separación real es al menos $|k|A/P^2$. Un arco toroidal se corta en a lo sumo dos. La divisibilidad de $rt$ da el coste $n^{o(1)}$ incluso con módulos repetidos. En la diagonal se determina el último índice por cada primo distinto, reduciendo el coste de sus $h$ apariciones a $O((\log n)^h/(AK^{h-1}))$. Sumando y aplicando Hölder se recuperan los dos términos de (1).
+* En §3 los dos promedios trasladados corresponden a $U^-$ en el primero y $U^+$ en el segundo. La desigualdad para la ventana doble incluye el término final incluso si $i=H$. La cota cuadrática necesaria se obtiene con $A=1,m=2$ y exponente $c-2\epsilon$ en lugar de $b$. Los tres exponentes al límite son $-c,-c,2c-1$. El borde cuesta $O(KP+P^2)=o(n)$ en estados antes de medir sus flechas por (2).
+* En §§4–5 la poda no necesita conocer $A$. Los estados de gran multiplicidad son $O((n+P^3)n^{-0.15})=o(n)$, y en los de baja multiplicidad se paga $J_n W$. La discrepancia cuadrática de franjas se convierte en pérdida relativa con peso $d(d-1)$, suficiente para contar estados. El producto de matrices subestocásticas en ambas direcciones domina cada marginal por la uniforme sin asumir independencia previa de los vértices. El error total acumulado es despreciable para un árbol fijo.
+* En §6, con $\epsilon=10^{-5}$ y $\delta=0.01$, los exponentes son aproximadamente $-0.03170,-0.00762,-0.26177$. El criterio es necesario y el paso que cerraría la contradicción sigue siendo condicional.

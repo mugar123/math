@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "34f03be8fc1d038b6c5719ad6ec5086da8ab6bd43e0badac2e97effb0638b99a",
+  "status": "pass",
+  "stdout_bytes": 172,
+  "stdout_sha256": "d5ab626800fdd86d1849f20cad98ac93e8e5ac0f4dead8486572278a71ba5839",
+  "stdout_tail": "CONTROL_OK B-293\npalabras 20250 sitios 8 pruebas 15 pago 5112124909187139322637/95230156274979429754080\nmarcas 12 listas 6 cruces 6 exponentes 19\nsucesos 64 direcciones 25\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.168
+}

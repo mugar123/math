@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "640dff561f79dfb94ca4401564888a606f8a74fa5c0c6b66a34680f0a5479f59",
+  "status": "pass",
+  "stdout_bytes": 228,
+  "stdout_sha256": "d2d30d84e60a559b3fbf26b770c94018da39769709bcc020c977bae8633f2231",
+  "stdout_tail": "CONTROL_OK centros=5 comparaciones=1518 defectos=1292 etiquetas=384 ganancias=334 intervalos=82 inversiones=693 mixtos=18 obstrucciones=20 parejas_reparadas=70 posteriores=826 razones=1989 topes=62 variaciones=736 \u00e1tomos=11088\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 2.831
+}

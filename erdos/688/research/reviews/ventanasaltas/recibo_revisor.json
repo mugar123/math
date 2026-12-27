@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "9b2590ad0c545ef726d21f22643e4166fd6a4b5e9c42f92c56beaef1c3806847",
+  "status": "pass",
+  "stdout_bytes": 219,
+  "stdout_sha256": "dc03e266d4bc5fba885e90843d5d19e2398dd42565c810a516d72aa734d2f753",
+  "stdout_tail": "pares de vectores 4205220\nn 2600000 primos 89859 extremo 0 grupos 40 parejas 89849 entero 179714 fraccionario 179716\nn 2600011 primos 89860 extremo 1 grupos 40 parejas 89849 entero 179715 fraccionario 179717\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 2.142
+}

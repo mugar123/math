@@ -1,0 +1,7 @@
+{'casos': '227', 'compartidos': '18640', 'ciclos': '202', 'max_arista': '1', 'max_simb_lejos': '181/93'}
+interpolación par: 20000 casos sin fallo
+mutación r impar: falla, como debe
+K 8 xor: ciclos 168 cota mínima de grado 0.0
+K 16 xor: ciclos 5040 cota mínima de grado 0.0
+K 256 xor: ciclos 522305280 cota mínima de grado 329554828.125
+CONTROL_INDEPENDIENTE_OK

@@ -1,0 +1,425 @@
+Espacios de nombres de las definiciones y declaraciones
+WindowBound.lean · Erdos688.Window · interval
+Energy.lean · Erdos688.Energy · degree
+BandLoss.lean · Erdos688.Redundancy · lost missing nominal
+Bands.lean · Erdos688.Bands · band
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+OverlapKernel.lean · Erdos688.Sync · hit charge weight diag off together
+RecoverMix.lean · Erdos688.Recover · Blend Batch mean unmarked rest mixed
+RecoverStop.lean · Erdos688.Recover · total
+RecoverField.lean · Erdos688.Recover · cost
+PriceWeights.lean · Erdos688.Price · rise slope adjust chip rise_next rise_cost rise_small rise_half rise_step slope_mul slope_nonneg twice_step
+PricePoint.lean · Erdos688.Price · lead change pairDiff slack slack_zero slack_one slack_mono tilt slack_expand slack_early
+PriceSquare.lean · Erdos688.Price · squarePart offset square_nonneg slack_square offset_nonneg square_two square_five slack_late point
+PriceBound.lean · Erdos688.Price · slope_four slope_step slope_anti curve curve_between tangent
+PriceSites.lean · Erdos688.Price · shared shared_left shared_right shared_hits offBoth off_both_sum pair_diff_sum
+PriceCRT.lean · Erdos688.Price · pair_diff_row pair_diff_bound
+PricePenalty.lean · Erdos688.Price · fee motion fee_hit motion_eq base tariff tariff_hit lead_eq
+PriceQuery.lean · Erdos688.Price · estimated reference Queries Sample bill probe estimated_sum reference_sum probe_bound probe_mean
+PriceMean.lean · Erdos688.Price · target shiftCost correction lost_sum vertex_bound average_bound query_mean
+PriceStop.lean · Erdos688.Price · direction Stopped direction_bound true_test stopped_mean
+PriceFactor.lean · Erdos688.Price · rounded_bound recover_price dictionary
+PriceFamily.lean · Erdos688.Price · select_all Tested from_outputs tested_loss
+PriceLimit.lean · Erdos688.Price · Margin targetCut holes_eventually exclude_eventually upper_limit
+PriceTarget.lean · Erdos688.Price · cut_lt spare below36 holes36
+
+def interval (n : ℕ) := (List.range' 1 n).toFinset
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+def lost (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (degree P a m - 1)
+
+def missing (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  (List.range' 1 n).toFinset.filter fun m => degree P a m = 0
+
+noncomputable def nominal (n : ℕ) (P : Finset ℕ) :=
+  (P.toList.map (fun p => (n+p-1)/p)).sum
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+noncomputable def hit (a : ℕ → ℕ) (m p : ℕ) : ℝ :=
+  if a p % p = m % p then 1 else 0
+
+noncomputable def charge (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) : ℝ :=
+  (↑(degree S a m - 1) : ℝ)
+
+noncomputable def weight (S : Finset ℕ) : ℝ := ∑ p ∈ S, (p:ℝ)⁻¹
+
+noncomputable def diag (S : Finset ℕ) : ℝ := ∑ p ∈ S, ((p:ℝ)⁻¹)^2
+
+noncomputable def off (f : ℕ → ℝ) (p q : ℕ) : ℝ := if p=q then 0 else f p*f q
+
+noncomputable def together (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  ∑ m ∈ interval n, ((degree S a m:ℝ) * (degree T a m:ℝ) - degree (S ∩ T) a m)
+
+structure Blend where
+  ids : Finset ℕ
+  mass : ℕ → ℝ
+  pick : ℕ → ℕ → ℕ
+  positive : ∀ i ∈ ids, 0 ≤ mass i
+  total : ∑ i ∈ ids, mass i = 1
+
+structure Batch where
+  ids : Finset ℕ
+  left : ℕ → ℕ
+  right : ℕ → ℕ
+  mass : ℕ → ℕ → ℝ
+
+noncomputable def mean (B : Blend) (f : ℕ → ℝ) : ℝ :=
+  ∑ i ∈ B.ids, B.mass i * f i
+
+def unmarked (P : Finset ℕ) (T : Batch) (j : ℕ) : Finset ℕ :=
+  (P.erase (T.left j)).erase (T.right j)
+
+noncomputable def rest (P : Finset ℕ) (T : Batch) (j : ℕ) (a : ℕ → ℕ) (x : ℕ) : ℝ :=
+  degree (unmarked P T j) a x
+
+noncomputable def mixed (P : Finset ℕ) (T : Batch) (B : Blend) (j x : ℕ) : ℝ :=
+  mean B (fun i => rest P T j (B.pick i) x)
+
+noncomputable def total (n : ℕ) (T : Batch) (f : ℕ → ℕ → ℝ) : ℝ :=
+  ∑ j ∈ T.ids, ∑ x ∈ interval n, T.mass j x * f j x
+
+noncomputable def cost (n : ℕ) (A : Finset ℕ) (B : Blend) : ℝ :=
+  mean B (fun i => (lost n A (B.pick i) : ℝ))
+
+noncomputable def rise (b : ℕ) : ℝ :=
+  if b = 0 then 0 else 1 - 1/(b : ℝ) + (if b = 3 then 1/300 else 0)
+
+noncomputable def slope (d : ℕ) : ℝ :=
+  if d < 2 then 0 else if d ≤ 3 then 1/(2*(d : ℝ))
+  else 1/(2*((d : ℝ)-1)) - 1/((d : ℝ)-1)^3
+
+noncomputable def adjust (b : ℕ) : ℝ := if b = 3 then 1/100 else 0
+
+noncomputable def chip (b : ℕ) : ℝ := if b = 2 then 1/300 else 0
+
+theorem rise_next (b : ℕ) :
+    rise (b+1) = 1 - 1/((b : ℝ)+1) + chip b
+
+theorem rise_cost (b : ℕ) :
+    (b : ℝ)*rise b = (↑(b-1) : ℝ) + adjust b
+
+theorem rise_small (b : ℕ) : rise b ≤ 1
+
+theorem rise_half {b : ℕ} (h : 2 ≤ b) : 1/2 ≤ rise b
+
+theorem rise_step (b : ℕ) : rise b ≤ rise (b+1)
+
+theorem slope_mul {d : ℕ} (hd : 2 ≤ d) :
+    1/2 ≤ (d : ℝ)*slope d ∧ (d : ℝ)*slope d ≤ 1
+
+theorem slope_nonneg (d : ℕ) : 0 ≤ slope d
+
+theorem twice_step {d : ℕ} (hd : 2 ≤ d) : 1/2 ≤ 2*((d : ℝ)-1)*slope d
+
+noncomputable def lead (d b c : ℕ) : ℝ :=
+  ((d : ℝ)-1)*slope d*(d*((d : ℝ)-2-b)+2*c)
+
+noncomputable def change (d b c : ℕ) : ℝ :=
+  ((b : ℝ)-c)*rise b - ((d : ℝ)-c)*rise (b+1)
+
+noncomputable def pairDiff (d b c : ℕ) : ℝ :=
+  (d : ℝ)*b-c-((d : ℝ)*d-d)
+
+noncomputable def slack (d b c : ℕ) : ℝ :=
+  lead d b c + change d b c + pairDiff d b c/2 +
+    39/25 * (↑(d-1) : ℝ) - (↑(b-1) : ℝ)
+
+theorem slack_zero (b : ℕ) : 0 ≤ slack 0 b 0
+
+theorem slack_one (b c : ℕ) (hc : c ≤ 1) (hb : c ≤ b) : 0 ≤ slack 1 b c
+
+theorem slack_mono {d : ℕ} (b c : ℕ) (hd : 2 ≤ d) :
+    slack d b 0 ≤ slack d b c
+
+noncomputable def tilt (d : ℕ) : ℝ :=
+  (d : ℝ)/2 - (d : ℝ)*((d : ℝ)-1)*slope d
+
+theorem slack_expand {d : ℕ} (b : ℕ) (hd : 2 ≤ d) :
+    slack d b 0 =
+      tilt d * ((b : ℝ)+1-((d : ℝ)-1)) + d/((b : ℝ)+1) + 3*(d : ℝ)/50 -
+      39/25 + adjust b - d*chip b
+
+theorem slack_early {d : ℕ} (b : ℕ) (hd : 2 ≤ d) (hu : d ≤ 3) : 0 ≤ slack d b 0
+
+noncomputable def squarePart (d b : ℕ) : ℝ :=
+  (d : ℝ)*((b : ℝ)+1-((d : ℝ)-1))^2/(((d : ℝ)-1)^2*((b : ℝ)+1))
+
+noncomputable def offset (d : ℕ) : ℝ :=
+  1/((d : ℝ)-1) + 3*((d : ℝ)-1)/50 - 1/2
+
+theorem square_nonneg {d : ℕ} (b : ℕ) (hd : 4 ≤ d) : 0 ≤ squarePart d b
+
+theorem slack_square {d : ℕ} (b : ℕ) (hd : 4 ≤ d) :
+    slack d b 0 = squarePart d b + offset d + adjust b - d*chip b
+
+theorem offset_nonneg {d : ℕ} (hd : 6 ≤ d) : 0 ≤ offset d
+
+theorem square_two {d : ℕ} (hd : 5 ≤ d) : (d : ℝ)/48 ≤ squarePart d 2
+
+theorem square_five {b : ℕ} (hb : b ≠ 3) : 1/16 ≤ squarePart 5 b
+
+theorem slack_late {d : ℕ} (b : ℕ) (hd : 4 ≤ d) : 0 ≤ slack d b 0
+
+theorem point (d b c : ℕ) (hd : c ≤ d) (hb : c ≤ b) :
+    (↑(b-1) : ℝ) - 39/25 * (↑(d-1) : ℝ) ≤
+      lead d b c + change d b c + pairDiff d b c/2
+
+theorem slope_four (j : ℕ) :
+    slope (j+4) = 1/(2*((j : ℝ)+3)) - 1/((j : ℝ)+3)^3
+
+theorem slope_step (j : ℕ) : slope (j+1+2) ≤ slope (j+2)
+
+theorem slope_anti : Antitone (fun j : ℕ => slope (j+2))
+
+noncomputable def curve (y : ℝ) : ℝ :=
+  slope (⌊y⌋₊+2) + (y-⌊y⌋₊)*(slope (⌊y⌋₊+1+2)-slope (⌊y⌋₊+2))
+
+theorem curve_between {y : ℝ} (hy : 0 ≤ y) :
+    slope (⌊y⌋₊+1+2) ≤ curve y ∧ curve y ≤ slope (⌊y⌋₊+2)
+
+theorem tangent {d : ℕ} {y : ℝ} (hd : 2 ≤ d) (hy : 0 ≤ y) :
+    ((d : ℝ)-2-y)*slope d ≤ ((d : ℝ)-2-y)*curve y
+
+def shared (P : Finset ℕ) (a b : ℕ → ℕ) (x : ℕ) : ℕ :=
+  (P.filter fun p => a p % p = x % p ∧ b p % p = x % p).card
+
+theorem shared_left (P : Finset ℕ) (a b : ℕ → ℕ) (x : ℕ) :
+    shared P a b x ≤ degree P a x
+
+theorem shared_right (P : Finset ℕ) (a b : ℕ → ℕ) (x : ℕ) :
+    shared P a b x ≤ degree P b x
+
+theorem shared_hits (P : Finset ℕ) (a b : ℕ → ℕ) (x : ℕ) :
+    (∑ p ∈ P, hit a x p * hit b x p) = (shared P a b x : ℝ)
+
+noncomputable def offBoth (a b : ℕ → ℕ) (x p q : ℕ) : ℝ :=
+  if p=q then 0 else hit a x p * hit b x q
+
+theorem off_both_sum (P : Finset ℕ) (a b : ℕ → ℕ) (x : ℕ) :
+    (∑ p ∈ P, ∑ q ∈ P, offBoth a b x p q) =
+      (degree P a x : ℝ)*degree P b x - shared P a b x
+
+theorem pair_diff_sum (P : Finset ℕ) (a b : ℕ → ℕ) (x : ℕ) :
+    (∑ p ∈ P, ∑ q ∈ P, (offBoth a b x p q - off (hit a x) p q)) =
+      pairDiff (degree P a x) (degree P b x) (shared P a b x)
+
+theorem pair_diff_row (n : ℕ) (a b : ℕ → ℕ) (p q : ℕ) (hp : p.Prime) (hq : q.Prime) :
+    (∑ x ∈ interval n, (offBoth a b x p q - off (hit a x) p q)) ≤
+      (if p=q then (0 : ℝ) else 2)
+
+theorem pair_diff_bound {P : Finset ℕ} (n : ℕ) (a b : ℕ → ℕ) (hp : ∀ p ∈ P, p.Prime) :
+    (∑ x ∈ interval n, pairDiff (degree P a x) (degree P b x) (shared P a b x)) ≤
+      2*(P.card : ℝ)*(P.card-1)
+
+noncomputable def fee (P : Finset ℕ) (b : ℕ → ℕ) (x p : ℕ) : ℝ :=
+  rise (degree (P.erase p) b x + 1)
+
+noncomputable def motion (P : Finset ℕ) (a b : ℕ → ℕ) (x : ℕ) : ℝ :=
+  ∑ p ∈ P, (hit b x p - hit a x p) * fee P b x p
+
+theorem fee_hit {P : Finset ℕ} (a b : ℕ → ℕ) (x p : ℕ) (hp : p ∈ P) :
+    (hit b x p - hit a x p) * fee P b x p =
+      (hit b x p - hit a x p * hit b x p) * rise (degree P b x) -
+      (hit a x p - hit a x p * hit b x p) * rise (degree P b x + 1)
+
+theorem motion_eq (P : Finset ℕ) (a b : ℕ → ℕ) (x : ℕ) :
+    motion P a b x = change (degree P a x) (degree P b x) (shared P a b x)
+
+noncomputable def base (d : ℕ) : ℝ :=
+  (d : ℝ)*((d : ℝ)-1)*slope d*((d : ℝ)-2)
+
+noncomputable def tariff (P : Finset ℕ) (a : ℕ → ℕ) (x p : ℕ) : ℝ :=
+  ((degree P a x : ℝ)-hit a x p) * ((degree P a x : ℝ)-hit a x p-1) * slope (degree P a x)
+
+theorem tariff_hit (P : Finset ℕ) (a b : ℕ → ℕ) (x p : ℕ) :
+    hit b x p * tariff P a x p =
+      hit b x p * ((degree P a x : ℝ)*((degree P a x : ℝ)-1)*slope (degree P a x)) -
+      (hit a x p * hit b x p) * (2*((degree P a x : ℝ)-1)*slope (degree P a x))
+
+theorem lead_eq (P : Finset ℕ) (a b : ℕ → ℕ) (x : ℕ) :
+    lead (degree P a x) (degree P b x) (shared P a b x) =
+      base (degree P a x) - ∑ p ∈ P, hit b x p * tariff P a x p
+
+noncomputable def estimated (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ)
+    (T : Batch) (p z : ℕ) : ℝ :=
+  Recover.total n T (fun j x => slope (degree P a x) *
+    (if p ∈ unmarked P T j then (if z%p=x%p then (1:ℝ) else 0) else 0))
+
+noncomputable def reference (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) (p z : ℕ) : ℝ :=
+  ∑ x ∈ interval n, (if z%p=x%p then (1:ℝ) else 0) * tariff P a x p
+
+def Queries (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) (T : Batch) (e : ℝ) : Prop :=
+  ∀ p ∈ P, ∀ z < p, estimated n P a T p z ≤ reference n P a p z + 2*e*(p : ℝ)⁻¹
+
+def Sample (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) (T : Batch) (e : ℝ) : Prop :=
+  (∀ j ∈ T.ids, ∀ x ∈ interval n, 0 ≤ T.mass j x ∧
+    (0 < T.mass j x → 2 ≤ degree P a x ∧ rest P T j a x = (degree P a x : ℝ)-2)) ∧
+  (∑ x ∈ interval n, base (degree P a x)) - e ≤
+    Recover.total n T (fun _ x => slope (degree P a x)*((degree P a x : ℝ)-2)) ∧
+  Queries n P a T e
+
+noncomputable def bill (n : ℕ) (P : Finset ℕ) (a b : ℕ → ℕ) : ℝ :=
+  ∑ x ∈ interval n, ∑ p ∈ P, hit b x p * tariff P a x p
+
+noncomputable def probe (n : ℕ) (P : Finset ℕ) (a b : ℕ → ℕ) (T : Batch) : ℝ :=
+  Recover.total n T (fun j x => slope (degree P a x)*rest P T j b x)
+
+theorem estimated_sum (n : ℕ) (P : Finset ℕ) (a b : ℕ → ℕ) (T : Batch) :
+    (∑ p ∈ P, estimated n P a T p (b p)) = probe n P a b T
+
+theorem reference_sum (n : ℕ) (P : Finset ℕ) (a b : ℕ → ℕ) :
+    (∑ p ∈ P, reference n P a p (b p)) = bill n P a b
+
+theorem probe_bound {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} {T : Batch} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (hq : Queries n P a T e) (b : ℕ → ℕ) :
+    probe n P a b T ≤ bill n P a b + 2*e
+
+theorem probe_mean (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) (T : Batch) (B : Blend) :
+    mean B (fun i => probe n P a (B.pick i) T) =
+      Recover.total n T (fun j x => slope (degree P a x)*mixed P T B j x)
+
+noncomputable def target (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  ∑ x ∈ interval n, base (degree P a x)
+
+noncomputable def shiftCost (n : ℕ) (P : Finset ℕ) (a b : ℕ → ℕ) : ℝ :=
+  ∑ x ∈ interval n, motion P a b x
+
+noncomputable def correction (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) (B : Blend) : ℝ :=
+  mean B (fun i => shiftCost n P a (B.pick i))
+
+theorem lost_sum (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :
+    (∑ x ∈ interval n, (↑(degree P a x-1) : ℝ)) = (lost n P a : ℝ)
+
+theorem vertex_bound {P : Finset ℕ} (n : ℕ) (a b : ℕ → ℕ) (hp : ∀ p ∈ P, p.Prime) :
+    (lost n P b : ℝ) - 39/25*lost n P a ≤ target n P a - bill n P a b + shiftCost n P a b +
+      (P.card : ℝ)*(P.card-1)
+
+theorem average_bound {P : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) (B : Blend)
+    (hp : ∀ p ∈ P, p.Prime) :
+    cost n P B - 39/25*lost n P a ≤
+      target n P a - mean B (fun i => bill n P a (B.pick i)) +
+      correction n P a B + (P.card : ℝ)*(P.card-1)
+
+theorem query_mean {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} {T : Batch} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (hq : Queries n P a T e) (B : Blend) :
+    Recover.total n T (fun j x => slope (degree P a x)*mixed P T B j x) ≤
+      mean B (fun i => bill n P a (B.pick i)) + 2*e
+
+noncomputable def direction (n : ℕ) (P : Finset ℕ) (T : Batch) (B : Blend) (y : ℕ → ℕ) : ℝ :=
+  Recover.total n T (fun j x => (rest P T j y x - mixed P T B j x) * curve (mixed P T B j x))
+
+def Stopped (n : ℕ) (P : Finset ℕ) (T : Batch) (B : Blend) (e : ℝ) : Prop :=
+  ∀ y : ℕ → ℕ, direction n P T B y + correction n P y B ≤ e
+
+theorem direction_bound {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} {T : Batch} {e : ℝ}
+    (ht : Sample n P a T e) (B : Blend) :
+    Recover.total n T (fun _ x => slope (degree P a x)*((degree P a x : ℝ)-2)) -
+    Recover.total n T (fun j x => slope (degree P a x)*mixed P T B j x) ≤ direction n P T B a
+
+theorem true_test {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} {T : Batch} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (ht : Sample n P a T e) (B : Blend) :
+    target n P a - mean B (fun i => bill n P a (B.pick i)) ≤
+      direction n P T B a + 3*e
+
+theorem stopped_mean {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} {T : Batch} {B : Blend} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (ht : Sample n P a T e) (hb : Stopped n P T B e) :
+    cost n P B ≤ 39/25*lost n P a + 4*e + (P.card : ℝ)*(P.card-1)
+
+theorem rounded_bound {n : ℕ} {P : Finset ℕ} {a b : ℕ → ℕ} {T : Batch} {B : Blend} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (ht : Sample n P a T e) (hb : Stopped n P T B e)
+    (hl : (lost n P b : ℝ) ≤ cost n P B) :
+    (lost n P b : ℝ) ≤ 39/25*lost n P a + 4*e + (P.card : ℝ)*(P.card-1)
+
+theorem recover_price {n : ℕ} {P : Finset ℕ} {T : Batch} {B : Blend} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (hb : Stopped n P T B e) :
+    ∃ i ∈ B.ids, (∀ j ∈ B.ids, lost n P (B.pick i) ≤ lost n P (B.pick j)) ∧
+      (lost n P (B.pick i) : ℝ) ≤ cost n P B ∧
+      ∀ a : ℕ → ℕ, Sample n P a T e →
+        (lost n P (B.pick i) : ℝ) ≤ 39/25*lost n P a + 4*e + (P.card : ℝ)*(P.card-1)
+
+theorem dictionary {ι : Type} {n : ℕ} {P : Finset ℕ} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (T : ι → Batch) (B : ι → Blend) (out : ι → ℕ → ℕ)
+    (hall : ∀ a : ℕ → ℕ, ∃ i, Sample n P a (T i) e)
+    (hb : ∀ i, Stopped n P (T i) (B i) e)
+    (hl : ∀ i, (lost n P (out i) : ℝ) ≤ cost n P (B i)) :
+    ∀ a : ℕ → ℕ, ∃ i, (lost n P (out i) : ℝ) ≤
+      39/25*lost n P a + 4*e + (P.card : ℝ)*(P.card-1)
+
+theorem select_all {ι : Type} {n : ℕ} {P : Finset ℕ} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (T : ι → Batch) (B : ι → Blend)
+    (hb : ∀ i, Stopped n P (T i) (B i) e) :
+    ∃ k : ι → ℕ, ∀ i, k i ∈ (B i).ids ∧
+      (lost n P ((B i).pick (k i)) : ℝ) ≤ cost n P (B i) ∧
+      ∀ a : ℕ → ℕ, Sample n P a (T i) e →
+        (lost n P ((B i).pick (k i)) : ℝ) ≤
+          39/25*lost n P a + 4*e + (P.card : ℝ)*(P.card-1)
+
+def Tested (n : ℕ) (u w : ℝ) : Prop :=
+  ∃ (P : Finset ℕ) (e : ℝ) (ι : Type) (T : ι → Batch) (B : ι → Blend),
+    P ⊆ band n u 1 ∧ weight P ≤ 1 ∧ 0 ≤ e ∧
+    (∀ a : ℕ → ℕ, ∃ i, Sample n P a (T i) e) ∧
+    (∀ i, Stopped n P (T i) (B i) e) ∧
+    ∀ i, n*w + 4*e + (P.card : ℝ)*(P.card-1) ≤ cost n P (B i)
+
+theorem from_outputs {ι : Type} {n : ℕ} {P : Finset ℕ} {e u w : ℝ}
+    (hp : P ⊆ band n u 1) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (T : ι → Batch) (B : ι → Blend) (out : ι → ℕ → ℕ)
+    (hall : ∀ a : ℕ → ℕ, ∃ i, Sample n P a (T i) e)
+    (hb : ∀ i, Stopped n P (T i) (B i) e)
+    (hl : ∀ i, (lost n P (out i) : ℝ) ≤ cost n P (B i))
+    (hw : ∀ i, n*w + 4*e + (P.card : ℝ)*(P.card-1) ≤ (lost n P (out i) : ℝ)) :
+    Tested n u w
+
+theorem tested_loss {n : ℕ} {u w c : ℝ} (hn : 1 ≤ n) (hu : c ≤ u)
+    (h : Tested n u w) (a : ℕ → ℕ) :
+    (n:ℝ)*(25*w/39) ≤ (lost n (band n c 1) a : ℝ)
+
+def Margin (u ρ : ℝ) : Prop :=
+  ∀ w < ρ, ∀ᶠ n : ℕ in atTop, Tested n u w
+
+noncomputable def targetCut (ρ : ℝ) : ℝ := Real.exp (-1 - 25*ρ/39)
+
+theorem holes_eventually {u ρ c h : ℝ} (hu : u < 1) (hc : 0 < c) (hcu : c ≤ u)
+    (ht : Margin u ρ) (hh : h < 1 + 25*ρ/39 - Real.log (1/c)) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)*h < ((missing n (band n c 1) a).card : ℝ)
+
+theorem exclude_eventually {u ρ c : ℝ} (hu : u < 1) (hc : targetCut ρ < c)
+    (hcu : c ≤ u) (ht : Margin u ρ) :
+    ∀ᶠ n : ℕ in atTop, ¬ Erdos688Prop n c
+
+theorem upper_limit {u ρ : ℝ} (hu : u < 1) (hcut : targetCut ρ < u)
+    (ht : Margin u ρ) : limsup epsilonFunction atTop ≤ targetCut ρ
+
+theorem cut_lt : targetCut (33776/1000000) < 35999999/100000000
+
+theorem spare : (34:ℝ)/1000000000 <
+    1 + 25*(33776/1000000)/39 - Real.log (1/((9:ℝ)/25))
+
+theorem below36 (ht : Margin (9/25) (33776/1000000)) :
+    limsup epsilonFunction atTop < 35999999/100000000 ∧
+    limsup epsilonFunction atTop < 9/25
+
+theorem holes36 (ht : Margin (9/25) (33776/1000000)) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)*(34/1000000000) < ((missing n (band n (9/25) 1) a).card : ℝ)

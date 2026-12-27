@@ -1,0 +1,360 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+PrimeBridge.lean · Erdos688.PrimeBridge · Admissible classMembers
+Overlap.lean · Erdos688 · pairs
+Energy.lean · Erdos688.Energy · degree
+WindowBound.lean · Erdos688.Window · interval
+Bands.lean · Erdos688.Bands · band
+OverlapKernel.lean · Erdos688.Sync · hit charge weight diag together
+RepairGreedy.lean · Erdos688.Repair · Hit missed
+WeightedRows.lean · Erdos688.Weighted · row load Mixture single
+Fractional.lean · Erdos688.Fractional · Feasible Certificate
+FractionalBand.lean · Erdos688.Fractional · Covers exponent
+GapHoles.lean · Erdos688.Gap · holes
+MixHolder.lean · Erdos688.Mix · product_cube
+MixCharges.lean · Erdos688.Mix · kept kept_le kept_square mixed
+MixCubic.lean · Erdos688.Mix · cube_count cube_of_count cube_total
+MixSupport.lean · Erdos688.Mix · positions support_pairs of_moments
+MixTranslate.lean · Erdos688.Mix · at_site pick
+MixShift.lean · Erdos688.Mix · charge_shift shift_bound
+MixFinite.lean · Erdos688.Mix · cost cost_mono critical by_size
+MixLarge.lean · Erdos688.Mix · cut high cut_le parts removed_squares removed_mass
+MixDiscard.lean · Erdos688.Mix · support_square removed_cross kept_cross
+MixTrim.lean · Erdos688.Mix · trimmed trimmedCost trimmed_bound
+MixTest.lean · Erdos688.Mix · trimmed_eq trimmed_cost_mono trimmed_critical
+MixScale.lean · Erdos688.Mix · mass_floor round_scale side_cost trim_scale
+MixPower.lean · Erdos688.Mix · cube_scale cost_scale power_scale
+MixTransfer.lean · Erdos688.Mix · quantitative quantitative_trimmed
+
+def IsPrime (p : Nat) : Prop :=
+  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+def Admissible (n p : Nat) : Prop :=
+  IsPrime p ∧ n ^ 9 < p ^ 25 ∧ p ≤ n
+
+def classMembers (n p r : Nat) : List Nat :=
+  (List.range' 1 n).filter (fun m => r % p == m % p)
+
+def pairs (d : Nat) : Nat := d * (d - 1)
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+def interval (n : ℕ) := (List.range' 1 n).toFinset
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+noncomputable def hit (a : ℕ → ℕ) (m p : ℕ) : ℝ :=
+  if a p % p = m % p then 1 else 0
+
+noncomputable def charge (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) : ℝ :=
+  (↑(degree S a m - 1) : ℝ)
+
+noncomputable def weight (S : Finset ℕ) : ℝ := ∑ p ∈ S, (p:ℝ)⁻¹
+
+noncomputable def diag (S : Finset ℕ) : ℝ := ∑ p ∈ S, ((p:ℝ)⁻¹)^2
+
+noncomputable def together (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  ∑ m ∈ interval n, ((degree S a m:ℝ) * (degree T a m:ℝ) - degree (S ∩ T) a m)
+
+def Hit (P : Finset ℕ) (g : ℕ → ℕ) (i : ℕ) : Prop :=
+  ∃ p ∈ P, g p % p = i % p
+
+noncomputable def missed (X P : Finset ℕ) (g : ℕ → ℕ) := by
+  classical
+  exact X.filter fun i => ¬ Hit P g i
+
+def row (X : Finset ℕ) (w : ℕ → ℝ) (p a : ℕ) : ℝ :=
+  ∑ x ∈ X, if x % p = a then w x else 0
+
+def load (P : Finset ℕ) (μ : ℕ → ℕ → ℝ) (x : ℕ) : ℝ :=
+  ∑ p ∈ P, μ p (x % p)
+
+structure Mixture (P : Finset ℕ) (μ : ℕ → ℕ → ℝ) : Prop where
+  pos : ∀ p ∈ P, 0 < p
+  prob : ∀ p ∈ P, ∀ a ∈ range p, 0 ≤ μ p a
+  total : ∀ p ∈ P, ∑ a ∈ range p, μ p a = 1
+
+def single (c : ℕ → ℕ) (p a : ℕ) : ℝ :=
+  if a = c p % p then 1 else 0
+
+def Feasible (P X : Finset ℕ) (t : ℝ) : Prop :=
+  ∃ μ, Mixture P μ ∧ ∀ x ∈ X, t ≤ load P μ x
+
+structure Certificate (P X : Finset ℕ) (t : ℝ) (w M : ℕ → ℝ) : Prop where
+  nonneg : ∀ x ∈ X, 0 ≤ w x
+  mass : ∑ x ∈ X, w x = 1
+  cap : ∀ p ∈ P, ∀ a ∈ range p, row X w p a ≤ M p
+  tight : ∀ p ∈ P, ∃ a ∈ range p, row X w p a = M p
+  strict : ∑ p ∈ P, M p < t
+
+def Covers (n : ℕ) (c : ℝ) : Prop :=
+  Feasible (band n c 1) (Icc 1 n) 1
+
+noncomputable def exponent (n : ℕ) : ℝ := sSup {c : ℝ | Covers n c}
+
+noncomputable def holes (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  missed (Icc 1 n) P a
+
+theorem product_cube {ι : Type*} (I : Finset ι) (w x z : ι → ℝ)
+    (hw : ∀ i ∈ I, 0 ≤ w i) (hx : ∀ i ∈ I, 0 ≤ x i) (hz : ∀ i ∈ I, 0 ≤ z i) :
+    (∑ i ∈ I, w i * (x i * z i))^3 ≤
+      (∑ i ∈ I, w i * x i^3) * (∑ i ∈ I, w i * z i^2) * (∑ i ∈ I, w i * z i)
+
+def kept (x y : ℕ) : ℕ := if x = 0 then 0 else y
+
+theorem kept_le {S T : Finset ℕ} (hd : Disjoint S T) (a : ℕ → ℕ) (i x : ℕ)
+    (hx : x ≤ degree S a i) :
+    (kept x (degree T a i) : ℝ) ≤ charge (S ∪ T) a i
+
+theorem kept_square (x y : ℕ) : (kept x y : ℝ)^2 ≤ (pairs y : ℝ) + kept x y
+
+theorem mixed {S T I : Finset ℕ} (hd : Disjoint S T) (a : ℕ → ℕ)
+    {w : ℕ → ℝ} (hw : ∀ i ∈ I, 0 ≤ w i)
+    {x : ℕ → ℕ} (hx : ∀ i ∈ I, x i ≤ degree S a i) :
+    (∑ i ∈ I, w i * ((x i:ℝ) * degree T a i))^3 ≤
+      (∑ i ∈ I, w i * (x i:ℝ)^3) *
+        ((∑ i ∈ I, w i * (pairs (degree T a i):ℝ)) +
+          ∑ i ∈ I, w i * charge (S ∪ T) a i) *
+        (∑ i ∈ I, w i * charge (S ∪ T) a i)
+
+theorem cube_count (x : ℕ) :
+    x^3 ≤ 4 * (pairs x * (x-2)) + 8
+
+theorem cube_of_count {I : Finset ℕ} (x : ℕ → ℕ)
+    {w : ℕ → ℝ} {b L : ℝ} (hw : ∀ i ∈ I, 0 ≤ w i) (hm : ∑ i ∈ I, w i = 1)
+    (hu : ∀ i ∈ I, w i ≤ b) (hb : 0 ≤ b)
+    (hc : (∑ i ∈ I, ((pairs (x i) * (x i - 2) : ℕ):ℝ)) ≤ L) :
+    (∑ i ∈ I, w i * (x i:ℝ)^3) ≤ 4 * b * L + 8
+
+theorem cube_total {S : Finset ℕ} {n : ℕ} (a : ℕ → ℕ)
+    (hs : ∀ p ∈ S, Admissible n p) {w : ℕ → ℝ} {b : ℝ}
+    (hw : ∀ i ∈ Icc 1 n, 0 ≤ w i) (hm : ∑ i ∈ Icc 1 n, w i = 1)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) :
+    (∑ i ∈ Icc 1 n, w i * (degree S a i:ℝ)^3) ≤ 4 * b * (S.card:ℝ)^3 + 8
+
+theorem positions (n : ℕ) : Window.interval n = Icc 1 n
+
+theorem support_pairs {T : Finset ℕ} {n : ℕ} (a : ℕ → ℕ)
+    (ht : ∀ p ∈ T, p.Prime) {w : ℕ → ℝ} {b : ℝ}
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) :
+    (∑ i ∈ Icc 1 n, w i * (pairs (degree T a i):ℝ)) ≤
+      b * ((n:ℝ) * weight T ^ 2 + (T.card:ℝ)^2)
+
+theorem of_moments {S T : Finset ℕ} {n : ℕ}
+    (hd : Disjoint S T) (a : ℕ → ℕ) (ht : ∀ p ∈ T, p.Prime)
+    {w : ℕ → ℝ} {b κ X C : ℝ} (hw : ∀ i ∈ Icc 1 n, 0 ≤ w i)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b)
+    {x : ℕ → ℕ} (hx : ∀ i ∈ Icc 1 n, x i ≤ degree S a i)
+    (hk : 0 ≤ κ) (hp : κ ≤ ∑ i ∈ Icc 1 n, w i * ((x i:ℝ) * degree T a i))
+    (hX : (∑ i ∈ Icc 1 n, w i * (x i:ℝ)^3) ≤ X)
+    (hC : (∑ i ∈ Icc 1 n, w i * charge (S ∪ T) a i) ≤ C) :
+    κ^3 ≤ X * (b * ((n:ℝ) * weight T ^ 2 + (T.card:ℝ)^2) + C) * C
+
+theorem at_site {h : ℕ} {S T : Finset ℕ} (a : ℕ → ℕ) (i : ℕ) {κ : ℝ}
+    (hs : ∀ p ∈ S, p.Prime) (ht : ∀ p ∈ T, p.Prime) (hd : Disjoint S T)
+    (hk : (S.card:ℝ) * T.card ≤ h * (weight S * weight T - κ)) :
+    h * κ ≤ ∑ j ∈ Icc 1 h, (degree S (fun p => a p + j) i:ℝ) *
+      degree T (fun p => a p + j) i
+
+theorem pick {n h : ℕ} {S T : Finset ℕ} (a : ℕ → ℕ) {w : ℕ → ℝ} {κ : ℝ}
+    (hh : 1 ≤ h) (hs : ∀ p ∈ S, p.Prime) (ht : ∀ p ∈ T, p.Prime)
+    (hd : Disjoint S T) (hw : ∀ i ∈ Icc 1 n, 0 ≤ w i) (hm : ∑ i ∈ Icc 1 n, w i = 1)
+    (hk : (S.card:ℝ) * T.card ≤ h * (weight S * weight T - κ)) :
+    ∃ j ∈ Icc 1 h, κ ≤ ∑ i ∈ Icc 1 n, w i *
+      ((degree S (fun p => a p + j) i:ℝ) * degree T (fun p => a p + j) i)
+
+theorem charge_shift {n h j : ℕ} {S P : Finset ℕ}
+    (a : ℕ → ℕ) {w M : ℕ → ℝ} {b : ℝ} (hj : j ≤ h)
+    (sub : S ⊆ P) (pos : ∀ p ∈ P, 0 < p) (hc : Certificate P (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) :
+    (∑ i ∈ Icc 1 n, w i * charge S (fun p => a p + j) i) <
+      b * (h + ((holes n P a).card:ℝ))
+
+theorem shift_bound {n h : ℕ} {S T P : Finset ℕ}
+    (a : ℕ → ℕ) {w M : ℕ → ℝ} {b κ : ℝ} (hh : 1 ≤ h)
+    (hs : ∀ p ∈ S, PrimeBridge.Admissible n p) (ht : ∀ p ∈ T, p.Prime)
+    (hd : Disjoint S T) (sub : S ∪ T ⊆ P)
+    (pos : ∀ p ∈ P, 0 < p) (hc : Certificate P (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) (hk : 0 ≤ κ)
+    (hround : (S.card:ℝ) * T.card ≤ h * (weight S * weight T - κ)) :
+    κ^3 ≤ (4*b*(S.card:ℝ)^3+8) *
+      (b * ((n:ℝ) * weight T ^ 2 + (T.card:ℝ)^2) + b * (h + ((holes n P a).card:ℝ))) *
+      (b * (h + ((holes n P a).card:ℝ)))
+
+noncomputable def cost (n h : ℕ) (S T : Finset ℕ) (b H : ℝ) :=
+  (4*b*(S.card:ℝ)^3+8) *
+    (b * ((n:ℝ) * weight T ^ 2 + (T.card:ℝ)^2) + b * (h + H)) * (b * (h + H))
+
+theorem cost_mono {n h : ℕ} {S T : Finset ℕ} {b G H : ℝ}
+    (hb : 0 ≤ b) (hg : 0 ≤ G) (hh : G ≤ H) :
+    cost n h S T b G ≤ cost n h S T b H
+
+theorem critical {n h : ℕ} (hh : 1 ≤ h) {S T : Finset ℕ}
+    (hs : ∀ p ∈ S, PrimeBridge.Admissible n p) (ht : ∀ p ∈ T, p.Prime)
+    (hd : Disjoint S T) (sub : S ∪ T ⊆ band n (exponent n) 1)
+    {b κ H : ℝ} {w M : ℕ → ℝ}
+    (hc : Certificate (band n (exponent n) 1) (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) (hk : 0 ≤ κ)
+    (hround : (S.card:ℝ) * T.card ≤ h * (weight S * weight T - κ))
+    (hcost : cost n h S T b H < κ^3) :
+    ∀ a : ℕ → ℕ, H < ((holes n (band n (exponent n) 1) a).card:ℝ)
+
+theorem by_size {n h : ℕ} (hn : 1 < n) (hh : 1 ≤ h) {S T : Finset ℕ}
+    (hs : ∀ p ∈ S, PrimeBridge.Admissible n p) (ht : ∀ p ∈ T, p.Prime)
+    (hd : Disjoint S T) (sub : S ∪ T ⊆ band n (exponent n) 1) {b κ H : ℝ}
+    (hb : 0 ≤ b) (hsize : 1 ≤ ((band n (exponent n) 1).card:ℝ) * b)
+    (hk : 0 ≤ κ)
+    (hround : (S.card:ℝ) * T.card ≤ h * (weight S * weight T - κ))
+    (hcost : cost n h S T b H < κ^3) :
+    ∀ a : ℕ → ℕ, H < ((holes n (band n (exponent n) 1) a).card:ℝ)
+
+def cut (S : Finset ℕ) (a : ℕ → ℕ) (i : ℕ) : ℕ :=
+  if (degree S a i)^2 ≤ 4*S.card then degree S a i else 0
+
+def high (S : Finset ℕ) (a : ℕ → ℕ) (i : ℕ) : ℕ :=
+  if (degree S a i)^2 ≤ 4*S.card then 0 else degree S a i
+
+theorem cut_le (S : Finset ℕ) (a : ℕ → ℕ) (i : ℕ) :
+    cut S a i ≤ degree S a i
+
+theorem parts (S : Finset ℕ) (a : ℕ → ℕ) (i : ℕ) :
+    cut S a i + high S a i = degree S a i
+
+theorem removed_squares {n : ℕ} {S : Finset ℕ}
+    (a : ℕ → ℕ) (hs : ∀ p ∈ S, PrimeBridge.Admissible n p) :
+    (∑ i ∈ Icc 1 n, (high S a i)^2) ≤ 2*S.card^2
+
+theorem removed_mass {n : ℕ} {S : Finset ℕ}
+    (a : ℕ → ℕ) (hs : ∀ p ∈ S, PrimeBridge.Admissible n p)
+    {w : ℕ → ℝ} {b : ℝ} (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) :
+    (∑ i ∈ Icc 1 n, w i * (high S a i : ℝ)^2) ≤ b * (2*(S.card:ℝ)^2)
+
+theorem support_square {n : ℕ} {T P : Finset ℕ}
+    (a : ℕ → ℕ) (ht : ∀ p ∈ T, p.Prime) (sub : T ⊆ P)
+    (pos : ∀ p ∈ P, 0 < p) {w M : ℕ → ℝ} {b : ℝ}
+    (hc : Certificate P (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) :
+    (∑ i ∈ Icc 1 n, w i * (degree T a i:ℝ)^2) ≤
+      b * ((n:ℝ) * weight T ^ 2 + (T.card:ℝ)^2) + 1
+
+theorem removed_cross {n : ℕ} {S T P : Finset ℕ}
+    (a : ℕ → ℕ) (hs : ∀ p ∈ S, PrimeBridge.Admissible n p)
+    (ht : ∀ p ∈ T, p.Prime) (sub : T ⊆ P)
+    (pos : ∀ p ∈ P, 0 < p) {w M : ℕ → ℝ} {b : ℝ}
+    (hc : Certificate P (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) :
+    (∑ i ∈ Icc 1 n, w i * ((high S a i:ℝ) * degree T a i))^2 ≤
+      (b * (2*(S.card:ℝ)^2)) * (b * ((n:ℝ) * weight T^2 + (T.card:ℝ)^2) + 1)
+
+theorem kept_cross {n : ℕ} {S T P : Finset ℕ}
+    (a : ℕ → ℕ) (hs : ∀ p ∈ S, PrimeBridge.Admissible n p)
+    (ht : ∀ p ∈ T, p.Prime) (sub : T ⊆ P) (pos : ∀ p ∈ P, 0 < p)
+    {w M : ℕ → ℝ} {b κ δ : ℝ} (hc : Certificate P (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) (hd : 0 ≤ δ)
+    (he : (b * (2*(S.card:ℝ)^2)) * (b * ((n:ℝ) * weight T^2 + (T.card:ℝ)^2) + 1) ≤ δ^2)
+    (h : κ + δ ≤ ∑ i ∈ Icc 1 n, w i * ((degree S a i:ℝ) * degree T a i)) :
+    κ ≤ ∑ i ∈ Icc 1 n, w i * ((cut S a i:ℝ) * degree T a i)
+
+def trimmed (n : ℕ) (S : Finset ℕ) (a : ℕ → ℕ) : ℕ :=
+  ∑ i ∈ Icc 1 n, pairs (cut S a i) * (cut S a i - 2)
+
+noncomputable def trimmedCost (n h : ℕ) (T : Finset ℕ) (b L H : ℝ) :=
+  (4*b*L+8) * (b * ((n:ℝ) * weight T ^ 2 + (T.card:ℝ)^2) + b * (h + H)) *
+    (b * (h + H))
+
+theorem trimmed_bound {n h : ℕ} {S T P : Finset ℕ}
+    (a : ℕ → ℕ) {w M : ℕ → ℝ} {b κ δ L : ℝ} (hh : 1 ≤ h)
+    (hs : ∀ p ∈ S, PrimeBridge.Admissible n p) (ht : ∀ p ∈ T, p.Prime)
+    (hd : Disjoint S T) (sub : S ∪ T ⊆ P)
+    (pos : ∀ p ∈ P, 0 < p) (hc : Certificate P (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) (hk : 0 ≤ κ) (hδ : 0 ≤ δ)
+    (hround : (S.card:ℝ) * T.card ≤ h * (weight S * weight T - (κ + δ)))
+    (he : (b * (2*(S.card:ℝ)^2)) * (b * ((n:ℝ) * weight T^2 + (T.card:ℝ)^2) + 1) ≤ δ^2)
+    (hL : ∀ c : ℕ → ℕ, (trimmed n S c:ℝ) ≤ L) :
+    κ^3 ≤ trimmedCost n h T b L ((holes n P a).card:ℝ)
+
+theorem trimmed_eq (n : ℕ) (S : Finset ℕ) (a : ℕ → ℕ) :
+    trimmed n S a =
+    ∑ i ∈ Icc 1 n with (degree S a i)^2 ≤ 4*S.card,
+      pairs (degree S a i) * (degree S a i - 2)
+
+theorem trimmed_cost_mono {n h : ℕ} {T : Finset ℕ} {b L G H : ℝ}
+    (hb : 0 ≤ b) (hl : 0 ≤ L) (hg : 0 ≤ G) (hh : G ≤ H) :
+    trimmedCost n h T b L G ≤ trimmedCost n h T b L H
+
+theorem trimmed_critical {n h : ℕ} (hh : 1 ≤ h) {S T : Finset ℕ}
+    (hs : ∀ p ∈ S, PrimeBridge.Admissible n p) (ht : ∀ p ∈ T, p.Prime)
+    (hd : Disjoint S T) (sub : S ∪ T ⊆ band n (exponent n) 1)
+    {b κ δ H L : ℝ} {w M : ℕ → ℝ}
+    (hc : Certificate (band n (exponent n) 1) (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ b) (hb : 0 ≤ b) (hk : 0 ≤ κ) (hδ : 0 ≤ δ)
+    (hround : (S.card:ℝ) * T.card ≤ h * (weight S * weight T - (κ + δ)))
+    (he : (b * (2*(S.card:ℝ)^2)) * (b * ((n:ℝ) * weight T^2 + (T.card:ℝ)^2) + 1) ≤ δ^2)
+    (hL : ∀ a : ℕ → ℕ, (trimmed n S a:ℝ) ≤ L)
+    (hcost : trimmedCost n h T b L H < κ^3) :
+    ∀ a : ℕ → ℕ, H < ((holes n (band n (exponent n) 1) a).card:ℝ)
+
+theorem mass_floor {S : Finset ℕ} {P : ℝ} (_hp : 0 < P)
+    (hs : ∀ p ∈ S, 0 < p) (hu : ∀ p ∈ S, (p:ℝ) ≤ 2*P) :
+    (S.card:ℝ) / (2*P) ≤ weight S
+
+theorem round_scale {h : ℕ} {S T : Finset ℕ} {P : ℝ}
+    (hp : 0 < P) (hs : ∀ p ∈ S, 0 < p) (hu : ∀ p ∈ S, (p:ℝ) ≤ 2*P)
+    (ht : 1/10 ≤ weight T) (hh : 40 * P * T.card ≤ (h:ℝ)) :
+    (S.card:ℝ) * T.card ≤ h *
+      (weight S * weight T - (S.card / (80*P) + S.card / (80*P)))
+
+theorem side_cost {n : ℕ} {T : Finset ℕ}
+    (hn : 0 < (n:ℝ)) (ht : weight T ≤ 1) (hs : (T.card:ℝ)^2 ≤ n) :
+    8 / (n:ℝ) * (n * weight T^2 + (T.card:ℝ)^2) ≤ 16
+
+theorem trim_scale {n : ℕ} {S T : Finset ℕ} {P : ℝ}
+    (hn : 0 < (n:ℝ)) (hp : 0 < P) (ht : weight T ≤ 1)
+    (hs : (T.card:ℝ)^2 ≤ n) (hm : 1740800 * P^2 ≤ n) :
+    (8 / (n:ℝ) * (2*(S.card:ℝ)^2)) *
+      (8 / (n:ℝ) * (n * weight T^2 + (T.card:ℝ)^2) + 1) ≤
+        ((S.card:ℝ) / (80*P))^2
+
+theorem cube_scale {n L : ℝ} (hn : 0 < n) (hl : n ≤ L) :
+    4 * (8 / n) * L + 8 ≤ 40 * L / n
+
+theorem cost_scale {n h : ℕ} {S T : Finset ℕ} {P H L : ℝ}
+    (hn : 0 < (n:ℝ)) (hp : 0 < P) (hs : 0 < (S.card:ℝ)) (ht : weight T ≤ 1)
+    (htn : (T.card:ℝ)^2 ≤ n) (hl : (n:ℝ) ≤ L)
+    (hh : (h:ℝ) ≤ H) (hu : H ≤ n)
+    (hc : 20000000000 * H * P^3 * L ≤ (n:ℝ)^2 * (S.card:ℝ)^3) :
+    trimmedCost n h T (8 / n) L H < ((S.card:ℝ)/(80*P))^3
+
+theorem power_scale {n h : ℕ} {S T : Finset ℕ} {P H : ℝ}
+    (hn : 0 < (n:ℝ)) (hp : 0 < P) (ht : weight T ≤ 1)
+    (htn : (T.card:ℝ)^2 ≤ n) (hl : (n:ℝ) ≤ (S.card:ℝ)^3)
+    (hh : (h:ℝ) ≤ H) (hu : H ≤ n)
+    (hc : 20000000000 * H * P^3 ≤ (n:ℝ)^2) :
+    cost n h S T (8 / n) H < ((S.card:ℝ)/(80*P))^3
+
+theorem quantitative {n h : ℕ} (hn : 0 < (n:ℝ)) (hh : 1 ≤ h) {S T : Finset ℕ}
+    (hs : ∀ p ∈ S, PrimeBridge.Admissible n p) (ht : ∀ p ∈ T, p.Prime)
+    (hd : Disjoint S T) (sub : S ∪ T ⊆ band n (exponent n) 1)
+    {w M : ℕ → ℝ} (hc : Certificate (band n (exponent n) 1) (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ 8 / n)
+    {P H : ℝ} (hp : 0 < P) (hS : ∀ p ∈ S, (p:ℝ) ≤ 2*P)
+    (hT : 1/10 ≤ weight T) (hT' : weight T ≤ 1) (htn : (T.card:ℝ)^2 ≤ n)
+    (hl : (n:ℝ) ≤ (S.card:ℝ)^3) (hr : 40 * P * T.card ≤ (h:ℝ))
+    (hh' : (h:ℝ) ≤ H) (hH : H ≤ n)
+    (hcost : 20000000000 * H * P^3 ≤ (n:ℝ)^2) :
+    ∀ a : ℕ → ℕ, H < ((holes n (band n (exponent n) 1) a).card:ℝ)
+
+theorem quantitative_trimmed {n h : ℕ} (hn : 0 < (n:ℝ)) (hh : 1 ≤ h) {S T : Finset ℕ}
+    (hs : ∀ p ∈ S, PrimeBridge.Admissible n p) (ht : ∀ p ∈ T, p.Prime)
+    (hd : Disjoint S T) (sub : S ∪ T ⊆ band n (exponent n) 1)
+    {w M : ℕ → ℝ} (hc : Certificate (band n (exponent n) 1) (Icc 1 n) 1 w M)
+    (hu : ∀ i ∈ Icc 1 n, w i ≤ 8 / n)
+    {P H L : ℝ} (hp : 0 < P) (hS : ∀ p ∈ S, (p:ℝ) ≤ 2*P) (hs0 : 0 < (S.card:ℝ))
+    (hT : 1/10 ≤ weight T) (hT' : weight T ≤ 1) (htn : (T.card:ℝ)^2 ≤ n)
+    (hl : (n:ℝ) ≤ L) (hr : 40 * P * T.card ≤ (h:ℝ))
+    (hh' : (h:ℝ) ≤ H) (hH : H ≤ n) (hm : 1740800 * P^2 ≤ n)
+    (hL : ∀ a : ℕ → ℕ, (trimmed n S a:ℝ) ≤ L)
+    (hcost : 20000000000 * H * P^3 * L ≤ (n:ℝ)^2 * (S.card:ℝ)^3) :
+    ∀ a : ℕ → ℕ, H < ((holes n (band n (exponent n) 1) a).card:ℝ)

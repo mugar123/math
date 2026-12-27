@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "f455d6b94d900a6b062c46d581a15e9365fb9e3249f52eee608d5b33b01195a1",
+  "status": "pass",
+  "stdout_bytes": 118,
+  "stdout_sha256": "0cc0959d852f5d994d8a0be27f82f8f0a204ef09ca2cd1e80bddd643ec03e40a",
+  "stdout_tail": "CONTROL_OK (1, 0, 0, 0, 0, 1, 2, 1) 162 24 (6318, 351, 702, 1404) (468, (468, 156, 52)) (5616, (624, 52, 0)) 1188 133\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.316
+}

@@ -1,0 +1,78 @@
+Espacios de nombres de las definiciones y declaraciones
+OverlapKernel.lean · Erdos688.Sync · together_round
+OverlapMoment.lean · Erdos688.Sync · degree_mono charge_mono degree_add
+OverlapSync.lean · Erdos688.Sync · diag_cost
+OverlapLimit.lean · Erdos688.Sync · band_inside small_card_sq
+RecoverScore.lean · Erdos688.Recover · charge_sum center_error dist_nonneg
+RecoverChoice.lean · Erdos688.Recover · gain_reduce pay_split best_exists
+BandLoss.lean · Erdos688.Redundancy · lost_le
+Bands.lean · Erdos688.Bands · mem_band
+BandLimit.lean · Erdos688.Bands · tendsto_band_mass tendsto_band_ceil
+RealBridge.lean · Erdos688 · sup_nonneg sup_le_of_no_cover
+MenuLoss.lean · Erdos688.MenuBound · missing_empty
+
+theorem together_round (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ)
+    (hs : ∀ p ∈ S, p.Prime) (ht : ∀ q ∈ T, q.Prime) :
+    |together n S T a - (n:ℝ)*(weight S*weight T - diag (S ∩ T))| ≤
+      (S.card:ℝ) * T.card
+
+theorem degree_mono {S T : Finset ℕ} (h : S ⊆ T) (a : ℕ → ℕ) (m : ℕ) :
+    degree S a m ≤ degree T a m := card_le_card (filter_subset_filter _ h)
+
+theorem charge_mono {S T : Finset ℕ} (h : S ⊆ T) (a : ℕ → ℕ) (m : ℕ) :
+    charge S a m ≤ charge T a m
+
+theorem degree_add (S T : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :
+    degree (S ∪ T) a m + degree (S ∩ T) a m = degree S a m + degree T a m
+
+theorem diag_cost (S T : Finset ℕ) (s t : ℝ) :
+    0 ≤ t^2*diag S+s^2*diag T-2*s*t*diag (S ∩ T)
+
+theorem band_inside {n : ℕ} (hn : 1 ≤ n) {u v x y : ℝ} (hux : u ≤ x) (hyv : y ≤ v) :
+    band n x y ⊆ band n u v
+
+theorem small_card_sq :
+    Tendsto (fun n : ℕ => ((band n 0 (1/2)).card:ℝ)^2 / n) atTop (𝓝 0)
+
+theorem charge_sum (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :
+    ∑ x ∈ interval n, charge P a x = (lost n P a : ℝ)
+
+theorem center_error {n : ℕ} {P : Finset ℕ} (a : ℕ → ℕ)
+    (hp : ∀ p ∈ P, p.Prime) :
+    |together n P P a - center n P| ≤ (P.card : ℝ)^2
+
+theorem dist_nonneg (n : ℕ) (g f : ℕ → ℝ) : 0 ≤ distSq n g f
+
+theorem gain_reduce (n : ℕ) (g : ℕ → ℝ) (p z : ℕ) :
+    gain n g p (z % p) = gain n g p z
+
+theorem pay_split (n : ℕ) (P : Finset ℕ) (g : ℕ → ℝ) (a : ℕ → ℕ) :
+    pay n P g a = ∑ p ∈ P, gain n g p (a p)
+
+theorem best_exists (n : ℕ) {P : Finset ℕ} (g : ℕ → ℝ)
+    (hp : ∀ p ∈ P, 0 < p) : ∃ a : ℕ → ℕ, Best n P g a
+
+theorem lost_le {n : ℕ} {P : Finset ℕ} (a : ℕ → ℕ) (hp : ∀ p ∈ P, 0 < p) :
+    n + lost n P a ≤ nominal n P + (missing n P a).card
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem tendsto_band_mass {u v : ℝ} (hu : 0 < u) (huv : u < v) :
+    Tendsto (fun n : ℕ => ∑ p ∈ band n u v, (p : ℝ)⁻¹) atTop (𝓝 (Real.log (v / u)))
+
+theorem tendsto_band_ceil {P : ℕ → List ℕ} {u v : ℝ}
+    (hnd : ∀ n, (P n).Nodup) (hP : ∀ n, 1 < n → (P n).toFinset = band n u v)
+    (hu : 0 < u) (huv : u < v) (hv : v ≤ 1) :
+    Tendsto (fun n : ℕ => (((P n).map (fun p => (n + p - 1) / p)).sum : ℝ) / n)
+      atTop (𝓝 (Real.log (v / u)))
+
+theorem sup_nonneg {n : ℕ} (hn : 1 ≤ n) : 0 ≤ epsilonFunction n
+
+theorem sup_le_of_no_cover {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 0 ≤ c)
+    (h : ¬ Erdos688Prop n c) : epsilonFunction n ≤ c
+
+theorem missing_empty {c : ℝ} {a : ℕ → ℕ} {n : ℕ}
+    (h : ∀ m : ℕ, 1 ≤ m → m ≤ n → ∃ p : ℕ, p.Prime ∧ (n:ℝ)^c < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]) :
+    missing n (band n c 1) a = ∅

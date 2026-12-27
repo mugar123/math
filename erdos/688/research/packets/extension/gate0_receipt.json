@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "18eb89942cc3a1f45e671bf739d5d119b26d52ac78510a3b24f192ea8e89793d",
+  "status": "pass",
+  "stdout_bytes": 187,
+  "stdout_sha256": "8f7163837b46be875b4ba5b79ea4ed3609bbb0f6c31826f280c9928e90e0fca4",
+  "stdout_tail": "b 51/100 fracci\u00f3n l\u00edmite o inferior 0.2305803153432243\nb 9/20 fracci\u00f3n l\u00edmite o inferior 0.1611938430257827\nintercambios 0.00044786033721126424\nCONTROL_OK nodos 1672 extensiones 6930\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.167
+}

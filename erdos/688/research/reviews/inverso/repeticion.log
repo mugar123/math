@@ -1,0 +1,7 @@
+holguras 107/1000 109/1000 1/25 3/20
+referencia 0 CONTROL_OK casos 1084 válidos 18306 choques 1650 masa 1662 cociente máximo 103517/7022661120 1.4740423641572499e-05
+criba 10 VIOLATION: criba 339 7
+normalización 10 VIOLATION: normalización
+desigualdad 10 VIOLATION: desigualdad 11 236/29791 19274112/29791
+cuarto choque obligatorio 10 VIOLATION: cuarto choque obligatorio 339 7 11 13 1 78 92 169
+CONTROL_OK

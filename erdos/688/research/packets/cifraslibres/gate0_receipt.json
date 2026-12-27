@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "9f40a3bcc8e2690fdab7d4cfe569329f47d1dc5c841b4e908aaa91cc7b208d6c",
+  "status": "pass",
+  "stdout_bytes": 74,
+  "stdout_sha256": "d3292a0ed6916c78d71aeb957995f4f6ed93d66099d4caa8aab6879a74c0ac76",
+  "stdout_tail": "CONTROL_OK traslaciones 975 pisos 1341 ra\u00edces 308 cartas 138 cruces 2545\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.267
+}

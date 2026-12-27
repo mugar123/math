@@ -1,0 +1,30 @@
+{
+  "exit_code": 0,
+  "fuzz_checks": [
+    {
+      "name": "kernel",
+      "regime": "p=2,3,5,7 and both signs, 20 truncated convolutions and 16 full periods",
+      "status": "pass"
+    },
+    {
+      "name": "weights",
+      "regime": "negative t from the 64007,64013,64019 triple and 2080 branching mesh cells",
+      "status": "pass"
+    },
+    {
+      "name": "mesh",
+      "regime": "fixed grid 2000 by 860 with independent integer ceilings after rational subtraction",
+      "status": "pass"
+    }
+  ],
+  "mem_limit": "2G",
+  "script": "independiente.py",
+  "script_sha256": "582d932191942d9716a9b959d71dcb66ff4747c946b1e7421252daab0eaf3111",
+  "status": "pass",
+  "stdout_bytes": 592,
+  "stdout_sha256": "663197eeba8710ce924df18e21f3e021ebc134fa1c329668f3e2901037885dbc",
+  "stdout_tail": "{\"local\": 40, \"convolutions\": 20}\n{\"energy\": 16}\n{\"D\": {\"6/25\": {\"lower\": 0.15622647498756778, \"margin\": 6.474987567792621e-06}, \"7/25\": {\"lower\": 0.12839822908164725, \"margin\": 8.229081647255998e-06}, \"9/25\": {\"lower\": 0.0005310886524630533, \"margin\": 1.08865246305324e-06}}, \"triangle\": 0.09775847824835818}\n{\"cells\": [305452, 1412468, 2080], \"total\": 2749684100705, \"scale\": 100000000000000, \"mass\": 0.02749684100705}\n{\"C_lower\": 0.12504198079913975, \"margin\": 1.980799139743128e-06, \"C_stronger\": 0.12504244779561474}\n{\"L\": 1000000, \"Q\": 262303774145729, \"triple\": [64007, 64013, 64019]}\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.484
+}

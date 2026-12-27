@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "9dd6eb01721a2a610548010a38c6db5e0e873a9f7fb1959b4d45aa7a8fde2af9",
+  "status": "pass",
+  "stdout_bytes": 277,
+  "stdout_sha256": "6acadddb9baaa3195eac09effca850cd1a0d69218be90138da8705de2cfe4325",
+  "stdout_tail": "m\u00e1rgenes sample_collision=0.009 full_degree=0.002 full_pair=0.007 full_triple=0.006 sample_degree=0.002 sample_pair=0.005 sample_qs=0.003 grid2=0.004 grid3=0.003 inject=0.254 rank=0.108 scaled=0.110 tripleCRT=0.107\ndirecciones 162 con al menos cuatro soluciones 17\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.448
+}

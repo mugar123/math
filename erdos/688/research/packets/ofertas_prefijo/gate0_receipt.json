@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "eacc11121c99ba58416cae2b46c5474af94a7a7e8da0b7a6395a19e9b7489053",
+  "status": "pass",
+  "stdout_bytes": 169,
+  "stdout_sha256": "bc49aade3eb205a1da24dafb825edd3dd667a51e14f3d04d9beb8ca34b6abc4e",
+  "stdout_tail": "CONTROL_OK historias=2160 palabras=243 criba=256 sondas=100489 fallos_previstos=12793 prioridades=243 simulaciones=3362 marcas=192 ternas=36 cota_1e18=25852823089327943\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.873
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "df9c0c1f27483401fb5a10cb3abf4f0e2deab4019a4f00e760a9f323afa78781",
+  "status": "pass",
+  "stdout_bytes": 483,
+  "stdout_sha256": "4a916d71a667a1907fed00823fb26bd862ef75c833b99540a3203bd3622fb19d",
+  "stdout_tail": "s 4 beta 53731/85076 0.631564719 margen KT 0.034596439\ns 26/5 beta 26435/42538 0.621444356 margen KT 0.024476076\ns 6 beta 78731/127614 0.616946417 margen KT 0.019978137\ns 8 beta 103731/170152 0.609637266 margen KT 0.012668986\ns 10 beta 128731/212690 0.605251775 margen KT 0.008283495\ns 15 beta 191231/319035 0.599404454 margen KT 0.002436174\ns 18 beta 228731/382842 0.597455347 margen KT 0.000487067\nCONTROL_OK 15360 {'casos': 357, 'buenos': 38, 'descartados': 4706, 'fibra_max': 2}\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.17
+}

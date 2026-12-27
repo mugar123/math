@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "10435f59604c6c16d588d2a82138f60f7972504cbbfd53ec131cae94a2f89091",
+  "status": "pass",
+  "stdout_bytes": 286,
+  "stdout_sha256": "0d1a580a2e5376e299690a78d25d2a5567b2dd7219808cd69ab5846559a0375c",
+  "stdout_tail": "M\u00e1rgenes ['401/1000000', '4411/10000000']\nRect\u00e1ngulos (23, 776358, 6, 6)\nPuntos y planos (32, 15, 2940, 4, 683, 63036)\nDos listas ((1, 25383331), (40, 2, 64965001289, 899), (-2258, -9088, -1092928, 2))\nAuxiliar com\u00fan (10, 452171728364, 28, 23897)\nAnclajes (3991, 2275248)\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 3.431
+}

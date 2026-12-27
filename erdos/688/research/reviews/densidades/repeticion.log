@@ -1,0 +1,10 @@
+/workspace/scratch/round3/review/harper.txt: OK
+/workspace/scratch/round3/review/tera.txt: OK
+/workspace/scratch/round3/review/harper.pdf: OK
+/workspace/scratch/round3/review/tera.pdf: OK
+harper · PDF concordante
+tera · PDF concordante
+OK fibras 88291 primos hasta 257
+CONTROL_OK fibras 4431 pares6 18 proyecciones 17280 máx q*suma/tau 1 1.0
+VIOLATION: (-1, 5, 1, 0, 'corrección por razón', Fraction(9, 10))
+Control con el fallo plantado, salida 10

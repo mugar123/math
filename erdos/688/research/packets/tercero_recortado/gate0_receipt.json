@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "d65da565e98ef4ea1b78cdb7bcdec9200ab8708cd27e3678e15cf391e1217e35",
+  "status": "pass",
+  "stdout_bytes": 258,
+  "stdout_sha256": "ce29631e69589acc585b50a22b837817057f87283569afcc321bf6befe561af7",
+  "stdout_tail": "CONTROL_OK resonancia ([48, 42, 0, 0, 3, 48], 48) sitios [16, 68, 1664, 27444, 23036, 7218, 4, 5] fracciones (146, 32, 211, 32, [189, 4585, 857]) traza (10000, 41979319, 101250) criba 90 leyes (19448, 1102, 212686133, 3657830400, 12, 180) fila [24, 0, 0, 0]\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.43
+}

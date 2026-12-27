@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "d0ee9fcc8d856c7c31e84c7016534ea140f01c3010b22535872a41da8c4e922a",
+  "status": "pass",
+  "stdout_bytes": 540,
+  "stdout_sha256": "43f77d1186dec09cc4a09b96d6e425a2f67c3821e221bbc51a25f1610c2478d1",
+  "stdout_tail": "etiquetas=6 elecciones=8 aristas=9 \u00f3ptimo_entero_pares=4\nn=1000000 D=5000 g=2 m=36960 F=36968 I=36966 aristas=16 impar=0 especiales=49\nn=1000000 D=5020 g=2 m=36960 F=36968 I=36966 aristas=16 impar=0 especiales=49\nn=1000000 D=5050 g=2 m=36960 F=36968 I=36966 aristas=16 impar=1 especiales=49\nn=2000000 D=10000 g=3 m=70435 F=70447 I=70444 aristas=24 impar=0 especiales=59\nn=2000000 D=10020 g=3 m=70435 F=70447 I=70444 aristas=24 impar=1 especiales=59\nn=2000000 D=10050 g=3 m=70435 F=70447 I=70444 aristas=24 impar=1 especiales=59\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.474
+}

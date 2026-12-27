@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "0e24db3b9a3d7d82af720c849e9bc82907933a2cb1cb987123f2370ddec2742f",
+  "status": "pass",
+  "stdout_bytes": 122,
+  "stdout_sha256": "077dc59291af6c786033f438afb923f9e71c62e9c3e09b2774996ff580192be7",
+  "stdout_tail": "CONTROL_OK casos 128 primos 39 m\u00e1xima masa cambiada 10992859535822335536264/238383627866001984415463 0.04611415487812586\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.769
+}

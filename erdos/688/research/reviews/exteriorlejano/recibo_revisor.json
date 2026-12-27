@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "3623998f63d76fe1807a4222c3e1764a60fe1eab83cb53b21e33429545ddfbf1",
+  "status": "pass",
+  "stdout_bytes": 112,
+  "stdout_sha256": "3edb7fda60bfa4b9958c16e38ae9cbcdc88b7ee3e67ab3f42f4675ba430f14df",
+  "stdout_tail": "comparaciones 5000\nm\u00f3dulos 59\nproductos 729\nasignaciones, posiciones y repeticiones 2916 29628 2160\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.459
+}

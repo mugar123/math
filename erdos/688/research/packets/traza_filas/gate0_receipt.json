@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "0c567c3e80070df02914a3e2e3f82418900d8d7c2546db8e143113370a9afe2b",
+  "status": "pass",
+  "stdout_bytes": 413,
+  "stdout_sha256": "89b41014e6ac1fac82c0e250a169df90aae6642c94ec6767eea8e95ee9fa68bc",
+  "stdout_tail": "CONTROL_OK exponentes ('127/500', '11/100', '501/50000', '299/2500', '-2881/25000', '5/4082') modulaciones (238, 574, 5858, 26) centro, positivas, bloques, diferencias ((6577, 174, (12, 8, 288568), (40, 233752), '354875762041/546986956246302'), (187513, 132, '20907895327/52923386880', '631748639/52923386880'), (14, 512, 448, 56, 116240392), (14, 32, 26, 4, 97059632), ('2556271743264/1616615', '-124416/3553'))\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.319
+}

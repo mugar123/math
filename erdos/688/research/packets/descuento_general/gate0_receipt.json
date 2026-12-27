@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "0a867dce319e9d72748b9781f23ed1438d1b693609c075fe5437b78b5b9a0f06",
+  "status": "pass",
+  "stdout_bytes": 454,
+  "stdout_sha256": "029e2245a1d19cdf01dbaf14f1978092e464a62a02dfca01e9a888928ef060fd",
+  "stdout_tail": "CONTROL_OK filas (7776, 62736, 23328) locales (960, 1008, 14544) criba (38, 413) cambios (2881, 1161, 48) parejas (30, 90, 3, 20) reparto (19, 9, 8, 9) m\u00e1ximos 1080 intervalos (3560, 4575) recorte (2401, 83, 9, 29, 40, 754) m\u00e1rgenes [(1, 54), (1, 54), (3, 148), (3, 208)] franjas (1140, 1, 1140) reales (163, 32, 90) racionales (24336, 2353, 8957) traslaci\u00f3n (70, 4400, 1100) hip\u00e9rbola (6600, 31, 807) aproximaci\u00f3n (1032, 552) diferencias (144, 45)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.862
+}

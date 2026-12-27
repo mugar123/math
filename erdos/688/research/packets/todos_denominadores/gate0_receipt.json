@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "8036632c00a5beb36560d046b8242171ed4df13dabf4109654c8c10f7ce87dc9",
+  "status": "pass",
+  "stdout_bytes": 127,
+  "stdout_sha256": "2f6216e6004b3cf549a406b2ec366fb5c19a0febd968db4f42059fa59ea819ad",
+  "stdout_tail": "CONTROL_OK tensor 20 112 46 pesos 14 5316 818 dilataciones 2712 426 8 criba 4394 214 75 17 8 cubo 2 240 10 M\u00f6bius 250 238 232\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.568
+}

@@ -1,0 +1,9 @@
+{
+  "script": "verificar.py",
+  "script_sha256": "300ec9720c4d4e3ee422b2960b495fbb3a9e91bad0f65a6ec73cfae192cca9d8",
+  "constants": {
+    "potencia": "-913/2000",
+    "gamma": "-107/1000",
+    "grado": "32"
+  }
+}

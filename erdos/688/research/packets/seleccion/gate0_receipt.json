@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "be11fc04ec47159ef4c61894fe1a71a163d7203aa2074d7db6b734052fc8c182",
+  "status": "pass",
+  "stdout_bytes": 250,
+  "stdout_sha256": "dbca67b46dbe85ec0356e08c94e9592c7ae867461cb8c94ec863382a30c6b188",
+  "stdout_tail": "{'a': 10, 'mixed': 37, 'free': 47} tramos 242 cargas 306 saturadas 274\nA,T,F,coste 450719/2540712 450719/2540712 819637/2540712 1/2 m\u00ednimo a 113819/1270356 decimales 0.177398698 0.177398698 0.322601302 0.500000000 0.089596145 0.000000000\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.168
+}

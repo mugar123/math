@@ -1,0 +1,9 @@
+# C-28 · Alcance y precisiones tras la revisión
+
+La [demostración](informe.md) y la de [C-25](../extaltura/alcance.md) pasaron una [revisión entre familias](../../reviews/mezclaalta/informe.md), bajo la estimación de Timoféev. El orquestador contrastó después [la fuente primaria y la uniformidad de los parámetros](../../prior_work/timofeev.md). La duración guardada por Orca para la lectura fue de 501 segundos. Las estimaciones de tiempo del revisor no se emplean para contabilizar el trabajo.
+
+1. El intervalo de la fórmula (1) es $2n\le a\le n^A$. Para deducir $h\asymp nV$, y en particular el ejemplo $h\asymp n/u$ con $\rho(u)=1/\log n$, se requiere además $a\ge n^{1+\eta}$ con $\eta>0$ fijo y la correspondiente condición de masa excepcional. Si $a=2n$ se conserva el factor $\log 2/\log n$. La constante superior se puede tomar absoluta.
+2. En la fórmula (2), $v$ representa una clase reducida. En la recursión del apartado 3 representa el extremo de un prefijo. El parámetro auxiliar $u$ de la criba en ese apartado es $(\log L)/\log\log L$. Se puede denotar por $u_0$ para distinguirlo del parámetro definido por $\rho$ en el ejemplo final. El orquestador redactó el texto. La copia para el revisor omite la línea de autoría.
+3. Los 21 pares del verificador del autor solo ensayan los valores extremos de la desigualdad monótona. El [control del revisor](../../reviews/mezclaalta/control_revisor.py) recorre las franjas internas de una malla más extensa. La [repetición](../../reviews/mezclaalta/repeticion.log) confirma las 126539 franjas y detecta el uso indebido de la primera rama en el segundo tramo. El control finito no interviene en la prueba de la uniformidad.
+4. La parte de C-23 que se requiere aquí es la suma de cofactores, el tratamiento de la paridad y la cota superior. La prueba no usa la estimación de Alweiss y Luo. Los exámenes de Lean de la ronda 14 se limitan a identidades y consecuencias finitas con hipótesis explícitas.
+

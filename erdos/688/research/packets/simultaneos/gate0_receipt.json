@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "dca78c4176dcf4bf52ce4a06dfce80982f5f66a37731f9ba52181061a53a0877",
+  "status": "pass",
+  "stdout_bytes": 705,
+  "stdout_sha256": "035abc962e7458333edc7cd3412bc5db63dc68fe141ca5823b7625c88df38cd1",
+  "stdout_tail": "comunes 8 destinos 24 grados 16 16 17 m positivos [11, 10, 13]\ndiferencias [25, 5, 71, 41, 55, 25]\ngrafos 1024 sumas 252\neta 0.0 seis 0.048 m\u00e1rgenes {'stars': 0.00025, 'loss': 0.04405, 'matching': 0.00105, 'separation': 0.005, 'pool': 0.0008, 'planted': 0.0015, 'random': 0.001, 'bad': 0.003, 'seven': 0.0015, 'six': 0.001, 'auxiliary': 0.0, 'auxiliary2': 0.1045, 'repeat': 0.054, 'fourier': 0.155}\neta 0.00025 seis 0.0465 m\u00e1rgenes {'stars': 0.00025, 'loss': 0.04605, 'matching': 0.0003, 'separation': 0.0055, 'pool': 0.0008, 'planted': 0.00125, 'random': 0.0005, 'bad': 0.0025, 'seven': 0.00375, 'six': 0.0025, 'auxiliary': 0.0005, 'auxiliary2': 0.10525, 'repeat': 0.0545, 'fourier': 0.155}\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.166
+}

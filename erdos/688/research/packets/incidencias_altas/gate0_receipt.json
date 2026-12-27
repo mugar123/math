@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "43d4ad128e487c488670f3b9389c3bcdf587d4a13c8ad50f8a4806827ab1fb37",
+  "status": "pass",
+  "stdout_bytes": 446,
+  "stdout_sha256": "2fbcea7b199147ba9036d27bebb2aa0d34d905f7544354d74f3b848ecb4436ed",
+  "stdout_tail": "CONTROL_OK valoraciones (56, 2083, 34, 7) mixtas (30, 2502, 222, 30) perfiles (3231, 5547, 3, 35005, 30) centros (23, [(6096912, 3, 558, 34, 11686), (4102004, 4, 186, 18, 2308)]) horizontal (4096, 4420, 95, 887) cuerpos [(5, 125, 12500, 2)] rectas [(5, 48828125, 9765625, '2/5', 2), (7, 5931980229, 282475249, '3/7', 3)] filas [(5, 3125)] capas 4096 rangos 68 traslados 26 sitios [(204, 30, 2, 0), (204, 6, 0, 2)] extremos ('367/1000', '37/100')\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.234
+}

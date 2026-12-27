@@ -1,0 +1,4 @@
+RESULT: PASS (0 error(s), 0 warning(s))
+checked: lint-verifier (1 script(s)), receipt (gate0_receipt.json)
+skipped: constants (not supplied)
+not checked: mathematical validity, Lean kernel elaboration, independent re-execution of externally written receipts, or fuzz regime coverage beyond manifest shape

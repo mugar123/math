@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "271fd5e57eeb3264616cdef09f8223d71dbdff9d4e6ef65bc982efa2db64cb52",
+  "status": "pass",
+  "stdout_bytes": 586,
+  "stdout_sha256": "fc5c4e3137a57538eb77f3e39fb93078c188343c4bb59b465a87bbb19d7f445f",
+  "stdout_tail": "cuentas=570 m\u00ednimos=231 decisiones=639\nlistas_y_etiquetas=7016\npesos=516 filtros=33 m\u00ednimo45=41\nn81 fracci\u00f3n=14 entero=13 asignaciones_con_un_hueco=221760\ncertificados=133 resueltos_por_b\u00fasqueda=3 bloqueos=143550 m\u00ednimo1009=576\nopciones=60 ramas=41 grados=118\ncentros=3644 ventanas=101700 especiales=36\npares_extra=25 programas_con_centro=6 n16 fracci\u00f3n=19/3 entero=7\npatrones=8990 lisos_escalados=2343 sin_base_unimodular=4\nretiros=8 filas=69 varianza=20129/1399734\nresiduos=108 levantamientos=18336 dilataciones=8556\nparidad=2283 margen=1/30\nn71 corte2=s\u00ed corte3=no\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 2.675
+}

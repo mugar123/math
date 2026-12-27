@@ -1,0 +1,9 @@
+081e3fef442de9dfd0d49adab04ed51947935ef91bdcd9b5fa32b4b72933f056  control_revisor.py
+s 0.26603082491979957 cota(1) 0.024103710424733516 cota(2) 0.08034570141577839
+CONTROL_REVISOR_OK tramos 968
+q 17 m 4 paso 1 coste 4 misma etiqueta {1}
+q 17 m 4 paso 2 coste 4 misma etiqueta {1}
+q 17 m 4 paso 3 coste 68 misma etiqueta {17}
+q 23 m 6 paso 1 coste 6 misma etiqueta {1}
+q 23 m 6 paso 2 coste 6 misma etiqueta {1}
+q 23 m 6 paso 3 coste 138 misma etiqueta {23}

@@ -1,0 +1,20 @@
+E = 0.00813688331049895423095113108685
+F = 0.00590933191125197008706871897702
+D = 0.00222755139924698414388241210983 > 0.00222133 ? True
+Z = 0.000980370396054792573992807811868 < 0.000981 ? True
+huecos = 0.00189077150478828735483440644694
+l 400 U = 0.00152736847739444472604293739894 resto = 0.00024511215647695797267775781587 > 0.0002412 True
+l 414 U = 0.00000498603704619411397262014969045 resto = 0.00100630337665108327871291644049 > 0.0010031 True
+triples: 0.000289458703888280726537885487387 redund: 0.00976670026823859017320724838869
+0.414*7/3 = 0.966
+sin B: (a^2-2r)/3 - F = -0.00375914876820042688782238213192
+CONTROL lema_grafo OK instancias 300 hexagonos validos totales 70774
+Traceback (most recent call last):
+  File "/workspace/Erdos688/research/reviews/capas/scripts/lema_grafo_plantado.py", line 96, in <module>
+    res = test(N, 3*N, seed)
+          ^^^^^^^^^^^^^^^^^^
+  File "/workspace/Erdos688/research/reviews/capas/scripts/lema_grafo_plantado.py", line 73, in test
+    assert w[i] not in S[e1], "portador a distancia 1"
+           ^^^^^^^^^^^^^^^^^
+AssertionError: portador a distancia 1
+Código del control plantado 1

@@ -1,0 +1,11 @@
+{
+  "constants": {
+    "densidad": "0.12504",
+    "global36": "0.00053",
+    "local24": "0.15622",
+    "local28": "0.12839",
+    "rectangulos": "1099911/40000000"
+  },
+  "script": "conjunto.py",
+  "script_sha256": "0b7654811c5195cab61a2e8b2dc414135c06f0a50892ddc1cfc084e8a6247a0d"
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "6cb26f1d81aafc736a05e2fb5c3e6853cad09109fd3869b5162e9b3284d3e615",
+  "status": "pass",
+  "stdout_bytes": 70,
+  "stdout_sha256": "6560a45bdb5cebc89e9af8dc82a3a7a87ec6330b18645b76fddb91d7568d07f4",
+  "stdout_tail": "CONTROL_OK corto 647 652 8455 usar --completo para todos los tama\u00f1os\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 7.767
+}

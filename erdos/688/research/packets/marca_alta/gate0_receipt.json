@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "a9735229967bfdcaae66649e0b9b37b591c5d8c5e724b9cf9d5a36d87d50f689",
+  "status": "pass",
+  "stdout_bytes": 256,
+  "stdout_sha256": "24387bd5786167d991f7cac04cba32a5455f2fa2871d8b4c535562b3cf96b865",
+  "stdout_tail": "CONTROL_OK umbrales (9, 273, 1536, 91) bloques (708, 70) cuadrados (18225, 4, 132) retornos (14274, 17719, 2569) mallas (33, 8004, 258252) trazas (4, 9700, 3280, 604) gr\u00e1ficos (1024, 8128, 57344) modelo (65536, 6144, 6151, '24067/32768', '255/536870912')\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.718
+}

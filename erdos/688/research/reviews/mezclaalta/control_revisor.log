@@ -1,0 +1,5 @@
+franjas 126539
+CONTROL_REVISOR_OK
+exit 0
+VIOLATION: presupuesto 42/25 19/5000
+exit 10

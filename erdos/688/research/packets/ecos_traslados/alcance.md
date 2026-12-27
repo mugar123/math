@@ -1,0 +1,9 @@
+# B-211 · Qué desplazamientos puede repetir el exceso
+
+Se acepta el [informe](informe.md) con las precisiones del [dictamen independiente de Codex](../../reviews/ecos_traslados/informe.md). Se repitieron el [verificador](verificar.py), el [contraste](../../reviews/ecos_traslados/control.py) y sus falsaciones. Es una prueba escrita.
+
+Fijadas clases en los primos de la banda, se cuenta el grado $D$ en $[1,n]$ y solo después se consideran permutaciones de los $n$ sitios. Sean $s$ la suma de recíprocos de esos primos, $g=(D-1)_+$, $w=E g$, $R(T)=E_x g(x)g(Tx)$ y $C(T)=R(T)/s^2$. Rigen las hipótesis de masa y tamaños del §1. Las ecuaciones (8) y (9) amplían la [estimación anterior](../../../concentracion/ronda5/afinidad.md) sobre el total de $R$, incluida la identidad. El tamaño admisible depende del error de recuento y de $w$. En (9) las pendientes se toman de una lista fija de racionales e intervienen solo las invertibles.
+
+Si $s\to s_0$ en el intervalo indicado en §4, en particular para $s_0=1-\log 2$, y $w\to0$, el límite superior de $C$ para una traslación de orden al menos 3297 es menor que $0{,}75935$. Para el subgrupo de orden a lo sumo tres a partir de $0{,}7594$ se aplican las hipótesis del §5. El paso a consultas simultáneas de filas en §5.1 exige un repertorio **común** $\mathcal H$ con $|\mathcal H|w=o(1)$ para que la excepción garantizada sea despreciable. Un desplazamiento particular distinto por cada primo podría exceder ese presupuesto.
+
+Las dos implicaciones del §6 son condicionales. El modelo del §7 limita lo que permiten deducir ciertos momentos aproximados a escala logarítmica. En §7.3 se incluye el momento normal $31!!$ en la constante $C$. El modelo carece de los pasos prescritos de las clases del #688. La [nota del revisor](../../reviews/ecos_traslados/nota.md) se archiva para contraste posterior.

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "f77ea92dd07ba915c6ceccaa4ad02d988b2663fb51e2a394c39fc184b3cb6723",
+  "status": "pass",
+  "stdout_bytes": 109,
+  "stdout_sha256": "5724aa14dbbe3a4f47d53c15c46eb46cf8c00a28565b48d1d347a8988bfcdaf7",
+  "stdout_tail": "ejemplo 6000000 primos 20 posiciones 36 aristas 32 entero 32 fraccionario 36\nCONTROL_OK cajas de listas 1042\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.117
+}

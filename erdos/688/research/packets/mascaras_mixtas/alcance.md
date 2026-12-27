@@ -1,0 +1,7 @@
+# B-155 · Una clase con un tercer impacto prescrito
+
+**Dictamen favorable con hipótesis.** En el [informe](informe.md), de huella `57f414bf5d9a54aa012395052f948459020a8612db1997cdcd4b038253577c15`, se admiten las fórmulas (3)–(4) con las entradas de [C-13](../aristasmixtas/alcance.md). La [revisión independiente](../../reviews/mascaras_mixtas/informe.md) ha reconstruido la transferencia y los factores locales para los núcleos fijos indicados, con lectura parcial de las fuentes externas.
+
+Una clase por un primo $p=z-x$ que contiene dos lisos $x,z$ contiene también $y=2z-x$ si está en el intervalo. Para $c=1,2$ se puede reasignar una parte de los pesos de parejas a parejas con $y=c\ell$ para $\ell$ primo. Esa parte requiere $c\mid y$ y $\gcd(y/c,6)=1$. Tiene fracción asintótica $1/(3c)$ de la masa original. Para los pesos de (2), el cambio de los grados de $x,z,p$ es $o(n^2/\log n)$ en suma de errores absolutos y se conoce el término principal del grado de $\ell$. Reflejar las parejas permite tratar $-c\ell$.
+
+Se puede usar una máscara acotada elegida al final en una coordenada al examinar el grado correspondiente. El control no vale en general para dos máscaras simultáneas. La [falsación independiente](../../reviews/mascaras_mixtas/control.py) comprueba las condiciones en módulos pequeños. El acoplamiento en que cuatro parejas de primos distintos sirven al mismo $\ell$ requiere una prueba adicional. El resultado es escrito y usa las estimaciones externas citadas.

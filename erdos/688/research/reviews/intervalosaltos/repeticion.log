@@ -1,0 +1,5 @@
+casos 400 fallos 0
+márgenes 3/50 3/200 11/100 4/25 decimales 0.06 0.015 0.11 0.16
+CONTROL_OK locales 1981 CRT 726 criba 171 varianza 210 intervalos 6660 filas [(4, 1), (5, 1), (2, 4), (5, 1), (4, 4), (6, 1), (11, 2), (11, 1), (12, 1)]
+VIOLATION: factor local 2 (0, 2) (0, 0) 2 1
+Control con el fallo plantado, salida 10

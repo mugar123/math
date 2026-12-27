@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "f9cce8326f59cefe5077013cae996177648a09d2dc06d20f9aeaa33571942645",
+  "status": "pass",
+  "stdout_bytes": 246,
+  "stdout_sha256": "437fe9b243593cefe034646394969a5b55875c628705396c87de21e6cba964f5",
+  "stdout_tail": "N=20 masa entre 0.0646388285 y 0.0646388920 (redondeo visual)\nN=50 masa entre 0.0664551210 y 0.0664551918 (redondeo visual)\nbase=100/1521 (0.0657462196) con momento=0.0659861661\nsaldo=31907/76050000 (0.0004195529) saldo/4=0.0001048882\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.066
+}

@@ -1,0 +1,1 @@
+{"subtype": "success", "is_error": false, "num_turns": 2, "duration_ms": 877327, "stop_reason": "end_turn", "model": ["claude-opus-5-6", "claude-opus-5-5", "claude-opus-5"], "salida_agotada": false, "autorizacion": false, "refusal": false, "prompt_sha": "4f05876242cf05198631d13bb5edf048003e82b1b57e9500a57ecce1bd14ec54"}

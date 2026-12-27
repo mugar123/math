@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "270bc22b626d1130dc2532817fca7808af7c222db9207b97ee3431cd07b563cc",
+  "status": "pass",
+  "stdout_bytes": 87,
+  "stdout_sha256": "7a314de277006a874652358996c81e4d1e72c53047695f5d1e88d2168f6ecf66",
+  "stdout_tail": "Delta parcial inferior 0.39102089444167826 margen 0.001020894441678246\nCONTROL_OK 9455\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.868
+}

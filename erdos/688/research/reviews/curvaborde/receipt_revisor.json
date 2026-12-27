@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "0910bb3dfd54aa75cfde14cb06c1874f45f8b2d222a80990bca9a2d365c3cd24",
+  "status": "pass",
+  "stdout_bytes": 115,
+  "stdout_sha256": "cc8b5ca149586f9bda636b8533aa0d53c528094df57ce9c89ce0817c23bad76f",
+  "stdout_tail": "ahorro >= 0.1111052901 margen ~ 0.0000052901\ngamma-C >= 0.4054651081 A ~ 0.0350599273 K ~ 17.6351434926\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.067
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "71c594da574b753bdccb0fac4c0d92a70f700d293af5ba698b05cbceee86c42c",
+  "status": "pass",
+  "stdout_bytes": 561,
+  "stdout_sha256": "8f3bf92667f8b441efaa319698f209acaf01e95fbcd891ab6dc002056282b44c",
+  "stdout_tail": "CONTROL_OK grupos (127, 4760, 902185133) reserva (9, 256, 9, '7/9', '92/81') inversos (101646, 5084, 19402, 4018) convoluci\u00f3n (3456, (196, 12600, 9731, 2811)) centros (23510, 2169, 12, 5376) listas (403824, 25872, 96, 9472, 15, 14, 1365, 4, '6656051372961246/1132555580906002709') ley (243, 3, '464/17787', '190359919/8120352471') intercambios (144, 13, 26, 468, 247, 456) monedas ((3, 4), '31/103', '59108049/106090000000') potencias (252000, 501500, 970000, 972500, 494450, 977000, 10396, -3196, 478000, 253000, 249000, -4000, 249000, -498000, 4000, 249000)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.872
+}

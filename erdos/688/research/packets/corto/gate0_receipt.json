@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "d59cbe61fad92fb3685ecf889322b57e0c9793a25808a07a2b9ac68f6270f87a",
+  "status": "pass",
+  "stdout_bytes": 619,
+  "stdout_sha256": "9a8a26209a464056e6ad20ac79ca5d88347aa15e711892f00752142cf6c70ff8",
+  "stdout_tail": "inst0: n=9 T_3=1440 buenos=0 malos=1440 cota_malos=121220\ninst1: n=10 T_3=3538 buenos=12 malos=3526 cota_malos=272282\ninst2: n=11 T_3=14644 buenos=144 malos=14500 cota_malos=903809\ninst3: n=12 T_3=42018 buenos=972 malos=41046 cota_malos=2257530\nreduccion0: n=60 e=231 e_B=42 Lambda_B^2/Delta_B=6.00 d/(256L^4)=0.00002\nreduccion1: n=80 e=338 e_B=49 Lambda_B^2/Delta_B=7.00 d/(256L^4)=0.00001\nreduccion2: n=100 e=431 e_B=49 Lambda_B^2/Delta_B=7.00 d/(256L^4)=0.00001\neta=0.5: J=8, longitud <= 2^(J+2)=1024, basta log2 N >= 337\neta=0.25: J=16, longitud <= 2^(J+2)=262144, basta log2 N >= 978\nCONTROL_OK comprobaciones=588\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.472
+}

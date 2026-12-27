@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "309ece940730ab5c7bb6665d6fd00b347c08a9679ec9cd8d2d8cafccd3157b0d",
+  "status": "pass",
+  "stdout_bytes": 104,
+  "stdout_sha256": "20ca1174bc63ae669045a5e05f127455482498cc4f6426165936d68eaba438b0",
+  "stdout_tail": "CONTROL_OK proyecciones (768, 525, 243, 528) polos (3645, 405, 3240) lectura (1785, 1782, 41, 526, 210)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.122
+}

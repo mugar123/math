@@ -1,0 +1,11 @@
+{
+  "constants": {
+    "entrada70": "9",
+    "muestras": "11",
+    "pasos70": "68",
+    "salida70": "8",
+    "ventanas": "20"
+  },
+  "script": "verificar.py",
+  "script_sha256": "32dd9ffa59c2b4e0b34cdaa94a8f30d34504c960e52f7e9f30d53f60307fbbfa"
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "e87b878416b79a47c16dfd0efaf5d5558f309539f9670eca70381fa2f01913c8",
+  "status": "pass",
+  "stdout_bytes": 421,
+  "stdout_sha256": "bbeebef8c34d162759aeafc6080ccbc093c2c7570f6a68280ca1456b2bd9e67c",
+  "stdout_tail": "CONTROL_OK 16241 {'centrado': 1197, 'clase': 1529, 'cola': 6, 'complemento': 310, 'covarianza_cruzada': 34, 'crt': 320, 'energia': 320, 'fragmento': 3072, 'momento': 192, 'nucleo': 90, 'orden': 6, 'parseval': 64, 'perdidas': 6, 'pieza': 1600, 'plantacion': 120, 'poda': 2272, 'potencia': 6, 'ramanujan': 1050, 'rectangulo': 1529, 'recuperacion': 540, 'seccion': 6, 'signo': 1, 'umbrales': 1197, 'union': 768, 'vacio': 6}\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.319
+}

@@ -1,0 +1,8 @@
+25f673e1e44a387f9a3707e990c3c9cb5687def34bd3182346b9e54e783d5243  control/contraste.py
+VIOLATION: bola 18 18
+codigo=10
+CONTRASTE_OK casos 13606 b0=0.0433025 b1=0.0436547 fr0=0.95762 fr1=0.95727 e*0.36=0.97858
+5f2d6ac966fcc77ab2a4b659d320f9d1a98f7b9e202188b3a3fae17569786055  control/anidados.py
+VIOLATION: ramas diferentes (2, 3, 5) 1/8 0 frozenset({(0, 0, 0)}) frozenset({(1, 0, 0)})
+codigo=10
+ANIDADOS_OK 8728

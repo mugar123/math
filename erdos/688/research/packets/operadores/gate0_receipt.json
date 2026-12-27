@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "3d168ae50df3366149e6a30bc13d350adced56d73e5d65445d2068ff0ed5a1b6",
+  "status": "pass",
+  "stdout_bytes": 195,
+  "stdout_sha256": "7ca6752ba74697a86127b395e8ba0dfd7a55d287fc151bb95dc0f74cfa187c72",
+  "stdout_tail": "CONTROL_OK 1068 filas, discrepancia maxima 352/6513 0.05404575464455704 margenes del modelo [('7/864', 0.008101851851851851), ('19/960', 0.019791666666666666), ('37/1120', 0.033035714285714286)]\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.874
+}

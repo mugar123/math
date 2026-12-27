@@ -1,0 +1,9 @@
+# B-320 · Alcance de los valores del 13
+
+La [revisión independiente de lectura_trece320](../../reviews/lectura_trece320/informe.md) es favorable a los §§1–4 del [informe](informe.md) y a los archivos integrados en db236db1e005a438eb5d39e5ae449918dbde297c. Copia de revisión 6a5ba1ed9b358a9cc705bdde698c094633484e47, dictamen integrado en 424891147c22b871f75be147b2a42649da0a0d37.
+
+* La reproducción de las 193 listas del autor y de las exclusiones del 17 comprueba $11\le L(n)\le13$ de 2477 a 3888. Se obtiene el valor exacto 13 en 3727, 3733–3739 y 3761–3888. Junto con [B-308](../testigos_once/alcance.md), [B-313](../once_trece/alcance.md) y [B-314](../cuatro_trece/alcance.md), se obtiene el valor exacto 11 en 1871–2502. El primer tamaño con corte 13 queda entre 2503 y 3727.
+* Fijados los dos prefijos concretos hasta 2477 en las listas de 3727 se obtienen respectivamente $96!$ y $98!$ continuaciones. Para pasar de la lista $C$ de 3733 a 3727 el mínimo de cambios hasta 1866 es dos, permitiendo todos los desplazamientos de la ventana y todas las elecciones de primos superiores. El control independiente encuentra además como condición necesaria para el coste dos que $h=0$ y se cambie el 1783 junto con uno de los quince primos de la lista del dictamen. No clasifica todas las reparaciones.
+* El orquestador repitió las congruencias y las coberturas usando una fase por el teorema chino de los restos. La regresión incluye el [control independiente](../../reviews/lectura_trece320/control.py) que coteja también los archivos de origen y exige los motivos de los 22 rechazos. Son precauciones necesarias porque el control del autor por sí solo no asegura las dos cosas. En la lectura completa se revisan 4901 máximos para descontar los aciertos anteriores.
+
+Resultados de cálculo entero y demostración escrita. La verificación en Lean del 11 corresponde a B-326. Siguen abiertos tanto la primera aparición del 13 como el comportamiento asintótico.

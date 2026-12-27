@@ -1,0 +1,11 @@
+# B-298 · Qué muestran los desplazamientos de las parejas auténticas
+
+27 de diciembre de 2026 UTC. Tras la [revisión independiente de Codex](../../reviews/lectura_movimiento/informe.md), se admite como prueba escrita (1)–(23) del [informe de autor](informe.md) en los dominios especificados. Se han repetido los controles de [autor](verificar.py) y [revisor](../../reviews/lectura_movimiento/control.py), incluidos sus casos negativos en Python normal y con optimización.
+
+Fijadas dos familias disjuntas de masa recíproca separada de cero en $(n^{0{,}368},n^{0{,}369}]$, una fila de la matriz es una incidencia $(p,x)$ de la primera familia. Una columna indica cuánto se aparta de su media el grado de la segunda familia en $x-pt$. Cada pareja mantiene el paso exacto $pq$. La pérdida conjunta por entero es $w$.
+
+* En (4) se usan todos los $M=\lfloor n^{0{,}631}\rfloor$ desplazamientos consecutivos. Con pesos diagonales entre cero y uno que conservan masa fija de incidencias, se necesitan al menos del orden de $n^{0{,}524}(\log n)/w$ valores singulares de cuadrado $\gg 1/w$.
+* Bajo $w\to0$, en (5) una sola lista de $\lceil n^{0{,}524}\rceil$ desplazamientos distintos, elegida después de las familias y sus clases, da la misma cota para cualquier proporción fija menor que uno del espectro. La lista puede depender de la proporción. Los pesos se eligen al final, viendo toda la lista. En (13) se pueden añadir las frecuencias opuestas hasta $2B$ en total. El condicionamiento de (16) solo emplea la partición y las columnas de su primera parte.
+* En (21) con todas las incidencias, incluso las exteriores, la matriz de fases tiene un Gram de soporte corto. (22)–(23) muestran por qué interesa conservar las direcciones concretas de (19). Con un centro común, la matriz de fases puede dar muchos valores grandes incluso después de retirar incidencias. Para la de desplazamientos basta retirar $o(n)$ incidencias para acotar la mediana en toda lista.
+
+El §8.3 propone una cota superior que bastaría para romper $1/e$. No se conoce para todas las clases. El anexo A del revisor sobre una escala mayor y listas aleatorias queda separado, pendiente de revisión. No se ha llevado este resultado a Lean.

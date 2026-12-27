@@ -1,0 +1,45 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "1d93302e5a072293883c9f8781b18b358a8ff721ecca3d1bee7202d7acd00124",
+  "status": "pass",
+  "stdout_bytes": 159,
+  "stdout_sha256": "6f967e851b4ea44e60e19cf1e8360872cf85dab0f6c2ab60c1a7f1d547b2f9e2",
+  "stdout_tail": "exponentes -239/1000 -0.239 -3/25 -0.12\npolinomios no nulos 16694\nmuestreos 189\ncentros 311\nresultantes lineales 5440\ncentro 1 m\u00e1ximo 2\nfibras 2 2\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.42,
+  "fuzz_checks": [
+    {
+      "name": "grados",
+      "regime": "d=1,2,3,4,10,100,1000,1000000 y cuatro extremos de pares de subventanas",
+      "status": "pass"
+    },
+    {
+      "name": "polinomios",
+      "regime": "l=3,5 grado 2, l=7 grado 1, todos los no nulos",
+      "status": "pass"
+    },
+    {
+      "name": "muestreo",
+      "regime": "todas las parejas de tama\u00f1os 4 a 10, m desde 3 hasta su m\u00ednimo",
+      "status": "pass"
+    },
+    {
+      "name": "resultantes",
+      "regime": "coeficientes -4 a 4, argumento -20 a 20",
+      "status": "pass"
+    },
+    {
+      "name": "centros",
+      "regime": "a=-30..30, e=1..8, coprimos",
+      "status": "pass"
+    },
+    {
+      "name": "maximo_no_centrado",
+      "regime": "n=5000, p=17,19, r=23,29, q=31, centro 1",
+      "status": "pass"
+    }
+  ]
+}

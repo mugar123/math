@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "7ccb85e28c41c6b2b776d9eed3d950ce704721764c038982e372b8566f0e085a",
+  "status": "pass",
+  "stdout_bytes": 236,
+  "stdout_sha256": "efa495957d2025b2e80a07c566b8363b5fed7aa9bd77a3ffafb926a553c7376a",
+  "stdout_tail": "CONTROL_OK m\u00e1rgenes=6 perfiles=645 mixtas=1332 ancladas=2975 caracteres=128 retornos=9 vecindades=195 retenciones=512 orientaciones=128 traslaciones=4563 cribas=126 cuartas=9204 rec\u00edprocos=6 modos=62 n\u00facleos=12 factorizaciones=13440\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.124
+}

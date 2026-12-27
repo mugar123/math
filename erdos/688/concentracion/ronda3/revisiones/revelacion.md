@@ -1,0 +1,15 @@
+# Revisión de revelacion.md
+
+Dictamen favorable para las dos conclusiones. En §3 los representantes de las fracciones módulo uno se pueden escoger en el arco levantado sin perder la coprimalidad. Para $h$ fijo y $|\delta|>r/n$ la longitud admisible es $4rQ/(n|\delta|)=4rH/J$, y en el otro caso $4rH/J=4Q$. Brun–Titchmarsh se aplica con cociente entre longitud y módulo al menos $2n^\eta$. Se puede iniciar la partición en $Q=n^{1/2+\eta}$ y recortar el último bloque. El sumatorio geométrico sobre $1/J$ se hace antes de la suma sobre $h$, de modo que no se paga un logaritmo por las escalas. El factor $r/\varphi(r)$ se cancela porque todos los divisores primos de $r$ aparecen en el producto de Mertens. Parseval da exactamente la normalización indicada. La selección de rondas es válida incluso con clases reveladas de forma adaptativa.
+
+En §5 el coste de todas las semillas está acotado por $\prod_{p\le y}p\le e^{2y}$. El factor $e^{\theta/y}$ en Taylor es válido también para discrepancias negativas pues se usa una cota unilateral para el resto. La independencia es condicional a una semilla fija. El error uniforme de Mertens se absorbe eligiendo primero $D$ fijo suficientemente grande. Así la unión sobre todas las semillas, que puede incluir primos ya especificados en el evento original, solo amplía el evento necesario y mantiene la cota. Obtuve $\alpha=0.9785714558133174$ y $\gamma=0.00033107991372236$.
+
+## Variante menor para la rareza
+
+Puede mejorarse ligeramente la potencia a $0.97857145819\ldots$. Sustituimos $r_0$ por la raíz pequeña $v_*$ de
+$$e^{-v_*}(v_*-(\lambda-1))=10^{-5}.$$
+Fijada una semilla hasta $y=e^{-D}n^{\exp(-v_*)}$, se revelan uno a uno los primos restantes $q_i$ en orden creciente. Sean $H_i$ la proporción de huecos después del paso $i$ y $A_i$ su complemento en posiciones. Entonces
+$$H_i=(1-1/q_i)H_{i-1}-D^{A_{i-1}}_{q_i}(a_{q_i})/q_i+O(1/n).$$
+Al iterar, las discrepancias llevan pesos deterministas $\prod_{j>i}(1-1/q_j)\le1$. El término inicial es al menos $(v-(\lambda-1))e^{-v}+O(1/\log n)$, con $v$ la masa restante. El exceso exigido a la suma de discrepancias es por tanto $\gg D/\log n$ por la derivada positiva.
+
+En cada realización se tiene la cota de varianza condicional acumulada $O(\log^2 n/n)$. En efecto, se escriben los $A_i$ como prefijos de la sucesión de incrementos disjuntos empezando por $A_0$. Cada prefijo se descompone en $O(\log n)$ bloques diádicos, con esa pérdida al cuadrar por Cauchy. Aplicamos (4) con $\eta=0.4$ a la unión correspondiente a cada bloque, sumando incluso sobre todos los primos de la cola. A cada nivel las densidades suman a lo sumo uno. Esto vale a posteriori para cada trayectoria, y las varianzas usadas en ella corresponden a sus prefijos, que sí son predecibles. Taylor condicional da una supermartingala exponencial al restar en el exponente la suma de las varianzas condicionales multiplicada por $\theta^2 e^{\theta/y}/2$. La pérdida logarítmica no altera el resto de la prueba. Esta variante es opcional, de mejora numérica pequeña.

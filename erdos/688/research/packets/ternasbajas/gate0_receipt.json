@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "bbef34611b36b0bd907c8c3ba69f48947493ddc225b11d4e9c1bfe5c174b0071",
+  "status": "pass",
+  "stdout_bytes": 132,
+  "stdout_sha256": "a1163805929850f0c8be43fd60dc02bc4581eab2f5bf230c1d738c0b56b1f98d",
+  "stdout_tail": "CONTROL_OK diagonal 360 poda 1024 matrices 729 frecuencias 106920 reducidas 6318 ganancias 47/1000 77/250 9/250 margen 3/1000 0.003\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.278
+}

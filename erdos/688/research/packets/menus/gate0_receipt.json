@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "38c23a3d715957517bb978b49587c03fd92f840154ee9f699c09210b61dac196",
+  "status": "pass",
+  "stdout_bytes": 149,
+  "stdout_sha256": "0a6c3a544bdc86b4e232b9e7ce9c13aca4b7932ffd09c5005647332bef34e787",
+  "stdout_tail": "pasos y fallos (10080, 680)\nra\u00edces (Fraction(21908193, 1000000000), Fraction(10954097, 500000000)) lecturas 1155\nCONTROL_OK medias 124 cadenas 2000\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.467
+}

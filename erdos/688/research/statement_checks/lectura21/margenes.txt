@@ -1,0 +1,2 @@
+b=89/200, masa x 10^12 en [211964958346, 211964958347], escalera x 10^12 en [62544281415, 62544281416], M=21196, L=62544, D=1500, holgura=2949024000, incremento permitido del numerador de capacidad en 10^9 = 6553
+b=227/500, masa x 10^12 en [231984873099, 231984873100], escalera x 10^12 en [62144773647, 62144773648], M=23198, L=62144, D=1200, holgura=1011364800, incremento permitido del numerador de capacidad en 10^9 = 2809

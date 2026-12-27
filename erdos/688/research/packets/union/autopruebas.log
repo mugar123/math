@@ -1,0 +1,10 @@
+A plant 10 VIOLATION: {"caso": "A-rachas", "cota": 159, "h": 9, "p": 4051, "union": 160}
+A control 0 CONTROL_OK A
+B plant 10 VIOLATION: {"P": 101, "caso": "B-altura", "cota": 4, "m": 5}
+B control 0 CONTROL_OK B
+C plant 10 VIOLATION: {"caso": "C-densidad", "garantia": "3375880048466909027700943816252678351936945484269620353473/26981739505348109318277565360232256352901458740234375000000", "objetivo": "63/500"}
+C control 0 CONTROL_OK C
+D plant 10 VIOLATION: {"beta": "8/25", "caso": "D-nucleo", "margen": "17/10000"}
+D control 0 CONTROL_OK D
+T plant 10 VIOLATION: {"C": 2, "Q": 216212465466409, "caso": "T-truncamiento", "m": 1}
+T control 0 CONTROL_OK T

@@ -1,0 +1,12 @@
+Swarm efficiency summary
+  Attempts: 181  |  Seats: 169  |  Estimated hours: 14.678h
+  Kept vs discarded: 175 / 6 (kept rate 96.7%, ratio 29.1667)
+  Review rework rounds / verified result: 5.0 (5 rework rounds across 1 verified result(s))
+  Premature-Lean ratio: 17.6% (3 / 17 Lean attempts; 0 discarded post-freeze retries)
+
+Per-problem KPIs:
+  - 688: 181 attempts (175 kept, 96.7%), hours=14.678h, rework=5, premature_lean=17.6%
+
+Model-family breakdown:
+  - anthropic: 55 attempts (kept 89.1%), hours=6.901h, reviews=54 (catches=3, retractions=0)
+  - openai: 126 attempts (kept 100.0%), hours=7.777h, reviews=6 (catches=2, retractions=0)

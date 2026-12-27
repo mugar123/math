@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "c56bd96953314556d0cefb8b714ebcbb29d8b6f0ab35b14de4ee885c51c621d0",
+  "status": "pass",
+  "stdout_bytes": 69,
+  "stdout_sha256": "2e94ccf0bbfdbc55f91d4fc64ba3a3eda7ebd5c75ca4e230cdb25b2da67be746",
+  "stdout_tail": "CONTROL_OK canales (936, 37, 3336) fila (140, 840, 117, 65520, 3710)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.366
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "4b7bf7edf8182d4feca800d671cc5a83dcd30da343860105d2ece7608fd3aff6",
+  "status": "pass",
+  "stdout_bytes": 383,
+  "stdout_sha256": "dc558968cbce039f9ca92a370520520ec23ad96cd01028d0c1a2f9b13d7a02ee",
+  "stdout_tail": "CONTROL_OK momentos ((256, 512, 512, 5, 2), (('5791/303750', '5089/303750'), ('359/7500', '262/5625'), ('203/22500', '29/3750'), ('679/22500', '13/450'))) productos ((1, 48, 0, 8, 23), (2, 48, 0, 8, 23)) celdas (29, 34, 51, 86, 82, 105, 2350, 164, 820) m\u00e1rgenes ((-133000, -3000, -4000, -125000, -2000, 129000), 51925, ((5530, 2733526), (7510, 5967770), (9989, 59442673)), 2691509)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.517
+}

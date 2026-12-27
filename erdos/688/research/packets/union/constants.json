@@ -1,0 +1,16 @@
+{
+  "constants": {
+    "densidadC": "0.1251",
+    "gradoD1_6": "0.022",
+    "gradoD1_8": "0.0007",
+    "gradoD2_6": "0.0007",
+    "gradoD3_1": "0.0066",
+    "gradoD4_1": "0.001",
+    "localD": "0.12524",
+    "masaC": "0.277631",
+    "trianguloD": "0.097758",
+    "triplesC": "0.027348"
+  },
+  "script": "verificar.py",
+  "script_sha256": "17e0ec5966678df0f0e3827acc3e243bf921831afeac42168b18cd0be927b22b"
+}

@@ -1,0 +1,3 @@
+Veredicto inicial (antes de leer 688.md, 688_estado.txt, 688_map.tsv, 195-serial.log, revision-2350.md): 2026-12-26T01:55:33+01:00
+Lectura completa de enunciado.txt, comun.md (B-63), paquete/informe.md (B-69), verificar.py, gate0_receipt.json.
+Impresión: enunciado condicional (presupuesto de huecos n/50000) que no afirma nada sobre Erdős 688; la estructura (capacidad (1), cola alta §2, poda §3, contraste aleatorio §4) parece plausible pero hay que comprobar: (a) la cota sum J_x vs filtrado de producto y el uso de t_x hasta n^0.45; (b) la cola de multiplicidad alta en §2 (z_x vs t_x, sum t_x^2=O(n)); (c) el muestreo de desplazamientos en §3 (probabilidad (rho/2)^{2k}, signos, independencia); (d) contraste §4 (cota de J_x por ternas). Pendiente de verificación detallada.

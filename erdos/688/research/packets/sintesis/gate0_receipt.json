@@ -1,0 +1,30 @@
+{
+  "exit_code": 0,
+  "fuzz_checks": [
+    {
+      "name": "rectas",
+      "regime": "Fases 0 y 999/1000, denominadores hasta 2027, tres traslaciones y cuatro primos",
+      "status": "pass"
+    },
+    {
+      "name": "bloques",
+      "regime": "n=1300 y 1600, cuatro configuraciones de clases por tama\u00f1o",
+      "status": "pass"
+    },
+    {
+      "name": "centros",
+      "regime": "D en 1,2,3,5, con caso m=0",
+      "status": "pass"
+    }
+  ],
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "fd34f1e0d6a8f4ad1ea64b056c3279402a288297fbdc233fdd8c84b613da2b4e",
+  "status": "pass",
+  "stdout_bytes": 388,
+  "stdout_sha256": "9347c9ea05c5e9259537a3ebcf89b66379c335bba3cc3a415f454065eeefcaa8",
+  "stdout_tail": "{\"bloques\": [[1300, 0, 39, 28, 4, 7], [1300, 1, 36, 24, 4, 11], [1300, 2, 38, 25, 4, 13], [1300, 3, 39, 28, 4, 11], [1600, 0, 47, 36, 7, 12], [1600, 1, 45, 33, 4, 17], [1600, 2, 47, 34, 4, 14], [1600, 3, 47, 36, 5, 15]], \"centro\": [582, 741], \"potencias\": [30, -2], \"racional\": 96, \"recta\": {\"otra\": 3106, \"racional\": 1188, \"retirados\": 1872, \"segmentos_multiples\": 1146, \"total\": 6166}}\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.718
+}

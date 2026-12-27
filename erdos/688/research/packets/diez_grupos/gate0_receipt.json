@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "6999bf2b9f8b976c46fd73816fed2b901ea0040b06b42798f109b8442d94826c",
+  "status": "pass",
+  "stdout_bytes": 76,
+  "stdout_sha256": "8a9655aefa5f863ef3b48b8e0918832c376ade1fdd1d390364d67f2f7de09f01",
+  "stdout_tail": "CONTROL_OK perfiles=24301 grupos=11631 margen=66671/12500000 umbral=1/16000\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.117
+}

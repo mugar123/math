@@ -1,0 +1,11 @@
+formula(2): subconjuntos 529 fallos 0
+control negativo q<=|j|: fallos 130 (debe ser >0)
+L=1e+03: cola intermedios exp/L=0.408 (->-4.5); r0^-R exp/L=0.716 (->1-eps=0.95); V^-R exp/L (a=0.3)=0.1656 (->0)
+L=1e+05: cola intermedios exp/L=-0.757 (->-4.5); r0^-R exp/L=0.764 (->1-eps=0.95); V^-R exp/L (a=0.3)=0.0993 (->0)
+L=1e+08: cola intermedios exp/L=-1.701 (->-4.5); r0^-R exp/L=0.807 (->1-eps=0.95); V^-R exp/L (a=0.3)=0.0621 (->0)
+L=1e+12: cola intermedios exp/L=-2.370 (->-4.5); r0^-R exp/L=0.840 (->1-eps=0.95); V^-R exp/L (a=0.3)=0.0414 (->0)
+L=1e+03: sigma*Lr=1.8032 (->2.0), Lr*|e^-s-1+s|=0.2759 (->0)
+L=1e+06: sigma*Lr=1.7967 (->2.0), Lr*|e^-s-1+s|=0.1334 (->0)
+L=1e+12: sigma*Lr=1.8492 (->2.0), Lr*|e^-s-1+s|=0.0678 (->0)
+L=1e+30: sigma*Lr=1.9139 (->2.0), Lr*|e^-s-1+s|=0.0278 (->0)
+OK

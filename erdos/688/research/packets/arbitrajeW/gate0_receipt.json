@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "contraste.py",
+  "script_sha256": "3b44d63ddab766828adf946e3445b74a075d4f1c6b7a56b8573f0b6bed40b32f",
+  "status": "pass",
+  "stdout_bytes": 442,
+  "stdout_sha256": "3ee8d417f860a0d319bc3bd08195c3a739b27ec229c254ac0e0b97792f7fd5d0",
+  "stdout_tail": "ley [6, 3] borde 88020/1002001\n171 (0, 0, 0) log (46, 3) cubica 0\n171 (1, 1, 1) log (0, 1) cubica 0\n171 (3, 5, 8) log (0, 1) cubica 0\n171 (6, 2, 7) log (0, 1) cubica 0\n181 (0, 0, 0) log (42, 3) cubica 0\n181 (1, 1, 1) log (0, 1) cubica 0\n181 (3, 5, 8) log (0, 1) cubica 0\n181 (6, 2, 7) log (0, 1) cubica 0\n194 (0, 0, 0) log (24, 3) cubica 0\n194 (1, 1, 1) log (0, 1) cubica 0\n194 (3, 5, 8) log (0, 1) cubica 0\n194 (6, 2, 7) log (0, 1) cubica 0\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.374
+}

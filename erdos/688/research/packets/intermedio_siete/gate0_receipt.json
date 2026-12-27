@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "6af57d018794620fc647c1816a00d5496800e492d0e996788ddfa00e27135ac4",
+  "status": "pass",
+  "stdout_bytes": 141,
+  "stdout_sha256": "db61402b15063962d502d202dd5b943844b5ca6c585e292a4e06081ca172eb5a",
+  "stdout_tail": "CONTROL_OK dos prefijos dados. Para exhaustividad usar --completo o bash tuplas.sh 7 en 734, 5 en 683..738, cuenta 1240896803466478878720000\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.389
+}

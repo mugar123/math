@@ -1,0 +1,452 @@
+Espacios de nombres de las definiciones y declaraciones
+WindowBound.lean · Erdos688.Window · interval
+Energy.lean · Erdos688.Energy · degree
+BandLoss.lean · Erdos688.Redundancy · lost
+OverlapKernel.lean · Erdos688.Sync · hit charge weight diag off together
+OverlapMoment.lean · Erdos688.Sync · cross
+RecoverScore.lean · Erdos688.Recover · center distSq pay score charge_sum center_error charge_sq dist_nonneg point_score score_identity score_bounds
+RecoverChoice.lean · Erdos688.Recover · gain Best gain_reduce pay_split best_exists best_score best_certificate
+RecoverMix.lean · Erdos688.Recover · Blend Batch mean mean_const mean_add mean_sub mean_mul mean_sum mean_mono mean_nonneg member_le_mean unmarked rest mixed erase_one omit_two mixed_nonneg
+RecoverStop.lean · Erdos688.Recover · total Sampled Stationary testPay mean_test two_anchors test_lower
+RecoverRows.lean · Erdos688.Recover · query RowsBound query_reduce unmarked_sum query_sum test_upper mean_pay_lower
+RecoverBound.lean · Erdos688.Recover · charge_nonneg score_charge mean_score recover_mean recover_member recover_five
+RecoverTransfer.lean · Erdos688.Recover · dist_expand dist_scale dist_ratio dist_chain
+RecoverField.lean · Erdos688.Recover · field cost field_nonneg cost_nonneg field_sum square_split dist_split field_fit allowance field_scaled
+RecoverExtend.lean · Erdos688.Recover · field_bound recover_extension recover_prefix
+RecoverCeiling.lean · Erdos688.Recover · charge_erase gain_ceiling deficit deficit_nonneg deficit_sum
+RecoverDeficit.lean · Erdos688.Recover · dist_mean charge_le_degree vertex_polar pay_mean margin deficit_bound subfamily_bound
+RecoverCriterion.lean · Erdos688.Recover · dist_zero field_energy deficit_reverse deficit_certificate deficit_criterion
+
+def interval (n : ℕ) := (List.range' 1 n).toFinset
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+def lost (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (degree P a m - 1)
+
+noncomputable def hit (a : ℕ → ℕ) (m p : ℕ) : ℝ :=
+  if a p % p = m % p then 1 else 0
+
+noncomputable def charge (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) : ℝ :=
+  (↑(degree S a m - 1) : ℝ)
+
+noncomputable def weight (S : Finset ℕ) : ℝ := ∑ p ∈ S, (p:ℝ)⁻¹
+
+noncomputable def diag (S : Finset ℕ) : ℝ := ∑ p ∈ S, ((p:ℝ)⁻¹)^2
+
+noncomputable def off (f : ℕ → ℝ) (p q : ℕ) : ℝ := if p=q then 0 else f p*f q
+
+noncomputable def together (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  ∑ m ∈ interval n, ((degree S a m:ℝ) * (degree T a m:ℝ) - degree (S ∩ T) a m)
+
+noncomputable def cross (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ interval n, charge S a m * charge T a m
+
+noncomputable def center (n : ℕ) (P : Finset ℕ) : ℝ :=
+  (n : ℝ) * (weight P * weight P - Sync.diag P)
+
+noncomputable def distSq (n : ℕ) (g f : ℕ → ℝ) : ℝ :=
+  ∑ x ∈ interval n, (g x - f x)^2
+
+noncomputable def pay (n : ℕ) (P : Finset ℕ) (g : ℕ → ℝ) (a : ℕ → ℕ) : ℝ :=
+  ∑ x ∈ interval n, g x * degree P a x
+
+noncomputable def score (n : ℕ) (P : Finset ℕ) (g : ℕ → ℝ) (a : ℕ → ℕ) : ℝ :=
+  center n P + (P.card : ℝ)^2 + (∑ x ∈ interval n, (g x)^2) +
+    2 * (∑ x ∈ interval n, g x) - 2 * pay n P g a
+
+theorem charge_sum (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :
+    ∑ x ∈ interval n, charge P a x = (lost n P a : ℝ)
+
+theorem center_error {n : ℕ} {P : Finset ℕ} (a : ℕ → ℕ)
+    (hp : ∀ p ∈ P, p.Prime) :
+    |together n P P a - center n P| ≤ (P.card : ℝ)^2
+
+theorem charge_sq (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :
+    (∑ x ∈ interval n, (charge P a x)^2) + lost n P a = together n P P a
+
+theorem dist_nonneg (n : ℕ) (g f : ℕ → ℝ) : 0 ≤ distSq n g f
+
+theorem point_score (d : ℕ) (y : ℝ) :
+    y^2 + 2*y - 2*(y*d) + (↑(d-1) : ℝ)^2 =
+      (y - (↑(d-1) : ℝ))^2 + 2*(if d = 0 then y else 0)
+
+theorem score_identity (n : ℕ) (P : Finset ℕ) (g : ℕ → ℝ) (a : ℕ → ℕ) :
+    score n P g a - lost n P a =
+      center n P + (P.card : ℝ)^2 - together n P P a +
+      distSq n g (charge P a) +
+      2 * ∑ x ∈ interval n, if degree P a x = 0 then g x else 0
+
+theorem score_bounds {n : ℕ} {P : Finset ℕ} (g : ℕ → ℝ) (a : ℕ → ℕ)
+    (hp : ∀ p ∈ P, p.Prime) (hg : ∀ x ∈ interval n, 0 ≤ g x) :
+    (lost n P a : ℝ) + distSq n g (charge P a) ≤ score n P g a ∧
+    score n P g a ≤ lost n P a + 2 * (P.card : ℝ)^2 + distSq n g (charge P a) +
+      2 * ∑ x ∈ interval n, g x
+
+noncomputable def gain (n : ℕ) (g : ℕ → ℝ) (p z : ℕ) : ℝ :=
+  ∑ x ∈ interval n, g x * (if z%p = x%p then 1 else 0)
+
+def Best (n : ℕ) (P : Finset ℕ) (g : ℕ → ℝ) (a : ℕ → ℕ) : Prop :=
+  ∀ p ∈ P, a p < p ∧ ∀ z < p, gain n g p z ≤ gain n g p (a p)
+
+theorem gain_reduce (n : ℕ) (g : ℕ → ℝ) (p z : ℕ) :
+    gain n g p (z % p) = gain n g p z
+
+theorem pay_split (n : ℕ) (P : Finset ℕ) (g : ℕ → ℝ) (a : ℕ → ℕ) :
+    pay n P g a = ∑ p ∈ P, gain n g p (a p)
+
+theorem best_exists (n : ℕ) {P : Finset ℕ} (g : ℕ → ℝ)
+    (hp : ∀ p ∈ P, 0 < p) : ∃ a : ℕ → ℕ, Best n P g a
+
+theorem best_score {n : ℕ} {P : Finset ℕ} {g : ℕ → ℝ} {a : ℕ → ℕ}
+    (ha : Best n P g a) (b : ℕ → ℕ) : score n P g a ≤ score n P g b
+
+theorem best_certificate {n : ℕ} {P : Finset ℕ} {g : ℕ → ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hg : ∀ x ∈ interval n, 0 ≤ g x) :
+    ∃ a : ℕ → ℕ, Best n P g a ∧
+      (lost n P a : ℝ) + distSq n g (charge P a) ≤ score n P g a ∧
+      ∀ b : ℕ → ℕ, score n P g a ≤ score n P g b
+
+structure Blend where
+  ids : Finset ℕ
+  mass : ℕ → ℝ
+  pick : ℕ → ℕ → ℕ
+  positive : ∀ i ∈ ids, 0 ≤ mass i
+  total : ∑ i ∈ ids, mass i = 1
+
+structure Batch where
+  ids : Finset ℕ
+  left : ℕ → ℕ
+  right : ℕ → ℕ
+  mass : ℕ → ℕ → ℝ
+
+noncomputable def mean (B : Blend) (f : ℕ → ℝ) : ℝ :=
+  ∑ i ∈ B.ids, B.mass i * f i
+
+theorem mean_const (B : Blend) (c : ℝ) : mean B (fun _ => c) = c
+
+theorem mean_add (B : Blend) (f g : ℕ → ℝ) :
+    mean B (fun i => f i + g i) = mean B f + mean B g
+
+theorem mean_sub (B : Blend) (f g : ℕ → ℝ) :
+    mean B (fun i => f i - g i) = mean B f - mean B g
+
+theorem mean_mul (B : Blend) (t : ℝ) (f : ℕ → ℝ) :
+    mean B (fun i => t * f i) = t * mean B f
+
+theorem mean_sum (B : Blend) (S : Finset ℕ) (f : ℕ → ℕ → ℝ) :
+    mean B (fun i => ∑ j ∈ S, f i j) = ∑ j ∈ S, mean B (fun i => f i j)
+
+theorem mean_mono (B : Blend) {f g : ℕ → ℝ} (h : ∀ i ∈ B.ids, f i ≤ g i) :
+    mean B f ≤ mean B g
+
+theorem mean_nonneg (B : Blend) {f : ℕ → ℝ} (h : ∀ i ∈ B.ids, 0 ≤ f i) :
+    0 ≤ mean B f
+
+theorem member_le_mean (B : Blend) (f : ℕ → ℝ) : ∃ i ∈ B.ids, f i ≤ mean B f
+
+def unmarked (P : Finset ℕ) (T : Batch) (j : ℕ) : Finset ℕ :=
+  (P.erase (T.left j)).erase (T.right j)
+
+noncomputable def rest (P : Finset ℕ) (T : Batch) (j : ℕ) (a : ℕ → ℕ) (x : ℕ) : ℝ :=
+  degree (unmarked P T j) a x
+
+noncomputable def mixed (P : Finset ℕ) (T : Batch) (B : Blend) (j x : ℕ) : ℝ :=
+  mean B (fun i => rest P T j (B.pick i) x)
+
+theorem erase_one (P : Finset ℕ) (p : ℕ) (a : ℕ → ℕ) (x : ℕ) :
+    degree P a x ≤ degree (P.erase p) a x + 1
+
+theorem omit_two (P : Finset ℕ) (T : Batch) (j : ℕ) (a : ℕ → ℕ) (x : ℕ) :
+    (degree P a x : ℝ) ≤ 2 + rest P T j a x
+
+theorem mixed_nonneg (P : Finset ℕ) (T : Batch) (B : Blend) (j x : ℕ) :
+    0 ≤ mixed P T B j x
+
+noncomputable def total (n : ℕ) (T : Batch) (f : ℕ → ℕ → ℝ) : ℝ :=
+  ∑ j ∈ T.ids, ∑ x ∈ interval n, T.mass j x * f j x
+
+def Sampled (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) (T : Batch) (e : ℝ) : Prop :=
+  (∀ j ∈ T.ids, ∀ x ∈ interval n, 0 ≤ T.mass j x ∧
+    (0 < T.mass j x → 0 < degree P a x)) ∧
+  together n P P a - e ≤ total n T (fun _ _ => 1) ∧
+  total n T (fun _ x => 1 / (degree P a x : ℝ)) ≤ lost n P a + e
+
+def Stationary (n : ℕ) (P : Finset ℕ) (T : Batch) (B : Blend) (e : ℝ) : Prop :=
+  ∀ y : ℕ → ℕ, total n T (fun j x =>
+    (rest P T j y x - mixed P T B j x) / (2 + mixed P T B j x)) ≤ e
+
+noncomputable def testPay (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ)
+    (T : Batch) (y : ℕ → ℕ) : ℝ :=
+  total n T (fun j x => rest P T j y x / degree P a x)
+
+theorem mean_test (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) (T : Batch) (B : Blend) :
+    mean B (fun i => testPay n P a T (B.pick i)) =
+      total n T (fun j x => mixed P T B j x / degree P a x)
+
+theorem two_anchors {d z f : ℝ} (hd : 0 < d) (hz : d ≤ 2 + z) (hf : 0 ≤ f) :
+    1 - 2 * (1/d) - (z-f)/(2+f) ≤ f/d
+
+theorem test_lower {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e : ℝ} (ht : Sampled n P a T e)
+    (hb : Stationary n P T B e) :
+    together n P P a - 2 * lost n P a - 4*e ≤
+      mean B (fun i => testPay n P a T (B.pick i))
+
+noncomputable def query (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ)
+    (T : Batch) (p z : ℕ) : ℝ :=
+  total n T (fun j x => (if p ∈ unmarked P T j then
+    (if z%p = x%p then (1:ℝ) else 0) else 0) / degree P a x)
+
+def RowsBound (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ)
+    (T : Batch) (e : ℝ) : Prop :=
+  ∀ p ∈ P, ∀ z < p, query n P a T p z ≤
+    gain n (charge P a) p z + 2 * e * (p : ℝ)⁻¹
+
+theorem query_reduce (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ)
+    (T : Batch) (p z : ℕ) :
+    query n P a T p (z % p) = query n P a T p z
+
+theorem unmarked_sum (P : Finset ℕ) (T : Batch) (j : ℕ)
+    (y : ℕ → ℕ) (x : ℕ) :
+    (∑ p ∈ P, if p ∈ unmarked P T j then hit y x p else 0) = rest P T j y x
+
+theorem query_sum (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ)
+    (T : Batch) (y : ℕ → ℕ) :
+    (∑ p ∈ P, query n P a T p (y p)) = testPay n P a T y
+
+theorem test_upper {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} {T : Batch}
+    {e : ℝ} (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (hr : RowsBound n P a T e) (y : ℕ → ℕ) :
+    testPay n P a T y ≤ pay n P (charge P a) y + 2*e
+
+theorem mean_pay_lower {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (ht : Sampled n P a T e) (hr : RowsBound n P a T e) (hb : Stationary n P T B e) :
+    together n P P a - 2*lost n P a - 6*e ≤
+      mean B (fun i => pay n P (charge P a) (B.pick i))
+
+theorem charge_nonneg (P : Finset ℕ) (a : ℕ → ℕ) (x : ℕ) :
+    0 ≤ charge P a x
+
+theorem score_charge (n : ℕ) (P : Finset ℕ) (a b : ℕ → ℕ) :
+    score n P (charge P a) b = center n P + (P.card : ℝ)^2 +
+      together n P P a + lost n P a - 2*pay n P (charge P a) b
+
+theorem mean_score {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (ht : Sampled n P a T e) (hr : RowsBound n P a T e) (hb : Stationary n P T B e) :
+    mean B (fun i => score n P (charge P a) (B.pick i)) ≤
+      5*lost n P a + 2*(P.card : ℝ)^2 + 12*e
+
+theorem recover_mean {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (ht : Sampled n P a T e) (hr : RowsBound n P a T e) (hb : Stationary n P T B e) :
+    mean B (fun i => (lost n P (B.pick i) : ℝ) +
+      distSq n (charge P a) (charge P (B.pick i))) ≤
+      5*lost n P a + 2*(P.card : ℝ)^2 + 12*e
+
+theorem recover_member {n : ℕ} {P : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (ht : Sampled n P a T e) (hr : RowsBound n P a T e) (hb : Stationary n P T B e) :
+    ∃ i ∈ B.ids, (lost n P (B.pick i) : ℝ) + distSq n (charge P a) (charge P (B.pick i)) ≤
+      5*lost n P a + 2*(P.card : ℝ)^2 + 12*e
+
+theorem recover_five {n : ℕ} {P : Finset ℕ} {T : Batch} {B : Blend} {e : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hs : weight P ≤ 1) (he : 0 ≤ e)
+    (hb : Stationary n P T B e) :
+    ∃ i ∈ B.ids, (∀ j ∈ B.ids, lost n P (B.pick i) ≤ lost n P (B.pick j)) ∧
+      ∀ a : ℕ → ℕ, Sampled n P a T e → RowsBound n P a T e →
+        (lost n P (B.pick i) : ℝ) ≤ 5*lost n P a + 2*(P.card : ℝ)^2 + 12*e
+
+theorem dist_expand (n : ℕ) (P A : Finset ℕ) (a : ℕ → ℕ) (r : ℝ) :
+    distSq n (charge P a) (fun x => r * charge A a x) =
+      (∑ x ∈ interval n, (charge P a x)^2) + r^2*(∑ x ∈ interval n, (charge A a x)^2) -
+      2*r*cross n P A a
+
+theorem dist_scale {S P A : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {r : ℝ}
+    (hS : ∀ p ∈ S, p.Prime) (hp : P ⊆ S) (ha : A ⊆ S) (hr : 0 ≤ r) :
+    distSq n (charge P a) (fun x => r * charge A a x) + lost n P a + r^2*lost n A a ≤
+      2*r*lost n S a + (n : ℝ)*(weight P - r*weight A)^2 +
+      ((P.card : ℝ) + r*A.card)^2
+
+theorem dist_ratio {P A : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {r : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : A ⊆ P) (hr : 0 ≤ r) (hw : r*weight A = weight P) :
+    distSq n (charge P a) (fun x => r * charge A a x) + r^2*lost n A a ≤
+      (2*r-1)*lost n P a + ((P.card : ℝ) + r*A.card)^2
+
+theorem dist_chain (n : ℕ) (f g h : ℕ → ℝ) (r : ℝ) :
+    distSq n (fun x => r*h x) f ≤
+      6 * distSq n f (fun x => r*g x) + 6/5 * r^2 * distSq n g h
+
+noncomputable def field (A : Finset ℕ) (B : Blend) (x : ℕ) : ℝ :=
+  mean B (fun i => charge A (B.pick i) x)
+
+noncomputable def cost (n : ℕ) (A : Finset ℕ) (B : Blend) : ℝ :=
+  mean B (fun i => (lost n A (B.pick i) : ℝ))
+
+theorem field_nonneg (A : Finset ℕ) (B : Blend) (x : ℕ) : 0 ≤ field A B x
+
+theorem cost_nonneg (n : ℕ) (A : Finset ℕ) (B : Blend) : 0 ≤ cost n A B
+
+theorem field_sum (n : ℕ) (A : Finset ℕ) (B : Blend) :
+    ∑ x ∈ interval n, field A B x = cost n A B
+
+theorem square_split (B : Blend) (f : ℕ → ℝ) (t : ℝ) :
+    mean B (fun i => (t - f i)^2) =
+      (t - mean B f)^2 + mean B (fun i => (mean B f - f i)^2)
+
+theorem dist_split (n : ℕ) (A : Finset ℕ) (B : Blend) (g : ℕ → ℝ) :
+    mean B (fun i => distSq n g (charge A (B.pick i))) =
+      distSq n g (field A B) +
+      mean B (fun i => distSq n (field A B) (charge A (B.pick i)))
+
+theorem field_fit {n : ℕ} {A : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e : ℝ}
+    (hp : ∀ p ∈ A, p.Prime) (hs : weight A ≤ 1) (he : 0 ≤ e)
+    (ht : Sampled n A a T e) (hr : RowsBound n A a T e) (hb : Stationary n A T B e) :
+    cost n A B + distSq n (charge A a) (field A B) +
+      mean B (fun i => distSq n (field A B) (charge A (B.pick i))) ≤
+      5*lost n A a + 2*(A.card : ℝ)^2 + 12*e
+
+noncomputable def allowance (n : ℕ) (P A : Finset ℕ) (a : ℕ → ℕ) (r e : ℝ) : ℝ :=
+  (2*r-1)*lost n P a + ((P.card : ℝ) + r*A.card)^2 + r^2*(2*(A.card : ℝ)^2 + 12*e)/5
+
+theorem field_scaled {n : ℕ} {P A : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e r : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : A ⊆ P) (hs : weight A ≤ 1) (he : 0 ≤ e)
+    (hr : 0 ≤ r) (hw : r*weight A = weight P)
+    (ht : Sampled n A a T e) (hq : RowsBound n A a T e) (hb : Stationary n A T B e) :
+    distSq n (fun x => r*field A B x) (charge P a) + 6/5*r^2*cost n A B ≤
+      6 * allowance n P A a r e
+
+theorem field_bound {n : ℕ} {P A : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e r m : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : A ⊆ P) (hs : weight A ≤ 1) (he : 0 ≤ e)
+    (hr : 0 ≤ r) (hw : r*weight A = weight P) (hm : 1 ≤ m) (hmr : 5 ≤ 3*m*r)
+    (ht : Sampled n A a T e) (hq : RowsBound n A a T e) (hb : Stationary n A T B e) :
+    score n P (fun x => r*field A B x) a ≤
+      lost n P a + 2*(P.card : ℝ)^2 + 6*m*allowance n P A a r e
+
+theorem recover_extension {n : ℕ} {P A : Finset ℕ} {T : Batch} {B : Blend} {e r : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : A ⊆ P) (hs : weight A ≤ 1) (he : 0 ≤ e)
+    (hr : 0 ≤ r) (hw : r*weight A = weight P) (hb : Stationary n A T B e) :
+    ∃ b : ℕ → ℕ, Best n P (fun x => r*field A B x) b ∧
+      (lost n P b : ℝ) + distSq n (fun x => r*field A B x) (charge P b) ≤
+        score n P (fun x => r*field A B x) b ∧
+      (∀ a : ℕ → ℕ, score n P (fun x => r*field A B x) b ≤
+        score n P (fun x => r*field A B x) a) ∧
+      ∀ a : ℕ → ℕ, Sampled n A a T e → RowsBound n A a T e →
+        ∀ m : ℝ, 1 ≤ m → 5 ≤ 3*m*r →
+          score n P (fun x => r*field A B x) a ≤
+            lost n P a + 2*(P.card : ℝ)^2 + 6*m*allowance n P A a r e
+
+theorem recover_prefix {n : ℕ} {P A : Finset ℕ} {T : Batch} {B : Blend} {e r : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : A ⊆ P) (hs : weight A ≤ 1) (he : 0 ≤ e)
+    (hr : 5 ≤ 3*r) (hw : r*weight A = weight P) (hb : Stationary n A T B e) :
+    ∃ b : ℕ → ℕ, Best n P (fun x => r*field A B x) b ∧
+      (lost n P b : ℝ) + distSq n (fun x => r*field A B x) (charge P b) ≤
+        score n P (fun x => r*field A B x) b ∧
+      ∀ a : ℕ → ℕ, Sampled n A a T e → RowsBound n A a T e →
+        score n P (fun x => r*field A B x) b ≤
+          (12*r-5)*lost n P a + 2*(P.card : ℝ)^2 + 6*((P.card : ℝ) + r*A.card)^2 +
+          6/5*r^2*(2*(A.card : ℝ)^2 + 12*e)
+
+theorem charge_erase (A : Finset ℕ) (b : ℕ → ℕ) (x p : ℕ) :
+    charge A b x ≤ (degree (A.erase p) b x : ℝ)
+
+theorem gain_ceiling {A : Finset ℕ} (n : ℕ) (b : ℕ → ℕ) {p : ℕ} (z : ℕ)
+    (ha : ∀ q ∈ A, q.Prime) (hp : p.Prime) :
+    gain n (charge A b) p z ≤ (n : ℝ) * (p : ℝ)⁻¹ * weight A + A.card
+
+noncomputable def deficit (n : ℕ) (P A : Finset ℕ) (B : Blend) (r : ℝ) (p z : ℕ) : ℝ :=
+  (n : ℝ) * weight P * (p : ℝ)⁻¹ + r*A.card - gain n (fun x => r*field A B x) p z
+
+theorem deficit_nonneg {P A : Finset ℕ} (n : ℕ) (B : Blend) {r : ℝ} {p : ℕ} (z : ℕ)
+    (ha : ∀ q ∈ A, q.Prime) (hp : p.Prime) (hr : 0 ≤ r) (hw : r*weight A = weight P) :
+    0 ≤ deficit n P A B r p z
+
+theorem deficit_sum (n : ℕ) (P A : Finset ℕ) (B : Blend) (r : ℝ) (a : ℕ → ℕ) :
+    (∑ p ∈ P, deficit n P A B r p (a p)) =
+      (n : ℝ)*(weight P * weight P) + P.card * (r*A.card) -
+      pay n P (fun x => r*field A B x) a
+
+theorem dist_mean {n : ℕ} {P A : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e r : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : A ⊆ P) (hs : weight A ≤ 1) (he : 0 ≤ e)
+    (hr : 0 ≤ r) (hw : r*weight A = weight P)
+    (ht : Sampled n A a T e) (hq : RowsBound n A a T e) (hb : Stationary n A T B e) :
+    mean B (fun i => distSq n (fun x => r*charge A (B.pick i) x) (charge P a) +
+      r^2*lost n A (B.pick i)) ≤ 6 * allowance n P A a r e
+
+theorem charge_le_degree (P : Finset ℕ) (a : ℕ → ℕ) (x : ℕ) :
+    charge P a x ≤ (degree P a x : ℝ)
+
+theorem vertex_polar {P A : Finset ℕ} (n : ℕ) (a b : ℕ → ℕ) {r : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : A ⊆ P) (hr : 0 ≤ r) :
+    center n P - (P.card : ℝ)^2 + r^2 * (center n A - (A.card : ℝ)^2) - lost n P a ≤
+      distSq n (fun x => r*charge A b x) (charge P a) + r^2*lost n A b +
+      2 * pay n P (fun x => r*charge A b x) a
+
+theorem pay_mean (n : ℕ) (P A : Finset ℕ) (B : Blend) (r : ℝ) (a : ℕ → ℕ) :
+    mean B (fun i => pay n P (fun x => r*charge A (B.pick i) x) a) =
+      pay n P (fun x => r*field A B x) a
+
+noncomputable def margin (n : ℕ) (P A : Finset ℕ) (a : ℕ → ℕ) (r e : ℝ) : ℝ :=
+  allowance n P A a r e + (n : ℝ)*(Sync.diag P + r^2*Sync.diag A)
+
+theorem deficit_bound {n : ℕ} {P A : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e r : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : A ⊆ P) (hs : weight A ≤ 1) (he : 0 ≤ e)
+    (hr : 1 ≤ r) (hw : r*weight A = weight P)
+    (ht : Sampled n A a T e) (hq : RowsBound n A a T e) (hb : Stationary n A T B e) :
+    (∑ p ∈ P, deficit n P A B r p (a p)) ≤ 7/2 * margin n P A a r e
+
+theorem subfamily_bound {n : ℕ} {P A S : Finset ℕ} {a : ℕ → ℕ}
+    {T : Batch} {B : Blend} {e r : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : A ⊆ P) (hs : weight A ≤ 1) (he : 0 ≤ e)
+    (hr : 1 ≤ r) (hw : r*weight A = weight P)
+    (ht : Sampled n A a T e) (hq : RowsBound n A a T e) (hb : Stationary n A T B e)
+    (hS : S ⊆ P) :
+    (n : ℝ) * weight P * weight S - 7/2 * margin n P A a r e ≤
+      pay n S (fun x => r*field A B x) a
+
+theorem dist_zero (n : ℕ) (g : ℕ → ℝ) :
+    distSq n (fun _ => 0) g = ∑ x ∈ interval n, (g x)^2
+
+theorem field_energy {A : Finset ℕ} (n : ℕ) (B : Blend)
+    (ha : ∀ p ∈ A, p.Prime) :
+    (∑ x ∈ interval n, (field A B x)^2) + cost n A B +
+      mean B (fun i => distSq n (field A B) (charge A (B.pick i))) ≤
+      center n A + (A.card : ℝ)^2
+
+theorem deficit_reverse {P A : Finset ℕ} (n : ℕ) (B : Blend) (a : ℕ → ℕ) {r : ℝ}
+    (ha : ∀ q ∈ A, q.Prime) (hw : r*weight A = weight P) :
+    score n P (fun x => r*field A B x) a +
+      r*(r-2)*cost n A B + r^2*(mean B (fun i => distSq n (field A B) (charge A (B.pick i)))) +
+      (n : ℝ)*(Sync.diag P + r^2*Sync.diag A) ≤
+      2*(∑ p ∈ P, deficit n P A B r p (a p)) + ((P.card : ℝ)-r*A.card)^2
+
+theorem deficit_certificate {P A : Finset ℕ} (n : ℕ) (B : Blend) (a : ℕ → ℕ) {r : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : ∀ q ∈ A, q.Prime)
+    (hr : 2 ≤ r) (hw : r*weight A = weight P) :
+    (lost n P a : ℝ) + distSq n (fun x => r*field A B x) (charge P a) +
+      r*(r-2)*cost n A B ≤
+      2*(∑ p ∈ P, deficit n P A B r p (a p)) + ((P.card : ℝ)-r*A.card)^2
+
+theorem deficit_criterion {n : ℕ} {P A : Finset ℕ} {T : Batch} {B : Blend} {e r : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (ha : A ⊆ P) (hs : weight A ≤ 1) (he : 0 ≤ e)
+    (hr : 2 ≤ r) (hw : r*weight A = weight P) (hb : Stationary n A T B e) :
+    ∃ b : ℕ → ℕ, Best n P (fun x => r*field A B x) b ∧
+      (∀ p ∈ P, ∀ z : ℕ, 0 ≤ deficit n P A B r p (b p) ∧
+        deficit n P A B r p (b p) ≤ deficit n P A B r p z) ∧
+      (lost n P b : ℝ) + distSq n (fun x => r*field A B x) (charge P b) +
+        r*(r-2)*cost n A B ≤
+        2*(∑ p ∈ P, deficit n P A B r p (b p)) + ((P.card : ℝ)-r*A.card)^2 ∧
+      ∀ a : ℕ → ℕ, Sampled n A a T e → RowsBound n A a T e →
+        (∑ p ∈ P, deficit n P A B r p (b p)) ≤ 7/2 * margin n P A a r e

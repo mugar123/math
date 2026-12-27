@@ -1,0 +1,105 @@
+Espacios de nombres de las definiciones y declaraciones
+OverlapKernel.lean · Erdos688.Sync · together_round
+OverlapLimit.lean · Erdos688.Sync · band_inside small_card_sq
+RecoverScore.lean · Erdos688.Recover · charge_sum
+RecoverChoice.lean · Erdos688.Recover · pay_split best_exists best_score
+BandLoss.lean · Erdos688.Redundancy · lost_le
+Bands.lean · Erdos688.Bands · mem_band
+BandLimit.lean · Erdos688.Bands · tendsto_band_mass tendsto_band_ceil
+RealBridge.lean · Erdos688 · sup_nonneg sup_le_of_no_cover
+MenuLoss.lean · Erdos688.MenuBound · missing_empty
+FirstSite.lean · Erdos688.First · degree_disjoint
+FirstRound.lean · Erdos688.First · remainder_le
+FirstChoice.lean · Erdos688.First · all_iff_cheapest
+FirstFinite.lean · Erdos688.First · waste_mono
+FirstLoss.lean · Erdos688.First · prime_mem separate append_bands toll_limit
+FirstLimit.lean · Erdos688.First · loss_margin_back
+RepairGreedy.lean · Erdos688.Repair · mem_missed greedy
+RepairScale.lean · Erdos688.Repair · rate_limit
+
+theorem together_round (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ)
+    (hs : ∀ p ∈ S, p.Prime) (ht : ∀ q ∈ T, q.Prime) :
+    |together n S T a - (n:ℝ)*(weight S*weight T - diag (S ∩ T))| ≤
+      (S.card:ℝ) * T.card
+
+theorem band_inside {n : ℕ} (hn : 1 ≤ n) {u v x y : ℝ} (hux : u ≤ x) (hyv : y ≤ v) :
+    band n x y ⊆ band n u v
+
+theorem small_card_sq :
+    Tendsto (fun n : ℕ => ((band n 0 (1/2)).card:ℝ)^2 / n) atTop (𝓝 0)
+
+theorem charge_sum (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :
+    ∑ x ∈ interval n, charge P a x = (lost n P a : ℝ)
+
+theorem pay_split (n : ℕ) (P : Finset ℕ) (g : ℕ → ℝ) (a : ℕ → ℕ) :
+    pay n P g a = ∑ p ∈ P, gain n g p (a p)
+
+theorem best_exists (n : ℕ) {P : Finset ℕ} (g : ℕ → ℝ)
+    (hp : ∀ p ∈ P, 0 < p) : ∃ a : ℕ → ℕ, Best n P g a
+
+theorem best_score {n : ℕ} {P : Finset ℕ} {g : ℕ → ℝ} {a : ℕ → ℕ}
+    (ha : Best n P g a) (b : ℕ → ℕ) : score n P g a ≤ score n P g b
+
+theorem lost_le {n : ℕ} {P : Finset ℕ} (a : ℕ → ℕ) (hp : ∀ p ∈ P, 0 < p) :
+    n + lost n P a ≤ nominal n P + (missing n P a).card
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem tendsto_band_mass {u v : ℝ} (hu : 0 < u) (huv : u < v) :
+    Tendsto (fun n : ℕ => ∑ p ∈ band n u v, (p : ℝ)⁻¹) atTop (𝓝 (Real.log (v / u)))
+
+theorem tendsto_band_ceil {P : ℕ → List ℕ} {u v : ℝ}
+    (hnd : ∀ n, (P n).Nodup) (hP : ∀ n, 1 < n → (P n).toFinset = band n u v)
+    (hu : 0 < u) (huv : u < v) (hv : v ≤ 1) :
+    Tendsto (fun n : ℕ => (((P n).map (fun p => (n + p - 1) / p)).sum : ℝ) / n)
+      atTop (𝓝 (Real.log (v / u)))
+
+theorem sup_nonneg {n : ℕ} (hn : 1 ≤ n) : 0 ≤ epsilonFunction n
+
+theorem sup_le_of_no_cover {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 0 ≤ c)
+    (h : ¬ Erdos688Prop n c) : epsilonFunction n ≤ c
+
+theorem missing_empty {c : ℝ} {a : ℕ → ℕ} {n : ℕ}
+    (h : ∀ m : ℕ, 1 ≤ m → m ≤ n → ∃ p : ℕ, p.Prime ∧ (n:ℝ)^c < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]) :
+    missing n (band n c 1) a = ∅
+
+theorem degree_disjoint {A T : Finset ℕ} (a : ℕ → ℕ) (x : ℕ) (h : Disjoint A T) :
+    degree (A ∪ T) a x = degree A a x + degree T a x
+
+theorem remainder_le {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {r : ℝ}
+    (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime) (hr : 0 ≤ r) :
+    remainder n A T a r ≤ toll n A T r
+
+theorem all_iff_cheapest {n : ℕ} {A T : Finset ℕ} {d : ℝ}
+    (ht : ∀ p ∈ T, 0 < p) (hd : Disjoint A T) :
+    (∀ a : ℕ → ℕ, d ≤ fee n A T a) ↔
+      (∀ a : ℕ → ℕ, Cheapest n A T a → d ≤ fee n A T a)
+
+theorem waste_mono {n : ℕ} {A T : Finset ℕ} {d : ℝ} (hs : A ⊆ T)
+    (h : Waste n A d) : Waste n T d
+
+theorem prime_mem (n : ℕ) (u v : ℝ) : ∀ p ∈ band n u v, p.Prime
+
+theorem separate (n : ℕ) (u a v : ℝ) :
+    Disjoint (band n u a) (band n a v)
+
+theorem append_bands {n : ℕ} (hn : 1 ≤ n) {u a v : ℝ} (h : Span u a v) :
+    band n u a ∪ band n a v = band n u v
+
+theorem toll_limit {u a v : ℝ} (h : Span u a v) :
+    Tendsto (fun n : ℕ => toll n (band n u a) (band n a v) (ratio u a v) / n)
+      atTop (𝓝 0)
+
+theorem loss_margin_back {u a v ρ : ℝ} (h : Span u a v) (ht : LossMargin u v ρ) :
+    FirstMargin u a v (scale (ratio u a v)*ρ)
+
+theorem mem_missed {X P : Finset ℕ} {g : ℕ → ℕ} {i : ℕ} :
+    i ∈ missed X P g ↔ i ∈ X ∧ ¬ Hit P g i
+
+theorem greedy (X P : Finset ℕ) (hp : ∀ p ∈ P, 0 < p) :
+    ∃ g : ℕ → ℕ, ((missed X P g).card:ℝ) ≤ rate P * X.card
+
+theorem rate_limit {b a : ℝ} (hb : 0 < b) (hba : b < a) :
+    Tendsto (fun n => rate (band n b a)) atTop (𝓝 (b / a))

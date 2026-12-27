@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "70e8df110926784f3d1123392dbcc2877cc2814d28a00258f8f1548c93dfb743",
+  "status": "pass",
+  "stdout_bytes": 125,
+  "stdout_sha256": "62978cc6d857f7d3a37968a8430993c9c68274debfb029a9ec7189dff51c4c5a",
+  "stdout_tail": "CONTROL_OK aritm\u00e9tica (60, 1650, 834, 360) criba 20 frecuencias (320, 114, 186) perfiles (144, 432, 166, 129, 56) marcas 60\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.62
+}

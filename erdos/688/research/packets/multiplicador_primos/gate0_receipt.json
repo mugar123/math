@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "7e597760faa3edd82ec20c4a232242933ea91050c99dc1c8cc68d8a6f4365ff1",
+  "status": "pass",
+  "stdout_bytes": 114,
+  "stdout_sha256": "f7d4c7aad92f15511b3169b4536d7eb42d327d1845e4c3a58802bddbf755afd5",
+  "stdout_tail": "CONTROL_OK dilataciones 1176 6 muestras 2351 15 30895914492848201604/44623547391194706935 interior 2969 429 92 99\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.322
+}

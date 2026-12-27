@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "6fcd562d179d281a345bc47d56af70778dfe1df8d0fa089d2f17ed933682cb36",
+  "status": "pass",
+  "stdout_bytes": 555,
+  "stdout_sha256": "2877ccb156410ddf56ad04b302239a07b3cf47dc5008623779a77a29e7f57943",
+  "stdout_tail": "4+7 b=0.45153 z=0.9928 delta*10^9>92 rect\u00e1ngulos=66 igualdades=[(5, 5), (6, 4)] columnas=115 bloques=106432\n3+8 b=0.43595 z=0.98976 delta*10^9>28 rect\u00e1ngulos=66 igualdades=[(4, 6), (5, 5)] columnas=125 bloques=112600\n5+5 b=0.48517 z=0.99148 delta*10^9>19 rect\u00e1ngulos=55 igualdades=[(7, 2), (8, 1)] columnas=110 bloques=98208\n4+6 b=0.45527 z=0.97942 delta*10^9>119 rect\u00e1ngulos=55 igualdades=[(5, 4), (6, 3)] columnas=121 bloques=106432\n4+7 b=0.4538 z=1 delta*10^9>7742 rect\u00e1ngulos=66 igualdades=[(5, 5), (6, 4)] columnas=115 bloques=106432\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.517
+}

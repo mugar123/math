@@ -1,0 +1,206 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+PrimeBridge.lean · Erdos688.PrimeBridge · Admissible
+Energy.lean · Erdos688.Energy · degree
+OverlapKernel.lean · Erdos688.Sync · weight diag
+BandLoss.lean · Erdos688.Redundancy · lost
+AnchorTriples.lean · Erdos688.Anchor · B
+AnchorTranslation.lean · Erdos688.Anchor · translate
+AnchorAverage.lean · Erdos688.Anchor · QuadraticBound flag centered
+AnchorPair.lean · Erdos688.Anchor · density
+AnchorCriterion.lean · Erdos688.Anchor · lowerCount upperCount Margin
+SieveGrid.lean · Erdos688.Sieve · root tone wave orthogonal grid_energy
+SievePerturb.lean · Erdos688.Sieve · step wave_split norm_sq_split step_energy perturb
+SieveNodes.lean · Erdos688.Sieve · node node_inj phase shiftAngle angle_bounds phase_factor phase_close
+SieveMenus.lean · Erdos688.Sieve · menuSum coeff modes one_term complete_wave centered_wave coeff_energy
+SieveQuadratic.lean · Erdos688.Sieve · Label labels primeWave weightCoeff constant label_expansion label_energy separated quadratic
+SieveConclusion.lean · Erdos688.Sieve · menu_shift loss_forced
+
+variable {ι : Type*}
+
+def IsPrime (p : Nat) : Prop :=
+  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+def Admissible (n p : Nat) : Prop :=
+  IsPrime p ∧ n ^ 9 < p ^ 25 ∧ p ≤ n
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+noncomputable def weight (S : Finset ℕ) : ℝ := ∑ p ∈ S, (p:ℝ)⁻¹
+
+noncomputable def diag (S : Finset ℕ) : ℝ := ∑ p ∈ S, ((p:ℝ)⁻¹)^2
+
+def lost (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (degree P a m - 1)
+
+def B (d : ℕ) := d.choose 2 - (d - 1)
+
+def translate (a : ℕ → ℕ) (h p : ℕ) := (a p + h) % p
+
+def QuadraticBound (H : ℕ) (P : Finset ℕ) (g : ℕ → ℕ → ℝ) (D : ℝ) : Prop :=
+  ∀ c : ℕ → ℝ, (∑ h ∈ range H, (∑ p ∈ P, c p * g h p)^2) ≤ D * ∑ p ∈ P, c p ^ 2
+
+noncomputable def flag (a : ℕ → ℕ) (M : ℕ → Finset ℕ) (h p : ℕ) : ℝ :=
+  success a M h p
+
+noncomputable def centered (a : ℕ → ℕ) (M : ℕ → Finset ℕ) (θ : ℕ → ℝ) (h p : ℕ) :=
+  flag a M h p - θ p
+
+noncomputable def density (M : ℕ → Finset ℕ) (p : ℕ) : ℝ :=
+  ((M p).card : ℝ) * (p:ℝ)⁻¹
+
+noncomputable def lowerCount (n H : ℕ) (P : Finset ℕ) (W : ℝ) :=
+  (n:ℝ) * (Sync.weight P ^ 2 - Sync.diag P) / 2 -
+    (H:ℝ) * Sync.weight P ^ 2 / 2 - 3 * (P.card : ℝ)^2 / 2 - W
+
+noncomputable def upperCount (n : ℕ) (P : Finset ℕ) :=
+  (n:ℝ) * Sync.weight P ^ 2 / 2 + (P.card : ℝ)^2 / 2
+
+def Margin (n H : ℕ) (P : Finset ℕ) (W D c K b₀ b₁ Z : ℝ) : Prop :=
+  (H:ℝ) * (K + (P.card : ℝ)^2) + (n:ℝ)/2 * c^2 * (D * Sync.diag P) +
+      Real.sqrt (upperCount n P * ((P.card : ℝ)^2 * (D * (H * b₁^2 + Z^2)))) <
+    lowerCount n H P W * ((H * b₀^2 - Z^2) * b₀)
+
+noncomputable def root (N : ℕ) : ℂ := Complex.exp (2 * π * Complex.I / N)
+
+noncomputable def tone (N j : ℕ) : ℂ := root N ^ j
+
+noncomputable def wave (S : Finset ι) (a w : ι → ℂ) (h : ℕ) : ℂ :=
+  ∑ i ∈ S, a i * w i ^ h
+
+theorem orthogonal {N : ℕ} (hN : 0 < N) (j k : ℕ) :
+    (∑ h ∈ range N, tone N j ^ h * conj (tone N k ^ h)) =
+      if j % N = k % N then (N:ℂ) else 0
+
+theorem grid_energy {N : ℕ} {S : Finset ι} {j : ι → ℕ} (hN : 0 < N)
+    (hj : ∀ i ∈ S, j i < N) (hinj : Set.InjOn j ↑S) (a : ι → ℂ) :
+    (∑ h ∈ range N, ‖wave S a (fun i => tone N (j i)) h‖^2) =
+      (N:ℝ) * ∑ i ∈ S, ‖a i‖^2
+
+noncomputable def step (a d : ι → ℂ) (t : ℕ) (i : ι) :=
+  a i * d i ^ t * (d i - 1)
+
+theorem wave_split (S : Finset ι) (a w d : ι → ℂ) (h : ℕ) :
+    wave S a (fun i => w i * d i) h =
+      wave S a w h + ∑ t ∈ range h, wave S (step a d t) w h
+
+theorem norm_sq_split {N h : ℕ} (hh : h ≤ N) (z : ℂ) (f : ℕ → ℂ) :
+    ‖z + ∑ t ∈ range h, f t‖^2 ≤
+      2 * ‖z‖^2 + 2 * N * ∑ t ∈ range N, ‖f t‖^2
+
+theorem step_energy {N : ℕ} {S : Finset ι} {d : ι → ℂ} {L : ℝ}
+    (hd : ∀ i ∈ S, ‖d i‖ = 1 ∧ ‖d i - 1‖ ≤ L/N) (a : ι → ℂ) (t : ℕ) :
+    (∑ i ∈ S, ‖step a d t i‖^2) ≤ (L/N)^2 * ∑ i ∈ S, ‖a i‖^2
+
+theorem perturb {N : ℕ} {S : Finset ι} {j : ι → ℕ} {d : ι → ℂ} {L : ℝ}
+    (hN : 0 < N) (hj : ∀ i ∈ S, j i < N) (hinj : Set.InjOn j ↑S)
+    (hd : ∀ i ∈ S, ‖d i‖ = 1 ∧ ‖d i - 1‖ ≤ L/N) (a : ι → ℂ) :
+    (∑ h ∈ range N, ‖wave S a (fun i => tone N (j i) * d i) h‖^2) ≤
+      (2+2*L^2) * N * ∑ i ∈ S, ‖a i‖^2
+
+def node (H p k : ℕ) := H*k/p
+
+theorem node_inj {H p q k l : ℕ} (hH : p*q ≤ H) (hp : p.Prime) (hq : q.Prime)
+    (hk : 0 < k) (hkp : k < p) (he : node H p k = node H q l) :
+    p = q ∧ k = l
+
+noncomputable def phase (x : ℝ) : ℂ :=
+  Complex.exp (Complex.I * ((2 * π * x : ℝ):ℂ))
+
+noncomputable def shiftAngle (H p k : ℕ) : ℝ :=
+  (k:ℝ)/p - (node H p k:ℝ)/H
+
+theorem angle_bounds {H p : ℕ} (hH : 0 < H) (hp : 0 < p) (k : ℕ) :
+    0 ≤ shiftAngle H p k ∧ shiftAngle H p k ≤ 1/(H:ℝ)
+
+theorem phase_factor (H p k : ℕ) :
+    tone p k = tone H (node H p k) * phase (shiftAngle H p k)
+
+theorem phase_close {H p : ℕ} (hH : 0 < H) (hp : 0 < p) (k : ℕ) :
+    ‖phase (shiftAngle H p k)‖ = 1 ∧
+      ‖phase (shiftAngle H p k) - 1‖ ≤ (2*π)/(H:ℝ)
+
+noncomputable def menuSum (M : ℕ → Finset ℕ) (p k : ℕ) : ℂ :=
+  ∑ z ∈ M p, tone p z ^ k
+
+noncomputable def coeff (a : ℕ → ℕ) (M : ℕ → Finset ℕ) (p k : ℕ) : ℂ :=
+  (p:ℂ)⁻¹ * tone p k ^ (a p) * conj (menuSum M p k)
+
+def modes (p : ℕ) := (range p).erase 0
+
+theorem one_term {p z : ℕ} (hp : 0 < p) (hz : z < p) (x : ℕ) :
+    (∑ k ∈ range p, tone p k ^ x * conj (tone p z ^ k)) =
+      if x % p = z then (p:ℂ) else 0
+
+theorem complete_wave {p : ℕ} (hp : 0 < p) (a : ℕ → ℕ) (M : ℕ → Finset ℕ)
+    (hm : ∀ z ∈ M p, z < p) (h : ℕ) :
+    wave (range p) (coeff a M p) (tone p) h = (flag a M h p : ℂ)
+
+theorem centered_wave {p : ℕ} (hp : 0 < p) (a : ℕ → ℕ) (M : ℕ → Finset ℕ)
+    (hm : ∀ z ∈ M p, z < p) (h : ℕ) :
+    wave (modes p) (coeff a M p) (tone p) h = (centered a M (density M) h p : ℂ)
+
+theorem coeff_energy {p : ℕ} (hp : 0 < p) (a : ℕ → ℕ) (M : ℕ → Finset ℕ)
+    (hm : ∀ z ∈ M p, z < p) :
+    (∑ k ∈ modes p, ‖coeff a M p k‖^2) ≤ density M p
+
+abbrev Label := Sigma (fun _ : ℕ => ℕ)
+
+def labels (P : Finset ℕ) : Finset Label := P.sigma modes
+
+noncomputable def primeWave (i : Label) := tone i.1 i.2
+
+noncomputable def weightCoeff (a : ℕ → ℕ) (M : ℕ → Finset ℕ)
+    (c : ℕ → ℝ) (i : Label) := (c i.1:ℂ) * coeff a M i.1 i.2
+
+noncomputable def constant (H : ℕ) := (2+2*(2*π)^2) * H
+
+theorem label_expansion {P : Finset ℕ} {M : ℕ → Finset ℕ}
+    (hp : ∀ p ∈ P, p.Prime) (hm : ∀ p ∈ P, ∀ z ∈ M p, z < p)
+    (a : ℕ → ℕ) (c : ℕ → ℝ) (h : ℕ) :
+    wave (labels P) (weightCoeff a M c) primeWave h =
+      ((∑ p ∈ P, c p * centered a M (density M) h p : ℝ):ℂ)
+
+theorem label_energy {P : Finset ℕ} {M : ℕ → Finset ℕ} {b : ℝ}
+    (hp : ∀ p ∈ P, p.Prime) (hm : ∀ p ∈ P, ∀ z ∈ M p, z < p)
+    (hb : ∀ p ∈ P, density M p ≤ b) (a : ℕ → ℕ) (c : ℕ → ℝ) :
+    (∑ i ∈ labels P, ‖weightCoeff a M c i‖ ^2) ≤ b * ∑ p ∈ P, c p ^2
+
+theorem separated {H : ℕ} {P : Finset ℕ} (hH : 0 < H) (hp : ∀ p ∈ P, p.Prime)
+    (hs : ∀ p ∈ P, ∀ q ∈ P, p*q ≤ H) (A : Label → ℂ) :
+    (∑ h ∈ range H, ‖wave (labels P) A primeWave h‖^2) ≤
+      constant H * ∑ i ∈ labels P, ‖A i‖^2
+
+theorem quadratic {H : ℕ} {P : Finset ℕ} {M : ℕ → Finset ℕ} {b : ℝ}
+    (hH : 0 < H) (hp : ∀ p ∈ P, p.Prime) (hs : ∀ p ∈ P, ∀ q ∈ P, p*q ≤ H)
+    (hm : ∀ p ∈ P, ∀ z ∈ M p, z < p) (hb : ∀ p ∈ P, density M p ≤ b)
+    (a : ℕ → ℕ) :
+    QuadraticBound H P (centered a M (density M)) (constant H * b)
+
+theorem menu_shift {n H : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} {M : ℕ → Finset ℕ}
+    {W c m K b₀ b₁ Z : ℝ} (hP : ∀ p ∈ P, Admissible n p)
+    (hH : 0 < H) (hs : ∀ p ∈ P, ∀ q ∈ P, p*q ≤ H)
+    (hm : ∀ p ∈ P, ∀ z ∈ M p, z < p)
+    (hd : ∀ p ∈ P, b₀ ≤ density M p ∧ density M p ≤ b₁ ∧ ((M p).card : ℝ) ≤ Z)
+    (hw : (lost n P a : ℝ) ≤ W) (hb : 0 ≤ b₀) (hb₁ : 0 ≤ b₁)
+    (hc : 1 ≤ c) (hK : 0 ≤ K) (hL : Z^2 ≤ H * b₀^2)
+    (hgap : c * (b₁ * Sync.weight P) ≤ (c-1)*m)
+    (hmargin : Margin n H P W (constant H * b₁) c K b₀ b₁ Z) :
+    ∃ h < H, ∃ A : Finset ℕ, A ⊆ P ∧ Sync.weight A ≤ m ∧
+      (∀ p ∈ A, (a p + h) % p ∈ M p) ∧
+      K < ∑ x ∈ Icc 1 n, (B (degree A (translate a h) x) : ℝ)
+
+theorem loss_forced {n H : ℕ} {P : Finset ℕ} {M : ℕ → Finset ℕ}
+    {W c m K b₀ b₁ Z : ℝ} (hP : ∀ p ∈ P, Admissible n p)
+    (hH : 0 < H) (hs : ∀ p ∈ P, ∀ q ∈ P, p*q ≤ H)
+    (hm : ∀ p ∈ P, ∀ z ∈ M p, z < p)
+    (hd : ∀ p ∈ P, b₀ ≤ density M p ∧ density M p ≤ b₁ ∧ ((M p).card : ℝ) ≤ Z)
+    (hb : 0 ≤ b₀) (hb₁ : 0 ≤ b₁)
+    (hc : 1 ≤ c) (hK : 0 ≤ K) (hL : Z^2 ≤ H * b₀^2)
+    (hgap : c * (b₁ * Sync.weight P) ≤ (c-1)*m)
+    (hmargin : Margin n H P W (constant H * b₁) c K b₀ b₁ Z)
+    (hcap : ∀ A : Finset ℕ, A ⊆ P → Sync.weight A ≤ m →
+      ∀ b : ℕ → ℕ, (∀ p ∈ A, b p ∈ M p) →
+        (∑ x ∈ Icc 1 n, (B (degree A b x) : ℝ)) ≤ K) :
+    ∀ a : ℕ → ℕ, W < (lost n P a : ℝ)

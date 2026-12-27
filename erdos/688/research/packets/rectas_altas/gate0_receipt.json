@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "77ba9144bc83ef7ee5a07d387c81838be993063a8c8c20876176589f17c7853d",
+  "status": "pass",
+  "stdout_bytes": 235,
+  "stdout_sha256": "77da50b8988e11fbdbf8613a1906d737b885a73dccb98b8105ba763cdb533abc",
+  "stdout_tail": "CONTROL_OK filas (3270, 2834, 1080, 3052, 710, 5) mcd (178, 1623, 1405, 193) masa (50421, 50325) ejemplos (60, 44, (8, 3, 0)) subfilas (60884, 8265, 0, 262090) cruces (33263, 215, 62, 75, 120, 362) potencias (-5, -1, (-28, -14, -488))\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.37
+}

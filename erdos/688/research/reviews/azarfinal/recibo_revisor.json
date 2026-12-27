@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "8bca78becfdae2563d324b54e6d9af2c0ff1d543e448278ae40e0d13731b9bce",
+  "status": "pass",
+  "stdout_bytes": 261,
+  "stdout_sha256": "900ea9d2a3baf55b155c62fccb00712d2c4310ab6d7f63cc78183e715de2e514",
+  "stdout_tail": "n=81 carga m\u00ednima 1, m\u00e1ximo de pares disjuntos de colores distintos 3\ncotas inferiores de rareza y ternas 0.8253194284708075 0.5707880996063466\nuniones con retirada opcional 12080\nredondeo, supervivencia 7/8 0.875 m\u00e1xima desviaci\u00f3n media 39/2162\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.318
+}

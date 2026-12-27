@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "74cf6e6481c067f5fbc5c689701cb938c0734e75d11ebd9ba09309a23f564bb8",
+  "status": "pass",
+  "stdout_bytes": 295,
+  "stdout_sha256": "8aa7df2ee4d4473cb1e40fd6bf0e46ad05b6b051006c1c09fb123d9984410650",
+  "stdout_tail": "reserva 19 filas 12161 t\u00e9rminos 108731 coste m\u00e1ximo por 10^9 370748838\nreserva 48 filas 12828 t\u00e9rminos 110250 coste m\u00e1ximo por 10^9 124460052\nreserva 50 filas 67462 t\u00e9rminos 581283 coste m\u00e1ximo por 10^9 108460631\nm\u00e1rgenes contrastados 11\nrepartos 1251 parejas 186 recortes 261\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.718
+}

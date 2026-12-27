@@ -1,0 +1,32 @@
+Espacios de nombres de las definiciones y declaraciones
+Overlap.lean · Erdos688 · testPrime hits total
+PrimeBridge.lean · Erdos688.PrimeBridge · primes
+Peak.lean · Erdos688.Peak · holes
+ElevenSets.lean · Erdos688.Prefix · Pattern eventual_eleven_sets
+
+def testPrime (p : Nat) : Bool :=
+  2 ≤ p && (List.range' 2 (p-2)).all (fun j => p % j != 0)
+
+def hits (ps : List Nat) (a : Nat → Nat) (m : Nat) : List Nat :=
+  ps.filter (fun p => a p % p == m % p)
+
+def total (ps : List Nat) (a : Nat → Nat) (m : Nat) :=
+  (hits ps a m).length
+
+def primes (n : Nat) : List Nat :=
+  (List.range (n + 1)).filter (fun p => testPrime p && decide (n ^ 9 < p ^ 25))
+
+def holes (n : ℕ) (a : ℕ → ℕ) : List ℕ :=
+  (List.range' 1 n).filter fun m => total (primes n) a m == 0
+
+def Pattern (b : ℝ) (n : ℕ) (a : ℕ → ℕ) (Z P : Finset ℕ) : Prop :=
+  P.card = 11 ∧ (∃ m ∈ Icc 1 n, m ∉ Z ∧ ∀ p ∈ P, a p % p = m % p) ∧
+  (∀ p ∈ P, p.Prime ∧ (n:ℝ)^((9:ℝ)/25) < p ∧ (p:ℝ) ≤ (n:ℝ)^((16:ℝ)/25)) ∧
+  ∃ U ⊆ P, U.card = 4 ∧ (P \ U).card = 7 ∧ ∀ p ∈ U,
+    (p:ℝ) ≤ (n:ℝ)^b ∧ ∀ q ∈ P, p*q ≤ n
+
+theorem eventual_eleven_sets (K : ℕ) :
+    ∀ᶠ n : ℕ in atTop, ∀ (a : ℕ → ℕ) (Z : Finset ℕ), (∀ m ∈ Z, m ≤ n) →
+      Z.card*Z.card ≤ K*K*n → 50000*(holes n a).length ≤ n →
+      ∃ S T : Finset (Finset ℕ), S ⊆ T ∧ n ≤ 1500*S.card ∧ n ≤ 1200*T.card ∧
+        (∀ P ∈ S, Pattern (89/200) n a Z P) ∧ (∀ P ∈ T, Pattern (227/500) n a Z P)

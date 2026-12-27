@@ -1,0 +1,5 @@
+Primer veredicto (antes de leer los ficheros de contexto del manifiesto: 688.md, 688_estado.txt, 688_map.tsv, 195-serial.log, revision-2350.md, ronda5-capacidad_geometrica.md).
+Fecha: 2026-12-26T05:41:27Z. Revisor: Claude Opus (familia Anthropic).
+Leídos: paquete/informe.md, paquete/verificar.py, paquete/gate0_receipt.json, enunciado.txt, documentacion.txt, SHA256SUMS.
+
+Tras una lectura completa: §1 (conteo de déficits, ventanas, residuos, intervalos y cota (2)) parece correcto. §2 reproduce las constantes log10-γ≈1,7254, log10-3γ≈0,5708 y log10-0,9-γ≈0,8254, y la cota de rareza (3) por unión parece correcta. §3 (necesidad por compacidad, distribuciones difusas con desplazamiento y borde, reserva, plantado con pesos r^{-|T|}, lema de redondeo por rondas con codegrado o(1)) parece correcto en lo esencial. §4 lo compruebo por cálculo propio. Veredicto provisional: sin objeción matemática de fondo; posibles observaciones de redacción (cobertura fraccionaria no definida formalmente, regímenes distintos en §2 y §3, controles finitos parcialmente vacuos).

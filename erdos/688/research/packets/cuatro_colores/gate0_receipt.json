@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "8e1039036c17b46d0304052fca4bcd037f8ecc2ed59913ec2dd6091ddf87b3bc",
+  "status": "pass",
+  "stdout_bytes": 154,
+  "stdout_sha256": "5be8e786281e7e59719fc9b2ab070b768aa90d52465d72ae947e2d5438c7fee6",
+  "stdout_tail": "CONTROL_OK fuerza 162 bajas [9, 17, 5, 11] objetivos [(1, 100001, 6388, 1634, 4754, 6969), (2, 200001, 3800, 1036, 2764, 4360)] recorte (36, 36, 218, 36)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.821
+}

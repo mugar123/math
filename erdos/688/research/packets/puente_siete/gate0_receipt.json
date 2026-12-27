@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "f007b532861c40cfa08bc126136c583e94ed7ab7eb31ab1cd14b034ca01d6442",
+  "status": "pass",
+  "stdout_bytes": 89,
+  "stdout_sha256": "f7b8af12fb397c271f1f6a1018a3ec14f441a17c190571378c1ef8d28ed6f219",
+  "stdout_tail": "CONTROL_OK 131 testigos 964 tama\u00f1os 1338514 sitios 25 ventanas 529 hojas L>=7 907..1870\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.979
+}

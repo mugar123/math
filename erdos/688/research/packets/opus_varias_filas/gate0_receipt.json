@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "b80000d694bbc4f25991b4933e218770ae35d728366cb422d46b6d1851317ade",
+  "status": "pass",
+  "stdout_bytes": 185,
+  "stdout_sha256": "73104fe3d9b98612edf425b43b0ee37eab5cb1abd223b716a98a327763714749",
+  "stdout_tail": "CONTROL_OK clases [(10, 45, (1142, 139, 29, 1022, 120), (1142, 139, 19, 1018, 124)), (591, 174345, (4449, 92059, 11866937, 2836, 1613), (4449, 92059, 11865732, 2820, 1629))] ajustes 84\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.467
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "ba3a12bbbb76ede4260d8ccecc861e739f8d59cb96f14c6ea93e3d3551fe50a6",
+  "status": "pass",
+  "stdout_bytes": 452,
+  "stdout_sha256": "bb339ebf2b34716ac8b5b4a4dd3eca62cb7436bc433e4b1efc4aee005d795393",
+  "stdout_tail": "celdas_vacias=3\ncentros_fuera_H=221\ncentros_misma_celda=109\nclases_ventana=420\ncon_cambio=12774\ncongruencias_cono=11592\ndiagonales=405\nespaciados=500\nexclusiones_campo=375000\nfases=10560\nmargenes=242\nnumeraciones=128\norden_inverso_imposible=18322\nordenes=16\nordenes_distintos=4\npares_campo=3750\npares_ley=28610\nperfiles=4\npesos_criba=39\nrivales_centro=44412\nrivales_dos=65898\nrivales_una=106160\nsin_cambio=8181\nultimo_termino_necesario=9888\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.674
+}

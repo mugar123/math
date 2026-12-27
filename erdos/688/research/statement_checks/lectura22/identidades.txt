@@ -1,0 +1,16 @@
+Erdos688.Centers.one_center {n b m : ℕ} {S : Finset ℕ} (hb : b ≤ n) (hm : m ≤ n) (hmb : m ≠ b)
+  (hs : ∀ p ∈ S, PrimeBridge.Admissible n p ∧ b % p = m % p) : #S ≤ 2
+Erdos688.Sync.together_round (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) (hs : ∀ p ∈ S, Nat.Prime p)
+  (ht : ∀ q ∈ T, Nat.Prime q) :
+  |Sync.together n S T a - ↑n * (Sync.weight S * Sync.weight T - Sync.diag (S ∩ T))| ≤ ↑(#S) * ↑(#T)
+Erdos688.PrimeBridge.class_lower (n p r : ℕ) (hp : 0 < p) : n / p ≤ (PrimeBridge.classMembers n p r).length
+Erdos688.prime_iff_isPrime (p : ℕ) : Nat.Prime p ↔ Blueprint.IsPrime p
+Finset.card_biUnion.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [DecidableEq M] {t : ι → Finset M}
+  (h : (↑s).PairwiseDisjoint t) : #(s.biUnion t) = ∑ u ∈ s, #(t u)
+Finset.sum_sdiff.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] (h : s₁ ⊆ s₂) : ∑ x ∈ s₂ \ s₁, f x + ∑ x ∈ s₁, f x = ∑ x ∈ s₂, f x
+Finset.prod_boole.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {p : ι → Prop} [DecidablePred p]
+  {s : Finset ι} : (∏ i ∈ s, if p i then 1 else 0) = if ∀ i ∈ s, p i then 1 else 0
+Nat.cast_choose_two.{u_1} (K : Type u_1) [DivisionRing K] [NeZero 2] (a : ℕ) : ↑(a.choose 2) = ↑a * (↑a - 1) / 2
+Nat.ModEq.add_right_cancel' {n a b : ℕ} (c : ℕ) (h : a + c ≡ b + c [MOD n]) : a ≡ b [MOD n]
+Nat.lt_mul_div_succ {b : ℕ} (a : ℕ) (hb : 0 < b) : a < b * (a / b + 1)

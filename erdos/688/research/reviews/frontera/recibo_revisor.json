@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "88edce4e08e1040c584298ee0286d2a1c4a06c66698b9995fa319a7649650ba4",
+  "status": "pass",
+  "stdout_bytes": 169,
+  "stdout_sha256": "0aee940dc8c8fc04c201fac4943ae34485656ff40b2c65cd67b365e9ec06de35",
+  "stdout_tail": "partidas modulares 180 fracci\u00f3n inferior 0.9788075941152126 margen 7.5941152125525225e-06\npartidas 72 ramas 682 mezclas 2080\nejemplo s=11/10 z=1/100 E= 0.22\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.668
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "92c20ee1d589e1c5b4b385c573be53b1c03bf261d397d4af27e5f6d3af83e055",
+  "status": "pass",
+  "stdout_bytes": 172,
+  "stdout_sha256": "0743808c52d1fd4a0ab9f65de03acc4b7df178d73681776a7b6b9267a516ce5b",
+  "stdout_tail": "CONTROL_OK momentos=3 ternas_ambiguas=4 extremos=2 semillas=2 rectas=538 alturas=1514 energ\u00edas=176 grafos=1024 \u00e1rboles=1076 filtros=12 sitios=16 vectores=80 soluciones=1\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.266
+}

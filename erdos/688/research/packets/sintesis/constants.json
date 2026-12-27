@@ -1,0 +1,9 @@
+{
+  "constants": {
+    "balance": "-2",
+    "casos": "6166",
+    "racionales": "96"
+  },
+  "script": "verificar.py",
+  "script_sha256": "fd34f1e0d6a8f4ad1ea64b056c3279402a288297fbdc233fdd8c84b613da2b4e"
+}

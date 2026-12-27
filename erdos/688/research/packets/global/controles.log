@@ -1,0 +1,6 @@
+child ventanas --planted 10 VIOLATION: {"case": "ventanas_cota_inferior", "lower": 6, "maximum": 4} 
+child ventanas --control 0 CONTROL_OK ventanas 
+child cubica --planted 10 VIOLATION: {"cap": "1", "case": "cubica_cota_superior", "lhs": "101/75"} 
+child cubica --control 0 CONTROL_OK cubica 
+child log --planted 10 VIOLATION: {"case": "logaritmica_cota_inferior", "floor": "1/10", "tangent": "14516090219655170789/362902288914063360000"} 
+child log --control 0 CONTROL_OK log 

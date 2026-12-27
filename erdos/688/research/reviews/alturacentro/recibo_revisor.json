@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "6a6f58d54ad92cc54d6f3527d85f43e76a44b05cccf4ef36e4ca024346613574",
+  "status": "pass",
+  "stdout_bytes": 332,
+  "stdout_sha256": "7aee8fed91bfb88b9967cabb4804e3798f6a496d46067fd1750d5d706e6c9321",
+  "stdout_tail": "margen altura 640 0.002822969513608872\nmargen altura 660 0.010329839508778527\npendiente m\u00ednima 0.01272419208347297 cotas 0.008299785999201902 0.008712248732475537 0.005716123868626069\nD 0.4954583299509009 0.49545882352845877 Phi 0.3160601667647543 0.3160611812308364\nreferencia 0.30721264886436267 UR 0.3068528194400547\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.617
+}

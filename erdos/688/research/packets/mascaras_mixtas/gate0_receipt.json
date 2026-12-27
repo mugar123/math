@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "c3b8dbe2b439201610542351a874f9f20f1d2e0bc21f7df16e1c323a7acd9928",
+  "status": "pass",
+  "stdout_bytes": 105,
+  "stdout_sha256": "94d0e592b67226db624aadd7124659691c599bb7f49ea9484bafd32b55c0bfc7",
+  "stdout_tail": "CONTROL_OK fibras 19350 locales 13720 primos 29 masas 7200 14400 partes 2400 2400 secciones positivas 32\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.121
+}

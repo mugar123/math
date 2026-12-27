@@ -1,0 +1,68 @@
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def normFactor (n : ℕ) := Real.log n / n
+
+def Hit (P : Finset ℕ) (g : ℕ → ℕ) (i : ℕ) : Prop :=
+  ∃ p ∈ P, g p % p = i % p
+
+noncomputable def missed (X P : Finset ℕ) (g : ℕ → ℕ) := by
+  classical
+  exact X.filter fun i => ¬ Hit P g i
+
+def Few (n : ℕ) (a C : ℝ) : Prop :=
+  ∃ f : ℕ → ℕ, normFactor n * (missed (Icc 1 n) (band n a 1) f).card ≤ C
+
+noncomputable def lower (n k : ℕ) := (⌊((k:ℝ)+1)⁻¹ * n⌋₊).primesLE
+
+noncomputable def layer (n k : ℕ) := lower n k \ lower n (k+1)
+noncomputable def layers (n K : ℕ) := n.primesLE \ lower n K
+
+noncomputable def released (T P : Finset ℕ) (g : ℕ → ℕ) (A : ℕ → Finset ℕ) :=
+  T.filter fun q => missed (A q) P g = ∅
+
+def cells (X : Finset ℕ) (f : ℕ → ℕ) (q : ℕ) := X.filter fun i => f q % q = i % q
+
+structure Deal where
+  count : ℕ
+  positive : 0 < count
+  weight : ℕ → ℝ
+  nonneg : ∀ i ∈ range count, 0 ≤ weight i
+  total : ∑ i ∈ range count, weight i = 1
+  useClass : ℕ → ℕ → ℕ
+
+noncomputable def avg (D : Deal) (v : ℕ → ℝ) :=
+  ∑ i ∈ range D.count, D.weight i * v i
+
+noncomputable def survive (P : Finset ℕ) (g : ℕ → ℕ) (x : ℕ) : ℝ := by
+  classical
+  exact if Hit P g x then 0 else 1
+
+noncomputable def free (D : Deal) (T P : Finset ℕ) (A : ℕ → Finset ℕ) :=
+  avg D fun i => ((released T P (D.useClass i) A).card:ℝ)
+
+noncomputable def target (s : ℝ) (k : ℕ) :=
+  (((k:ℝ)+1)⁻¹-((k:ℝ)+2)⁻¹) * (1-s)^(k+2)
+
+def Estimates (a b s : ℝ) : Prop :=
+  ∀ K : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n : ℕ in atTop, ∀ f : ℕ → ℕ, ∃ D : Deal,
+    (∀ x ∈ Icc 1 n, avg D (fun i => survive (band n b a) (D.useClass i) x) ≤ s+e) ∧
+    ∀ k < K, target s k ≤ normFactor n *
+      free D (layer n k) (band n b a) (cells (Icc 1 n) f) + e
+
+noncomputable def loss (n : ℕ) (a : ℝ) (f : ℕ → ℕ) :=
+  normFactor n * (missed (Icc 1 n) (band n a 1) f).card
+
+theorem full_bound {a b s : ℝ} (hba : b < a) (ha : a < 1)
+    (hs : 0 < s) (hs' : s < 1) (law : Estimates a b s) {d : ℝ} (hd : 0 < d) :
+    ∀ᶠ n : ℕ in atTop, ∀ f : ℕ → ℕ,
+      Few n b (max 0 ((s+d) * loss n a f - (1-s+s*Real.log s) + d))
+
+theorem exact_transfer {s : ℝ} (hs : s ≤ 4954589/10000000)
+    (law : Estimates (9/25) (9/50) s) :
+    ∀ᶠ n : ℕ in atTop, Few n (9/25) (316060/1000000) → Erdos688Prop n (9/50)

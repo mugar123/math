@@ -1,0 +1,7 @@
+extra 0 coeficientes de la diferencia (Fraction(0, 1), Fraction(0, 1)) ambas mutaciones detectadas
+extra 1 coeficientes de la diferencia (Fraction(0, 1), Fraction(0, 1)) ambas mutaciones detectadas
+--self-test 10 VIOLATION: comparación con signo (1, 4, 6) (2, 0, 0) -2 -1
+--nivel 10 VIOLATION: error de redondeos 2
+--sin-movidos 10 VIOLATION: producto set() {17}
+--paridad 10 VIOLATION: clase baja 1 709 {2: 1}
+CONTROL_OK

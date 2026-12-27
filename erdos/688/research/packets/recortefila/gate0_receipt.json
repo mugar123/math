@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "3c1f3a770ad16d797a47ef62e4f25976211785f6b845335ed8c86e8ccaf6b5de",
+  "status": "pass",
+  "stdout_bytes": 473,
+  "stdout_sha256": "324439051e5c0ac11361c220b2e073cab4648a80fdbf444aea70a5e14eb6e0fe",
+  "stdout_tail": "P 160003 tiempos (1, 2, 3, 4, 5, 6) primos 12924 grados simult\u00e1neos en [2,2B] 17 ejemplo 165707\nP 5003 tiempos (1, 9, 17) primos 559 grados simult\u00e1neos en [2,2B] 39 ejemplo 5351\nP 5003 tiempos (0, 1, 3) primos 559 grados simult\u00e1neos en [2,2B] 39 ejemplo 5351\nsuma de puntuaciones para todas las clases de [11, 13, 17] 608\nrangos comprobados 284\numbral 107/2000 0.0535 m\u00e1rgenes (Fraction(1, 500), Fraction(3, 250)) (0.002, 0.012) exponente condicional 0.9505\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.12
+}

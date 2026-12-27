@@ -1,0 +1,20 @@
+Espacios de nombres de las definiciones y declaraciones
+AnchorCriterion.lean · Erdos688.Anchor · finite_shift
+RealBridge.lean · Erdos688 · prime_iff_isPrime
+
+variable {ι : Type*}
+
+theorem finite_shift {n H : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} {M : ℕ → Finset ℕ}
+    {W D c m K b₀ b₁ Z : ℝ} (hP : ∀ p ∈ P, Admissible n p)
+    (hm : ∀ p ∈ P, ∀ z ∈ M p, z < p)
+    (hd : ∀ p ∈ P, b₀ ≤ density M p ∧ density M p ≤ b₁ ∧ ((M p).card : ℝ) ≤ Z)
+    (hw : (lost n P a : ℝ) ≤ W) (hb : 0 ≤ b₀) (hD : 0 ≤ D)
+    (hc : 1 ≤ c) (hK : 0 ≤ K) (hL : Z^2 ≤ H * b₀^2)
+    (hgap : c * (b₁ * Sync.weight P) ≤ (c-1)*m)
+    (hq : QuadraticBound H P (centered a M (density M)) D)
+    (hmargin : Margin n H P W D c K b₀ b₁ Z) :
+    ∃ h < H, ∃ A : Finset ℕ, A ⊆ P ∧ Sync.weight A ≤ m ∧
+      (∀ p ∈ A, (a p + h) % p ∈ M p) ∧
+      K < ∑ x ∈ Icc 1 n, (B (degree A (translate a h) x) : ℝ)
+
+theorem prime_iff_isPrime (p : ℕ) : p.Prime ↔ Blueprint.IsPrime p

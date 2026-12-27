@@ -1,0 +1,21 @@
+Espacios de nombres de las definiciones y declaraciones
+WeightedRows.lean · Erdos688.Weighted · single_valid load_of_hit sum_price
+Bands.lean · Erdos688.Bands · mem_band
+RealBridge.lean · Erdos688 · admissible_iff_lt_sup
+
+theorem single_valid {P : Finset ℕ} (c : ℕ → ℕ) (h : ∀ p ∈ P, 0 < p) :
+    Mixture P (single c)
+
+theorem load_of_hit {P : Finset ℕ} {c : ℕ → ℕ} {x p : ℕ}
+    (hp : p ∈ P) (hit : c p % p = x % p) :
+    1 ≤ load P (single c) x
+
+theorem sum_price {P X : Finset ℕ} {μ : ℕ → ℕ → ℝ} {w M : ℕ → ℝ}
+    (u : Mixture P μ) (cap : ∀ p ∈ P, ∀ a ∈ range p, row X w p a ≤ M p) :
+    ∑ x ∈ X, w x * load P μ x ≤ ∑ p ∈ P, M p
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem admissible_iff_lt_sup {n : ℕ} (hn : 1 < n) {c : ℝ} (hc : 0 ≤ c) :
+    Erdos688Prop n c ↔ c < epsilonFunction n

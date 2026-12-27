@@ -1,0 +1,9 @@
+# B-312 · Primer 7 y frontera para los precios ordinarios
+
+El [dictamen independiente de lectura_grande312](../../reviews/lectura_grande312/informe.md) es favorable al [informe](informe.md) y a los datos de arbol_grande integrados en ab1ab9807597c58fc4e6ca0282243d0b8de0d41f. Copia de lectura 6461c8ead96844f1bd60f02131ae8ca70c5bca60, revisión integrada en dc35574aca2997ca5cbe944c6d82f29c6ba723a5.
+
+* El revisor reprodujo por otro método las 3340 hojas anteriores, las 51 840 filas nuevas, los 5 873 270 máximos y los 45 niveles. Con B-306, B-307 y B-309, el primer tamaño que admite el corte 7 es **733**. Se tiene $L(n)=5$ en 239–732 y $L(733)=7$. En el extremo $\log L(n)/\log n$ ya no existe cobertura.
+* Los dos últimos bloques especialmente difíciles tienen una frontera precisa. Para 719 hay seis elecciones iniciales con continuación fraccionaria al llegar al 103 y para 727 hay diez al llegar al 113. Se descartan los 642 y 1270 hijos respectivos. El [control independiente](../../reviews/lectura_grande312/control.py) rechaza catorce alteraciones. La frontera concierne al orden creciente y los precios ordinarios del informe.
+* El orquestador añadió un [tercer recorrido](tuplas.cpp) en enteros de 64 bits para los precios, con claves de tuplas y aritmética decimal para proyectar las anclas. El [guion](tuplas.sh) ejecuta las sumas directas y las compara con la [salida conservada](tuplas.txt). Se recorren las 6 752 731 continuaciones sin identificar las reflejadas. Este programa suplementario es del orquestador y no forma parte del dictamen de lectura_grande312.
+
+El modo corto del autor prueba el tramo 647–652 y controla la huella. Para la prueba completa se necesita la opción `--completo` o alguna de las otras comprobaciones integrales. La regeneración de los datos fue hecha por el autor. La prueba formal de todas las exclusiones en Lean es un trabajo distinto. Las conclusiones para 734–738 se tratan en B-315.

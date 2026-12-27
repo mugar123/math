@@ -1,0 +1,385 @@
+Espacios de nombres de las definiciones y declaraciones
+WindowBound.lean · Erdos688.Window · interval
+Energy.lean · Erdos688.Energy · degree
+BandLoss.lean · Erdos688.Redundancy · lost missing nominal
+Bands.lean · Erdos688.Bands · band
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+OverlapKernel.lean · Erdos688.Sync · hit charge weight diag off together
+RecoverScore.lean · Erdos688.Recover · center distSq pay
+RecoverChoice.lean · Erdos688.Recover · gain Best
+FirstSite.lean · Erdos688.First · occupied fee extra
+FirstIdentity.lean · Erdos688.First · remainder
+FirstRound.lean · Erdos688.First · toll
+FirstChoice.lean · Erdos688.First · Cheapest
+FirstFinite.lean · Erdos688.First · Barrier Waste
+FirstLoss.lean · Erdos688.First · Span ratio
+FirstRatio.lean · Erdos688.First · factor
+FirstLimit.lean · Erdos688.First · FirstMargin LossMargin scale
+FirstBands.lean · Erdos688.First · cut
+RepairGreedy.lean · Erdos688.Repair · Hit missed rate
+HarmonySite.lean · Erdos688.Harmony · gap reward pair gap_zero gap_low gap_high gap_eq square_bound
+HarmonyUpper.lean · Erdos688.Harmony · tilted large local_bound
+HarmonySharp.lean · Erdos688.Harmony · Rule attained total_coeff best
+HarmonySum.lean · Erdos688.Harmony · defect fee_le_defect pair_sum defect_le defect_round
+HarmonyScore.lean · Erdos688.Harmony · profile value split_value value_add_defect value_estimate value_up
+HarmonyPick.lean · Erdos688.Harmony · Maximal Ceiling profile_eq extend ceiling_iff
+HarmonyBands.lean · Erdos688.Harmony · Balanced target mass edge low high mass_limit edge_limit low_limit high_limit
+HarmonyFrame.lean · Erdos688.Harmony · separate_top lower_estimate upper_estimate
+HarmonyLimit.lean · Erdos688.Harmony · Margin margin_to_loss first_to_margin loss_to_margin positive_iff
+HarmonyCut.lean · Erdos688.Harmony · loss_holes loss_exclude loss_upper
+HarmonyTarget.lean · Erdos688.Harmony · upper_limit below_baseline ratio_geo geometric example_span
+HarmonyRange.lean · Erdos688.Harmony · value_nonneg margin_cap span_cap cut_above36
+HarmonyGreedy.lean · Erdos688.Harmony · missed_eq greedy_bound loss_cap
+HarmonyReach.lean · Erdos688.Harmony · reach ratio_floor loss_floor
+HarmonyBarrier.lean · Erdos688.Harmony · amplitude width exp_floor cut_floor
+
+def interval (n : ℕ) := (List.range' 1 n).toFinset
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+def lost (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (degree P a m - 1)
+
+def missing (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  (List.range' 1 n).toFinset.filter fun m => degree P a m = 0
+
+noncomputable def nominal (n : ℕ) (P : Finset ℕ) :=
+  (P.toList.map (fun p => (n+p-1)/p)).sum
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+noncomputable def hit (a : ℕ → ℕ) (m p : ℕ) : ℝ :=
+  if a p % p = m % p then 1 else 0
+
+noncomputable def charge (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) : ℝ :=
+  (↑(degree S a m - 1) : ℝ)
+
+noncomputable def weight (S : Finset ℕ) : ℝ := ∑ p ∈ S, (p:ℝ)⁻¹
+
+noncomputable def diag (S : Finset ℕ) : ℝ := ∑ p ∈ S, ((p:ℝ)⁻¹)^2
+
+noncomputable def off (f : ℕ → ℝ) (p q : ℕ) : ℝ := if p=q then 0 else f p*f q
+
+noncomputable def together (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  ∑ m ∈ interval n, ((degree S a m:ℝ) * (degree T a m:ℝ) - degree (S ∩ T) a m)
+
+noncomputable def center (n : ℕ) (P : Finset ℕ) : ℝ :=
+  (n : ℝ) * (weight P * weight P - Sync.diag P)
+
+noncomputable def distSq (n : ℕ) (g f : ℕ → ℝ) : ℝ :=
+  ∑ x ∈ interval n, (g x - f x)^2
+
+noncomputable def pay (n : ℕ) (P : Finset ℕ) (g : ℕ → ℝ) (a : ℕ → ℕ) : ℝ :=
+  ∑ x ∈ interval n, g x * degree P a x
+
+noncomputable def gain (n : ℕ) (g : ℕ → ℝ) (p z : ℕ) : ℝ :=
+  ∑ x ∈ interval n, g x * (if z%p = x%p then 1 else 0)
+
+def Best (n : ℕ) (P : Finset ℕ) (g : ℕ → ℝ) (a : ℕ → ℕ) : Prop :=
+  ∀ p ∈ P, a p < p ∧ ∀ z < p, gain n g p z ≤ gain n g p (a p)
+
+noncomputable def occupied (A : Finset ℕ) (a : ℕ → ℕ) (x : ℕ) : ℝ :=
+  if 0 < degree A a x then 1 else 0
+
+noncomputable def fee (n : ℕ) (A T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  pay n T (occupied A a) a
+
+noncomputable def extra (A T : Finset ℕ) (a : ℕ → ℕ) (x : ℕ) : ℝ :=
+  charge (A ∪ T) a x - charge A a x
+
+noncomputable def remainder (n : ℕ) (A T : Finset ℕ) (a : ℕ → ℕ) (r : ℝ) : ℝ :=
+  together n T T a + r^2 * together n A A a - 2*r * together n A T a
+
+noncomputable def toll (n : ℕ) (A T : Finset ℕ) (r : ℝ) : ℝ :=
+  (n:ℝ)*(weight T - r*weight A)^2 + ((T.card:ℝ) + r*A.card)^2
+
+def Cheapest (n : ℕ) (A T : Finset ℕ) (a : ℕ → ℕ) : Prop :=
+  ∀ p ∈ T, a p < p ∧ ∀ z < p,
+    gain n (occupied A a) p (a p) ≤ gain n (occupied A a) p z
+
+def Barrier (n : ℕ) (A T : Finset ℕ) (d : ℝ) : Prop :=
+  ∀ a : ℕ → ℕ, Cheapest n A T a → d ≤ fee n A T a
+
+def Waste (n : ℕ) (P : Finset ℕ) (d : ℝ) : Prop :=
+  ∀ a : ℕ → ℕ, d ≤ (lost n P a : ℝ)
+
+structure Span (u a v : ℝ) : Prop where
+  pos : 0 < u
+  low : u < a
+  high : a < v
+  top : v ≤ 1/2
+
+noncomputable def ratio (u a v : ℝ) : ℝ :=
+  Real.log (v/a) / Real.log (a/u)
+
+noncomputable def factor (r : ℝ) : ℝ :=
+  if r ≤ 1 then r^2+r+1 else if r ≤ 2 then 3 else r+1
+
+def FirstMargin (u a v ρ : ℝ) : Prop :=
+  ∀ w < ρ, ∀ᶠ n : ℕ in atTop, Barrier n (band n u a) (band n a v) ((n:ℝ)*w)
+
+def LossMargin (u v ρ : ℝ) : Prop :=
+  ∀ w < ρ, ∀ᶠ n : ℕ in atTop, Waste n (band n u v) ((n:ℝ)*w)
+
+noncomputable def scale (r : ℝ) : ℝ := min 1 (r^2) / factor r
+
+noncomputable def cut (ρ : ℝ) : ℝ := Real.exp (-1 - ρ)
+
+def Hit (P : Finset ℕ) (g : ℕ → ℕ) (i : ℕ) : Prop :=
+  ∃ p ∈ P, g p % p = i % p
+
+noncomputable def missed (X P : Finset ℕ) (g : ℕ → ℕ) := by
+  classical
+  exact X.filter fun i => ¬ Hit P g i
+
+noncomputable def rate (P : Finset ℕ) := Real.exp (-(∑ p ∈ P, (p:ℝ)⁻¹))
+
+noncomputable def gap (x y : ℕ) : ℝ :=
+  min ((x+y:ℕ):ℝ) (1 + ((x:ℝ)-y)^2 / (↑(x+y:ℕ) : ℝ))
+
+noncomputable def reward (x y : ℕ) : ℝ :=
+  max (4*(x:ℝ)*y/(↑(x+y:ℕ) : ℝ) - 1) 0
+
+noncomputable def pair (x y : ℕ) : ℝ :=
+  ((x:ℝ)-y)^2 - ↑(x+y:ℕ)
+
+theorem gap_zero : gap 0 0 = 0
+
+theorem gap_low (x y : ℕ) :
+    (if 0 < x+y then (1:ℝ) else 0) ≤ gap x y
+
+theorem gap_high (x y : ℕ) : gap x y ≤ (↑(x+y:ℕ):ℝ)
+
+theorem gap_eq (x y : ℕ) :
+    gap x y + reward x y = ↑(x+y:ℕ)
+
+theorem square_bound (x y : ℕ) :
+    ((x:ℝ)-y)^2 ≤ (↑(x+y:ℕ):ℝ)^2
+
+theorem tilted {b d u : ℝ} (hu : 0 ≤ u) (hud : u ≤ d) :
+    2*b*u ≤ 3*d*u + (b-d)^2
+
+theorem large (x y b : ℕ) (hd : 2 ≤ x+y) :
+    2*b*gap x y ≤
+      (↑(x+y:ℕ):ℝ) + 4*b - 5 + 3*((x:ℝ)-y)^2 + ((b:ℝ)-↑(x+y:ℕ))^2
+
+theorem local_bound (x y b : ℕ) :
+    2*b*gap x y ≤ 5*(↑(x+y+b-1):ℝ) + 3*pair x y + pair (x+y) b
+
+def Rule (c p q : ℝ) : Prop :=
+  ∀ x y b : ℕ, (b:ℝ)*gap x y ≤
+    c * ↑(x+y+b-1) + p*pair x y + q*pair (x+y) b
+
+theorem attained : Rule (5/2) (3/2) (1/2)
+
+theorem total_coeff {c p q : ℝ} (h : Rule c p q) : 2 ≤ p+q
+
+theorem best {c p q : ℝ} (h : Rule c p q) : 5/2 ≤ c
+
+noncomputable def defect (n : ℕ) (X Y T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  pay n T (fun i => gap (degree X a i) (degree Y a i)) a
+
+theorem fee_le_defect (n : ℕ) {X Y : Finset ℕ} (T : Finset ℕ) (a : ℕ → ℕ)
+    (h : Disjoint X Y) : fee n (X ∪ Y) T a ≤ defect n X Y T a
+
+theorem pair_sum (n : ℕ) {X Y : Finset ℕ} (a : ℕ → ℕ) (h : Disjoint X Y) :
+    (∑ i ∈ interval n, pair (degree X a i) (degree Y a i)) =
+      remainder n X Y a 1
+
+theorem defect_le (n : ℕ) {X Y T : Finset ℕ} (a : ℕ → ℕ)
+    (h : Disjoint X Y) (ht : Disjoint (X ∪ Y) T) :
+    2 * defect n X Y T a ≤ 5 * (lost n ((X ∪ Y) ∪ T) a:ℝ) +
+      3 * remainder n X Y a 1 + remainder n (X ∪ Y) T a 1
+
+theorem defect_round (n : ℕ) {X Y T : Finset ℕ} (a : ℕ → ℕ)
+    (h : Disjoint X Y) (ht : Disjoint (X ∪ Y) T)
+    (hx : ∀ p ∈ X, p.Prime) (hy : ∀ q ∈ Y, q.Prime) (hb : ∀ p ∈ T, p.Prime) :
+    2 * defect n X Y T a ≤ 5 * (lost n ((X ∪ Y) ∪ T) a:ℝ) +
+      3 * toll n X Y 1 + toll n (X ∪ Y) T 1
+
+noncomputable def profile (X Y : Finset ℕ) (a : ℕ → ℕ) (i : ℕ) : ℝ :=
+  reward (degree X a i) (degree Y a i)
+
+noncomputable def value (n : ℕ) (X Y T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  pay n T (profile X Y a) a
+
+theorem split_value (n : ℕ) (X Y T : Finset ℕ) (a : ℕ → ℕ) :
+    value n X Y T a = ∑ p ∈ T, gain n (profile X Y a) p (a p)
+
+theorem value_add_defect (n : ℕ) {X Y T : Finset ℕ} (a : ℕ → ℕ)
+    (h : Disjoint X Y) (ht : Disjoint (X ∪ Y) T) :
+    value n X Y T a + defect n X Y T a = together n (X ∪ Y) T a
+
+theorem value_estimate (n : ℕ) {X Y T : Finset ℕ} (a : ℕ → ℕ)
+    (h : Disjoint X Y) (ht : Disjoint (X ∪ Y) T)
+    (ha : ∀ p ∈ X ∪ Y, p.Prime) (hb : ∀ p ∈ T, p.Prime) :
+    |value n X Y T a + defect n X Y T a - (n:ℝ) * (weight (X ∪ Y) * weight T)| ≤
+      ((X ∪ Y).card:ℝ)*T.card
+
+theorem value_up (n : ℕ) {X Y T : Finset ℕ} (a : ℕ → ℕ)
+    (h : Disjoint X Y) (ht : Disjoint (X ∪ Y) T)
+    (ha : ∀ p ∈ X ∪ Y, p.Prime) (hb : ∀ p ∈ T, p.Prime) :
+    value n X Y T a + fee n (X ∪ Y) T a ≤
+      (n:ℝ)*(weight (X ∪ Y)*weight T) + ((X ∪ Y).card:ℝ)*T.card
+
+def Maximal (n : ℕ) (X Y T : Finset ℕ) (a : ℕ → ℕ) : Prop :=
+  Best n T (profile X Y a) a
+
+def Ceiling (n : ℕ) (X Y T : Finset ℕ) (d : ℝ) : Prop :=
+  ∀ a : ℕ → ℕ, Maximal n X Y T a → value n X Y T a ≤ d
+
+theorem profile_eq {X Y : Finset ℕ} {a b : ℕ → ℕ}
+    (h : ∀ p ∈ X ∪ Y, b p = a p) : profile X Y b = profile X Y a
+
+theorem extend (n : ℕ) {X Y T : Finset ℕ} (a : ℕ → ℕ)
+    (ht : ∀ p ∈ T, 0 < p) (hd : Disjoint (X ∪ Y) T) :
+    ∃ b : ℕ → ℕ, (∀ p ∈ X ∪ Y, b p = a p) ∧ Maximal n X Y T b ∧
+        value n X Y T a ≤ value n X Y T b
+
+theorem ceiling_iff {n : ℕ} {X Y T : Finset ℕ} {d : ℝ}
+    (ht : ∀ p ∈ T, 0 < p) (hd : Disjoint (X ∪ Y) T) :
+    Ceiling n X Y T d ↔ ∀ a : ℕ → ℕ, value n X Y T a ≤ d
+
+structure Balanced (u j z v : ℝ) : Prop where
+  lower : Span u j z
+  total : Span u z v
+  equal : ratio u j z = 1
+  twice : ratio u z v = 1
+
+noncomputable def target (u z v : ℝ) : ℝ :=
+  Real.log (z/u) * Real.log (v/z)
+
+noncomputable def mass (n : ℕ) (u z v : ℝ) : ℝ :=
+  weight (band n u z) * weight (band n z v)
+
+noncomputable def edge (n : ℕ) (u z v : ℝ) : ℝ :=
+  ((band n u z).card:ℝ) * (band n z v).card / n
+
+noncomputable def low (n : ℕ) (u j z v : ℝ) : ℝ :=
+  mass n u z v - edge n u z v -
+    (3*(toll n (band n u j) (band n j z) 1 / n) +
+        toll n (band n u z) (band n z v) 1 / n) / 2
+
+noncomputable def high (n : ℕ) (u z v : ℝ) : ℝ :=
+  mass n u z v + edge n u z v
+
+theorem mass_limit {u z v : ℝ} (h : Span u z v) :
+    Tendsto (fun n : ℕ => mass n u z v) atTop (𝓝 (target u z v))
+
+theorem edge_limit {u z v : ℝ} (h : Span u z v) :
+    Tendsto (fun n : ℕ => edge n u z v) atTop (𝓝 0)
+
+theorem low_limit {u j z v : ℝ} (h : Balanced u j z v) :
+    Tendsto (fun n : ℕ => low n u j z v) atTop (𝓝 (target u z v))
+
+theorem high_limit {u z v : ℝ} (h : Span u z v) :
+    Tendsto (fun n : ℕ => high n u z v) atTop (𝓝 (target u z v))
+
+theorem separate_top {n : ℕ} (hn : 1 ≤ n) {u j z v : ℝ} (h : Balanced u j z v) :
+    Disjoint (band n u j ∪ band n j z) (band n z v)
+
+theorem lower_estimate {n : ℕ} (hn : 1 ≤ n) {u j z v : ℝ} (h : Balanced u j z v)
+    (a : ℕ → ℕ) :
+    n * low n u j z v ≤ value n (band n u j) (band n j z) (band n z v) a +
+      5/2 * (lost n (band n u v) a:ℝ)
+
+theorem upper_estimate {n : ℕ} (hn : 1 ≤ n) {u j z v : ℝ} (h : Balanced u j z v)
+    (a : ℕ → ℕ) :
+    value n (band n u j) (band n j z) (band n z v) a +
+      fee n (band n u z) (band n z v) a ≤ n * high n u z v
+
+def Margin (u j z v ρ : ℝ) : Prop :=
+  ∀ w < ρ, ∀ᶠ n : ℕ in atTop,
+    Ceiling n (band n u j) (band n j z) (band n z v) (n*(target u z v - w))
+
+theorem margin_to_loss {u j z v ρ : ℝ} (h : Balanced u j z v)
+    (ht : Margin u j z v ρ) : LossMargin u v (2*ρ/5)
+
+theorem first_to_margin {u j z v ρ : ℝ} (h : Balanced u j z v)
+    (ht : FirstMargin u z v ρ) : Margin u j z v ρ
+
+theorem loss_to_margin {u j z v ρ : ℝ} (h : Balanced u j z v)
+    (ht : LossMargin u v ρ) : Margin u j z v (ρ/3)
+
+theorem positive_iff {u j z v : ℝ} (h : Balanced u j z v) :
+    (∃ ρ > 0, Margin u j z v ρ) ↔ (∃ ρ > 0, LossMargin u v ρ)
+
+theorem loss_holes {u z v ρ c h : ℝ} (hs : Span u z v) (hc : 0 < c) (hcu : c ≤ u)
+    (ht : LossMargin u v ρ) (hh : h < 1 + ρ - Real.log (1/c)) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)*h < ((missing n (band n c 1) a).card : ℝ)
+
+theorem loss_exclude {u z v ρ c : ℝ} (hs : Span u z v) (hc : cut ρ < c)
+    (hcu : c ≤ u) (ht : LossMargin u v ρ) :
+    ∀ᶠ n : ℕ in atTop, ¬ Erdos688Prop n c
+
+theorem loss_upper {u z v ρ : ℝ} (hs : Span u z v) (hcut : cut ρ < u)
+    (ht : LossMargin u v ρ) : limsup epsilonFunction atTop ≤ cut ρ
+
+theorem upper_limit {u j z v ρ : ℝ} (h : Balanced u j z v)
+    (hcut : cut (2*ρ/5) < u) (ht : Margin u j z v ρ) :
+    limsup epsilonFunction atTop ≤ cut (2*ρ/5)
+
+theorem below_baseline {u j z v ρ : ℝ} (h : Balanced u j z v)
+    (hu : Real.exp (-1) ≤ u) (hp : 0 < ρ) (ht : Margin u j z v ρ) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem ratio_geo {u r : ℝ} (hu : 0 < u) (hr : 1 < r) :
+    ratio u (u*r) (u*r^2) = 1
+
+theorem geometric {u r : ℝ} (hu : 0 < u) (hr : 1 < r) (ht : u*r^4 ≤ 1/2) :
+    Balanced u (u*r) (u*r^2) (u*r^4)
+
+theorem example_span : Balanced (37/100) (37/100*(21/20)) (37/100*(21/20)^2)
+    (37/100*(21/20)^4) ∧ Real.exp (-1) ≤ 37/100
+
+theorem value_nonneg (n : ℕ) (X Y T : Finset ℕ) (a : ℕ → ℕ) :
+    0 ≤ value n X Y T a
+
+theorem margin_cap {u j z v ρ : ℝ} (h : Balanced u j z v)
+    (ht : Margin u j z v ρ) : ρ ≤ target u z v
+
+theorem span_cap {u z v : ℝ} (hs : Span u z v) (hu : 9/25 ≤ u) :
+    target u z v < 11/400
+
+theorem cut_above36 {u j z v ρ : ℝ} (h : Balanced u j z v)
+    (hu : 9/25 ≤ u) (ht : Margin u j z v ρ) :
+    3638/10000 < cut (2*ρ/5)
+
+theorem missed_eq (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :
+    missing n P a = Repair.missed (interval n) P a
+
+theorem greedy_bound (n : ℕ) (P : Finset ℕ) (hp : ∀ p ∈ P, 0 < p) :
+    ∃ a : ℕ → ℕ, (n:ℝ) + lost n P a ≤ nominal n P + Repair.rate P * n
+
+theorem loss_cap {u v ρ : ℝ} (hu : 0 < u) (huv : u < v) (hv : v ≤ 1)
+    (ht : LossMargin u v ρ) : 1 + ρ ≤ Real.log (v/u) + u/v
+
+theorem reach {u v ρ : ℝ} (hu : 0 < u) (huv : u < v) (hv : v ≤ 1)
+    (ht : LossMargin u v ρ) : u/v * Real.exp (-(u/v)) ≤ cut ρ
+
+theorem ratio_floor {u v ρ : ℝ} (hu : 0 < u) (huv : u < v) (hv : v ≤ 1/2)
+    (ht : LossMargin u v ρ) (hc : cut ρ < u) : Real.log 2 < u/v
+
+theorem loss_floor {u v ρ : ℝ} (hu : 0 < u) (huv : u < v) (hv : v ≤ 1/2)
+    (ht : LossMargin u v ρ) (hc : cut ρ < u) : Real.log 2 / 2 < cut ρ
+
+theorem amplitude {u j z v ρ : ℝ} (h : Balanced u j z v) (ht : Margin u j z v ρ) :
+    2*ρ/5 ≤ Real.log (v/u)^2/10
+
+theorem width {u j z v ρ : ℝ} (h : Balanced u j z v)
+    (ht : Margin u j z v ρ) (hc : cut (2*ρ/5) < u) : Real.log (v/u) < 3169/10000
+
+theorem exp_floor : 3642/10000 < cut ((3169/10000)^2/10)
+
+theorem cut_floor {u j z v ρ : ℝ} (h : Balanced u j z v)
+    (ht : Margin u j z v ρ) (hc : cut (2*ρ/5) < u) : 3642/10000 < cut (2*ρ/5)

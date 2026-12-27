@@ -1,0 +1,79 @@
+Espacios de nombres de las definiciones y declaraciones
+OverlapKernel.lean · Erdos688.Sync · off_row hit_sum off_hit
+OverlapMoment.lean · Erdos688.Sync · degree_mono
+RecoverScore.lean · Erdos688.Recover · charge_sum
+RecoverMix.lean · Erdos688.Recover · mean_const mean_add mean_sub mean_mul mean_sum mean_mono mean_nonneg member_le_mean mixed_nonneg
+RecoverRows.lean · Erdos688.Recover · unmarked_sum
+BandLoss.lean · Erdos688.Redundancy · lost_le
+Bands.lean · Erdos688.Bands · mem_band
+BandLimit.lean · Erdos688.Bands · tendsto_band_ceil
+RealBridge.lean · Erdos688 · sup_nonneg sup_le_of_no_cover
+MenuLoss.lean · Erdos688.MenuBound · missing_empty
+
+theorem off_row (n : ℕ) (a : ℕ → ℕ) (p q : ℕ) (hp : p.Prime) (hq : q.Prime) :
+    |(∑ m ∈ interval n, off (hit a m) p q) -
+      (n:ℝ)*off (fun k => (k:ℝ)⁻¹) p q| ≤ 1
+
+theorem hit_sum (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :
+    ∑ p ∈ S, hit a m p = (degree S a m:ℝ)
+
+theorem off_hit (S T : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :
+    (∑ p ∈ S, ∑ q ∈ T, off (hit a m) p q) =
+    (degree S a m:ℝ) * (degree T a m:ℝ) - degree (S ∩ T) a m
+
+theorem degree_mono {S T : Finset ℕ} (h : S ⊆ T) (a : ℕ → ℕ) (m : ℕ) :
+    degree S a m ≤ degree T a m
+
+theorem charge_sum (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :
+    ∑ x ∈ interval n, charge P a x = (lost n P a : ℝ)
+
+theorem mean_const (B : Blend) (c : ℝ) : mean B (fun _ => c) = c
+
+theorem mean_add (B : Blend) (f g : ℕ → ℝ) :
+    mean B (fun i => f i + g i) = mean B f + mean B g
+
+theorem mean_sub (B : Blend) (f g : ℕ → ℝ) :
+    mean B (fun i => f i - g i) = mean B f - mean B g
+
+theorem mean_mul (B : Blend) (t : ℝ) (f : ℕ → ℝ) :
+    mean B (fun i => t * f i) = t * mean B f
+
+theorem mean_sum (B : Blend) (S : Finset ℕ) (f : ℕ → ℕ → ℝ) :
+    mean B (fun i => ∑ j ∈ S, f i j) = ∑ j ∈ S, mean B (fun i => f i j)
+
+theorem mean_mono (B : Blend) {f g : ℕ → ℝ} (h : ∀ i ∈ B.ids, f i ≤ g i) :
+    mean B f ≤ mean B g
+
+theorem mean_nonneg (B : Blend) {f : ℕ → ℝ} (h : ∀ i ∈ B.ids, 0 ≤ f i) :
+    0 ≤ mean B f
+
+theorem member_le_mean (B : Blend) (f : ℕ → ℝ) : ∃ i ∈ B.ids, f i ≤ mean B f
+
+theorem mixed_nonneg (P : Finset ℕ) (T : Batch) (B : Blend) (j x : ℕ) :
+    0 ≤ mixed P T B j x
+
+theorem unmarked_sum (P : Finset ℕ) (T : Batch) (j : ℕ)
+    (y : ℕ → ℕ) (x : ℕ) :
+    (∑ p ∈ P, if p ∈ unmarked P T j then hit y x p else 0) = rest P T j y x
+
+theorem lost_le {n : ℕ} {P : Finset ℕ} (a : ℕ → ℕ) (hp : ∀ p ∈ P, 0 < p) :
+    n + lost n P a ≤ nominal n P + (missing n P a).card
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem tendsto_band_ceil {P : ℕ → List ℕ} {u v : ℝ}
+    (hnd : ∀ n, (P n).Nodup) (hP : ∀ n, 1 < n → (P n).toFinset = band n u v)
+    (hu : 0 < u) (huv : u < v) (hv : v ≤ 1) :
+    Tendsto (fun n : ℕ => (((P n).map (fun p => (n + p - 1) / p)).sum : ℝ) / n)
+      atTop (𝓝 (Real.log (v / u)))
+
+theorem sup_nonneg {n : ℕ} (hn : 1 ≤ n) : 0 ≤ epsilonFunction n
+
+theorem sup_le_of_no_cover {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 0 ≤ c)
+    (h : ¬ Erdos688Prop n c) : epsilonFunction n ≤ c
+
+theorem missing_empty {c : ℝ} {a : ℕ → ℕ} {n : ℕ}
+    (h : ∀ m : ℕ, 1 ≤ m → m ≤ n → ∃ p : ℕ, p.Prime ∧ (n:ℝ)^c < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]) :
+    missing n (band n c 1) a = ∅

@@ -1,0 +1,1 @@
+VIOLATION: traslacion d=5 q=1 a=1 L=100 j=2 B=1 lhs=25350851/126755505 rhs=1050/470403763

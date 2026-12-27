@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "f79578908d1f945d2cfe04411a9105f9377057784143891c37570e17b75d3b24",
+  "status": "pass",
+  "stdout_bytes": 505,
+  "stdout_sha256": "769008733b1da1034b50c5968fd8a6a034f10dbf92db27e90be80f05e0f00227",
+  "stdout_tail": "u=8 ahorro=1/32 (0.03125) cota*u\u00b2=256/153\nu=10 ahorro=1/40 (0.025) cota*u\u00b2=400/231\nu=20 ahorro=1/80 (0.0125) cota*u\u00b2=1600/861\nu=40 ahorro=1/160 (0.00625) cota*u\u00b2=6400/3321\nu=100 ahorro=1/400 (0.0025) cota*u\u00b2=40000/20301\nu=1000 ahorro=1/4000 (0.00025) cota*u\u00b2=4000000/2003001\nu=10000 ahorro=1/40000 (2.5e-05) cota*u\u00b2=400000000/200030001\nu=1000000 ahorro=1/4000000 (2.5e-07) cota*u\u00b2=4000000000000/2000003000001\ne=1 cruces=76\ne=7 cruces=49\ne=11 cruces=51\ne=77 cruces=24\ntruncamientos=9216\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.12
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "cb856f941cc644c7e41f5dce3a8f20da7bb2a77e368c5f84d330d942412b3d45",
+  "status": "pass",
+  "stdout_bytes": 208,
+  "stdout_sha256": "cef4c55830301162c79bbfb90c18eb8449127743c5bf7ba5ca2948786c361432",
+  "stdout_tail": "aumento filas 19836 segmentos 130499 margen x 10^12 156935076817\ndescenso filas 20247 segmentos 124709 margen x 10^12 140340899297\nextremos x 10^9 84751334 126728290 cola x 10^9 2275140\nCONTROL_OK 924 medias\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.669
+}

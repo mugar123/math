@@ -1,0 +1,332 @@
+Espacios de nombres de las definiciones y declaraciones
+WindowBound.lean · Erdos688.Window · interval
+Energy.lean · Erdos688.Energy · degree
+BandLoss.lean · Erdos688.Redundancy · lost missing nominal
+Bands.lean · Erdos688.Bands · band
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+OverlapKernel.lean · Erdos688.Sync · hit charge weight diag off together
+RecoverScore.lean · Erdos688.Recover · center distSq pay
+RecoverChoice.lean · Erdos688.Recover · gain
+FirstSite.lean · Erdos688.First · occupied fee extra degree_disjoint extra_sum fee_nonneg touch_le_extra fee_le extra_nonneg
+FirstIdentity.lean · Erdos688.First · point_balance remainder balance
+FirstRound.lean · Erdos688.First · toll toll_nonneg remainder_le balance_le lost_le_partial
+FirstBound.lean · Erdos688.First · weighted_loss integer_gap extra_le twice_loss sharp_loss
+FirstChoice.lean · Erdos688.First · Cheapest fee_split occupied_congr cheaper choose_min all_iff_cheapest
+FirstFinite.lean · Erdos688.First · Barrier Waste barrier_waste waste_mono waste_barrier sharp_barrier choices_from_small
+FirstLoss.lean · Erdos688.First · Span ratio ratio_pos prime_mem separate append_bands mass_gap toll_limit
+FirstInteger.lean · Erdos688.First · small_gap mid_gap
+FirstCost.lean · Erdos688.First · Rule rule_site rule_sum rule_loss
+FirstRatio.lean · Erdos688.First · factor factor_pos low_rule mid_rule compare_loss compare_barrier
+FirstLimit.lean · Erdos688.First · FirstMargin LossMargin first_to_loss scale scale_pos loss_margin_back positive_iff
+FirstBands.lean · Erdos688.First · cut holes_eventually exclude_eventually upper_limit
+FirstTarget.lean · Erdos688.First · below_baseline cut_lt spare below36 holes36
+
+def interval (n : ℕ) := (List.range' 1 n).toFinset
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+def lost (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (degree P a m - 1)
+
+def missing (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  (List.range' 1 n).toFinset.filter fun m => degree P a m = 0
+
+noncomputable def nominal (n : ℕ) (P : Finset ℕ) :=
+  (P.toList.map (fun p => (n+p-1)/p)).sum
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+noncomputable def hit (a : ℕ → ℕ) (m p : ℕ) : ℝ :=
+  if a p % p = m % p then 1 else 0
+
+noncomputable def charge (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) : ℝ :=
+  (↑(degree S a m - 1) : ℝ)
+
+noncomputable def weight (S : Finset ℕ) : ℝ := ∑ p ∈ S, (p:ℝ)⁻¹
+
+noncomputable def diag (S : Finset ℕ) : ℝ := ∑ p ∈ S, ((p:ℝ)⁻¹)^2
+
+noncomputable def off (f : ℕ → ℝ) (p q : ℕ) : ℝ := if p=q then 0 else f p*f q
+
+noncomputable def together (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  ∑ m ∈ interval n, ((degree S a m:ℝ) * (degree T a m:ℝ) - degree (S ∩ T) a m)
+
+noncomputable def center (n : ℕ) (P : Finset ℕ) : ℝ :=
+  (n : ℝ) * (weight P * weight P - Sync.diag P)
+
+noncomputable def distSq (n : ℕ) (g f : ℕ → ℝ) : ℝ :=
+  ∑ x ∈ interval n, (g x - f x)^2
+
+noncomputable def pay (n : ℕ) (P : Finset ℕ) (g : ℕ → ℝ) (a : ℕ → ℕ) : ℝ :=
+  ∑ x ∈ interval n, g x * degree P a x
+
+noncomputable def gain (n : ℕ) (g : ℕ → ℝ) (p z : ℕ) : ℝ :=
+  ∑ x ∈ interval n, g x * (if z%p = x%p then 1 else 0)
+
+noncomputable def occupied (A : Finset ℕ) (a : ℕ → ℕ) (x : ℕ) : ℝ :=
+  if 0 < degree A a x then 1 else 0
+
+noncomputable def fee (n : ℕ) (A T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  pay n T (occupied A a) a
+
+noncomputable def extra (A T : Finset ℕ) (a : ℕ → ℕ) (x : ℕ) : ℝ :=
+  charge (A ∪ T) a x - charge A a x
+
+theorem degree_disjoint {A T : Finset ℕ} (a : ℕ → ℕ) (x : ℕ) (h : Disjoint A T) :
+    degree (A ∪ T) a x = degree A a x + degree T a x
+
+theorem extra_sum (n : ℕ) (A T : Finset ℕ) (a : ℕ → ℕ) :
+    ∑ x ∈ interval n, extra A T a x =
+      (lost n (A ∪ T) a:ℝ) - lost n A a
+
+theorem fee_nonneg (n : ℕ) (A T : Finset ℕ) (a : ℕ → ℕ) :
+    0 ≤ fee n A T a
+
+theorem touch_le_extra {A T : Finset ℕ} (a : ℕ → ℕ) (x : ℕ) (h : Disjoint A T) :
+    occupied A a x * degree T a x ≤ extra A T a x
+
+theorem fee_le {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) (h : Disjoint A T) :
+    fee n A T a + lost n A a ≤ (lost n (A ∪ T) a:ℝ)
+
+theorem extra_nonneg (A T : Finset ℕ) (a : ℕ → ℕ) (x : ℕ) :
+    0 ≤ extra A T a x
+
+theorem point_balance (d t : ℕ) (r : ℝ) :
+    let g : ℝ := ↑(d-1)
+    let f : ℝ := (↑(d+t-1) : ℝ) - g
+    (f-r*g)^2 + f + r^2*g =
+      2*(r+1)*((if 0 < d then 1 else 0 : ℝ)*t) +
+      ((t:ℝ)*t-t) + r^2*((d:ℝ)*d-d) - 2*r*(d*t)
+
+noncomputable def remainder (n : ℕ) (A T : Finset ℕ) (a : ℕ → ℕ) (r : ℝ) : ℝ :=
+  together n T T a + r^2 * together n A A a - 2*r * together n A T a
+
+theorem balance {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) (h : Disjoint A T) (r : ℝ) :
+    distSq n (extra A T a) (fun x => r*charge A a x) +
+      ((lost n (A ∪ T) a:ℝ) - lost n A a) + r^2 * lost n A a =
+      2*(r+1)*fee n A T a + remainder n A T a r
+
+noncomputable def toll (n : ℕ) (A T : Finset ℕ) (r : ℝ) : ℝ :=
+  (n:ℝ)*(weight T - r*weight A)^2 + ((T.card:ℝ) + r*A.card)^2
+
+theorem toll_nonneg (n : ℕ) (A T : Finset ℕ) (r : ℝ) :
+    0 ≤ toll n A T r
+
+theorem remainder_le {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {r : ℝ}
+    (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime) (hr : 0 ≤ r) :
+    remainder n A T a r ≤ toll n A T r
+
+theorem balance_le {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {r : ℝ} (h : Disjoint A T)
+    (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime) (hr : 0 ≤ r) :
+    distSq n (extra A T a) (fun x => r*charge A a x) +
+      ((lost n (A ∪ T) a:ℝ) - lost n A a) + r^2 * lost n A a ≤
+      2*(r+1)*fee n A T a + toll n A T r
+
+theorem lost_le_partial {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) (h : A ⊆ T) :
+    (lost n A a:ℝ) ≤ lost n T a
+
+theorem weighted_loss {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {c r : ℝ} (h : Disjoint A T)
+    (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime) (hr : 0 ≤ r)
+    (hc : c ≤ 1) (hcr : c ≤ r^2) :
+    c * lost n (A ∪ T) a ≤ 2*(r+1)*fee n A T a + toll n A T r
+
+theorem integer_gap (f g : ℕ) {r : ℝ} (hr : 2 ≤ r) :
+    (f:ℝ) ≤ ((f:ℝ)-r*g)^2+(2*r-2)*g
+
+theorem extra_le (n : ℕ) (A T : Finset ℕ) (a : ℕ → ℕ) {r : ℝ} (hr : 2 ≤ r) :
+    (lost n (A ∪ T) a:ℝ) - lost n A a ≤
+      distSq n (extra A T a) (fun x => r*charge A a x) + (2*r-2)*lost n A a
+
+theorem twice_loss {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {r : ℝ} (h : Disjoint A T)
+    (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime) (hr : 2 ≤ r) :
+    2 * lost n (A ∪ T) a + r*(r-2)*lost n A a ≤
+      2*(r+1)*fee n A T a + toll n A T r
+
+theorem sharp_loss {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {r : ℝ} (h : Disjoint A T)
+    (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime) (hr : 2 ≤ r) :
+    (lost n (A ∪ T) a:ℝ) ≤ (r+1)*fee n A T a + toll n A T r / 2
+
+def Cheapest (n : ℕ) (A T : Finset ℕ) (a : ℕ → ℕ) : Prop :=
+  ∀ p ∈ T, a p < p ∧ ∀ z < p,
+    gain n (occupied A a) p (a p) ≤ gain n (occupied A a) p z
+
+theorem fee_split (n : ℕ) (A T : Finset ℕ) (a : ℕ → ℕ) :
+    fee n A T a = ∑ p ∈ T, gain n (occupied A a) p (a p)
+
+theorem occupied_congr {A : Finset ℕ} {a b : ℕ → ℕ}
+    (h : ∀ p ∈ A, b p = a p) : occupied A b = occupied A a
+
+theorem cheaper {n : ℕ} {A T : Finset ℕ} {a b : ℕ → ℕ}
+    (h : ∀ p ∈ A, b p = a p) (hb : Cheapest n A T b) :
+    fee n A T b ≤ fee n A T a
+
+theorem choose_min (n : ℕ) {A T : Finset ℕ} (a : ℕ → ℕ)
+    (ht : ∀ p ∈ T, 0 < p) (hd : Disjoint A T) :
+    ∃ b : ℕ → ℕ, (∀ p ∈ A, b p = a p) ∧ Cheapest n A T b ∧
+        fee n A T b ≤ fee n A T a
+
+theorem all_iff_cheapest {n : ℕ} {A T : Finset ℕ} {d : ℝ}
+    (ht : ∀ p ∈ T, 0 < p) (hd : Disjoint A T) :
+    (∀ a : ℕ → ℕ, d ≤ fee n A T a) ↔
+      (∀ a : ℕ → ℕ, Cheapest n A T a → d ≤ fee n A T a)
+
+def Barrier (n : ℕ) (A T : Finset ℕ) (d : ℝ) : Prop :=
+  ∀ a : ℕ → ℕ, Cheapest n A T a → d ≤ fee n A T a
+
+def Waste (n : ℕ) (P : Finset ℕ) (d : ℝ) : Prop :=
+  ∀ a : ℕ → ℕ, d ≤ (lost n P a : ℝ)
+
+theorem barrier_waste {n : ℕ} {A T : Finset ℕ} {d : ℝ} (hd : Disjoint A T)
+    (ht : ∀ p ∈ T, 0 < p) (h : Barrier n A T d) :
+    Waste n (A ∪ T) d
+
+theorem waste_mono {n : ℕ} {A T : Finset ℕ} {d : ℝ} (hs : A ⊆ T)
+    (h : Waste n A d) : Waste n T d
+
+theorem waste_barrier {n : ℕ} {A T : Finset ℕ} {c r d : ℝ} (hd : Disjoint A T)
+    (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime) (hr : 0 ≤ r)
+    (hc : 0 ≤ c) (hc₁ : c ≤ 1) (hcr : c ≤ r^2) (h : Waste n (A ∪ T) d) :
+    Barrier n A T ((c*d-toll n A T r)/(2*(r+1)))
+
+theorem sharp_barrier {n : ℕ} {A T : Finset ℕ} {r d : ℝ} (hd : Disjoint A T)
+    (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime) (hr : 2 ≤ r)
+    (h : Waste n (A ∪ T) d) :
+    Barrier n A T ((d-toll n A T r/2)/(r+1))
+
+theorem choices_from_small {n : ℕ} {A T : Finset ℕ} {r d : ℝ} (hd : Disjoint A T)
+    (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime) (hr : 2 ≤ r)
+    {a : ℕ → ℕ} (h : fee n A T a ≤ d) :
+    ∃ b : ℕ → ℕ, (∀ p ∈ A, b p = a p) ∧ Cheapest n A T b ∧
+      (lost n (A ∪ T) b:ℝ) ≤ (r+1)*d + toll n A T r/2
+
+structure Span (u a v : ℝ) : Prop where
+  pos : 0 < u
+  low : u < a
+  high : a < v
+  top : v ≤ 1/2
+
+noncomputable def ratio (u a v : ℝ) : ℝ :=
+  Real.log (v/a) / Real.log (a/u)
+
+theorem ratio_pos {u a v : ℝ} (h : Span u a v) : 0 < ratio u a v
+
+theorem prime_mem (n : ℕ) (u v : ℝ) : ∀ p ∈ band n u v, p.Prime
+
+theorem separate (n : ℕ) (u a v : ℝ) :
+    Disjoint (band n u a) (band n a v)
+
+theorem append_bands {n : ℕ} (hn : 1 ≤ n) {u a v : ℝ} (h : Span u a v) :
+    band n u a ∪ band n a v = band n u v
+
+theorem mass_gap {u a v : ℝ} (h : Span u a v) :
+    Tendsto (fun n : ℕ => weight (band n a v) - ratio u a v * weight (band n u a))
+      atTop (𝓝 0)
+
+theorem toll_limit {u a v : ℝ} (h : Span u a v) :
+    Tendsto (fun n : ℕ => toll n (band n u a) (band n a v) (ratio u a v) / n)
+      atTop (𝓝 0)
+
+theorem small_gap (f g : ℕ) {r : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 1) :
+    r^2*g ≤ ((f:ℝ)-r*g)^2 + f
+
+theorem mid_gap (f g : ℕ) {r : ℝ} (hr : 1 ≤ r) (hr' : r ≤ 2) :
+    (f:ℝ) + 2*g ≤ ((f:ℝ)-r*g)^2 + r^2*g + (4-2*r)*f
+
+def Rule (r b c : ℝ) : Prop :=
+  c ≤ 2 ∧ ∀ f g : ℕ, c * ((f:ℝ) + g) ≤
+    ((f:ℝ)-r*g)^2 + f + r^2*g + b*f
+
+theorem rule_site {A T : Finset ℕ} (a : ℕ → ℕ) (x : ℕ) {r b c : ℝ}
+    (h : Disjoint A T) (hk : Rule r b c) :
+    c * charge (A ∪ T) a x ≤ (extra A T a x - r * charge A a x)^2 +
+      extra A T a x + r^2*charge A a x + b*(occupied A a x * degree T a x)
+
+theorem rule_sum {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {r b c : ℝ}
+    (h : Disjoint A T) (hk : Rule r b c) :
+    c * lost n (A ∪ T) a ≤ distSq n (extra A T a) (fun x => r*charge A a x) +
+      ((lost n (A ∪ T) a:ℝ) - lost n A a) + r^2*lost n A a + b*fee n A T a
+
+theorem rule_loss {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {r b c : ℝ}
+    (h : Disjoint A T) (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime)
+    (hr : 0 ≤ r) (hk : Rule r b c) :
+    c * lost n (A ∪ T) a ≤ (2*(r+1)+b)*fee n A T a + toll n A T r
+
+noncomputable def factor (r : ℝ) : ℝ :=
+  if r ≤ 1 then r^2+r+1 else if r ≤ 2 then 3 else r+1
+
+theorem factor_pos {r : ℝ} (hr : 0 ≤ r) : 0 < factor r
+
+theorem low_rule {r : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 1) : Rule r (2*r^2) (2*r^2)
+
+theorem mid_rule {r : ℝ} (hr : 1 ≤ r) (hr' : r ≤ 2) : Rule r (4-2*r) 2
+
+theorem compare_loss {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) {r : ℝ}
+    (h : Disjoint A T) (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime)
+    (hr : 0 ≤ r) :
+    min 1 (r^2) * lost n (A ∪ T) a ≤ factor r * fee n A T a + toll n A T r/2
+
+theorem compare_barrier {n : ℕ} {A T : Finset ℕ} {r d : ℝ} (hd : Disjoint A T)
+    (ha : ∀ p ∈ A, p.Prime) (ht : ∀ q ∈ T, q.Prime) (hr : 0 ≤ r)
+    (h : Waste n (A ∪ T) d) :
+    Barrier n A T ((min 1 (r^2)*d-toll n A T r/2)/factor r)
+
+def FirstMargin (u a v ρ : ℝ) : Prop :=
+  ∀ w < ρ, ∀ᶠ n : ℕ in atTop, Barrier n (band n u a) (band n a v) ((n:ℝ)*w)
+
+def LossMargin (u v ρ : ℝ) : Prop :=
+  ∀ w < ρ, ∀ᶠ n : ℕ in atTop, Waste n (band n u v) ((n:ℝ)*w)
+
+theorem first_to_loss {u a v ρ : ℝ} (h : Span u a v) (ht : FirstMargin u a v ρ) :
+    LossMargin u v ρ
+
+noncomputable def scale (r : ℝ) : ℝ := min 1 (r^2) / factor r
+
+theorem scale_pos {r : ℝ} (hr : 0 < r) : 0 < scale r
+
+theorem loss_margin_back {u a v ρ : ℝ} (h : Span u a v) (ht : LossMargin u v ρ) :
+    FirstMargin u a v (scale (ratio u a v)*ρ)
+
+theorem positive_iff {u a v : ℝ} (h : Span u a v) :
+    (∃ ρ > 0, FirstMargin u a v ρ) ↔ (∃ ρ > 0, LossMargin u v ρ)
+
+noncomputable def cut (ρ : ℝ) : ℝ := Real.exp (-1 - ρ)
+
+theorem holes_eventually {u z v ρ c h : ℝ} (hs : Span u z v) (hc : 0 < c) (hcu : c ≤ u)
+    (ht : FirstMargin u z v ρ) (hh : h < 1 + ρ - Real.log (1/c)) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)*h < ((missing n (band n c 1) a).card : ℝ)
+
+theorem exclude_eventually {u z v ρ c : ℝ} (hs : Span u z v) (hc : cut ρ < c)
+    (hcu : c ≤ u) (ht : FirstMargin u z v ρ) :
+    ∀ᶠ n : ℕ in atTop, ¬ Erdos688Prop n c
+
+theorem upper_limit {u z v ρ : ℝ} (hs : Span u z v) (hcut : cut ρ < u)
+    (ht : FirstMargin u z v ρ) : limsup epsilonFunction atTop ≤ cut ρ
+
+theorem below_baseline {u z v ρ : ℝ} (hs : Span u z v)
+    (hu : Real.exp (-1) ≤ u) (hp : 0 < ρ) (ht : FirstMargin u z v ρ) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem cut_lt : cut (21651248/1000000000) < 3599999999/10000000000
+
+theorem spare : (4:ℝ)/10000000000 <
+    1 + 21651248/1000000000 - Real.log (1/((9:ℝ)/25))
+
+theorem below36 {u z v : ℝ} (hs : Span u z v) (hu : 9/25 ≤ u)
+    (ht : FirstMargin u z v (21651248/1000000000)) :
+    limsup epsilonFunction atTop < 3599999999/10000000000 ∧
+    limsup epsilonFunction atTop < 9/25
+
+theorem holes36 {u z v : ℝ} (hs : Span u z v) (hu : 9/25 ≤ u)
+    (ht : FirstMargin u z v (21651248/1000000000)) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)*(4/10000000000) < ((missing n (band n (9/25) 1) a).card : ℝ)

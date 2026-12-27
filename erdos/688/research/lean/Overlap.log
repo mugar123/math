@@ -1,0 +1,8 @@
+PASS source scan (heuristic pre-filter; 1 files, local imports included)
+PASS lake build Overlap
+PASS pinned packages (lake-manifest.json)
+PASS kernel replay (leanchecker) Overlap
+PASS axioms Erdos688.certificate43: [] (out-of-band audit)
+PASS axioms Erdos688.cover_bound: ['Quot.sound', 'propext'] (out-of-band audit)
+INFO statement fidelity: not kernel-checked (no --bridge)
+RESULT: PASS

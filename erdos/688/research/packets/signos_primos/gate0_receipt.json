@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "c244cfba40ddb662f5581f9a3501d6552afc9f1f316c3e0d0f1f587ddd13bbfe",
+  "status": "pass",
+  "stdout_bytes": 193,
+  "stdout_sha256": "217b6f4c846202ee94f398b45977879986c7e3d34ab5eacb736bfc3bd2281ade",
+  "stdout_tail": "CONTROL_OK criba 12 14400 84 cubo 19 105 26 2356 475 1439171 portadoras 80 480 48 16 toro 44 512 432 5 signos 256 768 8010992 12192586 m\u00e1rgenes 540/100000 273/50000 1007/1000 listas 12 197 12\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.417
+}

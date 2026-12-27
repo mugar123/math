@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "c45abfe4f51219744fb7edcc52b5c50ed72db2f194838cbed37626b244772ef7",
+  "status": "pass",
+  "stdout_bytes": 193,
+  "stdout_sha256": "0341ac80a8128ef8ffc04a62a6b6ccc3b74ff90b220569a429030fb6f7d39912",
+  "stdout_tail": "muestras y varianza 384\nra\u00edz 0.021908193 0.021908194 m\u00e1rgenes 7.009914555929305e-10 2.77555095634052e-10 cambio m\u00ednimo 0.978556093331336\ncadenas 8192\npruebas y retenciones 120960\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.638
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "c0b2a0184bd40df2489ec3ed9a7e788c2d7c9ae2cdee9f8ad75681f00ef59c01",
+  "status": "pass",
+  "stdout_bytes": 118,
+  "stdout_sha256": "c76525e9ae5ba6b90cb2565399e4c3d2ac33d16c6b52c1612e2ee1a1885b8638",
+  "stdout_tail": "CONTROL_OK casos 1084 v\u00e1lidos 18306 choques 1650 masa 1662 cociente m\u00e1ximo 103517/7022661120 1.4740423641572499e-05\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 3.714
+}

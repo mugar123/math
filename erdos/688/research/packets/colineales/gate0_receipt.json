@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "69f76d9a88b839f01f7e5aee629f4ab7205fad11550f9b2d24421ea9c4cc6e74",
+  "status": "pass",
+  "stdout_bytes": 156,
+  "stdout_sha256": "56d26ad677f1456f8c5773f4c68160ab4ce89efe69d0a68dce90f4fe9e47fb4f",
+  "stdout_tail": "CONTROL_OK ternas 315 reuso 60 margenes {'small': 0.002, 'large': 0.002, 'unique': 0.101, 'sieve': 0.015, 'rich': 0.142, 'overlap': 0.141, 'height': 0.017}\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.48
+}

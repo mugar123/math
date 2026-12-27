@@ -1,0 +1,11 @@
+# B-272 · Qué se puede demostrar con signos por primo
+
+27 de diciembre de 2026 UTC. Tras cotejar el [informe del autor](informe.md) con la [revisión independiente de Codex](../../reviews/lectura_signos/informe.md) se admite como prueba escrita su alcance matemático (1)–(49) con la precisión del §5 del dictamen. Se reprodujeron el [control de autor](verificar.py), el [contraste independiente](../../reviews/lectura_signos/control.py) y sus fallos intencionales. No interviene Lean. El anexo A del revisor tiene carácter separado.
+
+Sea $A$ la franja fija de primos entre $n^u$ y $n^v$, con $1/e<u<v<1/2$. Sea $2v\le\alpha<1$. Se usa el operador triangular del §1 de longitud $\lfloor n^\alpha\rfloor$ con una fase por primo de módulo uno. En conjuntos de hasta $hn$ posiciones interiores, se obtiene un control $O(\sqrt h)$ de la energía media de salida si la entrada acotada se fija **antes** de sortear signos reales independientes. Es lícito escoger el conjunto después. Si las fases se eligen antes de fijar la entrada, hay conjuntos de tamaño $o(n)$ que permiten conservar una norma cuadrática de salida de al menos $1/\pi-o(1)$ para cualquier elección de las fases. Se conservan las mejoras y las restricciones del §10.3. La norma cuadrática incluye el divisor $n$ en la suma de cuadrados.
+
+En el §10 el número de sitios de incidencia simple solo da una cota superior para el tamaño del soporte efectivo si se anula un coeficiente de la franja auxiliar. En ese caso basta contar los simples de $A$. Para conservar el soporte en (33) se puede limitar $\lfloor ns_A\rfloor$ al número real de simples de $A$, con la misma densidad límite si $w\to0$.
+
+Incluso las permutaciones internas a celdas consecutivas de longitud fija suficientemente grande permiten la obstrucción (40). La cota es $0{,}00546$ para la norma dividida por $a_n$, con las condiciones del §11.4. En la banda de ensayo de exponentes $0{,}368$ a $0{,}370$ esto supera $\log(185/184)$. Las permutaciones pueden romper la congruencia prescrita. No se ha construido una asignación de clases con pérdida sublineal.
+
+La condición suficiente (49) se refiere al cuarto momento de la función cuadrada con entradas disjuntas, no al máximo de la combinación con signos. Solo se demuestra la implicación condicional. Siguen abiertos su antecedente y la mejora de $1/e$.

@@ -1,0 +1,229 @@
+Espacios de nombres de las definiciones y declaraciones
+WeightedRows.lean · Erdos688.Weighted · row load Mixture single
+Bands.lean · Erdos688.Bands · band
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+Fractional.lean · Erdos688.Fractional · Feasible Certificate upper_price excludes load_nonneg enlarge no_positions no_modules
+FractionalBand.lean · Erdos688.Fractional · Covers exponent mem_primes modules_pos of_integer lower_cut at_zero at_one bounded le_exponent nonneg integer_le
+FractionalCut.lean · Erdos688.Fractional · upper_of_failure below criterion strict_endpoint positive_sup
+FractionalStep.lean · Erdos688.Fractional · preceding_power endpoint_prime
+DualSpace.lean · Erdos688.Fractional · box box_single box_valid box_compact box_convex
+DualBox.lean · Erdos688.Fractional · points loads loads_compact loads_convex separated
+DualLevels.lean · Erdos688.Fractional · axis coeff expand_axes evaluate coeff_nonneg coeff_mass
+DualRows.lean · Erdos688.Fractional · maximizing chosen_price maximum_price
+DualPrice.lean · Erdos688.Fractional · normalized certificate_of_failure
+DualStrict.lean · Erdos688.Fractional · failure_iff feasible_iff one_position
+DualCut.lean · Erdos688.Fractional · critical_certificate jump exact_jump
+
+def row (X : Finset ℕ) (w : ℕ → ℝ) (p a : ℕ) : ℝ :=
+  ∑ x ∈ X, if x % p = a then w x else 0
+
+def load (P : Finset ℕ) (μ : ℕ → ℕ → ℝ) (x : ℕ) : ℝ :=
+  ∑ p ∈ P, μ p (x % p)
+
+structure Mixture (P : Finset ℕ) (μ : ℕ → ℕ → ℝ) : Prop where
+  pos : ∀ p ∈ P, 0 < p
+  prob : ∀ p ∈ P, ∀ a ∈ range p, 0 ≤ μ p a
+  total : ∀ p ∈ P, ∑ a ∈ range p, μ p a = 1
+
+def single (c : ℕ → ℕ) (p a : ℕ) : ℝ :=
+  if a = c p % p then 1 else 0
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+def Feasible (P X : Finset ℕ) (t : ℝ) : Prop :=
+  ∃ μ, Mixture P μ ∧ ∀ x ∈ X, t ≤ load P μ x
+
+structure Certificate (P X : Finset ℕ) (t : ℝ) (w M : ℕ → ℝ) : Prop where
+  nonneg : ∀ x ∈ X, 0 ≤ w x
+  mass : ∑ x ∈ X, w x = 1
+  cap : ∀ p ∈ P, ∀ a ∈ range p, row X w p a ≤ M p
+  tight : ∀ p ∈ P, ∃ a ∈ range p, row X w p a = M p
+  strict : ∑ p ∈ P, M p < t
+
+theorem upper_price {P X : Finset ℕ} {t : ℝ} {w M : ℕ → ℝ}
+    (h : Feasible P X t) (hn : ∀ x ∈ X, 0 ≤ w x)
+    (hu : ∑ x ∈ X, w x = 1)
+    (hc : ∀ p ∈ P, ∀ a ∈ range p, row X w p a ≤ M p) :
+    t ≤ ∑ p ∈ P, M p
+
+theorem excludes {P X : Finset ℕ} {t : ℝ} {w M : ℕ → ℝ}
+    (h : Certificate P X t w M) : ¬ Feasible P X t
+
+theorem load_nonneg {P : Finset ℕ} {μ : ℕ → ℕ → ℝ} (h : Mixture P μ)
+    (x : ℕ) : 0 ≤ load P μ x
+
+theorem enlarge {P Q X : Finset ℕ} {t : ℝ} (sub : P ⊆ Q)
+    (pos : ∀ p ∈ Q, 0 < p) (h : Feasible P X t) : Feasible Q X t
+
+theorem no_positions {P : Finset ℕ} (pos : ∀ p ∈ P, 0 < p) (t : ℝ) :
+    Feasible P ∅ t
+
+theorem no_modules {X : Finset ℕ} (hX : X.Nonempty) {t : ℝ} (ht : 0 < t) :
+    ¬ Feasible ∅ X t
+
+def Covers (n : ℕ) (c : ℝ) : Prop :=
+  Feasible (band n c 1) (Icc 1 n) 1
+
+noncomputable def exponent (n : ℕ) : ℝ := sSup {c : ℝ | Covers n c}
+
+theorem mem_primes (n p : ℕ) (c : ℝ) :
+    p ∈ band n c 1 ↔ ((n : ℝ) ^ c < p ∧ p ≤ n) ∧ p.Prime
+
+theorem modules_pos (n : ℕ) (c : ℝ) : ∀ p ∈ band n c 1, 0 < p
+
+theorem of_integer {n : ℕ} {c : ℝ} (h : Erdos688Prop n c) :
+    Covers n c
+
+theorem lower_cut {n : ℕ} (hn : 1 ≤ n) {a b : ℝ} (hab : a ≤ b)
+    (h : Covers n b) : Covers n a
+
+theorem at_zero {n : ℕ} {a : ℝ} (h : Covers n a) : Covers n 0
+
+theorem at_one {n : ℕ} (hn : 1 ≤ n) : ¬ Covers n 1
+
+theorem bounded {n : ℕ} (hn : 1 ≤ n) :
+    BddAbove {c : ℝ | Covers n c}
+
+theorem le_exponent {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (h : Covers n c) :
+    c ≤ exponent n
+
+theorem nonneg {n : ℕ} (hn : 1 ≤ n) : 0 ≤ exponent n
+
+theorem integer_le {n : ℕ} (hn : 1 ≤ n) :
+    epsilonFunction n ≤ exponent n
+
+theorem upper_of_failure {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 0 ≤ c)
+    (h : ¬ Covers n c) : exponent n ≤ c
+
+theorem below {n : ℕ} (hn : 1 < n) {c : ℝ} (h : Covers n c) :
+    c < exponent n
+
+theorem criterion {n : ℕ} (hn : 1 < n) {c : ℝ} (hc : 0 ≤ c) :
+    Covers n c ↔ c < exponent n
+
+theorem strict_endpoint {n : ℕ} (hn : 1 < n) : ¬ Covers n (exponent n)
+
+theorem positive_sup {n : ℕ} (hn : 1 < n) :
+    exponent n = sSup {c : ℝ | 0 < c ∧ Covers n c}
+
+theorem preceding_power {n : ℕ} (hn : 1 < n) {c : ℝ} (hc : 0 < c) :
+    ∃ b : ℝ, 0 ≤ b ∧ b < c ∧
+      ∀ p : ℕ, (n : ℝ)^b < p → (n : ℝ)^c ≤ p
+
+theorem endpoint_prime {n : ℕ} (hn : 1 < n) (hpos : 0 < exponent n) :
+    ∃ p : ℕ, p.Prime ∧ p ≤ n ∧ (n : ℝ) ^ exponent n = (p : ℝ) ∧
+      Feasible (insert p (band n (exponent n) 1)) (Icc 1 n) 1
+
+def box (P : Finset ℕ) : Set (ℕ → ℕ → ℝ) :=
+  Set.Icc (0 : ℕ → ℕ → ℝ) 1 ∩ {μ | ∀ p ∈ P, ∑ a ∈ range p, μ p a = 1}
+
+theorem box_single {P : Finset ℕ} (pos : ∀ p ∈ P, 0 < p) (a : ℕ → ℕ) :
+    single a ∈ box P
+
+theorem box_valid {P : Finset ℕ} (pos : ∀ p ∈ P, 0 < p)
+    {μ : ℕ → ℕ → ℝ} (h : μ ∈ box P) : Mixture P μ
+
+theorem box_compact (P : Finset ℕ) : IsCompact (box P)
+
+theorem box_convex (P : Finset ℕ) : Convex ℝ (box P)
+
+noncomputable def points (P X : Finset ℕ) (μ : ℕ → ℕ → ℝ) : X → ℝ :=
+  fun i => load P μ i
+
+noncomputable def loads (P X : Finset ℕ) : Set (X → ℝ) :=
+  points P X '' box P
+
+theorem loads_compact (P X : Finset ℕ) : IsCompact (loads P X)
+
+theorem loads_convex (P X : Finset ℕ) : Convex ℝ (loads P X)
+
+theorem separated {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p) {t : ℝ}
+    (h : ¬ Feasible P X t) :
+    ∃ (f : StrongDual ℝ (X → ℝ)) (m : ℝ),
+      (∀ μ ∈ box P, f (points P X μ) < m) ∧
+      ∀ y : X → ℝ, (∀ i, t ≤ y i) → m < f y
+
+noncomputable def axis (X : Finset ℕ) (j : ℕ) : X → ℝ :=
+  fun i => if (i : ℕ) = j then 1 else 0
+
+noncomputable def coeff {X : Finset ℕ} (f : StrongDual ℝ (X → ℝ)) (j : ℕ) :=
+  f (axis X j)
+
+theorem expand_axes (X : Finset ℕ) (y : ℕ → ℝ) :
+    (fun i : X => y i) = ∑ j ∈ X, y j • axis X j
+
+theorem evaluate {X : Finset ℕ} (f : StrongDual ℝ (X → ℝ)) (y : ℕ → ℝ) :
+    f (fun i : X => y i) = ∑ j ∈ X, coeff f j * y j
+
+theorem coeff_nonneg {X : Finset ℕ} {f : StrongDual ℝ (X → ℝ)} {m t : ℝ}
+    (h : ∀ y : X → ℝ, (∀ i, t ≤ y i) → m < f y) (j : ℕ) :
+    0 ≤ coeff f j
+
+theorem coeff_mass {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p)
+    {f : StrongDual ℝ (X → ℝ)} {m t : ℝ}
+    (lo : ∀ μ ∈ box P, f (points P X μ) < m)
+    (hi : ∀ y : X → ℝ, (∀ i, t ≤ y i) → m < f y) :
+    0 < ∑ j ∈ X, coeff f j
+
+theorem maximizing {P : Finset ℕ} (pos : ∀ p ∈ P, 0 < p)
+    (X : Finset ℕ) (w : ℕ → ℝ) :
+    ∃ c : ℕ → ℕ, ∀ p ∈ P, c p ∈ range p ∧
+        ∀ a ∈ range p, row X w p a ≤ row X w p (c p)
+
+theorem chosen_price (X : Finset ℕ) (w : ℕ → ℝ) {P : Finset ℕ}
+    (c : ℕ → ℕ) (hc : ∀ p ∈ P, c p ∈ range p) :
+    (∑ x ∈ X, w x * load P (single c) x) = ∑ p ∈ P, row X w p (c p)
+
+theorem maximum_price {X P : Finset ℕ} (pos : ∀ p ∈ P, 0 < p)
+    (w : ℕ → ℝ) :
+    ∃ (M : ℕ → ℝ) (c : ℕ → ℕ),
+      (∀ p ∈ P, ∀ a ∈ range p, row X w p a ≤ M p) ∧
+      (∀ p ∈ P, ∃ a ∈ range p, row X w p a = M p) ∧
+      (∑ x ∈ X, w x * load P (single c) x) = ∑ p ∈ P, M p
+
+theorem normalized {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p) {t : ℝ}
+    (h : ¬ Feasible P X t) :
+    ∃ w : ℕ → ℝ, (∀ x ∈ X, 0 ≤ w x) ∧ (∑ x ∈ X, w x = 1) ∧
+      ∀ c : ℕ → ℕ, (∑ x ∈ X, w x * load P (single c) x) < t
+
+theorem certificate_of_failure {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p) {t : ℝ}
+    (h : ¬ Feasible P X t) :
+    ∃ w M : ℕ → ℝ, Certificate P X t w M
+
+theorem failure_iff {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p) (t : ℝ) :
+    ¬ Feasible P X t ↔ ∃ w M : ℕ → ℝ, Certificate P X t w M
+
+theorem feasible_iff {P X : Finset ℕ} (pos : ∀ p ∈ P, 0 < p) (t : ℝ) :
+    Feasible P X t ↔
+      ∀ w M : ℕ → ℝ, (∀ x ∈ X, 0 ≤ w x) → (∑ x ∈ X, w x = 1) →
+        (∀ p ∈ P, ∀ a ∈ range p, row X w p a ≤ M p) →
+          t ≤ ∑ p ∈ P, M p
+
+theorem one_position :
+    Feasible {2} {1} 1 ∧ ¬ ∃ w M : ℕ → ℝ, Certificate {2} {1} 1 w M
+
+theorem critical_certificate {n : ℕ} (hn : 1 < n) :
+    ∃ w M : ℕ → ℝ,
+      Certificate (band n (exponent n) 1) (Icc 1 n) 1 w M
+
+theorem jump {P X : Finset ℕ} {p : ℕ} (hp : 0 < p) (hnot : p ∉ P)
+    {w M : ℕ → ℝ} (h : Certificate P X 1 w M)
+    (hc : Feasible (insert p P) X 1) :
+    ∃ a ∈ range p, 0 < 1 - ∑ q ∈ P, M q ∧
+        1 - ∑ q ∈ P, M q ≤ row X w p a
+
+theorem exact_jump {n : ℕ} (hn : 1 < n) (hpos : 0 < exponent n) :
+    ∃ (p : ℕ) (w M : ℕ → ℝ), p.Prime ∧ p ≤ n ∧ (n : ℝ)^exponent n = p ∧
+      Certificate (band n (exponent n) 1) (Icc 1 n) 1 w M ∧
+      Feasible (insert p (band n (exponent n) 1)) (Icc 1 n) 1 ∧
+      ∃ a ∈ range p,
+        0 < 1 - ∑ q ∈ band n (exponent n) 1, M q ∧
+        1 - ∑ q ∈ band n (exponent n) 1, M q ≤ row (Icc 1 n) w p a

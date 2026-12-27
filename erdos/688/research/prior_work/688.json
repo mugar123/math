@@ -1,0 +1,296 @@
+{
+ "tool": "prior_work",
+ "format": 3,
+ "query": {
+  "catalogue": "erdos",
+  "problem": 688,
+  "title": "covering an interval by residue classes modulo large primes"
+ },
+ "checked_at": "2026-12-26T08:02Z",
+ "sources": {
+  "problem page": "error",
+  "teorth database": "ok",
+  "erdosproblemaday.com": "ok",
+  "formal-conjectures PRs": "error",
+  "formal-conjectures file": "ok",
+  "Palomar registry": "ok",
+  "arxiv": "ok",
+  "GitHub code": "ok",
+  "zenodo": "ok",
+  "web search": "not checked",
+  "OEIS": "ok",
+  "formal-conjectures AI-review PRs": "error",
+  "GitHub repos": "ok"
+ },
+ "source_checked_at": {
+  "problem page": "2026-12-26T08:02Z",
+  "teorth database": "2026-12-26T08:02Z",
+  "erdosproblemaday.com": "2026-12-26T08:02Z",
+  "formal-conjectures PRs": "2026-12-26T08:02Z",
+  "formal-conjectures file": "2026-12-26T08:02Z",
+  "Palomar registry": "2026-12-26T08:02Z",
+  "arxiv": "2026-12-26T08:02Z",
+  "GitHub code": "2026-12-26T08:02Z",
+  "zenodo": "2026-12-26T08:02Z",
+  "web search": "2026-12-26T08:02Z",
+  "OEIS": "2026-12-26T08:02Z",
+  "formal-conjectures AI-review PRs": "2026-12-26T08:02Z",
+  "GitHub repos": "2026-12-26T08:02Z"
+ },
+ "reused": {},
+ "replay": false,
+ "rows": [
+  {
+   "source": "problem page",
+   "hit": "ERROR: HTTP Error 403: Forbidden",
+   "date": "",
+   "link": ""
+  },
+  {
+   "source": "teorth database",
+   "hit": "state: open",
+   "date": "2025-08-31",
+   "link": "https://github.com/teorth/erdosproblems"
+  },
+  {
+   "source": "erdosproblemaday.com",
+   "hit": "status: OPEN",
+   "date": "2025-08-31",
+   "link": "https://erdosproblemaday.com/problem/688"
+  },
+  {
+   "source": "erdosproblemaday.com",
+   "hit": "working report (PARTIAL): Proved the exact Jacobsthal-quotient reduction, the unconditional bound \\(\\limsup\\epsilon_n\\le e^{-1}\\), and a from-scratch exact table \\(L(",
+   "date": "2026-07-27",
+   "link": "https://erdosproblemaday.com/report/688"
+  },
+  {
+   "source": "erdosproblemaday.com",
+   "hit": "submission (VERIFIED, claimed PARTIAL) by backlands420",
+   "date": "2026-12-22",
+   "link": "https://erdosproblemaday.com/submission/e2ytdw"
+  },
+  {
+   "source": "erdosproblemaday.com",
+   "hit": "submission (VERIFIED, claimed PARTIAL) by Fernando Moreno Ruiz",
+   "date": "2026-12-23",
+   "link": "https://erdosproblemaday.com/submission/vjsrpz"
+  },
+  {
+   "source": "erdosproblemaday.com",
+   "hit": "submission (VERIFIED, claimed PARTIAL) by David Balsa",
+   "date": "2026-12-24",
+   "link": "https://erdosproblemaday.com/submission/5g2wo9"
+  },
+  {
+   "source": "erdosproblemaday.com",
+   "hit": "submission (VERIFIED, claimed PARTIAL) by Nicolas Fernando Martini",
+   "date": "2026-12-25",
+   "link": "https://erdosproblemaday.com/submission/dxv5z2"
+  },
+  {
+   "source": "erdosproblemaday.com",
+   "hit": "submission (VERIFIED, claimed PARTIAL) by Juan Beltran",
+   "date": "2026-12-25",
+   "link": "https://erdosproblemaday.com/submission/33p8j8"
+  },
+  {
+   "source": "formal-conjectures file",
+   "hit": "categories: research open, question value, AMS 11; research open, question, AMS 11; research solved, AMS 11; proof registered at https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000041&version=1",
+   "date": "",
+   "link": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/688.lean"
+  },
+  {
+   "source": "formal-conjectures PRs",
+   "hit": "ERROR: gh: Query must include 'is:issue' or 'is:pull-request' (HTTP 422)",
+   "date": "",
+   "link": ""
+  },
+  {
+   "source": "formal-conjectures AI-review PRs",
+   "hit": "ERROR: gh: Query must include 'is:issue' or 'is:pull-request' (HTTP 422)",
+   "date": "",
+   "link": ""
+  },
+  {
+   "source": "GitHub repos",
+   "hit": "vibemathing/problem-um-ep-688-erd-s-problem-688-fc313830: Vibe Mathing single-problem candidate research: Erdős Problem #688",
+   "date": "2026-09-06",
+   "link": "https://github.com/vibemathing/problem-um-ep-688-erd-s-problem-688-fc313830"
+  },
+  {
+   "source": "GitHub repos",
+   "hit": "acikgozibrahim032-hub/erdos688-lean4-proof: ",
+   "date": "2026-12-05",
+   "link": "https://github.com/acikgozibrahim032-hub/erdos688-lean4-proof"
+  },
+  {
+   "source": "GitHub repos",
+   "hit": "ZeroxLeVrai/erdos-688-lean-proof: Formalized prime covering certificates (3 <= n <= 100) in Lean 4 + Mathlib for E",
+   "date": "2026-12-06",
+   "link": "https://github.com/ZeroxLeVrai/erdos-688-lean-proof"
+  },
+  {
+   "source": "GitHub repos",
+   "hit": "backlands420/erdos-688-small-values: Erdos problem 688: L(n) = 3 for 71 <= n <= 162 (exhaustive search, two programs)",
+   "date": "2026-12-22",
+   "link": "https://github.com/backlands420/erdos-688-small-values"
+  },
+  {
+   "source": "GitHub repos",
+   "hit": "f3rnandomoreno/erdos-688-prime-residue-covering-up-to-179: Erdős #688: exact values of L(n) (eps_n = log L(n)/log n) for 11 ≤ n ≤ 179; L(n)",
+   "date": "2026-12-23",
+   "link": "https://github.com/f3rnandomoreno/erdos-688-prime-residue-covering-up-to-179"
+  },
+  {
+   "source": "GitHub repos",
+   "hit": "davidbp87-droid/erdos-688-exact-L-to-229: ",
+   "date": "2026-12-24",
+   "link": "https://github.com/davidbp87-droid/erdos-688-exact-L-to-229"
+  },
+  {
+   "source": "GitHub repos",
+   "hit": "rolottr/erdos-688-covering-records: Erdos Problem #688: exact L(n)=5 for 241<=n<=247 via 1-leaf LP-dual certificates",
+   "date": "2026-12-25",
+   "link": "https://github.com/rolottr/erdos-688-covering-records"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "lefttosolve2/open-math-agents: proofs/Erdos688.erdos_688.parts.ii.R1.H1.lean",
+   "date": "",
+   "link": "https://github.com/lefttosolve2/open-math-agents/blob/4f004ea5b17530175bcfa34dc5d1685dfc607837/proofs/Erdos688.erdos_688.parts.ii.R1.H1.lean"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "oneski/left-to-solve-dossiers: dossiers/Erdos688.erdos_688.parts.ii.md",
+   "date": "",
+   "link": "https://github.com/oneski/left-to-solve-dossiers/blob/659662b2dd6ef6c70af105a68e358db1fdca234c/dossiers/Erdos688.erdos_688.parts.ii.md"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "ryantuck/erdos-ai: deepmind/reviews/688.md",
+   "date": "",
+   "link": "https://github.com/ryantuck/erdos-ai/blob/8c15e5b7ff55dffecaedf8c3621bf043d4fdf00e/deepmind/reviews/688.md"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "plasma-ai/erdos: wiki/problems/integer_sequences/E0688/_index.md",
+   "date": "",
+   "link": "https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/problems/integer_sequences/E0688/_index.md"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "mathdb-lean/problems: problems/391185/E688_parts_i.lean",
+   "date": "",
+   "link": "https://github.com/mathdb-lean/problems/blob/a112aa3920fb2ca51721c59b0fb85732c340fe72/problems/391185/E688_parts_i.lean"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "conjectures-io/conjectures-contribution: contributions/erdos-688-parts-ii/index.md",
+   "date": "",
+   "link": "https://github.com/conjectures-io/conjectures-contribution/blob/5776e5243a4805741ecf07cd24d1a9d158c3aa6d/contributions/erdos-688-parts-ii/index.md"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "MarceloClaro/OpenCode_Ecosystem: aletheia-superhuman-validation/raw_data/formal-conjectures/ErdosProblems/688.lean",
+   "date": "",
+   "link": "https://github.com/MarceloClaro/OpenCode_Ecosystem/blob/5f83911ebb203d7070e973cff3de065170ea9cea/aletheia-superhuman-validation/raw_data/formal-conjectures/ErdosProblems/688.lean"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "felixpernegger/Well-Defined-Attribute: benchmark/FormalConjectures/ErdosProblems/688.lean",
+   "date": "",
+   "link": "https://github.com/felixpernegger/Well-Defined-Attribute/blob/d96f04f425b87113038852a609969677505b18e7/benchmark/FormalConjectures/ErdosProblems/688.lean"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "conjectures-io/conjectures-tasks: pool/tier-1/erdos-688-parts-ii-formalized/Challenge.lean",
+   "date": "",
+   "link": "https://github.com/conjectures-io/conjectures-tasks/blob/f5dab9b843c460bf946e0ec7b0e6ad2f2f739eb8/pool/tier-1/erdos-688-parts-ii-formalized/Challenge.lean"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "thatnealpatel/proofs: Proofs/Sorry/Erdos/E688.lean",
+   "date": "",
+   "link": "https://github.com/thatnealpatel/proofs/blob/523bc69e76a9b500ea3fc45731b69bb0474a4dba/Proofs/Sorry/Erdos/E688.lean"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "Aperturesurvivor/SolveEveryProblem: problems/fc/erdosproblems/fc-erdosproblems-erdos-688-parts-i/problem.md",
+   "date": "",
+   "link": "https://github.com/Aperturesurvivor/SolveEveryProblem/blob/144955653431badabc5c167ef1b8020f8645ae24/problems/fc/erdosproblems/fc-erdosproblems-erdos-688-parts-i/problem.md"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "dsj1984/whatssettled-data: records/evidence/2.ndjson",
+   "date": "",
+   "link": "https://github.com/dsj1984/whatssettled-data/blob/8674c05b50377f05f4abd8cbba213a0393ceb546/records/evidence/2.ndjson"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "zsophiaaa/conjecturehub: conjectures/erdos-688.yaml",
+   "date": "",
+   "link": "https://github.com/zsophiaaa/conjecturehub/blob/218a3cdab731a780423440b7ee7d90e8a44c698e/conjectures/erdos-688.yaml"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "Deicyde/WikiLean: brain/proposals/fc_links_batch_44.jsonl",
+   "date": "",
+   "link": "https://github.com/Deicyde/WikiLean/blob/c04d010822d640682615b40dd1fa7d56a66cc10a/brain/proposals/fc_links_batch_44.jsonl"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "JorgeOchoaReyes/Mack: problems/files/erdosproblems-688.json",
+   "date": "",
+   "link": "https://github.com/JorgeOchoaReyes/Mack/blob/d749a3de5994daf4d62b644f7d0c924b03d201ab/problems/files/erdosproblems-688.json"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "Kuberwastaken/c5-k4: results/expansion/live-search-2026-08-15/erdos-hunt.md",
+   "date": "",
+   "link": "https://github.com/Kuberwastaken/c5-k4/blob/e2cee93231eefb91c41e35450f7eeb19fd9c8c75/results/expansion/live-search-2026-08-15/erdos-hunt.md"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "Mandrilsquad1441/erdos-resultados: erdos688/cuerpo_envio.md",
+   "date": "",
+   "link": "https://github.com/Mandrilsquad1441/erdos-resultados/blob/f4160a170942e920a1e06506a75c815029083999/erdos688/cuerpo_envio.md"
+  },
+  {
+   "source": "GitHub code",
+   "hit": "AscentSB/LeftToSolve: findings/notes/scan-ranks-1400-2000/scan.jsonl",
+   "date": "",
+   "link": "https://github.com/AscentSB/LeftToSolve/blob/ff58cc591bcd4f3dee5dfe8abe9782d591b507eb/findings/notes/scan-ranks-1400-2000/scan.jsonl"
+  },
+  {
+   "source": "Palomar registry",
+   "hit": "PALOMAR-2026-12-05-000041: erdos688-lean4-proof",
+   "date": "2026-12-05",
+   "link": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-05-000041-v1.json"
+  },
+  {
+   "source": "arxiv",
+   "hit": "no arXiv papers",
+   "date": "",
+   "link": ""
+  },
+  {
+   "source": "zenodo",
+   "hit": "no Zenodo records",
+   "date": "",
+   "link": ""
+  },
+  {
+   "source": "OEIS",
+   "hit": "no OEIS sequences mention the problem",
+   "date": "",
+   "link": ""
+  },
+  {
+   "source": "web search",
+   "hit": "not checked: no web search command configured (swarm.json prior_work.web_search_cmd)",
+   "date": "",
+   "link": ""
+  }
+ ]
+}

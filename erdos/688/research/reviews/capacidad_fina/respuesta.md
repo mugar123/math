@@ -1,0 +1,25 @@
+# B-213 · Comprobaciones del orquestador tras la lectura de Opus
+
+Se conserva el [primer dictamen](dictamen.md) y se comprueba cada reparo. El lector recibió en la primera fase los alcances de B-106 y B-107, sin sus informes detallados. La lista de entradas de esa lectura figura en [dictamen.sha256](dictamen.sha256). La copia del lector procede del relevo de la producción. Entre la base de producción `be8ef6b`, la copia del autor `59e0664` y la del revisor `07b4d69` no hay cambio alguno en los directorios de B-106, B-107 ni de la ronda 5. Se comprobaron los resúmenes de los archivos fuente y los dos certificados. Las fórmulas citadas son las del [informe de B-213](../../packets/capacidad_fina/informe.md).
+
+**H1.** En (5) la suma con a lo sumo un término se toma **antes** de hacer la media de traslaciones. Con $f_y(x)=r^{-1}w((x-y)/r)$ para $y$ fijo, cada $f_y$ tiene soporte de longitud $r$. Para $u>r$ la suma $\sum_j f_y(x+ju)$ está acotada por $B/r$, pues como máximo uno de los sumandos es no nulo. Se puede escoger un representante de $w$ acotado en todas partes. Integrando en $y\in[0,h]$ y dividiendo por $h$ se obtiene la tercera línea de (5). Es cierto que **después** de integrar puede haber dos términos simultáneos de $w_h$, posibilidad advertida en el dictamen. La demostración alternativa por las longitudes de ambos trozos da la misma cota.
+
+**H2.** El [informe de B-106, §§4–5](../../packets/perfil/informe.md) incluye expresamente la parte omitida en el barrido. Su $J(w)$ acota por arriba el mismo $J_0(w)$ que usamos, ya que el máximo de fases domina al supremo esencial. Se separa la constante $f(0)$ y se prolonga la función restante por cero. La identidad del error del trapecio en cada cambio de pendiente de signo positivo, junto con la mitad de la variación total de las pendientes, acota uniformemente el error en todas las fases. Se obtiene para la cola $0<t<1/M$ del perfil específico, en su notación,
+$$
+  A^{-1}\left(\frac{y_0}{2(M-1)}+\frac{R\sum_j|c_j|}{32M^2}\right).
+$$
+El [programa de B-106](../../packets/perfil/verificar.py) suma la cola en las líneas 94–97. La [lectura anterior](../perfilnuevo/informe.md) la contrasta. La nueva ejecución con $M=1550$ dio 239380 eventos, cola $0{,}00002558401033305257\ldots$ y coste, ya con cola, $0{,}14923040452188516\ldots<0{,}14923041$. Por definición del ínfimo, basta un solo perfil. No se requiere la identidad entre las dos formulaciones de la ronda 5 para obtener el extremo superior de B-213.
+
+Para el extremo inferior se reprodujo el [control de B-107](../../packets/fraccional/verificar.py) con 24684 filas y 130213 términos. Da margen $0{,}14882170371036437\ldots$ ya en $[1/1920,1]$. Rige la justificación casi en todas partes del §7.2 de B-213, que solo usa los términos con velocidad distinta de cero y las medidas de un punto absolutamente continuas. Se repitieron también las falsaciones de B-106 y B-107.
+
+**H3.** El resto de (2) es asintótico sin tasa efectiva obtenida aquí. Los cálculos de intervalos de coeficientes no certifican el umbral en un tamaño dado. Para comparar cortes a orden $L^{-2}$ basta un margen fijo en el coeficiente.
+
+**H4.** La cota superior del punto de cruce empleada por el programa del autor no sirve por sí sola para probar que el cruce está después de 14. Se añade esta justificación exacta, reproducida en [contraste.py](contraste.py). Con $g=408706290/10^{12}$ se tiene
+$$
+     \frac{8}{3g}>3^7>e^7,\qquad 1920<2^{14}<e^{14}.
+$$
+Así $2\log((8/3)/g)>14>\log1920$ y el uso de una cota superior en (15) es válido. También se puede integrar hasta el extremo superior certificado usando $g$ y acotar el resto por $2g$. El programa del autor y su recibo se conservan inalterados. Para una comprobación completa se añade el contraste independiente, que comprueba además la dirección inferior del cruce.
+
+**H5 y H6.** El [contraste suplementario](contraste.py) se debe al orquestador. Usa para cada tabla un denominador común exacto de todas las velocidades en vez de redondear cada depósito. Se reflejan los recuentos al final, se rehace el gasto en cada tramo con sumas acumuladas y se contrastan los logaritmos con aritmética decimal a 55 cifras y márgenes hacia fuera. Los denominadores usan 18274 y 15295 bits. Da $m_+>0{,}156935076817590$ y $m_->0{,}140340899297966$ al redondear por defecto, y detecta como falsación un exceso de una unidad del presupuesto de las reservas. En dos nuevas búsquedas, los dos archivos comprimidos resultantes coinciden byte por byte con los del autor. La comprobación de factibilidad y las cotas para $K$ prescinden de la optimalidad de los planes. Los programas no demuestran el paso al límite. Los [resultados previos de B-106](../../packets/perfil/alcance.md), los de [B-107](../../packets/fraccional/alcance.md) y el argumento escrito son indispensables.
+
+La fórmula (12) se refiere a sumas ponderadas. El total bruto de huecos sí admite la cota indicada. Obtener un control de cada primo o de cada posición, o una cota inferior uniforme de la suma de las pérdidas de fase, requeriría argumentos adicionales.

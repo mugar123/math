@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "aa5815015870d0409280c70cfe1ebf6e51f3a2dfc9d646bef6cc90323471a2fe",
+  "status": "pass",
+  "stdout_bytes": 124,
+  "stdout_sha256": "cf9ffb85f7fd9f7b7382f3a7dd0d0ccc74dac3e276c6a32eb5b34719c26b52c6",
+  "stdout_tail": "repartos 11856 ganancia m\u00ednima c para a_rel=1/2 0.0625\ncorrelaciones 3048\nreparaciones 62370 saltos dobles 3120\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.341
+}

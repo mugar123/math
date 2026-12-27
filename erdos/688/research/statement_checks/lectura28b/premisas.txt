@@ -1,0 +1,101 @@
+Espacios de nombres de las definiciones y declaraciones
+Bands.lean · Erdos688.Bands · mem_band
+FractionalBand.lean · Erdos688.Fractional · mem_primes
+FractionalCut.lean · Erdos688.Fractional · criterion positive_sup
+GapHoles.lean · Erdos688.Gap · mem_holes subset_holes
+GapProof.lean · Erdos688.Gap · integer_positive_sup
+MixTest.lean · Erdos688.Mix · trimmed_eq
+MobileHoles.lean · Erdos688.Mobile · holes_at_endpoint
+MobileTrim.lean · Erdos688.Mobile · holes_with_triples
+CutEstimateScale.lean · Erdos688.CutEstimate · eventually_scale numerical_scale
+SieveSlice.lean · Erdos688.SieveSlice · cost
+PassStep.lean · Erdos688.Pass · at_endpoint
+PassScale.lean · Erdos688.Pass · power_scale exponent_range
+PassRange.lean · Erdos688.Pass · positive_range
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem mem_primes (n p : ℕ) (c : ℝ) :
+    p ∈ band n c 1 ↔ ((n : ℝ) ^ c < p ∧ p ≤ n) ∧ p.Prime
+
+theorem criterion {n : ℕ} (hn : 1 < n) {c : ℝ} (hc : 0 ≤ c) :
+    Covers n c ↔ c < exponent n
+
+theorem positive_sup {n : ℕ} (hn : 1 < n) :
+    exponent n = sSup {c : ℝ | 0 < c ∧ Covers n c}
+
+theorem mem_holes {n x : ℕ} {P : Finset ℕ} {a : ℕ → ℕ} :
+    x ∈ holes n P a ↔ (1 ≤ x ∧ x ≤ n) ∧ ¬ Hit P a x
+
+theorem subset_holes (n : ℕ) {P Q : Finset ℕ} (h : Q ⊆ P) (a : ℕ → ℕ) :
+    holes n P a ⊆ holes n Q a
+
+theorem integer_positive_sup {n : ℕ} (hn : 1 < n) :
+    epsilonFunction n = sSup {c : ℝ | 0 < c ∧ Erdos688Prop n c}
+
+theorem trimmed_eq (n : ℕ) (S : Finset ℕ) (a : ℕ → ℕ) :
+    trimmed n S a =
+    ∑ i ∈ Icc 1 n with (degree S a i)^2 ≤ 4*S.card,
+      pairs (degree S a i) * (degree S a i - 2)
+
+theorem holes_at_endpoint :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)^2 / (20000000000 * ((n:ℝ)^(exponent n))^3) <
+        ((holes n (band n (exponent n) 1) a).card:ℝ)
+
+theorem holes_with_triples :
+    ∀ᶠ n : ℕ in atTop, ∀ L H : ℝ, (n:ℝ) ≤ L → allowance n ≤ H → H ≤ n →
+      (∀ a : ℕ → ℕ, (Mix.trimmed n (lower n) a:ℝ) ≤ L) →
+      20000000000 * H * (base n)^3 * L ≤ (n:ℝ)^2 * ((lower n).card:ℝ)^3 →
+      ∀ a : ℕ → ℕ, H < ((holes n (band n (exponent n) 1) a).card:ℝ)
+
+theorem eventually_scale {K : ℝ} (hK : 3 + Real.log 4 + Real.exp (-1) < K) :
+    ∀ᶠ n : ℕ in atTop,
+      Real.exp (-(3 * K)) * (n : ℝ) ^ (1 - 3 * Real.exp (-1)) ≤
+        (n : ℝ) / ((n : ℝ) ^ exponent n) ^ 3 ∧
+      Real.exp (-(3 * K)) * (n : ℝ) ^ (2 - 3 * Real.exp (-1)) ≤
+        (n : ℝ) ^ 2 / ((n : ℝ) ^ exponent n) ^ 3
+
+theorem numerical_scale :
+    ∀ᶠ n : ℕ in atTop,
+      (n : ℝ) ^ (1 - 3 * Real.exp (-1)) / 4000000 <
+        (n : ℝ) / ((n : ℝ) ^ exponent n) ^ 3 ∧
+      (n : ℝ) ^ (2 - 3 * Real.exp (-1)) / 4000000 <
+        (n : ℝ) ^ 2 / ((n : ℝ) ^ exponent n) ^ 3
+
+theorem cost (n : ℕ) (d v : ℝ) (hn : 1 < n) (hl : 40 ≤ Real.log n)
+    (hd : d ≤ 1) (hv : 0 < v) (hs : v * Real.log n ≤ 1/8)
+    (hw : (n : ℝ)^(1/5 : ℝ) ≤ (n : ℝ)^d * v * Real.log n) (a : ℕ → ℕ) :
+    ((holes n (band n d 1) a).card : ℝ) ≤
+      ((holes n (band n (d-v) 1) a).card : ℝ) + 640 * (n : ℝ) * v
+
+theorem at_endpoint :
+    ∀ᶠ n : ℕ in atTop, Cost n → ∀ V : ℝ, Admits n V →
+      (∀ a : ℕ → ℕ,
+        1000 * (n:ℝ) * V < ((holes n (band n (exponent n) 1) a).card:ℝ)) →
+      V < exponent n - epsilonFunction n ∧
+      ∀ c : ℝ, exponent n - (3/2)*V ≤ c → ∀ a : ℕ → ℕ,
+        40 * (n:ℝ) * V < ((holes n (band n c 1) a).card:ℝ)
+
+theorem power_scale {A ρ : ℝ} (ha : 0 < A) (hr : 0 < ρ) (hr' : ρ < 3/20)
+    (hc : ∀ᶠ n : ℕ in atTop, Cost n)
+    (hh : ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ, 1000 * A * (n:ℝ)^(1-ρ) <
+      ((holes n (band n (exponent n) 1) a).card:ℝ)) :
+    ∀ᶠ n : ℕ in atTop, A * (n:ℝ)^(-ρ) < exponent n - epsilonFunction n ∧
+      ∀ c : ℝ, exponent n - (3/2)*(A * (n:ℝ)^(-ρ)) ≤ c → ∀ a : ℕ → ℕ,
+        40 * A * (n:ℝ)^(1-ρ) < ((holes n (band n c 1) a).card:ℝ)
+
+theorem exponent_range :
+    0 < 3*Real.exp (-1)-1 ∧ 3*Real.exp (-1)-1 < 3/20
+
+theorem positive_range {n : ℕ} (hn : 1 < n) {V H : ℝ} (hv : 0 < V)
+    (hgap : V < exponent n - epsilonFunction n)
+    (hholes : ∀ c : ℝ, exponent n - (3/2)*V ≤ c → ∀ a : ℕ → ℕ,
+      H < ((holes n (band n c 1) a).card:ℝ)) :
+    V < sSup {c : ℝ | 0 < c ∧ Covers n c} - sSup {c : ℝ | 0 < c ∧ Erdos688Prop n c} ∧
+    ∀ c : ℝ, exponent n - V ≤ c → c < exponent n →
+      0 < c ∧ Covers n c ∧ ¬ Erdos688Prop n c ∧
+      ∀ a : ℕ → ℕ, ∃ U : Finset ℕ, H < (U.card:ℝ) ∧
+        ∀ x ∈ U, 1 ≤ x ∧ x ≤ n ∧ ∀ p : ℕ, p.Prime → (n:ℝ)^c < p → p ≤ n →
+          ¬ a p ≡ x [MOD p]

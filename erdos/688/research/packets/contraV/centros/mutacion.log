@@ -1,0 +1,8 @@
+exponentes -239/1000 -0.239 -3/25 -0.12
+polinomios no nulos 16694
+muestreos 189
+centros 311
+resultantes lineales 5440
+centro 1 máximo 2
+VIOLATION: {"caso": "fibras_modulares", "limite": 1, "modulo": 5, "reales": 2, "representantes": [31, 37, 41, 43]}
+exit_code=10

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "40ed5a41224aea6f9f6274b5e6fdd23e67774030d0ee75b0d0de9df0cb734745",
+  "status": "pass",
+  "stdout_bytes": 589,
+  "stdout_sha256": "5b1c78748ce6b23fce302d8d8181f91ecfedcec8bfddb55580b24fa0ccc94bd9",
+  "stdout_tail": "A 5/3 sup 1/24 0.041666666666666664 cajas 4800 margen minimo 0.00013890817901234567\nA 101/100 sup 99/400 0.2475 cajas 13 margen minimo 0.0008250825\nA 3/2 sup 1/8 0.125 cajas 1200 margen minimo 0.0004168402777777778\nA 833/500 sup 167/2000 0.0835 cajas 5548 margen minimo 0.00012005926019867731\nA 1667/1000 sup 1663/40000 0.041575 cajas 4813 margen minimo 0.00013860231925\nA 17/10 sup 13/400 0.0325 cajas 6462 margen minimo 0.00010833965277777778\nA 857/500 sup 573/20000 0.02865 cajas 14686 margen minimo 4.862051914655295e-05\nCONTROL_OK nodos 67704 clases con orientacion e intervalo 18018\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.269
+}

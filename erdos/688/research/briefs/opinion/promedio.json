@@ -1,0 +1,10 @@
+{
+  "state": "failed",
+  "agent": "claude",
+  "startedAt": 1798247386000,
+  "settledAt": 1798247401434,
+  "report": {
+    "subject": "R73 interrumpida por un rechazo de seguridad, sin veredicto",
+    "body": "Cotejé el digest de SHA256SUMS (d28601f92c39211de44e699d1f78abf73e321a9c82a1b974033f750498ae4447) y los nueve ficheros del manifiesto, todos correctos, y leí paquete/informe.md; después un clasificador de seguridad detuvo mi respuesta y, según las instrucciones del encargo, lo interrumpo sin reformular ni cambiar de modelo. No hay veredicto matemático ni hallazgos, y esta interrupción no debe contarse como revisión favorable ni desfavorable. Quedan pendientes la revisión completa, verificar.py --self-test, packet_gate.py run con la comparación de hashes, packet_gate.py check --strict-warnings y research/reviews/promedio/informe.md, que no se ha creado."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "0f2d5a925d3583732d7738c21ce2bc7794858307307657fa8ed1d2c377193e16",
+  "status": "pass",
+  "stdout_bytes": 337,
+  "stdout_sha256": "d71ebdf8ca5eda022deb06beee6ae4ce36e538944c062e0b3e4b334f7c3d6d1e",
+  "stdout_tail": "CONTROL_OK copias (1575, 960) ventanas (1764, 588) recorte (20677, 81, 163, 166, 488785) m\u00e1scaras (4096, 51, 2656, 0) progresi\u00f3n (144, 1, 24, 10770, 49, 59) m\u00e1rgenes (136606, 795401, 541267) traza (64, 124, 82944, [2880, 2880, 9096, 2952, 32], [3744, 1440, 3056, 8144, 880], 1960) selectores (2982, 8, 16380) peso (162, [3, 2, 1, 1])\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.922
+}

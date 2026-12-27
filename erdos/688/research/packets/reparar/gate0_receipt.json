@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "65c3c7759b662af31e05a21f47af8593173f599381d4ac8dcfeb0c88f4da79ca",
+  "status": "pass",
+  "stdout_bytes": 62,
+  "stdout_sha256": "8fc909709183014708f7823e81b3dad133ee9e55b24a29078b3a3eff093cc3e1",
+  "stdout_tail": "CONTROL_OK listas de puntos 7168 atribuciones 1096 series 560\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.367
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "1e161234f4834e0652a6b1f75cc0bde7c57ed4ad5a661ff8596bd92c1572d5d4",
+  "status": "pass",
+  "stdout_bytes": 383,
+  "stdout_sha256": "fabda23d8309a5c04aff1180d547454ff18044495ab62fea8b0ff2f64184ab02",
+  "stdout_tail": "CONTROL_OK cadenas (64, 72, 288, 8, 8, '1/6') rejillas (1296, 102, 2, 405) redes (18, 1317630, 24, '4800/12317', '13750/13493', '11000/17947') palabras ([49, 47, 29, 25, 23, 27], 80, [(1, 1, 25, 0, 33, 100), (2, 3, 25, 0, 4, 30), (2, 4, 13, 12, 15, 44)]) iguales (894, 166, 126, 8, (1, -596, 1)) mixta (35, 2566, 641, '5950000/4784743', 260, 308, 49, 1384, 8296, 8116) poda (6, 201)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 2.98
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "94ebd73e09644116017daea9215c8501c690c849ecac5c4c22f6fd1564730d58",
+  "status": "pass",
+  "stdout_bytes": 170,
+  "stdout_sha256": "ded2c17e5d7e9a8377b860247e0b627518432cec196ee79ad2a57363d9ca8cdb",
+  "stdout_tail": "CONTROL_OK (2472, 408, 18, 90) ((Fraction(0, 1), 242), (Fraction(2, 1), 1)) (6930, 21) (('doble', 2522), ('exterior', 11820), ('interior', 33900), ('nueva com\u00fan', 118))\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.217
+}

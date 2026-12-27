@@ -1,0 +1,73 @@
+Zenodo 25591969 b8114c11b1eae386242c70b00bdb97e5bd3de97650f7d79d87cc666dda5d459f
+25 módulos extraídos
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean KatzTao.Record.Entropy OK
+lean KatzTao.Join OK
+lean KatzTao.Bounds OK
+lean KatzTao.Chain OK
+lean KatzTao.Corner OK
+lean KatzTao.Cuts OK
+lean KatzTao.Control OK
+lean KatzTao.Selection OK
+lean KatzTao.Lift OK
+lean KatzTao.Extension OK
+lean KatzTao.Remote OK
+lean KatzTao.Balance OK
+lean KatzTao.Witness OK
+lean KatzTao.Product OK
+lean KatzTao.Sample OK
+lean KatzTao.Newton OK
+lean KatzTao.Refinement OK
+lean KatzTao.Evaluation OK
+lean KatzTao.Sites OK
+lean KatzTao.Improvement OK
+lean KatzTao.Transfer OK
+lean KatzTao.Record.Sampling OK
+lean KatzTao.FiniteAP OK
+lean KatzTao.Green37 OK
+lean KatzTao.Arithmetic OK
+leanchecker KatzTao.Record.Entropy OK
+leanchecker KatzTao.Join OK
+leanchecker KatzTao.Bounds OK
+leanchecker KatzTao.Chain OK
+leanchecker KatzTao.Corner OK
+leanchecker KatzTao.Cuts OK
+leanchecker KatzTao.Control OK
+leanchecker KatzTao.Selection OK
+leanchecker KatzTao.Lift OK
+leanchecker KatzTao.Extension OK
+leanchecker KatzTao.Remote OK
+leanchecker KatzTao.Balance OK
+leanchecker KatzTao.Witness OK
+leanchecker KatzTao.Product OK
+leanchecker KatzTao.Sample OK
+leanchecker KatzTao.Newton OK
+leanchecker KatzTao.Refinement OK
+leanchecker KatzTao.Evaluation OK
+leanchecker KatzTao.Sites OK
+leanchecker KatzTao.Improvement OK
+leanchecker KatzTao.Transfer OK
+leanchecker KatzTao.Record.Sampling OK
+leanchecker KatzTao.FiniteAP OK
+leanchecker KatzTao.Green37 OK
+leanchecker KatzTao.Arithmetic OK
+KatzTao.Adv.Path.graph :
+  ∃ k,
+    0 < k ∧
+      ∀ (E : Finset (ℝ × ℝ)) (M : ℕ),
+        (∀ j < k, (Finset.image (fun p => p.1 + ↑j * p.2) E).card ≤ M) →
+          (Finset.image Prod.snd E).card ^ 2849 ≤ M ^ 4772
+'KatzTao.Adv.Path.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+KatzTao.Adv.Path.comparison :
+  40 / 67 < 2849 / 4772 ∧ 4772 / 2849 + 1 / 38000 < 67 / 40 ∧ KatzTao.Adv.cubic (2849 / 4772) < 0
+'KatzTao.Adv.Path.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+KatzTao.Adv.Path.arithmetic :
+  ∃ X,
+    (0, 0) ∈ X ∧
+      (∀ v ∈ X, v ≠ (0, 0) → v.1 + v.2 ≠ 0) ∧
+        ∀ (E : Finset (ℤ × ℤ)) (M : ℕ),
+          (∀ v ∈ X, (Finset.image (fun p => v.1 * p.1 + v.2 * p.2) E).card ≤ M) →
+            (Finset.image (fun p => p.1 - p.2) E).card ^ 2849 ≤ M ^ 4772
+'KatzTao.Adv.Path.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PROYECCIONES_OK 25 3

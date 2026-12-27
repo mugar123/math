@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "881562318f41a33512b2c995ab02e5e6e80a388cdfdc232e62e358e8dcefcb07",
+  "status": "pass",
+  "stdout_bytes": 39,
+  "stdout_sha256": "2d72864500aff6c22fb598d849ec9af3775e645944def75e2511cade051bb2f2",
+  "stdout_tail": "CONTROL_OK 18 listas y 3 hojas muestra\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.437
+}

@@ -1,0 +1,11 @@
+.lake/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+.jobs/
+*.lock
+.tmp/
+.venv/
+.claude/
+.env*

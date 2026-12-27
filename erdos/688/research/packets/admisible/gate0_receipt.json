@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "ee8cbfd15a1c928c2426415f4583cae67eb707f8bb209d5a5306df29dce406f3",
+  "status": "pass",
+  "stdout_bytes": 156,
+  "stdout_sha256": "851c714831440a396f0357fbba2ecc5f03284d9abc86e55fcfe7bf313e65f6c1",
+  "stdout_tail": "n 213 corte 5 residuos omitidos 24 H0 97 H 24 F 24 I 23\npesos 16 periodo 2310 media 60/403\nelecciones 17017 media 720/187 varianza 954728/454597\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.116
+}

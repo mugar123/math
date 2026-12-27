@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "aec9ecfb4a242830dda25921c1702fd06c7a351f61b700d2ef2b52ef37920ccd",
+  "status": "pass",
+  "stdout_bytes": 235,
+  "stdout_sha256": "0fa19b8a63d30db667bb6c0ea8f67f387f474195157cc0dda41ff2769589426b",
+  "stdout_tail": "CONTROL_OK centros (220, 425, 220, 3, 40, 21, 59, 203, 15) listas (91, 25, (0, 6, 6), 6) ocupaci\u00f3n (256, 9, 9) di\u00e1dicos (1340, 9) potencias ((100, 1000, 3400, 248000, 1000, 2000, 200, 400, 80, 400, 496000), (252000, 371000, 436000))\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.116
+}

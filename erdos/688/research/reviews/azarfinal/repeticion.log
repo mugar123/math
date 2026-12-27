@@ -1,0 +1,10 @@
+primos mitad superior 10 [41, 43, 47, 53, 59, 61, 67, 71, 73, 79]
+aristas [(20, 63, 43), (2, 63, 61), (20, 81, 61), (7, 74, 67), (1, 74, 73), (7, 80, 73), (1, 80, 79), (2, 81, 79)]
+nu 3 capacidad entera 13 |H| 14
+máximo cubrible por fuerza bruta 13
+fraccionaria: carga mínima 1 presupuesto máximo 1 pendientes 0
+log10-g 1.7253694280925131 log10-3g 0.5709380982894472 log10-0.9-g 0.8253694280925131
+H_N-logN, N=1e4 0.5772656640681983
+ventanas/residuos con (.)_+ y suma de déficits: OK en n=30,47,60,97
+ronda de redondeo: supervivencia exacta y pérdida <= alpha(1-d)+R alpha^2 en ensayos aleatorios: OK
+REVISOR_OK

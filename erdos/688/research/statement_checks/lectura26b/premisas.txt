@@ -1,0 +1,29 @@
+Espacios de nombres de las definiciones y declaraciones
+RepairReserve.lean · Erdos688.Repair · top_card
+RepairGreedy.lean · Erdos688.Repair · mem_missed
+WeightedRows.lean · Erdos688.Weighted · single_valid sum_price
+Bands.lean · Erdos688.Bands · mem_band
+RepairScale.lean · Erdos688.Repair · below_half
+CenterPrimes.lean · Erdos688.Center · prime_cumulative
+
+theorem top_card {n p : ℕ} (a : ℕ) (hp : p ∈ freePrimes n) :
+    ((Icc 1 n).filter fun i => a % p = i % p).card ≤ 2
+
+theorem mem_missed {X P : Finset ℕ} {g : ℕ → ℕ} {i : ℕ} :
+    i ∈ missed X P g ↔ i ∈ X ∧ ¬ Hit P g i
+
+theorem single_valid {P : Finset ℕ} (c : ℕ → ℕ) (h : ∀ p ∈ P, 0 < p) :
+    Mixture P (single c)
+
+theorem sum_price {P X : Finset ℕ} {μ : ℕ → ℕ → ℝ} {w M : ℕ → ℝ}
+    (u : Mixture P μ) (cap : ∀ p ∈ P, ∀ a ∈ range p, row X w p a ≤ M p) :
+    ∑ x ∈ X, w x * load P μ x ≤ ∑ p ∈ P, M p
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem below_half {a : ℝ} (ha : a < 1) :
+    ∀ᶠ n : ℕ in atTop, (n:ℝ)^a < (n:ℝ)/2
+
+theorem prime_cumulative {t : ℝ} (ht : t ∈ Set.Icc (1/2:ℝ) 1) :
+    Tendsto (fun n => cumulative freePrimes location n t) atTop (𝓝 (t-1/2))

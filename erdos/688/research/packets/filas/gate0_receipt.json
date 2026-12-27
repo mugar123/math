@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "871aa0ad5c619c10850a7cc6c8f3aa50e198a136a27deb1c21f78ced6b89d962",
+  "status": "pass",
+  "stdout_bytes": 297,
+  "stdout_sha256": "415d1d985c1b6ed9cb46dfd84a95ad0dfe7f77785783bae40d767d59d9eb08d2",
+  "stdout_tail": "grafos 41 casos_traza 123\nternas 0.009210487048883621 azar 0.003566613787160044\nmasa_inferior 1733389591043/6915277158720 0.25066089923196166 margen_tras_borrado 0.0005608992319616516\nahorro_exponente 7/66000\ncriba 1260 G 41/12\nclases_y_bandas 7064\nciclo_aritmetico 66 amplitud 1003757\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.618
+}

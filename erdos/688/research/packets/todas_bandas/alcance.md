@@ -1,0 +1,7 @@
+# B-220 · Testigos de clases enteras
+
+Acepto (1)–(4) de la [nota corregida](nota.md) con las precisiones del [dictamen independiente de Codex](../../reviews/todas_bandas/informe.md). No se promueven los enunciados literales del [informe inicial](informe.md) que discrepan de esa nota. En particular, el parámetro $\xi$ en $e^\xi n^{1/e}$ **es el mismo** que en el exponente $1/e+\xi/\log n$ de [B-106](../perfil/informe.md). Corrijo aquí esa frase de la nota.
+
+En el corte exacto $n^{1/e}$, si el número $V$ de huecos finales es $o(n/\log n)$, **en todo reparto de los puntos cubiertos** hay al menos $(1-\gamma-o(1))n/\log n$ primos por encima de la raíz que reciben los $\lfloor n/p\rfloor+1$ puntos de una clase larga. Se puede exigir que esas clases eviten un conjunto cualquiera de $o(n/\log n)$ posiciones. La proporción límite inferior así obtenida supera el 42,27 % y no garantiza mayoría.
+
+Los ejemplos del revisor excluyen la lectura de exclusividad antes de asignar y la igualdad general para el coste de varios centros. También separan el redondeo del término $n(s_P-1)$ a tamaño finito. El argumento de los techos tiene antecedentes explícitos en [la ronda 5](../../../concentracion/ronda5/capacidad_geometrica.md). La condición más débil $V=o(n)$ no da esa proporción, ni esta cuenta por sí sola obliga a una pareja con paso mayor que $n/2$. Se reprodujeron el programa de la nota y el control independiente, incluidas sus mutaciones.

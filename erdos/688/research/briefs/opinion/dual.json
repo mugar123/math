@@ -1,0 +1,11 @@
+{
+  "category": "cryptanalysis",
+  "ended": "2026-12-25T23:35:52.719259+00:00",
+  "exit": 143,
+  "frozen": "985feb1f2873d772f2226b95333020d2d52e9604b0dc9523ec58d5f56c019a93",
+  "observed": [],
+  "outcome": "stop_refusal_or_model_change",
+  "reason": "model_refusal_fallback",
+  "requested": "claude-opus-5-6",
+  "started": "2026-12-25T23:35:50.598514+00:00"
+}

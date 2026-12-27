@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "89b30adbad11d70287267b011db341ff7607f8242f29cf20202cb626fb23fb00",
+  "status": "pass",
+  "stdout_bytes": 372,
+  "stdout_sha256": "3f3fa5ab38abc5468f4abd478817107100d6c2779085ac04fb720b348bac7bad",
+  "stdout_tail": "CONTROL_OK equilibrio (8, 1, 2, 16, '99835293/3342499081', '4329155709425094108/1594053103680840051971') muestras (5, 12, 1, '67059/292864', '19035/585728', '5/11') borrados (192, 64, 128) dos_sitios (24, '202263127/3742709376') colores (10, 351, 992, 276) potencias ((-100, -150, -500, -32000, 0), (-245000, -185000, -5000, -11000, -248000, -118000), (2000, 2000, 4000))\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.117
+}

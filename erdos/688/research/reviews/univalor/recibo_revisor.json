@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "8a599334a2c54eb067c3abcdfa6cd3b0986606e599516a00beb63d1b110dd13f",
+  "status": "pass",
+  "stdout_bytes": 133,
+  "stdout_sha256": "008d7307f1708bdc6a185866ba26dd4bbac41edadaf962089482d0fc4683e3f7",
+  "stdout_tail": "escenarios 2\nperfiles, rivales, visitas fuera de etapa, correcciones y falsos (375, 13500, 1123, 997, 625)\nCONTROL_OK inversi\u00f3n 867\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.467
+}

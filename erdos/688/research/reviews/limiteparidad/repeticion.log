@@ -1,0 +1,16 @@
+/workspace/scratch/round12/literatura/dec.pdf: OK
+/workspace/scratch/round12/literatura/dec.txt: OK
+Texto de Gorodetsky concordante con el artículo
+a* 0.29881553646890874 A(a*) 0.33949452029283267 A(1/2) 0.42278433509846713 A(1/4) 0.29197229915733014 B(a*) -0.47343244905132364
+d 0.0 izq 0.062489583333333334 pred 0.0625
+d 0.025 izq 0.05092708333333333 pred 0.0509375
+d 0.05 izq 0.041239583333333336 pred 0.04125
+d 0.1 izq 0.027489583333333335 pred 0.0275
+d 0.15 izq 0.021239583333333333 pred 0.02125
+der 0.020822916666666667 pred 0.020833333333333332
+raiz 0.04881553646890874 1.1102230246251565e-16 1/4+raiz 0.29881553646890874
+posiciones 14472 residuos 3371259 parejas 20642
+geometría 301 restas 729
+CONTROL_OK
+VIOLATION: endpoint 12 2 1 4 5
+Control con el fallo plantado, salida 10

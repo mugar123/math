@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "88a1f3e61eb07b1a133a0f35fd7c50ca217aef1bec0224879f3988e24724946c",
+  "status": "pass",
+  "stdout_bytes": 455,
+  "stdout_sha256": "4b68c190f7164f2f44ed2c08af65ccecb1679acd1f7c82bf72dea9055074a80e",
+  "stdout_tail": "CONTROL_OK copias (540, 117, 40, 12756, 3968, 2292) angular (1020, 1530, 136, 1394) formas (256, 12032) cuaternas (4320, 69120, 204) pares (42, 1526, 256, 30) pasos (12, 12, 536) proyecci\u00f3n (216, 1752) filas [(0, 48, 2), (1, 48, 2), (2502, 48, 2), (0, 48, 6), (1, 48, 6), (2502, 48, 6)] due\u00f1os (1020, 8, 60, 187, 1056) aproximantes (3434, 13299, 134) potencias ((292, 76, -40, -86, -69, -68, -261, 1165, 1262), (-28, -52, -320, -7), (1243, 1250, 1258))\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.738
+}

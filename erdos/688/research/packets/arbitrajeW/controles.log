@@ -1,0 +1,8 @@
+ley plant 10 VIOLATION: {"caso": "independencia", "fresco": "6", "reuso": "3"}
+ley control 0 CONTROL_OK ley
+log plant 10 VIOLATION: {"caso": "log-vertices"}
+log control 0 CONTROL_OK log
+cubo plant 10 VIOLATION: {"caso": "cubica-cota"}
+cubo control 0 CONTROL_OK cubo
+borde plant 10 VIOLATION: {"caso": "extremo-esperanza"}
+borde control 0 CONTROL_OK borde

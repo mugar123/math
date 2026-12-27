@@ -1,0 +1,8 @@
+{
+  "script": "verificar.py",
+  "script_sha256": "1d93302e5a072293883c9f8781b18b358a8ff721ecca3d1bee7202d7acd00124",
+  "constants": {
+    "curva": "-239/1000",
+    "centro": "-3/25"
+  }
+}

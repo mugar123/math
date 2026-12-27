@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "aa2742632bc395252c80e138454af09583bddb6df1abf685ac6cf67fb8bb88d4",
+  "status": "pass",
+  "stdout_bytes": 143,
+  "stdout_sha256": "1254aac3751c27b02a341aa7ef2fb62dc2e251a9f686f9640136431efd0a38f4",
+  "stdout_tail": "CONTROL_OK copias {'vertical': 489, 'casos': 267, 'marcas': 4249, 'negativas': 50270, 'fuera': 33728, 'recorte': 22} bloques 20432 matrices 75\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.318
+}

@@ -1,0 +1,3 @@
+Primer veredicto (antes de ejecutar controles), 2026-12-26T03:06:45Z, revisor Claude Opus (familia Anthropic), digest SHA256SUMS 875f17c7af00a0639a045105c247fe9079e21e550c71b56441140c76884df9c5.
+
+Leídos enunciado.txt y paquete/informe.md completos. Tras comprobar línea a línea §2–§6 no encuentro un paso falso. Las piezas que soportan el peso, (4) por gran criba dual, (7) por criba de dimensión k<=3 con factores locales exactos, (9)–(11) por inversión de Möbius multidimensional y ley geométrica, y el paso de Σ H^3 a (W/n)^{1/3}, me parecen correctas con los exponentes dados. Veredicto provisional: sin objeción matemática; posibles observaciones de redacción (alcance de "o(M) saltos", constantes dependientes de epsilon, theta). Pendiente: controles finitos y packet_gate.

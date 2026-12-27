@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "5ab4c1efd1f1357a9428a505c7c6edbce3a2e43160c82337ef276d30a22a9ae8",
+  "status": "pass",
+  "stdout_bytes": 129,
+  "stdout_sha256": "04a695a9adead610cf5e1bcfdb41633e8346479a61789d573072c66ca1138cd1",
+  "stdout_tail": "CONTROL_OK 193 listas 11:2477..3888 13:3727,3733..3739,3761..3888 17 excluido 2477..3888 terminaciones=24!,49!,96!,98! cambios=2\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 3.936
+}

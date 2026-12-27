@@ -1,0 +1,7 @@
+b61a73c596f4a5d8e4e94920fef9b5094ee02f08134f2d329825c145ad9e4ae9  scripts/comprobar_signos.py
+a9434678974b6444e2138cef6f83f45f6b03493f6bc53b25208205395747a5fd  scripts/revisor.py
+partidas aleatorias OK 400
+envolvente<=OR en malla, fallos: 0
+G 10 VIOLATION: potencial (0, 1, 2) (0, 1, 0)
+F 10 VIOLATION: potencial (0, 2, 1) (0, 0, 0)
+CONTROL_SIGNOS_OK

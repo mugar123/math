@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "bc76d2748e9642facaf8fa920300bfb963ffe265261d2ab3c58e096834fedf03",
+  "status": "pass",
+  "stdout_bytes": 41,
+  "stdout_sha256": "9284b5bbad34cda866e25ad8240ca5865f23dda805267854acdca8f0fd55913c",
+  "stdout_tail": "m\u00e1rgenes 5995\nparejas 650877\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.166
+}

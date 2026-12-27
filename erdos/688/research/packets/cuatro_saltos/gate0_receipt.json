@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "77ab16d7c1474980fb384acde0ab639f290c20a81a152d2ecf31b260984fa1f6",
+  "status": "pass",
+  "stdout_bytes": 126,
+  "stdout_sha256": "74152f59d97d2f8bbed72ccf6e3134126e5db8a3d208ee7c80e673a247cfb694",
+  "stdout_tail": "banda 66 historias dobles 336 promedios positivos 4 traslaciones 122\ndesplazamientos afines 18 600\nCONTROL_OK 129/500 121/250\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.422
+}

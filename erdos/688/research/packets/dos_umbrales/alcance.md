@@ -1,0 +1,11 @@
+# B-302 · Cuánto pesa una doble llegada
+
+27 de diciembre de 2026 UTC. Tras la [revisión independiente de Codex](../../reviews/lectura_umbrales/informe.md) se admiten como prueba escrita (1)–(19) del [informe de autor](informe.md) con los dominios que se indican abajo. Se repitieron los contrastes de [autor](verificar.py) y [lector](../../reviews/lectura_umbrales/control.py) en los dos modos, positivos y adversarios. Quedan fuera los anexos A y B del revisor. No se han formalizado estas afirmaciones en Lean.
+
+Para una clase de enteros por primo en $(n^{0{,}368},n^{0{,}369}]$ escribimos $d=(D-1)_+$, $w=E d$ y $Z=E Dd$. Se fija una subfamilia de masa recíproca separada de cero. Bajo $w\to0$, para todo $n$ suficientemente grande se elige un **único signo** $\sigma$ después de fijar la asignación y la subfamilia, antes de sortear $r$. Sirve el mismo signo para el paso entero y para el paso cribado del §1. El paso cribado admite compuestos.
+
+En (2) se suman, para cada origen $x$, los productos $d(y_p)d(y_q)$ de las parejas ordenadas de primos distintos de la subfamilia que aciertan en $x$, con $y_p=x+\sigma pr$ y $y_q=x+\sigma qr$. Se exige (1), incluidos los tres requisitos de intersección y los dos grados de llegada entre $\gamma/w$ y $d(x)\le n^{0{,}11}$. La esperanza de la suma sobre $x$ dividida por $nZ$ conserva una constante positiva. De forma equivalente se sortea $x$ con ley proporcional a $D(x)d(x)$ y se divide la suma local por ese mismo producto. No se añade otro promedio sobre las parejas.
+
+En el modelo afín de §6 los recuentos exactos de (18) son previos a las prohibiciones de etiquetas. La masa de producto sobrevive a las prohibiciones en la media sobre consultas, sin garantizarlo después de fijar una consulta. Para (19) se usa la media efectiva de la fila $(m-1)/Q$, sobre parejas que se cruzan. La masa nominal produciría un error excesivo. El modelo no tiene las progresiones ni la criba del intervalo y solo pone a prueba los datos que preserva.
+
+**Lo que falta.** La esperanza del producto es compatible con que todas las ramas se activen juntas en situaciones muy raras. Si se eligiese una rama uniforme de $S_x$ antes de conocer $r$, (3) limita a $O(w)$ la probabilidad de una sola llegada múltiple. Dar una cota positiva uniforme en esa elección previa descartaría $w\to0$ y mejoraría $1/e$. La prueba de (2) no la da.

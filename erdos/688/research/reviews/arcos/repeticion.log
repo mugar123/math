@@ -1,0 +1,27 @@
+distintos 2k=4 n=4 total=32 malos=24 ciclos=1
+distintos 2k=6 n=6 total=132 malos=120 ciclos=1
+distintos 2k=8 n=8 total=576 malos=560 ciclos=1
+distintos 2k=10 n=10 total=2540 malos=2520 ciclos=1
+distintos 2k=14 n=6 total=32772 malos=32772 ciclos=0
+distintos 2k=14 n=14 total=48076 malos=48048 ciclos=1
+distintos 2k=6 n=6 total=1458 malos=1386 ciclos=6
+distintos 2k=6 n=8 total=8192 malos=7040 ciclos=96
+distintos 2k=6 n=7 total=2000 malos=2000 ciclos=0
+eta=1/2 dato=337 menor exponente entero suficiente=335
+eta=1/4 dato=978 menor exponente entero suficiente=974
+casos 2k=10 3
+casos 2k=14 6
+casos 2k=4 1097
+casos 2k=6 1106
+casos 2k=8 3
+casos H' sin H 1475
+casos con vacíos 2190
+ciclos (por caso) 362
+cortes cruzados 41476
+cortes diagonales 208144
+cotas nuevas 26841
+grafos reducción 33861
+normas exactas 16743
+paseos 662178
+separaciones 8947
+CONTRASTE_OK

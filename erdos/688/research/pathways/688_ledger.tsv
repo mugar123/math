@@ -1,0 +1,5 @@
+id	mecanismo	barrera	fuente
+M1	Momentos marginales y de orden dos	Para cada c<1/e positivo hay una ley sin huecos con las marginales de primos y las intersecciones abstractas correctas	MomentBarrier.lean
+M2	Cobertura fraccionaria por pesos de posiciones	Para cada c<1/e fijo la elección uniforme por primo tiene carga constante mayor que uno, por Mertens	concentracion/ronda5/capacidad_geometrica.md
+M3	Geometría aproximada de encuentros	Permitir desplazamiento relativo fijo de los encuentros da cubiertas en el modelo relajado	concentracion/ronda7/anclas.md
+M4	Añadir un número fijo de centros a los primos pequeños	Una, dos, tres o cuatro clases de centros hasta la raíz no dan una cobertura en 9/25	FewColors.lean

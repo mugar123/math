@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "6ad6830681564eec61f5758ea1cc807dce35bfe47409854cb5784598ca852fc1",
+  "status": "pass",
+  "stdout_bytes": 466,
+  "stdout_sha256": "4190001ead3919f82fadb43067cb1f2b65dc6fa5286c4621f4bf067706f8203f",
+  "stdout_tail": "signos d=2..100\nq 3 n 6561 W 1377 W/n 0.20987654320987653 frecuencias 324\nq 3 n 2187 W 459 W/n 0.20987654320987653 frecuencias 324\nq 5 n 390625 W 76875 W/n 0.1968 frecuencias 10000\nq 5 n 78125 W 15375 W/n 0.1968 frecuencias 10000\nciclo 9 soportes y dilataciones comprobados\nciclo 27 soportes y dilataciones comprobados\nciclo 81 soportes y dilataciones comprobados\nciclo 25 soportes y dilataciones comprobados\nciclo 125 soportes y dilataciones comprobados\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 2.427
+}

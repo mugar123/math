@@ -1,0 +1,40 @@
+{
+  "google-deepmind/formal-conjectures issues": [
+    [
+      "Possible misformalizations II",
+      "https://github.com/google-deepmind/formal-conjectures/issues/4923"
+    ],
+    [
+      "Erdős 688 upper_bound admits the trivial constant answer 1",
+      "https://github.com/google-deepmind/formal-conjectures/issues/4919"
+    ],
+    [
+      "Erdős Problem 688",
+      "https://github.com/google-deepmind/formal-conjectures/issues/881"
+    ]
+  ],
+  "google-deepmind/formal-conjectures prs": [
+    [
+      "feat(ErdosProblems/688): link Lean 4 formal proof of lglglg_over_lglg_is_big_o",
+      "https://github.com/google-deepmind/formal-conjectures/pull/9201"
+    ],
+    [
+      "fix(ErdosProblems/688): state \"estimate ε_n\" as a single Theta bound",
+      "https://github.com/google-deepmind/formal-conjectures/pull/5842"
+    ],
+    [
+      "feat(ErdosProblems/766): add Erdős Problem 766",
+      "https://github.com/google-deepmind/formal-conjectures/pull/6964"
+    ],
+    [
+      "feat(ErdosProblems/687): add Erdős Problem 687",
+      "https://github.com/google-deepmind/formal-conjectures/pull/6864"
+    ],
+    [
+      "feat(ErdosProblems): 688",
+      "https://github.com/google-deepmind/formal-conjectures/pull/3929"
+    ]
+  ],
+  "BoltonBailey/formal-conjectures-ai-review issues": [],
+  "BoltonBailey/formal-conjectures-ai-review prs": []
+}

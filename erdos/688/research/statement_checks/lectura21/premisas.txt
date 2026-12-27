@@ -1,0 +1,202 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+PrimeBridge.lean · Erdos688.PrimeBridge · testPrime_iff mem_primes Admissible capacity smallHits
+RealBridge.lean · Erdos688 · prime_iff_isPrime
+Energy.lean · Erdos688.Energy · degree
+Bands.lean · Erdos688.Bands · band mem_band eventually_band_mass
+WindowBound.lean · Erdos688.Window · interval
+BandProducts.lean · Erdos688.Bands · eventually_band_product
+BandLimit.lean · Erdos688.Bands · primes_eq_band smallPrimes_eq_band
+PairCount.lean · Erdos688.PrimeBridge · smallHits_eq pairHit jointCount
+OverlapKernel.lean · Erdos688.Sync · weight diag together together_round
+Overlap.lean · Erdos688 · pairs
+OverlapMoment.lean · Erdos688.Sync · degree_mono
+OverlapSync.lean · Erdos688.Sync · diag_mono
+RampBands.lean · Erdos688.Ramp · zone
+RampLoss.lean · Erdos688.Ramp · diag_small
+ColorTight.lean · Erdos688.Color · eventually_capacity_precise
+Rows.lean · Erdos688.Rows · redundancy redundancy_le
+TenGrid.lean · Erdos688.Ten · rank rank_mem rank_lt rank_inj
+TenLocal.lean · Erdos688.Ten · incident
+TenCost.lean · Erdos688.Ten · pair_square
+Staircase.lean · Erdos688.Stair · edge Q R block stair constant eventually_floor_lower
+StairNumbers.lean · Erdos688.Stair · cut rel certificate rel_bounds certificate_le
+StairLocal.lean · Erdos688.Stair · atPoint stair_cut floor_le stair_nodup
+StairEnergy.lean · Erdos688.Stair · eventually_atPoint
+EnergyPeak.lean · Erdos688.Energy · charge eventually_charge degree_hits
+concentracion/Centers.lean · Erdos688.Centers · one_center
+
+def IsPrime (p : Nat) : Prop :=
+  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+theorem testPrime_iff (p : Nat) : testPrime p = true ↔ IsPrime p
+
+theorem mem_primes (n p : Nat) : p ∈ primes n ↔ Admissible n p
+
+def Admissible (n p : Nat) : Prop :=
+  IsPrime p ∧ n ^ 9 < p ^ 25 ∧ p ≤ n
+
+def capacity (n : Nat) : Nat :=
+  ((primes n).map (fun p => (n + p - 1) / p)).sum
+
+def smallHits (n : Nat) (a : Nat → Nat) (m : Nat) : List Nat :=
+  (hits (primes n) a m).filter (fun p => p * p ≤ n)
+
+theorem prime_iff_isPrime (p : ℕ) : p.Prime ↔ Blueprint.IsPrime p
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem eventually_band_mass {u v d : ℝ} (hu : 0 < u) (huv : u < v)
+    (hd : 0 ≤ d) (hlog : d < Real.log (v / u)) :
+    ∀ᶠ n : ℕ in atTop, d ≤ ∑ p ∈ band n u v, (p : ℝ)⁻¹
+
+def interval (n : ℕ) := (List.range' 1 n).toFinset
+
+theorem eventually_band_product {P Q : ℕ → List ℕ} {u v w z : ℝ}
+    (hnd : ∀ n, (P n).Nodup) (hP : ∀ n, 1 < n → (P n).toFinset = band n u v)
+    (hnd' : ∀ n, (Q n).Nodup) (hQ : ∀ n, 1 < n → (Q n).toFinset = band n w z)
+    (hv : 0 < v) (hz : 0 < z) (hs : v + z ≤ 1) (C : ℕ) :
+    ∀ᶠ n : ℕ in atTop, C * (P n).length * (Q n).length ≤ n
+
+theorem primes_eq_band (n : ℕ) (_hn : 1 < n) :
+    (primes n).toFinset = band n (9 / 25) 1
+
+theorem smallPrimes_eq_band (n : ℕ) (_hn : 1 < n) :
+    (smallPrimes n).toFinset = band n (9 / 25) (1 / 2)
+
+theorem smallHits_eq (n : Nat) (a : Nat → Nat) (m : Nat) :
+    smallHits n a m = hits (smallPrimes n) a m
+
+def pairHit (a : Nat → Nat) (m : Nat) (t : Nat × Nat) : Bool :=
+  (a t.1 % t.1 == m % t.1) && (a t.2 % t.2 == m % t.2)
+
+def jointCount (n : Nat) (a : Nat → Nat) (ps : List (Nat × Nat)) : Nat :=
+  ((List.range' 1 n).map (fun m => (ps.filter (pairHit a m)).length)).sum
+
+noncomputable def weight (S : Finset ℕ) : ℝ := ∑ p ∈ S, (p:ℝ)⁻¹
+
+noncomputable def diag (S : Finset ℕ) : ℝ := ∑ p ∈ S, ((p:ℝ)⁻¹)^2
+
+noncomputable def together (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  ∑ m ∈ interval n, ((degree S a m:ℝ) * (degree T a m:ℝ) - degree (S ∩ T) a m)
+
+theorem together_round (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ)
+    (hs : ∀ p ∈ S, p.Prime) (ht : ∀ q ∈ T, q.Prime) :
+    |together n S T a - (n:ℝ)*(weight S*weight T - diag (S ∩ T))| ≤
+      (S.card:ℝ) * T.card
+
+def pairs (d : Nat) : Nat := d * (d - 1)
+
+theorem degree_mono {S T : Finset ℕ} (h : S ⊆ T) (a : ℕ → ℕ) (m : ℕ) :
+    degree S a m ≤ degree T a m
+
+theorem diag_mono {S T : Finset ℕ} (h : S ⊆ T) : diag S ≤ diag T
+
+noncomputable def zone (n : ℕ) := band n (9/25) (51/100)
+
+theorem diag_small : ∀ᶠ n : ℕ in atTop, Sync.diag (zone n) ≤ 1/100000
+
+theorem eventually_capacity_precise :
+    ∀ᶠ n : ℕ in atTop, 1000000000 * capacity n ≤ 1021651248 * n
+
+def redundancy (n : ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (total (primes n) a m - 1)
+
+theorem redundancy_le (n : ℕ) (a : ℕ → ℕ) :
+    redundancy n a + n ≤ capacity n + (holes n a).length
+
+def rank (A : Finset ℕ) (p : ℕ) := (A.filter fun q => q ≤ p).card
+
+theorem rank_mem {A : Finset ℕ} {p : ℕ} (hp : p ∈ A) :
+    rank A p ∈ Icc 1 A.card
+
+theorem rank_lt {A : Finset ℕ} {p q : ℕ} (hq : q ∈ A) (h : p < q) :
+    rank A p < rank A q
+
+theorem rank_inj (A : Finset ℕ) : Set.InjOn (rank A) (A : Set ℕ)
+
+def incident (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  S.filter (fun p => a p % p = m % p)
+
+theorem pair_square (s : ℕ) : pairs s + s = s*s
+
+noncomputable def edge (b : ℝ) (N i : ℕ) : ℝ := b + (1 - 9 / 25 - b) * i / N
+
+noncomputable def Q (b : ℝ) (n N i : ℕ) :=
+  (band n (9 / 25) (min b (1 - edge b N (i + 1)))).toList
+
+noncomputable def R (b : ℝ) (n N i : ℕ) :=
+  (band n (edge b N i) (edge b N (i + 1))).toList
+
+noncomputable def block (b : ℝ) (n N i : ℕ) :=
+  (Q b n N i).flatMap (fun p => (R b n N i).map (fun q => (p,q)))
+
+noncomputable def stair (b : ℝ) (n N : ℕ) :=
+  (List.range (N - 1)).flatMap (block b n N)
+
+noncomputable def constant (b : ℝ) (N : ℕ) : ℝ :=
+  ∑ i ∈ Finset.range (N - 1),
+    Real.log (min b (1 - edge b N (i + 1)) / (9 / 25)) *
+      Real.log (edge b N (i + 1) / edge b N i)
+
+theorem eventually_floor_lower (b : ℝ) (N : ℕ) (hb : 9 / 25 < b) (hb' : b ≤ 1 / 2)
+    (hN : 0 < N) {A B : ℕ} (hB : 0 < B) (hc : (A:ℝ) / B < constant b N) :
+    ∀ᶠ n : ℕ in atTop, A * n ≤ B * ((stair b n N).map (fun t => n / (t.1 * t.2))).sum
+
+def cut (b : ℚ) (N i : ℕ) : ℚ := b + (1 - 9 / 25 - b) * i / N
+
+def rel (x y : ℚ) : ℚ :=
+  let z := (x-y)/(x+y)
+  2 * z + 2 / 3 * z ^ 3
+
+def certificate (b : ℚ) (N : ℕ) : ℚ :=
+  ∑ i ∈ Finset.range (N - 1),
+    rel (min b (1 - cut b N (i+1))) (9 / 25) * rel (cut b N (i+1)) (cut b N i)
+
+theorem rel_bounds {x y : ℚ} (hy : 0 < (y : ℝ)) (h : (y : ℝ) ≤ x) :
+    0 ≤ (rel x y : ℝ) ∧ (rel x y : ℝ) ≤ Real.log ((x : ℝ) / y)
+
+theorem certificate_le {b : ℚ} {N : ℕ} (hb : 9/25 < (b:ℝ))
+    (hb' : (b:ℝ) ≤ 1/2) (hN : 0 < N) : (certificate b N : ℝ) ≤ constant b N
+
+noncomputable def atPoint (b : ℝ) (n N : ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  ((stair b n N).filter (pairHit a m)).length
+
+theorem stair_cut {b : ℝ} {n N : ℕ} (hb : 9/25 < b) (hb' : b ≤ 1 / 2)
+    (hN : 0 < N) (hn : 1 < n) {u : ℕ × ℕ} (hu : u ∈ stair b n N) :
+    Admissible n u.1 ∧ Admissible n u.2 ∧
+      (u.1 : ℝ) ≤ (n : ℝ)^b ∧ (n : ℝ)^b < (u.2 : ℝ) ∧ (u.2 : ℝ) ≤ (n : ℝ)^((16 : ℝ)/25)
+
+theorem floor_le {b : ℝ} {n N : ℕ} (a : ℕ → ℕ)
+    (hb : 9/25 < b) (hb' : b ≤ 1/2) (hN : 0 < N) (hn : 1 < n) :
+    ((stair b n N).map (fun t => n / (t.1 * t.2))).sum ≤ jointCount n a (stair b n N)
+
+theorem stair_nodup {b : ℝ} {n N : ℕ} (hb' : b ≤ 1 / 2) (hN : 0 < N) (hn : 1 < n) :
+    (stair b n N).Nodup
+
+theorem eventually_atPoint (b : ℝ) (N : ℕ) (hb : 9/25 < b) (hb' : b ≤ 1/2)
+    (hN : 0 < N) (K D : ℕ) :
+    ∀ᶠ n : ℕ in atTop, ∀ (a : ℕ → ℕ) (Z : Finset ℕ), (∀ m ∈ Z, m ≤ n) →
+      Z.card*Z.card ≤ K*K*n → D * (∑ m ∈ Z, atPoint b n N a m) ≤ n
+
+def charge (n : ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  pairs (smallHits n a m).length + ((crosses n).filter (pairHit a m)).length
+
+theorem eventually_charge (K D : ℕ) :
+    ∀ᶠ n : ℕ in atTop, ∀ (a : ℕ → ℕ) (H : Finset ℕ), (∀ m ∈ H, m ≤ n) →
+      H.card * H.card ≤ K*K*n → D * (∑ m ∈ H, charge n a m) ≤ 3*n
+
+theorem degree_hits {ps : List ℕ} (a : ℕ → ℕ) (m : ℕ) (hnd : ps.Nodup) :
+    degree ps.toFinset a m = (hits ps a m).length
+
+theorem one_center {n b m : ℕ} {S : Finset ℕ}
+    (hb : b ≤ n) (hm : m ≤ n) (hmb : m ≠ b)
+    (hs : ∀ p ∈ S, Admissible n p ∧ b % p = m % p) :
+    S.card ≤ 2

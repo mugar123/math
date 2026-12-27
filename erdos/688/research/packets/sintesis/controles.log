@@ -1,0 +1,10 @@
+centro plant 10 VIOLATION: {"B": 1, "caso": "centro-progresion", "q": 2069, "r": 43}
+centro control 0 CONTROL_OK centro
+recta plant 10 VIOLATION: {"caso": "determinante", "k": 3, "q": 1013, "r": 31}
+recta control 0 CONTROL_OK recta
+racional plant 10 VIOLATION: {"A": 0, "B": 1, "b": 31, "caso": "denominador", "r": 31}
+racional control 0 CONTROL_OK racional
+bloques plant 10 VIOLATION: {"caso": "transferencia", "n": 1300, "offset": 0}
+bloques control 0 CONTROL_OK bloques
+potencias plant 10 VIOLATION: {"alpha": 4, "caso": "paleta"}
+potencias control 0 CONTROL_OK potencias

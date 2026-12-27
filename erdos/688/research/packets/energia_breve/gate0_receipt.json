@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "b31285cd43abd35e9713bb1e3027ddf372155a529c8c6c0d083684b48c2afbd2",
+  "status": "pass",
+  "stdout_bytes": 119,
+  "stdout_sha256": "2b093993f7310a80465770c2f92f1432e73c75b35d340acf77968d3d289dfe7f",
+  "stdout_tail": "CONTROL_OK cubos [6, 6] 6 2055761793268026017792 200757987623830665800 Laurent 3279 retirada 1024 27 malla 1438 479 42\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.417
+}

@@ -1,0 +1,30 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "300ec9720c4d4e3ee422b2960b495fbb3a9e91bad0f65a6ec73cfae192cca9d8",
+  "status": "pass",
+  "stdout_bytes": 162,
+  "stdout_sha256": "5016b14ce01e056d022750b49bf93f2aa3fe96e18f6c6a9aa451baa889a76f88",
+  "stdout_tail": "exponente de estrella -913/2000 -0.4565\ngrafos bipartitos 66066\nresiduos por consulta 215441 consultas 31 bosques 434\naristas centradas 4 posiciones 1\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.425,
+  "fuzz_checks": [
+    {
+      "name": "bosques",
+      "regime": "n=920,p=17,19,r=23,29,q=31, todos los residuos, 434 bosques",
+      "status": "pass"
+    },
+    {
+      "name": "emparejamientos",
+      "regime": "Todos los grafos bipartitos con tama\u00f1os m,m para m=1..4",
+      "status": "pass"
+    },
+    {
+      "name": "escala",
+      "regime": "K hasta n^(1/20), u=369/1000, v=370/1000",
+      "status": "pass"
+    }
+  ]
+}

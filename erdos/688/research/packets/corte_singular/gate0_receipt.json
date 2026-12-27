@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "265949704596abd876b60af4a6d949b20966084c272f519d66bf15ef5c54ee69",
+  "status": "pass",
+  "stdout_bytes": 228,
+  "stdout_sha256": "89a49906a77f0f49758101340fd56f54c100fd4907f50289aa0b227dd213f423",
+  "stdout_tail": "CONTROL_OK exponentes ('17/5000', '41/500', '73/12500', '2191259455/506020124142') pendiente 6400 c\u00f3digo (26, 38, 1, '5/8', '31/64') residuos (72, 24, 7022) resonancias (240, 8, 48125) trazas 256 filas (24, 32, 373, 381, 6050)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.618
+}

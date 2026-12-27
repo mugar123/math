@@ -1,0 +1,8 @@
+nucleo plant 10 VIOLATION: {"caso": "arista-prima", "e": 0, "f": 1, "p": 2}
+nucleo control 0 CONTROL_OK nucleo
+dual plant 10 VIOLATION: {"caso": "dual-energia"}
+dual control 0 CONTROL_OK dual
+D plant 10 VIOLATION: {"caso": "D-28"}
+D control 0 CONTROL_OK D
+C plant 10 VIOLATION: {"T": "13832353/500000000", "U": 4000, "V": 500, "caso": "C-altura"}
+C control 0 CONTROL_OK C

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "69722a5e00e869927c6e00ec16727f1a5f3291af7bbe591847e201b7106b2a45",
+  "status": "pass",
+  "stdout_bytes": 215,
+  "stdout_sha256": "bfb672d52a017b030efa5acc9eb8f9013266df1779d5e8592434b9e0e47b7d2a",
+  "stdout_tail": "CONTROL_OK cribas 15 ramas [(2, 0), (2, 0), (0, 0), (3, 3), (2, 0), (0, 0), (3, 2), (1, 0), (0, 0), (3, 2), (1, 0), (0, 0), (3, 3), (2, 0), (0, 0)] consultas 2187 discrepancia_maxima 10360/89401 0.11588237268039507\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.523
+}

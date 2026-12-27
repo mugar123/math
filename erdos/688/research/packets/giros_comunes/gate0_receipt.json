@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "8718ebd3c274d6fe11c5b2674e7617f910a1b9b9ad943b36aba97cf618504419",
+  "status": "pass",
+  "stdout_bytes": 302,
+  "stdout_sha256": "8cbbe46083fb865c6f31378c26992e6335982cad6f1c1ebbe01d56894fb25f08",
+  "stdout_tail": "CONTROL_OK enteros (231, 1485, 89, 789) afines (18064, 480, 15) m\u00e1scaras (207, 126) opciones (84, 5, 4, 420) consultas (22650, 168) rangos [(1, 0), (6, 4), (15, 20)] traslados (24984, 23184) cifras (484, 362262) modelos [(54, 36, 729, 0), (300, 200, 33750, 10800)] orientaciones {'1/3': 72, '1/4': 8}\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 4.446
+}

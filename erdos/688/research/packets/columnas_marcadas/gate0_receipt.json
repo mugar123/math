@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "08c8ea323944417008a7de456f331a4162639bd20787979a36b6f7f7e8ef2b59",
+  "status": "pass",
+  "stdout_bytes": 167,
+  "stdout_sha256": "c2ce24748d5f18f92dcbc4e39bc8e42b5b37a5c90408f21e237b46cdfc8174d4",
+  "stdout_tail": "CONTROL_OK rangos (48, 222, 21, 13, 13) marcas (145, 585, 127, 290, 8128, '2722/8265') pesos (32, 128, 5939) condici\u00f3n (65087, 15, 84167) pasos (15, 12, 1444, 6, 27)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.226
+}

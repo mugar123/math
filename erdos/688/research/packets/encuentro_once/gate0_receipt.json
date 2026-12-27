@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "56ac3f6e60653a54914e0437512f2063b43ff68905c689209855309a0f0a5055",
+  "status": "pass",
+  "stdout_bytes": 69,
+  "stdout_sha256": "69c1afca676867ce6d4f2df9950c6ff62d5c4016d9e1bb4438daca8a5791912a",
+  "stdout_tail": "CONTROL_OK ('muestra', 1291) hojas y listas de cotas [(592, 132016)]\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.714
+}

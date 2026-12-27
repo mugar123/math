@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "fca15dd75f8d786b5a04156c8dc229d350ae94aeb20d7b287c64c113506f9f07",
+  "status": "pass",
+  "stdout_bytes": 56,
+  "stdout_sha256": "d6611f1c006c8a1df00f6c02130530eacc533abff0077ec8efb4abc9a565b9c5",
+  "stdout_tail": "CONTROL_OK 46163 clases 1746 asignaciones 3492 repartos\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.993
+}

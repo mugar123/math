@@ -1,0 +1,21 @@
+2026-12-26T09:34:06Z
+Primer veredicto (antes de ejecutar nada y antes de todo cálculo propio):
+
+Leído: SHA256SUMS (digest 492b0901...), paquete/informe.md, paquete/verificar.py,
+paquete/gate0_receipt.json, enunciado.txt, documentacion.txt, reparar-informe.md,
+reparar-alcance.md, revision-2350.md.
+
+Impresión inicial: la arquitectura es coherente. El esqueleto algebraico (mu = exp
+convolutivo de -nu, D = mu([0,x)), G = 1 - e^lambda D) es el tamiz de inclusión y
+exclusión usual; la supervivencia conjunta como producto exige centros independientes
+por franja. La reducción del umbral a Phi(s) copia la de B-119 con el cambio s = r
+prod(1-G_i) y con truncamiento finito J de la cola de filas, lo que me parece
+correcto de entrada. Dos puntos que preveo críticos: (a) si la hipótesis de
+transferencia, tal como está escrita, basta realmente para la desigualdad de
+esperanzas, en particular la extensión de las filas a longitud exacta techo(n/p)
+y el uso del mismo s en las dos mitades; (b) si el análisis por casos del §2 cubre
+de verdad todas las configuraciones y si la cota de unión y las monotonías se
+aplican donde se dicen. Del §4 espero que el punto de silla sea correcto pero que
+dependa de la libertad de altura C>1, que es una regla del modelo que el paquete
+no justifica. La ganancia frente a B-119 es pequeña (0,3161 frente a 0,3069) y
+condicional; no resuelve ninguna de las dos partes del problema 688.

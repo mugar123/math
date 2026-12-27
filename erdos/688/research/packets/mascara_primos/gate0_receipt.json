@@ -1,0 +1,28 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "df7d35fd1c0b678c055f8b555afa9d9cec245bd1f33414621b9fe33e358fb264",
+  "scripts": [
+    {
+      "exit_code": 0,
+      "mem_limit": "2G",
+      "script": "generar.py",
+      "script_sha256": "381ac234843ab63855578bed6c8a327bf10c751a0c1220ceb32da6e6a22d1785",
+      "status": "pass",
+      "stdout_bytes": 34,
+      "stdout_sha256": "6973ff1eef921e4ad45e21ca7ce58c829a5c4ff7d3f47f02d30cfd8e3b4c0cf1",
+      "stdout_tail": "CoverRecords 5671\nCoverData 85438\n",
+      "stdout_truncated": false,
+      "timeout_seconds": 10.0,
+      "wall_seconds": 0.068
+    }
+  ],
+  "status": "pass",
+  "stdout_bytes": 84,
+  "stdout_sha256": "c30cab0f5d7d08a3c8240d33ccbef8f5024b90f34fb0178896502b6e6d0b44d4",
+  "stdout_tail": "CONTROL_OK 72 444 [(7, 733, (127, 106, 364, 24)), (11, 1879, (285, 263, 1309, 47))]\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.066
+}

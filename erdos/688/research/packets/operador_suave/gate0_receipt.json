@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "eb172ecd24f4f71fb24eca11b03a08e01d578729b0a9ecd40e510f4d7ae451a7",
+  "status": "pass",
+  "stdout_bytes": 213,
+  "stdout_sha256": "cbfc5b6a84bc6a918747baa4d1790c705fc724115a04c57e024bc43462ca1ed2",
+  "stdout_tail": "CONTROL_OK fases (1215, 1224, 8406) fibras (3030, 307, 2242, 10) contraste (76, 1068, 636) cuartas (107, 3324, 9, 98) filas 8022/10201,76091/75625,48083846/36372961 com\u00fan (3, 961, 17, 58, 7) cola (81506, 220034)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.583
+}

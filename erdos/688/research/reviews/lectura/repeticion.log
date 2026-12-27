@@ -1,0 +1,4 @@
+5468415f06e01ffff36615a2934c12c89d6e4a241741813d999fce411a790d38  scripts/control_revisor.py
+FALLO: cambio != L(prop)-L(real)
+codigo=10
+CONTROL_REVISOR_OK recorridos 516

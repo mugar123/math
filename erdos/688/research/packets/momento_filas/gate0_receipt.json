@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "fef3837ef57ee5bdf471eb861d49e40332a1a449db28c6aecb190b6a5f7c18fe",
+  "status": "pass",
+  "stdout_bytes": 88,
+  "stdout_sha256": "87abd70c3645aec078f916ad91f1c44730d013854892cf10336736fa847afecc",
+  "stdout_tail": "CONTROL_OK centros (20, 2, 16, 1458) momentos (152, 64, 152) m\u00e1scaras (8192, 160, 106)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.073
+}

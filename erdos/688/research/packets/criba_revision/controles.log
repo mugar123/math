@@ -1,0 +1,14 @@
+sign --planted 10 VIOLATION: {"D": 1, "case": "kernel_sign", "e": 1, "expected": "-3/2", "f": 2, "p": 2, "slope": "3/2"} 
+sign --control 0 {"local": 40, "convolutions": 20}
+CONTROL_OK sign 
+period --planted 10 VIOLATION: {"D": -6, "E": 5, "case": "period_energy", "lhs": "2209/1225", "target": "218691/122500", "z": 4} 
+period --control 0 {"energy": 16}
+CONTROL_OK period 
+D --planted 10 VIOLATION: {"beta": "9/25", "case": "D_margin", "goal": "27/50000", "margin": -8.91134753694676e-06} 
+D --control 0 {"D": {"6/25": {"lower": 0.15622647498756778, "margin": 6.474987567792621e-06}, "7/25": {"lower": 0.12839822908164725, "margin": 8.229081647255998e-06}, "9/25": {"lower": 0.0005310886524630533, "margin": 1.08865246305324e-06}}, "triangle": 0.09775847824835818}
+CONTROL_OK D 
+C --planted 10 {"cells": [305452, 1412468, 2080], "total": 2749684100705, "scale": 100000000000000, "mass": 0.02749684100705}
+VIOLATION: {"cap": "3437/125000", "case": "C_mesh", "upper": "549936820141/20000000000000"} 
+C --control 0 {"cells": [305452, 1412468, 2080], "total": 2749684100705, "scale": 100000000000000, "mass": 0.02749684100705}
+{"C_lower": 0.12504198079913975, "margin": 1.980799139743128e-06, "C_stronger": 0.12504244779561474}
+CONTROL_OK C 

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "81f991359488df6c2fadbf3f78f5136fda948530fdbb9092730685686a4bc759",
+  "status": "pass",
+  "stdout_bytes": 201,
+  "stdout_sha256": "9bda6e604a1a900655a487604205e1cd789a8716538ec2096e92c84c6e61c8e2",
+  "stdout_tail": "CONTROL_OK L=7 37 testigos 169 tama\u00f1os n=733,739..906 (primos,W,cruces,grado m\u00e1ximo) 733=(127, 106, 364, 24) 739=(128, 109, 413, 26) 887=(151, 152, 457, 26) corte 11 excluido en 150 inicios de tramo\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.121
+}

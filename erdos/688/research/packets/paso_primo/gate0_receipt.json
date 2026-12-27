@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "70d48b57ba1c40c8ad03b30bd70a93b0de467d7f02507870614f5e47cca81e34",
+  "status": "pass",
+  "stdout_bytes": 179,
+  "stdout_sha256": "db3bd129aa5d942b9280b97f0899ca29ec9ec1fb5c2891061949c7c538d518e7",
+  "stdout_tail": "CONTROL_OK enteros ([192, 13150, 12941, 11462, 6796, 6627, 487, 12, 163, 37], [258, 74]) arm\u00f3nicos 28476 correlaci\u00f3n 2075563179685 criba (35549, 7920) af\u00edn (24696, 3528, 3528)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.969
+}

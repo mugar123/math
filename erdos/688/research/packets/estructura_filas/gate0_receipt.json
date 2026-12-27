@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "3e81589ae685badca4e0e2bb90b257feb3e5159c94a6ec2dd353327e318a5109",
+  "status": "pass",
+  "stdout_bytes": 136,
+  "stdout_sha256": "11dbd73c078e71b14b19b9d27c846a6a892b5cfad4a25be489f547d1782d218a",
+  "stdout_tail": "CONTROL_OK sistemas=108 aristas=1296 perfiles=3465 presupuestos=10395 max_residuo_firmado=5 arcos=8880 aciertos=13058 diferencias=13896\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.119
+}

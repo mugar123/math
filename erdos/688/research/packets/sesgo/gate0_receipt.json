@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "0d54de732cc04e714fb26317b3a81951c44366e4e60b5d5fa6ae7129f48a6b85",
+  "status": "pass",
+  "stdout_bytes": 313,
+  "stdout_sha256": "c37a48f25725dec58c3cff883a01d1e41aa0963de010558be7ea51e0cd9f3112",
+  "stdout_tail": "caracteres 385 borrados 30 otros pesos modificados 126\nsoportes compatibles con la ventana de diferencias 688\nbeta 74621/125000 margen c\u00fabico 3.511502404011495e-06 d 0.8932293217412017\ntheta 0.36 exponente de error -0.015\ntheta 0.41 exponente de error -0.0275\nfilas y m\u00e1scaras, casos por m\u00f3dulo 171\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.367
+}

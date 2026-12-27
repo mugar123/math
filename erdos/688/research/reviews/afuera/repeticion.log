@@ -1,0 +1,23 @@
+/workspace/scratch/round12/literatura/bounded.pdf: OK
+/workspace/scratch/round12/literatura/bounded.txt: OK
+/workspace/scratch/round12/literatura/explicit.pdf: OK
+/workspace/scratch/round12/literatura/explicit.txt: OK
+/workspace/scratch/round12/literatura/dec.pdf: OK
+/workspace/scratch/round12/literatura/dec.txt: OK
+Coincidencia de las versiones en texto de Alweiss y Luo y de Li
+16 400 300 7 27 24 criba 0.0105 (2) 0.0047
+32 900 700 11 55 49 criba 0.0127 (2) 0.0058
+20 2000 150 13 104 31 criba 0.0018 (2) 0.0018
+40 500 500 5 16 16 criba 0.0373 (2) 0.0162
+OK
+16 400 300 7 27 24 criba 0.0105 (2) 0.0047
+32 900 700 11 55 49 criba 0.0127 (2) 0.0058
+20 2000 150 13 104 31 criba 0.0018 (2) 0.0018
+40 500 500 5 16 16 criba 0.0373 (2) 0.0162
+autotest 46.47324338283344
+SELFTEST_DETECTA
+Control alterado del revisor, salida 10
+margen cercano conservador 15/64 0.234375
+CONTROL_OK 12576 intervalos
+VIOLATION: capacidad 13 5 0 2 1
+Control alterado del autor, salida 10

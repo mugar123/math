@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "f57907b349ec7eb9309e8494558468ab606d163760eb285e417dce1489cb5695",
+  "status": "pass",
+  "stdout_bytes": 252,
+  "stdout_sha256": "4a47875d5a361a112ce1044067a9f5ad8aa04611e81adcf38bc4c77ee244bb22",
+  "stdout_tail": "A 1297514 9016248 10313762\n{'classes': 3439, 'deals': 7167, 'restrictions': 27986, 'weights': 111944, 'mixed': 16680, 'double': 499, 'empty': 16045, 'overlap': 2928, 'omitted': 7517, 'lost': 22611, 'exactly_one': 494, 'positive': 701}\nCONTROL_OK B-226\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.332
+}

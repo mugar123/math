@@ -1,0 +1,10 @@
+inst0: n=9 T_3=1440 buenos=0 malos=1440 cota_malos=121220
+inst1: n=10 T_3=3538 buenos=12 malos=3526 cota_malos=272282
+inst2: n=11 T_3=14644 buenos=144 malos=14500 cota_malos=903809
+inst3: n=12 T_3=42018 buenos=972 malos=41046 cota_malos=2257530
+reduccion0: n=60 e=231 e_B=42 Lambda_B^2/Delta_B=6.00 d/(256L^4)=0.00002
+reduccion1: n=80 e=338 e_B=49 Lambda_B^2/Delta_B=7.00 d/(256L^4)=0.00001
+reduccion2: n=100 e=431 e_B=49 Lambda_B^2/Delta_B=7.00 d/(256L^4)=0.00001
+eta=0.5: J=8, longitud <= 2^(J+2)=1024, basta log2 N >= 337
+eta=0.25: J=16, longitud <= 2^(J+2)=262144, basta log2 N >= 978
+CONTROL_OK comprobaciones=588

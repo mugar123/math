@@ -1,0 +1,24 @@
+Espacios de nombres de las definiciones y declaraciones
+OverlapKernel.lean · Erdos688.Sync · off_row hit_sum together_round
+OverlapMoment.lean · Erdos688.Sync · cross_lower
+OverlapSync.lean · Erdos688.Sync · diag_cost
+
+theorem off_row (n : ℕ) (a : ℕ → ℕ) (p q : ℕ) (hp : p.Prime) (hq : q.Prime) :
+    |(∑ m ∈ interval n, off (hit a m) p q) -
+      (n:ℝ)*off (fun k => (k:ℝ)⁻¹) p q| ≤ 1
+
+theorem hit_sum (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :
+    ∑ p ∈ S, hit a m p = (degree S a m:ℝ)
+
+theorem together_round (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ)
+    (hs : ∀ p ∈ S, p.Prime) (ht : ∀ q ∈ T, q.Prime) :
+    |together n S T a - (n:ℝ)*(weight S*weight T - diag (S ∩ T))| ≤
+      (S.card:ℝ) * T.card
+
+theorem cross_lower {P S T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ)
+    (hP : ∀ p ∈ P, p.Prime) (hs : S ⊆ P) (ht : T ⊆ P) :
+    (n:ℝ)*(weight S*weight T-diag (S ∩ T))-S.card*(T.card:ℝ)-lost n P a ≤
+      cross n S T a
+
+theorem diag_cost (S T : Finset ℕ) (s t : ℝ) :
+    0 ≤ t^2*diag S+s^2*diag T-2*s*t*diag (S ∩ T)

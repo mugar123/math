@@ -1,0 +1,5 @@
+VIOLATION: transferencia de un fallo al conjunto común, p=7, X=2, menú=[0, 1]
+codigo=10
+pasos y fallos (10080, 680)
+raíces (Fraction(21908193, 1000000000), Fraction(10954097, 500000000)) lecturas 1155
+CONTROL_OK medias 124 cadenas 2000

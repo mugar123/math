@@ -1,0 +1,9 @@
+# C-17 · Versión con la corrección del rango
+
+El [informe recibido](informe.md) se conserva intacto para poder reproducir la [revisión independiente](../../reviews/doblelibre/informe.md). Para usar sus conclusiones se aplican los cambios siguientes, incluida la corrección que el revisor comprobó en su hallazgo 1.
+
+* En los apartados 2 y 3 se toman productos $1<d\le n^{29/100}$. En todo prefijo ampliado $z\ge\epsilon$ fijo resulta $X/2\ge\epsilon n^{71/100}/2\ge n^{7/10}$ para $n$ grande, incluso tomando $\epsilon=1/L$. Se aplica (1) de [C-19](../nivel/informe.md) **en su rango enunciado**, para $X$ y $X/2$. Se suprime la ampliación a $n^{0{,}69}$. La misma elección sirve para las estimaciones de lisos. La nueva lista contiene eventualmente todos los $p\le Z$ y los productos hasta $y^{2j}$ para cada $j$ fijo, suficientes para (4) y (5). El apartado 5 solo usa la estimación inferior que se obtiene con esta lista. Esta reparación también sirve si la criba inicial admite otro $Z\le n^{29/100}$.
+* La cita de la estimación (1.6) de Gorodetsky se lee con $a=1/3$ como en las [precisiones de C-14](../frontera_centro/alcance.md). En el cálculo de $D$, al sustituir $-\log\rho(u)=t-\log\kappa$ el término $\log\kappa=O(1)$ es $o(u)$ en cualquier compacto positivo. Así se conservan $u\sim t/\log t$ y $D=t+u+o(u)$.
+* En (1) y (2) y en toda conclusión para $\kappa=1$ se mantiene el centro común $0\le b\le n$ en $(Z,n/4]$. Las clases de los **dos** tramos restantes son libres. Si $h=O(nt/L^2)$ y $\kappa=1$ es necesario $M=O(1/L)$. Las conclusiones son uniformes en esas elecciones.
+
+El [registro de repetición](../../reviews/doblelibre/repeticion.log) confirma la salida del control finito, el fallo inducido al omitir rescates y las cuentas del revisor. La prueba analítica es escrita. La verificación en Lean del recuento con todas las clases centradas hasta $n/4$ cubre un caso distinto.

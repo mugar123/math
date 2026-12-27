@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "ee2a92cabf11b42046030146a394bda24ac1c7d383b596dff1128a3ea7fae78a",
+  "status": "pass",
+  "stdout_bytes": 397,
+  "stdout_sha256": "a4215104e5159ccc90cef175bd35b550fab2d18270edb185e1a93c86eaeab207",
+  "stdout_tail": "Tabla de rangos, 539 casos, bordes y 2401 refinamientos comprobados.\nN=2, z=1, margen > 1876/10^6, grupos > n/7500.\nN=3, z=1, margen > 3373/10^6, grupos > n/5400.\nN=5, z=999/1000, margen > 2321/10^6, grupos > n/12000.\nN=12, z=499/500, margen > 1117/10^6, grupos > n/50000.\nN=24, z=399/400, margen > 364/10^6, grupos > n/300000.\nBarrera para b fijo, 300 intervalos cerrados comprobados.\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.582
+}

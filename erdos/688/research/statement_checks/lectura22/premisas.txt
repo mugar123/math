@@ -1,0 +1,40 @@
+Espacios de nombres de las definiciones y declaraciones
+PrimeBridge.lean · Erdos688.PrimeBridge · classMembers class_lower
+RealBridge.lean · Erdos688 · prime_iff_isPrime
+WindowBound.lean · Erdos688.Window · interval
+RowMass.lean · Erdos688.RowMass · row length_bound
+OverlapKernel.lean · Erdos688.Sync · together together_round
+OverlapMoment.lean · Erdos688.Sync · degree_mono
+concentracion/Centers.lean · Erdos688.Centers · one_center
+
+def classMembers (n p r : Nat) : List Nat :=
+  (List.range' 1 n).filter (fun m => r % p == m % p)
+
+theorem class_lower (n p r : Nat) (hp : 0 < p) :
+    n / p ≤ (classMembers n p r).length
+
+theorem prime_iff_isPrime (p : ℕ) : p.Prime ↔ Blueprint.IsPrime p
+
+def interval (n : ℕ) := (List.range' 1 n).toFinset
+
+def row (n : ℕ) (a : ℕ → ℕ) (p : ℕ) : Finset ℕ :=
+  (interval n).filter fun x => a p % p = x % p
+
+theorem length_bound (n : ℕ) (a : ℕ → ℕ) (ha : ∀ p ∈ A, p.Prime) :
+    (∑ p ∈ A, ((row n a p).card : ℝ)) ≤ (n : ℝ) * weight A + A.card
+
+noncomputable def together (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ) : ℝ :=
+  ∑ m ∈ interval n, ((degree S a m:ℝ) * (degree T a m:ℝ) - degree (S ∩ T) a m)
+
+theorem together_round (n : ℕ) (S T : Finset ℕ) (a : ℕ → ℕ)
+    (hs : ∀ p ∈ S, p.Prime) (ht : ∀ q ∈ T, q.Prime) :
+    |together n S T a - (n:ℝ)*(weight S*weight T - diag (S ∩ T))| ≤
+      (S.card:ℝ) * T.card
+
+theorem degree_mono {S T : Finset ℕ} (h : S ⊆ T) (a : ℕ → ℕ) (m : ℕ) :
+    degree S a m ≤ degree T a m
+
+theorem one_center {n b m : ℕ} {S : Finset ℕ}
+    (hb : b ≤ n) (hm : m ≤ n) (hmb : m ≠ b)
+    (hs : ∀ p ∈ S, Admissible n p ∧ b % p = m % p) :
+    S.card ≤ 2

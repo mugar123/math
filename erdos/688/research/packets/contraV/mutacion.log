@@ -1,0 +1,4 @@
+exponente de estrella -913/2000 -0.4565
+grafos bipartitos 66066
+VIOLATION: {"b": 0, "caso": "condicional_hijo", "hijo": 23, "limite": "115/1364", "p": 17, "padre": 1, "q": 31, "r": 23, "real": "2/23"}
+exit_code=10

@@ -1,0 +1,18 @@
+# B-226 · Alcance de las dos cuotas simultáneas
+
+Acepto los 47 teoremas de los ocho módulos de [B-226](../../packets/parejas_lean/informe.md) con las hipótesis de sus tipos. En particular, el resultado sobre dos cuotas vale incluso con hasta $2\cdot10^{-6} n/\log n$ huecos finales. El corte inferior es $n^{1/e}$.
+
+## Revisión independiente
+
+La copia del lector fue `0460aaaf38e83fa220afb39c5e26e0c93ce6bb09`, versiones 62/8/101. El revisor leyó [los tipos](tipos.txt) y [las premisas](premisas.txt) antes de conocer las pruebas. [La primera lectura](lectura.md) encontró que el extractor cortaba la firma de `simultaneous` en la definición local de una variable. [El segundo extractor](completar.py) fija el [texto de las declaraciones](tipos_completos.txt) y comprueba que la única diferencia de firmas se produce ahí. Se entregó al revisor para [la segunda lectura](simultanea.md) antes de enseñarle las pruebas. El código Lean permaneció intacto.
+
+[El análisis de la prueba](revision.md) confirma la implicación condicional y pide ver `free_count`, ausente del extracto de las premisas. [La última comprobación](cierre.md) con [la fuente completa](../../../CenterPrimes.lean) resuelve esa duda. Su prueba consiste en especializar `prime_cumulative` en uno y observar que en ese punto se han contado todos los primos de la mitad superior. Las cuatro entregas preservan las huellas SHA-256 de las entradas. Se solicitó Opus 5.6. En los registros también figuran 5.5 y, en dos fases, 5. La ejecución de Lean y la decisión sobre el estado corresponden al orquestador.
+
+## Qué está demostrado
+
+* En [UpperWitnessNumbers](../../../UpperWitnessNumbers.lean), `numerical_pairs` usa las dos estimaciones `ProfileA` y `ProfileB`. Para cada elección y cada reparto admisible se obtiene una misma representación de los extremos de las parejas válida para las dos cuotas. Las poblaciones de referencia son respectivamente $(0{,}5n,0{,}92n]$, $(0{,}5n,0{,}75n]$ y $(0{,}5n,n]$. Las proporciones exigidas son estrictamente mayores que el 8,87 %, el 1,42 % y el 7,45 %. Un primo solo contribuye a una cuota de ganancia cuando su pareja supera el peso de referencia de esa cuota.
+* `numerical_holes` pide además $M_A(p)\ge1$ en la parte de la mitad superior que rebasa $0{,}92n$. Permite comparar el coste de reservar esa ventana con el de reservar toda la mitad superior. El cálculo de los pesos, sus estimaciones y el paso a precios para las clases de primos se encuentran en [B-222](../../packets/paresfinales/alcance.md). Son pruebas escritas. No se han construido en Lean instancias de los dos perfiles.
+* `nested_pairs` es un lema finito separado. Bajo el mínimo de A de $0{,}1297514$ y el mínimo de $0{,}9016248$ en el intervalo central $[n/8,7n/8]$, cualquier pareja del reparto restringido a la ventana corta tiene ganancia positiva en A. En efecto, al menos uno de los dos extremos está en ese intervalo y la suma de ambos mínimos supera uno. Por tanto los recuentos se pueden solapar y sería erróneo sumarlos. Para encadenarlo con la tabla hace falta añadir el mínimo central y restringir el mismo reparto a la ventana larga. El enunciado combinado no forma parte de estos 47 teoremas.
+* Ninguno de estos pasos descarta la existencia de las parejas ni mejora la cota del exponente. La aplicación a una cobertura completa usa que los huecos finales son cero. El puente final con la función de exponentes queda fuera de B-226.
+
+**Siguiente ensayo.** Medir el máximo simultáneo de parejas compatibles por diferencia y por extremo. Una imposibilidad uniforme necesitaría información nueva sobre los huecos que dejan las clases inferiores.

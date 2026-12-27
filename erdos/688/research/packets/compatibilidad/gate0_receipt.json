@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "a052577101353f839394f2f5e08007b5cf91b417295e44a8f1a74fa3d96ce51a",
+  "status": "pass",
+  "stdout_bytes": 66,
+  "stdout_sha256": "9236272ae352b4f290c8c95fbcf4e581c1f6626bd8be35d860bf9c3bade75cc5",
+  "stdout_tail": "n=19 \u00f3ptimo real 18 modelo 19 ventanas 290\nCONTROL_OK hojas 1920\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.466
+}

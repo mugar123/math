@@ -1,0 +1,2 @@
+child --planted 10 VIOLATION: {"case": "factor_cota_inferior", "floor": "1", "weighted": "5498518233701981/824777929350144000"} 
+child --control 0 CONTROL_OK 

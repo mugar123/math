@@ -1,0 +1,9 @@
+{
+  "constants": {
+    "dense": "240",
+    "exhaustive": "4165",
+    "weight": "3/7"
+  },
+  "script": "verify.py",
+  "script_sha256": "072289648bedec83db4051a17c1adbd07fd01793315bb0a6a150e3c29cd6358a"
+}

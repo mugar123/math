@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "c74fc50bc15f528ee0d5b51ef43e0b6472a5f743c32a9d4cbe2c4ce83e54464e",
+  "status": "pass",
+  "stdout_bytes": 165,
+  "stdout_sha256": "8d7251fc446fa2a112e069b59baa45ddae4214eacb85e65a93c78bc3b67bca0f",
+  "stdout_tail": "CONTROL_OK curvatura (2524881256416, 8046) menores (634, 310, 4) marcas (143, 891, 1782, 200, 1320) constantes (Fraction(5889, 207500000), Fraction(1739, 76250000))\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.519
+}

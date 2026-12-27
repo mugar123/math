@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "53cc69050912837aa05d1c802618f45703f0f955adf8b1521c2d12d6fbc13227",
+  "status": "pass",
+  "stdout_bytes": 78,
+  "stdout_sha256": "d56231cb0886aa8d8e929627554b5a9aa03b44d64138ed527282dbef0b234139",
+  "stdout_tail": "mezclas 1024 cubos 320\ndesigualdades finitas en q 2106 locales 135\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.12
+}

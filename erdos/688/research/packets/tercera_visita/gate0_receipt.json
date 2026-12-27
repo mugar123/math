@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "4b4fe853034448d550e19c4d9642de52fc2aa77b8bb9c0b1b2df5261ff49542b",
+  "status": "pass",
+  "stdout_bytes": 275,
+  "stdout_sha256": "752770e44817f7f73324aed630aa3d46478b143d09ea0a836b3a8e5221be1a2e",
+  "stdout_tail": "CONTROL_OK B-300\nfilas (2418, 8494, 1207, (1, 1, 21), 21, 6) transporte (1636, 1425, Fraction(27791, 356), 796, 354, 78) (624, 624, Fraction(78, 1), 278, 0, 0)\ncuadr\u00edcula (501, 1005, 25, 20, 100)\npalabras (2592, (21, 24, 24, 31, 31, 38, 46, 21), 8) hojas 6720 exponentes 27\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.324
+}

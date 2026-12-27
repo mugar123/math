@@ -1,0 +1,9 @@
+sin cambios: ACEPTA
+quitar fila 0: RECHAZA VIOLATION: margen exigido > 14882170371/100000000000
+w+1 en fila 100: RECHAZA VIOLATION: reserva insuficiente
+w-1 en fila 100: ACEPTA
+a=k+1 (fase fuera): RECHAZA VIOLATION: fase
+reserva +1: RECHAZA VIOLATION: reserva insuficiente
+reserva -1 en celda mínima: ACEPTA
+L=1 (corte menor): RECHAZA VIOLATION: margen exigido > 14882170371/100000000000
+pendiente cero: RECHAZA VIOLATION: término estacionario

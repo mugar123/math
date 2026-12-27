@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "f216c227b524d8e3bc84dca4ded57ff542c7305b4749caa361a5bd2f44dc857b",
+  "status": "pass",
+  "stdout_bytes": 99,
+  "stdout_sha256": "cb0a30b219e6e764cbd6e7adaceae0b3305b82b61394e490f3bff8dec0b7f4ad",
+  "stdout_tail": "CONTROL_OK niveles, cot, csc, cortes (32, 396, 124, 2240) saltos (16, 568) bloques 4095 colores 45\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.82
+}

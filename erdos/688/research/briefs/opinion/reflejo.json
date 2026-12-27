@@ -1,0 +1,10 @@
+{
+  "state": "failed",
+  "agent": "claude",
+  "startedAt": 1798253629000,
+  "settledAt": 1798253642753,
+  "report": {
+    "subject": "R94 interrumpida por rechazo de seguridad",
+    "body": "Comprobé SHA256SUMS (digest 7f7e4935c08fb907ea135e4f3394ff45fa657e777dc6c41aea77ce4427f214c5, los nueve ficheros OK) y leí paquete/informe.md. Un clasificador de seguridad detuvo mi respuesta y, según el encargo, eso interrumpe la tarea sin reformulación ni cambio de modelo. No escribí nada en research/reviews/reflejo/, no ejecuté el verificador ni packet_gate.py, y la revisión matemática queda pendiente y sin veredicto."
+  }
+}

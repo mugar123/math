@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "663a2db8562d378f0fe3831502ddec09768df250934d457b2d873d7650a8d693",
+  "status": "pass",
+  "stdout_bytes": 126,
+  "stdout_sha256": "3b36b8659e17249fe67f7f62cc14e7d298da2002002e76663057457b6a7756ff",
+  "stdout_tail": "CONTROL_OK intervalos [39, 91, 3834, 1204, 180] constantes, campo, gamma ((172574507849, 172574507849, 22659279795), 6, 1701)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.266
+}

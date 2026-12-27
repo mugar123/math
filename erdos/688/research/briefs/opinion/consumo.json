@@ -1,0 +1,10 @@
+{
+  "state": "failed",
+  "agent": "claude",
+  "startedAt": 1798255806000,
+  "settledAt": 1798255818608,
+  "report": {
+    "subject": "RC15 interrumpida por rechazo de seguridad",
+    "body": "Interrumpí la revisión RC15 porque un clasificador de seguridad detuvo mi respuesta, y el encargo ordena parar en ese caso sin reformular ni cambiar de modelo. No hay dictamen, ni favorable ni contrario: no existe informe.md, la carpeta research/reviews/consumo está vacía y no puedo acreditar ningún resultado del digest, del verificador ni de packet_gate. Queda pendiente la revisión completa, y el orquestador o el usuario deben decidir cómo continuar."
+  }
+}

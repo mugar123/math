@@ -1,0 +1,13 @@
+parabola y cola: casos 20540 fallos 0
+C* t=1.5   numerica 1.500000000000 cerrada 1.500000000000  log t+g-Delta 0.589561
+C* t=2     numerica 1.500000000000 cerrada 1.500000000000  log t+g-Delta 0.877243
+C* t=3     numerica 1.582105312419 cerrada 1.582106781187  log t+g-Delta 1.282708
+C* t=5     numerica 1.935267564530 cerrada 1.935280206245  log t+g-Delta 1.793534
+C* t=10    numerica 2.547273390739 cerrada 2.547272011111  log t+g-Delta 2.486681
+C* t=50    numerica 4.108056313777 cerrada 4.108049658060  log t+g-Delta 4.096119
+C* t=200   numerica 5.486582822903 cerrada 5.486532985524  log t+g-Delta 5.482413
+Delta = 0.391520457817  >0.39: True
+d=0.01     s=0.874960992203  1-sqrt(2d)+11d/6=0.876911977096 dif/d^{3/2}=-1.9510 | con 4/3 dif/d^{3/2}=3.0490
+d=0.001    s=0.957045690225  1-sqrt(2d)+11d/6=0.957111973783 dif/d^{3/2}=-2.0961 | con 4/3 dif/d^{3/2}=13.7153
+d=0.0001   s=0.986039051340  1-sqrt(2d)+11d/6=0.986041197710 dif/d^{3/2}=-2.1464 | con 4/3 dif/d^{3/2}=47.8536
+d=1.0e-6   s=0.998587617603  1-sqrt(2d)+11d/6=0.998587619771 dif/d^{3/2}=-2.1680 | con 4/3 dif/d^{3/2}=497.8320

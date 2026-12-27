@@ -1,0 +1,3 @@
+posiciones 14472 residuos 3371259 parejas 20642
+geometría 301 restas 729
+CONTROL_OK

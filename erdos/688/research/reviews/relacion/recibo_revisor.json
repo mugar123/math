@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "8259216ee07df17f3dced82651f70b01c8b364bbc47d24f447012f80966f8b83",
+  "status": "pass",
+  "stdout_bytes": 400,
+  "stdout_sha256": "6a49babe41a66bf34d5b45aa7c41777c6613676e217d0b0dad0199bea5e60093",
+  "stdout_tail": "familias 32768\naritm\u00e9tica 10000 6 2\naritm\u00e9tica 100000 6 2\naritm\u00e9tica 1000000 6 2\nresiduos 81\npoda 0 0 81\npoda 1 2 0\nbanda 490 0 7500 0.007508996442\nbanda 490 50000 420 0.000426462451\nbanda 480 30000 340 0.000346576967\nbanda 470 10000 210 0.000211132052\nbanda 465 200 96 0.000096454013\nbanda 465 900 7 0.000007069832\nbanda 4646 0 12 0.000012096259\nescalera 0.065315988807 0.000044731417\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.367
+}

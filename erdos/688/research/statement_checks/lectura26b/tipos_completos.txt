@@ -1,0 +1,337 @@
+Espacios de nombres de las definiciones y declaraciones
+WindowBound.lean · Erdos688.Window · interval
+Energy.lean · Erdos688.Energy · degree
+BandLoss.lean · Erdos688.Redundancy · lost missing nominal
+Bands.lean · Erdos688.Bands · band
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+WeightedRows.lean · Erdos688.Weighted · row load single Mixture
+WeightedLimit.lean · Erdos688.Weighted · cut
+CenterWeights.lean · Erdos688.Center · freePrimes location
+CenterDistribution.lean · Erdos688.Center · normFactor cumulative
+RepairGreedy.lean · Erdos688.Repair · Hit missed
+UpperWitnessDeal.lean · Erdos688.Witness · holes finalHoles Dealt fiber holes_subset final_subset holes_mono witness_mem exists_deal restrict_deal fiber_subset fiber_congruent fiber_card
+variable {n i p : ℕ} {P U T F D : Finset ℕ} {a f : ℕ → ℕ}
+UpperWitnessPairs.lean · Erdos688.Witness · doubles Matching pair_shape exists_matching endpoints doubles_restrict
+variable {n p : ℕ} {D E S T U : Finset ℕ} {a f x : ℕ → ℕ}
+UpperWitnessPrice.lean · Erdos688.Witness · Prices saving progression_price weight_le_card single_degree no_hit repeat_cost price_weight before before_card
+variable {n : ℕ} {R P T D : Finset ℕ} {w M : ℕ → ℝ} {m : ℝ}
+UpperWitnessGain.lean · Erdos688.Witness · unused score positive gain gain_eq dealt_weight gain_le_card positive_double positive_pair
+variable {n p : ℕ} {D E T U : Finset ℕ} {a f x : ℕ → ℕ} {w : ℕ → ℝ}
+UpperWitnessFinite.lean · Erdos688.Witness · covered covered_subset covered_mono exists_full_deal finite_gain full_gain simultaneous
+variable {n : ℕ} {P U T F : Finset ℕ} {a f : ℕ → ℕ} {w M : ℕ → ℝ} {m : ℝ}
+UpperWitnessBands.lean · Erdos688.Witness · allowed window shifted_cut allowed_zero free_allowed window_subset window_limit scale_pos saving_mono
+UpperWitnessLimit.lean · Erdos688.Witness · Estimate estimate_of_totals extend_estimate eventual_holes fraction Demand eventual_pairs
+variable {ξ m D b c β d δ r : ℝ} {w M : ℕ → ℕ → ℝ} {T : ℕ → Finset ℕ}
+UpperWitnessNumbers.lean · Erdos688.Witness · ProfileA ProfileB numerical_holes numerical_pairs nested_pairs
+variable {wA MA wB MB : ℕ → ℕ → ℝ}
+
+def interval (n : ℕ) := (List.range' 1 n).toFinset
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+def lost (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (degree P a m - 1)
+
+def missing (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  (List.range' 1 n).toFinset.filter fun m => degree P a m = 0
+
+noncomputable def nominal (n : ℕ) (P : Finset ℕ) :=
+  (P.toList.map (fun p => (n+p-1)/p)).sum
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+def row (X : Finset ℕ) (w : ℕ → ℝ) (p a : ℕ) : ℝ :=
+  ∑ x ∈ X, if x % p = a then w x else 0
+
+def load (P : Finset ℕ) (μ : ℕ → ℕ → ℝ) (x : ℕ) : ℝ :=
+  ∑ p ∈ P, μ p (x % p)
+
+def single (c : ℕ → ℕ) (p a : ℕ) : ℝ :=
+  if a = c p % p then 1 else 0
+
+structure Mixture (P : Finset ℕ) (μ : ℕ → ℕ → ℝ) : Prop where
+  pos : ∀ p ∈ P, 0 < p
+  prob : ∀ p ∈ P, ∀ a ∈ range p, 0 ≤ μ p a
+  total : ∀ p ∈ P, ∑ a ∈ range p, μ p a = 1
+
+noncomputable def cut (n : ℕ) (ξ : ℝ) := Real.exp (-1) + ξ / Real.log n
+
+def freePrimes (n : ℕ) := (Ioc (n/2) n).filter Nat.Prime
+
+noncomputable def location (n m : ℕ) : ℝ := (m:ℝ) / n
+
+noncomputable def normFactor (n : ℕ) := Real.log n / n
+
+noncomputable def cumulative (F : ℕ → Finset ℕ) (x : ℕ → ℕ → ℝ) (n : ℕ) (s : ℝ) : ℝ :=
+  normFactor n * ((F n).filter fun m => x n m ≤ s).card
+
+def Hit (P : Finset ℕ) (g : ℕ → ℕ) (i : ℕ) : Prop :=
+  ∃ p ∈ P, g p % p = i % p
+
+noncomputable def missed (X P : Finset ℕ) (g : ℕ → ℕ) := by
+  classical
+  exact X.filter fun i => ¬ Hit P g i
+
+noncomputable def holes (n : ℕ) (P T : Finset ℕ) (a : ℕ → ℕ) :=
+  missed (Icc 1 n) (P \ T) a
+
+noncomputable def finalHoles (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  missed (Icc 1 n) P a
+
+def Dealt (D T : Finset ℕ) (a f : ℕ → ℕ) : Prop :=
+  ∀ i ∈ D, f i ∈ T ∧ a (f i) % f i = i % f i
+
+def fiber (D : Finset ℕ) (f : ℕ → ℕ) (p : ℕ) := D.filter fun i => f i = p
+
+theorem holes_subset : holes n P T a ⊆ Icc 1 n
+
+theorem final_subset : finalHoles n P a ⊆ holes n P T a
+
+theorem holes_mono (h : T ⊆ U) : holes n P T a ⊆ holes n P U a
+
+theorem witness_mem (hi : i ∈ holes n P T a) (hp : p ∈ P)
+    (he : a p % p = i % p) : p ∈ T
+
+theorem exists_deal (U : Finset ℕ) (h : finalHoles n P a ⊆ F) :
+    ∃ f, Dealt (holes n P U a \ F) U a f
+
+theorem restrict_deal (hu : U ⊆ P) (hf : Dealt (holes n P U a \ F) U a f)
+    (ht : T ⊆ U) : Dealt (holes n P T a \ F) T a f
+
+theorem fiber_subset : fiber D f p ⊆ D
+
+theorem fiber_congruent (hf : Dealt D T a f) (hi : i ∈ fiber D f p) :
+    a p % p = i % p
+
+theorem fiber_card (hd : D ⊆ Icc 1 n) (hf : Dealt D T a f)
+    (hp : p ∈ freePrimes n) : (fiber D f p).card ≤ 2
+
+def doubles (D U : Finset ℕ) (f : ℕ → ℕ) :=
+  U.filter fun p => (fiber D f p).card = 2
+
+structure Matching (D U : Finset ℕ) (f x : ℕ → ℕ) : Prop where
+  shape : ∀ p ∈ doubles D U f, fiber D f p = {x p, x p+p}
+  apart : (doubles D U f : Set ℕ).PairwiseDisjoint (fun p => ({x p, x p+p} : Finset ℕ))
+
+theorem pair_shape (hp : p ∈ freePrimes n) (hs : S ⊆ Icc 1 n)
+    (hc : S.card = 2) (he : ∀ i ∈ S, ∀ j ∈ S, i % p = j % p) :
+    ∃ i : ℕ, S = {i, i+p}
+
+theorem exists_matching (hd : D ⊆ Icc 1 n) (hu : U ⊆ freePrimes n)
+    (hf : Dealt D U a f) : ∃ x, Matching D U f x
+
+theorem endpoints (hx : Matching D U f x) (hp : p ∈ doubles D U f) :
+    (x p ∈ D ∧ f (x p) = p) ∧ (x p+p ∈ D ∧ f (x p+p) = p)
+
+theorem doubles_restrict (hd : D ⊆ Icc 1 n) (hu : U ⊆ freePrimes n)
+    (hf : Dealt D U a f) (he : E ⊆ D) (ht : T ⊆ U) (hp : p ∈ doubles E T f) :
+    p ∈ doubles D U f ∧ fiber E f p = fiber D f p
+
+structure Prices (n : ℕ) (R : Finset ℕ) (w M : ℕ → ℝ) (m : ℝ) : Prop where
+  nonneg : 0 ≤ m
+  bounds : ∀ i ∈ Icc 1 n, m ≤ w i ∧ w i ≤ 1
+  pos : ∀ p ∈ R, 0 < p
+  cap : ∀ p ∈ R, ∀ r ∈ range p, row (Icc 1 n) w p r ≤ M p
+
+noncomputable def saving (n : ℕ) (P T : Finset ℕ) (w M : ℕ → ℝ) : ℝ :=
+  (∑ i ∈ Icc 1 n, w i) - ((∑ p ∈ P \ T, M p) + T.card)
+
+theorem progression_price {p : ℕ} (hp : 0 < p) (h₀ : 0 ≤ M p)
+    (h : ∀ i ∈ Icc 1 n, ∀ k : ℕ, i + k*p ≤ n → (∑ j ∈ range (k+1), w (i+j*p)) ≤ M p)
+    (r : ℕ) : row (Icc 1 n) w p r ≤ M p
+
+theorem weight_le_card (hd : D ⊆ Icc 1 n) (hw : ∀ i ∈ Icc 1 n, w i ≤ 1) :
+    ∑ i ∈ D, w i ≤ (D.card : ℝ)
+
+theorem single_degree (R : Finset ℕ) (a : ℕ → ℕ) (i : ℕ) :
+    load R (single a) i = (degree R a i : ℝ)
+
+theorem no_hit (R : Finset ℕ) (a : ℕ → ℕ) (i : ℕ) :
+    ¬ Hit R a i ↔ degree R a i = 0
+
+theorem repeat_cost (d : ℕ) {v : ℝ} (h : m ≤ v) :
+    v + m * (↑(d-1) : ℝ) ≤ v * d + (if d = 0 then v else 0)
+
+theorem price_weight (a : ℕ → ℕ) (h : Prices n R w M m) :
+    (∑ i ∈ Icc 1 n, w i) + m * lost n R a ≤
+      (∑ p ∈ R, M p) + ∑ i ∈ missed (Icc 1 n) R a, w i
+
+theorem before (a : ℕ → ℕ) (h : Prices n (P \ T) w M m) :
+    (T.card : ℝ) + saving n P T w M + m * lost n (P \ T) a ≤
+      ∑ i ∈ holes n P T a, w i
+
+theorem before_card (a : ℕ → ℕ) (h : Prices n (P \ T) w M m) :
+    (T.card : ℝ) + saving n P T w M + m * lost n (P \ T) a ≤
+      (holes n P T a).card
+
+def unused (D T : Finset ℕ) (f : ℕ → ℕ) :=
+  T.filter fun p => fiber D f p = ∅
+
+noncomputable def score (D : Finset ℕ) (f : ℕ → ℕ) (w : ℕ → ℝ) (p : ℕ) :=
+  ∑ i ∈ fiber D f p, w i
+
+noncomputable def positive (D T : Finset ℕ) (f : ℕ → ℕ) (w : ℕ → ℝ) :=
+  T.filter fun p => 1 < score D f w p
+
+noncomputable def gain (D T : Finset ℕ) (f : ℕ → ℕ) (w : ℕ → ℝ) :=
+  ∑ p ∈ T, max (score D f w p - 1) 0
+
+theorem gain_eq (D T : Finset ℕ) (f : ℕ → ℕ) (w : ℕ → ℝ) :
+    gain D T f w = ∑ p ∈ positive D T f w, (score D f w p - 1)
+
+theorem dealt_weight (hf : Dealt D T a f) (w : ℕ → ℝ) :
+    (∑ i ∈ D, w i) + (unused D T f).card ≤ (T.card : ℝ) + gain D T f w
+
+theorem gain_le_card (hd : D ⊆ Icc 1 n) (ht : T ⊆ freePrimes n)
+    (hf : Dealt D T a f) (hw : ∀ i ∈ Icc 1 n, w i ≤ 1) :
+    gain D T f w ≤ (positive D T f w).card
+
+theorem positive_double (hd : D ⊆ Icc 1 n) (ht : T ⊆ freePrimes n)
+    (hf : Dealt D T a f) (hw : ∀ i ∈ Icc 1 n, w i ≤ 1) :
+    positive D T f w ⊆ doubles D T f
+
+theorem positive_pair (hd : D ⊆ Icc 1 n) (hu : U ⊆ freePrimes n)
+    (hf : Dealt D U a f) (hx : Matching D U f x) (he : E ⊆ D) (ht : T ⊆ U)
+    (hg : Dealt E T a f) (hw : ∀ i ∈ Icc 1 n, w i ≤ 1) (hp : p ∈ positive E T f w) :
+    p ∈ doubles D U f ∧ fiber E f p = {x p, x p+p} ∧ 1 < w (x p) + w (x p+p)
+
+noncomputable def covered (n : ℕ) (P T : Finset ℕ) (a : ℕ → ℕ) :=
+  holes n P T a \ finalHoles n P a
+
+theorem covered_subset : covered n P T a ⊆ Icc 1 n
+
+theorem covered_mono (ht : T ⊆ U) : covered n P T a ⊆ covered n P U a
+
+theorem exists_full_deal (n : ℕ) (P U : Finset ℕ) (a : ℕ → ℕ) :
+    ∃ f, Dealt (covered n P U a) U a f
+
+theorem finite_gain (hf : Dealt (holes n P T a \ F) T a f)
+    (h : Prices n (P \ T) w M m) :
+    saving n P T w M + m * lost n (P \ T) a +
+      (unused (holes n P T a \ F) T f).card ≤
+    gain (holes n P T a \ F) T f w + (holes n P T a ∩ F).card
+
+theorem full_gain (hf : Dealt (covered n P T a) T a f)
+    (h : Prices n (P \ T) w M m) :
+    saving n P T w M + m * lost n (P \ T) a +
+      (unused (covered n P T a) T f).card ≤
+    gain (covered n P T a) T f w + (finalHoles n P a).card
+
+theorem simultaneous (hu : U ⊆ P) (hu' : U ⊆ freePrimes n)
+    (hf : Dealt (covered n P U a) U a f) :
+    ∃ x, Matching (covered n P U a) U f x ∧
+      ∀ T ⊆ U, ∀ w M m, Prices n (P \ T) w M m →
+        let D := covered n P T a
+        let b := saving n P T w M + m * lost n (P \ T) a
+        Dealt D T a f ∧
+        (T.card : ℝ) + b ≤ (holes n P T a).card ∧
+        b + (unused D T f).card ≤ gain D T f w + (finalHoles n P a).card ∧
+        gain D T f w ≤ (positive D T f w).card ∧
+        ∀ p ∈ positive D T f w, p ∈ doubles (covered n P U a) U f ∧
+          fiber D f p = {x p, x p+p} ∧ 1 < w (x p) + w (x p+p)
+
+noncomputable def allowed (ξ : ℝ) (n : ℕ) := Bands.band n (Weighted.cut n ξ) 1
+
+noncomputable def window (β : ℝ) (n : ℕ) :=
+  (freePrimes n).filter fun p => location n p ≤ β
+
+theorem shifted_cut {n : ℕ} (hn : 1 < n) (ξ : ℝ) :
+    (n:ℝ) ^ Weighted.cut n ξ = Real.exp ξ * (n:ℝ) ^ Real.exp (-1)
+
+theorem allowed_zero (n : ℕ) : allowed 0 n = Bands.band n (Real.exp (-1)) 1
+
+theorem free_allowed (ξ : ℝ) : ∀ᶠ n in atTop, freePrimes n ⊆ allowed ξ n
+
+theorem window_subset (β : ℝ) (n : ℕ) : window β n ⊆ freePrimes n
+
+theorem window_limit {β : ℝ} (hb : β ∈ Set.Icc (1/2:ℝ) 1) :
+    Tendsto (fun n => normFactor n * (window β n).card) atTop (𝓝 (β-1/2))
+
+theorem scale_pos {n : ℕ} (hn : 1 < n) : 0 < normFactor n
+
+theorem saving_mono {n : ℕ} {P T U : Finset ℕ} {w M : ℕ → ℝ}
+    (ht : T ⊆ U) (hu : U ⊆ P) (hm : ∀ p ∈ U \ T, 1 ≤ M p) :
+    saving n P T w M ≤ saving n P U w M
+
+structure Estimate (ξ : ℝ) (T : ℕ → Finset ℕ) (w M : ℕ → ℕ → ℝ) (m D : ℝ) : Prop where
+  prices : ∀ᶠ n in atTop, Prices n (allowed ξ n \ T n) (w n) (M n) m
+  margin : ∀ d < D, ∀ᶠ n in atTop,
+    d < normFactor n * saving n (allowed ξ n) (T n) (w n) (M n)
+
+theorem estimate_of_totals {A : ℝ}
+    (hp : ∀ᶠ n in atTop, Prices n (allowed ξ n \ T n) (w n) (M n) m)
+    (ha : Tendsto (fun n : ℕ => normFactor n * ((∑ i ∈ Icc 1 n, w n i) - n*A))
+      atTop (𝓝 0))
+    (hc : Tendsto (fun n : ℕ => normFactor n *
+        (n*A - ((∑ p ∈ allowed ξ n \ T n, M n p) + (T n).card)))
+      atTop (𝓝 (D + Real.exp 1*ξ*A))) (hb : b ≤ D + Real.exp 1*ξ*A) :
+    Estimate ξ T w M m b
+
+theorem extend_estimate (h : Estimate ξ (window β) w M m D)
+    (hm : ∀ᶠ n in atTop, ∀ p ∈ freePrimes n \ window β n, 1 ≤ M n p) :
+    Estimate ξ freePrimes w M m D
+
+theorem eventual_holes (h : Estimate ξ T w M m D)
+    (ht : Tendsto (fun n => normFactor n * (T n).card) atTop (𝓝 b)) (hc : c < b + D) :
+    ∀ᶠ n in atTop, ∀ a : ℕ → ℕ, c < normFactor n * (holes n (allowed ξ n) (T n) a).card
+
+theorem fraction (ht : Tendsto (fun n => normFactor n * (T n).card) atTop (𝓝 b))
+    (hr : r*b < d) :
+    ∀ᶠ n in atTop, ∀ k : ℕ, d < normFactor n * k → r * (T n).card < k
+
+structure Demand (n : ℕ) (P T : Finset ℕ) (a f x : ℕ → ℕ) (w : ℕ → ℝ) (d r : ℝ) : Prop where
+  count : d < normFactor n * (positive (covered n P T a) T f w).card
+  share : r * T.card < (positive (covered n P T a) T f w).card
+  pairs : ∀ p ∈ positive (covered n P T a) T f w,
+    p ∈ doubles (covered n P (freePrimes n) a) (freePrimes n) f ∧
+    fiber (covered n P T a) f p = {x p, x p+p} ∧ 1 < w (x p) + w (x p+p)
+
+theorem eventual_pairs (h : Estimate ξ T w M m D)
+    (hs : ∀ n, T n ⊆ freePrimes n)
+    (ht : Tendsto (fun n => normFactor n * (T n).card) atTop (𝓝 b))
+    (hd : d + δ < D) (hr : r*b < d) :
+    ∀ᶠ n in atTop, ∀ a f x : ℕ → ℕ,
+      Dealt (covered n (allowed ξ n) (freePrimes n) a) (freePrimes n) a f →
+      Matching (covered n (allowed ξ n) (freePrimes n) a) (freePrimes n) f x →
+      normFactor n * (finalHoles n (allowed ξ n) a).card ≤ δ →
+      Demand n (allowed ξ n) (T n) a f x (w n) d r
+
+def ProfileA (w M : ℕ → ℕ → ℝ) : Prop :=
+  Estimate 0 (window (92/100)) w M (1297514/10000000) (372820244/10000000000)
+
+def ProfileB (w M : ℕ → ℕ → ℝ) : Prop :=
+  Estimate 0 (window (75/100)) w M (873109/10000000) (35738426/10000000000)
+
+theorem numerical_holes (ha : ProfileA wA MA) (hb : ProfileB wB MB)
+    (he : ∀ᶠ n in atTop, ∀ p ∈ freePrimes n \ window (92/100) n, 1 ≤ MA n p) :
+    ∀ᶠ n in atTop, ∀ a : ℕ → ℕ,
+      53728/100000 < normFactor n * (holes n (allowed 0 n) (freePrimes n) a).card ∧
+      45728/100000 < normFactor n * (holes n (allowed 0 n) (window (92/100) n) a).card ∧
+      25357/100000 < normFactor n * (holes n (allowed 0 n) (window (75/100) n) a).card
+
+theorem numerical_pairs (ha : ProfileA wA MA) (hb : ProfileB wB MB) :
+    ∀ᶠ n in atTop, ∀ a f : ℕ → ℕ,
+      Dealt (covered n (allowed 0 n) (freePrimes n) a) (freePrimes n) a f →
+      normFactor n * (finalHoles n (allowed 0 n) a).card ≤ 2/1000000 →
+      ∃ x, Matching (covered n (allowed 0 n) (freePrimes n) a) (freePrimes n) f x ∧
+        Demand n (allowed 0 n) (window (92/100) n) a f x (wA n) (3728/100000) (887/10000) ∧
+        Demand n (allowed 0 n) (window (75/100) n) a f x (wB n) (357/100000) (142/10000) ∧
+        (745/10000:ℝ) * (freePrimes n).card <
+          (positive (covered n (allowed 0 n) (window (92/100) n) a)
+            (window (92/100) n) f (wA n)).card
+
+theorem nested_pairs {n : ℕ} {P : Finset ℕ} {a f : ℕ → ℕ} {w : ℕ → ℝ}
+    (hg : Dealt (covered n P (window (92/100) n) a) (window (92/100) n) a f)
+    (ha : ∀ i ∈ Icc 1 n, 1297514/10000000 ≤ w i)
+    (hc : ∀ i ∈ Icc 1 n, n ≤ 8*i → 8*i ≤ 7*n → 9016248/10000000 ≤ w i) :
+    doubles (covered n P (window (75/100) n) a) (window (75/100) n) f ⊆
+      positive (covered n P (window (92/100) n) a) (window (92/100) n) f w

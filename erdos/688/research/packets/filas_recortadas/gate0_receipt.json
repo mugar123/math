@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "188e5046b7ef7f5e8675ea380ae43dba00a1cf56c3de7cab85601ccb994ae9e0",
+  "status": "pass",
+  "stdout_bytes": 310,
+  "stdout_sha256": "f3a56791d67f04f1a368ee64c165e1ce71a44a7d4912ba481acf8368875ef232",
+  "stdout_tail": "CONTROL_OK exponentes ('127/500', '11/100', '239/500', '1/100') Gram ((25, 0, 36), (500, 424, 432), (625, 301, 2464, 1610)) covarianza, n\u00facleo, m\u00e1scaras, centro, cortes, trazas ((36, 105, 7, 47, 2), (236, 156, 5, 127, 1404, 984), (8, 5, 7, 256), (5, 188, 84), (1024, 700, 50, 12, 82), (7, -2064, 5976, 730))\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.87
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "aa16b6c0d20b287c11728c1b900313d3f00a1a21f14c390e8ece621e1c96759e",
+  "status": "pass",
+  "stdout_bytes": 356,
+  "stdout_sha256": "b724c39d0b41a9df0cf1412265a34b3177a2a2b53ea17cb9d50bd7070189d0cf",
+  "stdout_tail": "CONTROL_OK \u00edndices (7096, 6, 6, 5554) cuotas (240, (3, 3, 3, 3), (2, 2, 2, 2), 10, 2, 5, 1, (4, 19, 17, 9), 3, '32258/3567', '13804498/1363783') marcas (660, 10560, 9726) precios (8, 113, 2, 4294) muestras (4864, 734, 117, 3) equilibrio (48, 16, 13, 4) potencias (((400, -12000, -250, -100, 7), (240, -11470, -410, -50, 8)), (47000, 47300, 98000, 99950))\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.166
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "41f49b5f70a5d22ff990b09619fe04f051b97416a159bfca065278c65361dca9",
+  "status": "pass",
+  "stdout_bytes": 190,
+  "stdout_sha256": "73f1ad35cfa39c178fd80f6f6096f9bf60306ebeb39c4cf3538480582196ce87",
+  "stdout_tail": "n=1000000 y=13 R=18799 completos=18742 especiales=7212 impar=0 F=36964 I=36963 aristas=8\nn=1000003 y=17 R=18799 completos=18742 especiales=10372 impar=1 F=36965 I=36964 aristas=8\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.069
+}

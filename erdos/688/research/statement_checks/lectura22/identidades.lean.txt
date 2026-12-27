@@ -1,0 +1,34 @@
+import AnchorTranslation
+import AnchorTail
+
+open Finset
+open Erdos688
+
+example (n : ℕ) (A : Finset ℕ) (a : ℕ → ℕ) (ha : ∀ p ∈ A, p.Prime) :
+    (∑ p ∈ A, ((RowMass.row n a p).card : ℝ)) ≤
+       (n : ℝ) * Sync.weight A + A.card :=
+  RowMass.length_bound n a ha
+
+example (A B : Finset ℕ) (hab : A ⊆ B) (a : ℕ → ℕ) (m : ℕ) :
+    Energy.degree A a m ≤ Energy.degree B a m :=
+  Sync.degree_mono hab a m
+
+example (n : ℕ) (A B : Finset ℕ) (a : ℕ → ℕ) :
+    Sync.together n A B a =
+      ∑ m ∈ Window.interval n, ((Energy.degree A a m : ℝ) * Energy.degree B a m -
+        Energy.degree (A ∩ B) a m) := rfl
+
+example (n : ℕ) (A : Finset ℕ) (a : ℕ → ℕ) :
+    Redundancy.lost n A a =
+      ∑ m ∈ Window.interval n, (Energy.degree A a m - 1) := rfl
+
+#check Erdos688.Centers.one_center
+#check Erdos688.Sync.together_round
+#check Erdos688.PrimeBridge.class_lower
+#check Erdos688.prime_iff_isPrime
+#check Finset.card_biUnion
+#check Finset.sum_sdiff
+#check Finset.prod_boole
+#check Nat.cast_choose_two
+#check Nat.ModEq.add_right_cancel'
+#check Nat.lt_mul_div_succ

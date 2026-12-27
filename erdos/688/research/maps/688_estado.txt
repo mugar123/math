@@ -1,0 +1,370 @@
+Mapa local de 310 afirmaciones y objetivos. Fuente en 688_map.tsv.
+Las hipótesis de cada fuente prevalecen sobre el resumen. Una flecha indica dependencias.
+
+[general]
+D  lean  ← -  RealBridge.lean
+II  unchecked  ← D  Blueprint.lean
+UR  reviewed  ← D  research/packets/reparar/alcance.md
+UX  reviewed  ← UD  research/packets/muestra/alcance.md
+UY  reviewed  ← UD  research/packets/doblereparacion/alcance.md
+VA  reviewed  ← UR  research/packets/restar/alcance.md
+VB  unchecked  ← -  research/packets/informacionlocal/informe.md
+VC  unchecked  ← UK  research/packets/compatibilidad/informe.md
+UDR  lean  ← D  RepairLimit.lean
+UZ  lean  ← -  RecycleFinish.lean
+UZT  lean  ← UZ,UDR  RecycleThreshold.lean
+VHD  unchecked  ← UR,UY  research/packets/sesgoreparar/informe.md
+VLA  lean  ← D,UZT  ScaleLocal.lean
+VLB  lean  ← VLA  ScaleSequence.lean
+VLC  lean  ← VLA  ScaleMean.lean
+VLD  lean  ← VLA,VLC  ScaleFrequency.lean
+VUA  reviewed  ← -  research/packets/franjadiv/alcance.md
+VUB  reviewed  ← VUA,UR  research/packets/centrodil/alcance.md
+VUC  reviewed  ← VUB  research/packets/alturaoptima/alcance.md
+VUD  unchecked  ← UR  research/packets/reservaelem/informe.md
+VUE  unchecked  ← -  research/packets/concatenar/informe.md
+VUG  lean  ← -  DilationBound.lean
+VUH  lean  ← VUG  DilationNumber.lean
+VUI  reviewed  ← VUA  research/packets/perfiles/alcance.md
+VTH  reviewed  ← -  research/packets/cola_exacta/alcance.md
+
+[capacidad]
+A  lean  ← -  Baseline.lean
+UH  reviewed  ← -  research/packets/holgura/alcance.md
+UJ  reviewed  ← -  research/packets/perfil/alcance.md
+UK  reviewed  ← -  research/packets/fraccional/alcance.md
+UP  lean  ← -  WeightedLimit.lean
+VTG  reviewed  ← UJ,UK  research/packets/capacidad_fina/alcance.md
+VTU  reviewed  ← VTQ  research/packets/defecto_mitad/alcance.md
+VTV  reviewed  ← VTU  research/packets/defecto_mitad/alcance.md
+VTW  reviewed  ← VTV  research/reviews/contraste_compresion/alcance.md
+VTX  reviewed  ← VTT  research/packets/brecha_parejas/alcance.md
+VTY  reviewed  ← VTV  research/packets/brecha_parejas/alcance.md
+VTZ  reviewed  ← VTT  research/packets/brecha_entera/alcance.md
+VVA  reviewed  ← VTZ,VTX,VTY  research/packets/brecha_entera/alcance.md
+VVE  lean  ← -  DualStrict.lean
+VVF  lean  ← VVE  DualCut.lean
+VVI  lean  ← VVE  GapRange.lean
+VVJ  lean  ← VVF,VVG,VVH,VVI  GapProof.lean
+VVK  lean  ← VVJ  GapResult.lean
+VVL  reviewed  ← VVF,VVH,VTT  research/packets/efectivo/alcance.md
+VVP  reviewed  ← VVL,VVO  research/packets/curvatura/alcance.md
+VVT  lean  ← -  PrimeMass.lean
+VVU  lean  ← -  AbelPrime.lean
+VVQ  lean  ← VVE,VVF,VVG  MixTransfer.lean
+VVR  lean  ← VVE,VVF,VVG  MixTransfer.lean
+VVS  lean  ← VVF,VVI  JumpPrice.lean
+VWB  lean  ← VVI  PassStep.lean
+VVV  lean  ← -  ShortSieve.lean
+VVW  lean  ← VVV  SieveMass.lean
+VVX  lean  ← VVQ,VVR,VVS,VVI  MobileHoles.lean
+VVY  lean  ← VVT,VVU  CutEstimateScale.lean
+VVZ  lean  ← VVV,VVW  SieveSliceCount.lean
+VWA  lean  ← VVZ,VVI  SieveSlice.lean
+VWC  lean  ← VVX,VVY,VWA,VWB  EdgeResult.lean
+VWD  lean  ← VVX,VVY,VWA,VWB  EdgeCoeff.lean
+VWE  lean  ← VVR,VVX,VWA,VWB  EdgeTrim.lean
+
+[orden]
+I  unchecked  ← -  RealBridge.lean
+
+[pares]
+E  lean  ← -  PairLimit.lean
+P  unchecked  ← -  PairLimit.lean
+H1  unchecked  ← P,E  PairLimit.lean
+
+[filas]
+F  lean  ← -  FixedUnion.lean
+L  unchecked  ← -  FixedUnion.lean
+H2  unchecked  ← L,F  FixedUnion.lean
+LC  unchecked  ← -  research/packets/union/simultanea/prueba.md
+LI  unchecked  ← -  research/packets/filas/informe.md
+RF  unchecked  ← -  research/packets/alturas/informe.md
+VRM  lean  ← -  RowMass.lean
+VRA  reviewed  ← -  research/packets/estructura_filas/alcance.md
+VRN  lean  ← VRM  CrossCut.lean
+VRB  reviewed  ← -  research/packets/marca_tercera/alcance.md
+VRC  reviewed  ← -  research/packets/cuatro_once/alcance.md
+VRD  lean  ← -  TenSets.lean
+VRE  reviewed  ← -  research/packets/marcas_exactas/ley.md
+VRF  reviewed  ← VRB  research/packets/marcas_exactas/alcance.md
+VRG  reviewed  ← -  research/packets/sitios/alcance.md
+VRK  lean  ← -  ElevenSets.lean
+VVC  reviewed  ← VRA  research/packets/energia_espectral/alcance.md
+VVD  reviewed  ← VVC,VTT  research/packets/marca_alta/alcance.md
+VVM  reviewed  ← VVD,VTT  research/packets/flujo_real/alcance.md
+
+[estructura]
+G  lean  ← -  GridResult.lean
+C  lean  ← G  GridCycle.lean
+GC  lean  ← C  GridNeighbor.lean
+
+[rigidez]
+W  unchecked  ← -  OverlapAgreement.lean
+H3  unchecked  ← W  Baseline.lean
+WC  unchecked  ← -  research/packets/global/logaritmica.md
+WT  unchecked  ← -  research/packets/acopladas/informe.md
+DM  unchecked  ← -  research/packets/desacuerdos/informe.md
+SF  unchecked  ← -  research/packets/truncados/informe.md
+HT  unchecked  ← -  research/packets/trasladofila/informe.md
+EC  unchecked  ← -  research/packets/celda/informe.md
+VT  reviewed  ← -  research/packets/paseos/alcance.md
+TB  unchecked  ← -  research/packets/ternasbajas/informe.md
+ZO  unchecked  ← -  research/packets/operadores/informe.md
+DD  unchecked  ← -  research/packets/distancia/informe.md
+SR  unchecked  ← -  research/packets/simultaneos/informe.md
+TG  unchecked  ← -  research/packets/recortefila/informe.md
+DS  reviewed  ← -  research/packets/intercaladas/alcance.md
+VUF  reviewed  ← VUA  research/packets/medidafilas/alcance.md
+VUGF  reviewed  ← VUF  research/packets/cifraslibres/alcance.md
+
+[centro]
+Q  checked:766-registros-malla120  ← -  concentracion/ronda8/verificar_dobles.py
+R  unchecked  ← -  concentracion/ronda8/dobles.md
+K  unchecked  ← Q,R  concentracion/ronda8/dobles.md
+JI  unchecked  ← -  research/packets/transferencia/transferencia.md
+CL  reviewed  ← -  research/packets/aristasmixtas/informe.md
+CE  reviewed  ← -  research/packets/frontera_centro/informe.md
+CM  unchecked  ← CL  research/packets/seleccion/informe.md
+CXE  reviewed  ← CE  research/packets/exterior/informe.md
+CEF  lean  ← -  ParityLimit.lean
+XE  reviewed  ← -  research/packets/cribasigno/alcance.md
+XF  reviewed  ← CXE,FT  research/packets/extproximo/alcance.md
+XG  reviewed  ← NS,CXE  research/packets/extaltura/alcance.md
+XH  reviewed  ← NS,XE,XG  research/packets/ordenexterior/alcance.md
+ES  lean  ← -  SieveTransfer.lean
+EB  lean  ← ES  OutsideBalance.lean
+XJ  reviewed  ← NS,XE,XH  research/packets/modulosaltos/alcance.md
+VTI  reviewed  ← VTH  research/packets/cola_exacta/alcance.md
+
+[variacional]
+J  unchecked  ← -  concentracion/ronda3/coste.md
+JS  unchecked  ← -  research/packets/dual/dual.md
+
+[cambios]
+Y  unchecked  ← -  concentracion/ronda8/cuarto_extremos.md
+YC  unchecked  ← -  research/packets/cuarto/informe.md
+NS  reviewed  ← -  research/packets/nivel/informe.md
+DC  reviewed  ← CE,NS  research/packets/desplazados/alcance.md
+FT  reviewed  ← DC,NS  research/packets/polimath/alcance.md
+DF  lean  ← -  DenseResult.lean
+SH  lean  ← CEF  ShiftLimit.lean
+
+[historialM1]
+M1  retired  ← -  MomentBarrier.lean
+
+[historialM2]
+M2  retired  ← -  concentracion/ronda5/capacidad_geometrica.md
+
+[historialM3]
+M3  retired  ← -  concentracion/ronda7/anclas.md
+
+[historialM4]
+M4  retired  ← -  FewColors.lean
+
+[ventanas]
+V  unchecked  ← -  research/packets/global/ventanas.md
+VZ  unchecked  ← -  research/packets/global/ventanas.md
+VF  unchecked  ← -  research/packets/sintesis/ventanas_fases.md
+VG  unchecked  ← -  research/packets/contraV/centros/centros.md
+VX  unchecked  ← -  research/packets/contraV/bosques.md
+
+[ciclos]
+GT  reviewed  ← -  research/packets/catorce/informe.md
+GB  reviewed  ← -  research/packets/banda/informe.md
+GV  lean  ← -  RampResult.lean
+GX  unchecked  ← -  research/packets/banda/informe.md
+
+[bloques]
+WF  unchecked  ← -  research/packets/bloques/informe.md
+WR  reviewed  ← -  research/packets/rectangulos/informe.md
+WH  reviewed  ← WR  research/packets/colineales/informe.md
+WD  unchecked  ← -  research/packets/determinantes/informe.md
+
+[comun]
+CS  reviewed  ← -  research/packets/comun/informe.md
+CX  unchecked  ← CS  research/packets/hexagonos/informe.md
+
+[traslacion]
+MA  unchecked  ← -  research/packets/traslaciones/informe.md
+MT  unchecked  ← -  research/packets/adversaria/informe.md
+RG  unchecked  ← -  research/packets/ritmo/informe.md
+FA  reviewed  ← -  research/packets/adversario/informe.md
+
+[armónicos]
+FO  unchecked  ← -  research/packets/armonicosp/informe.md
+
+[azar]
+AZ  unchecked  ← -  research/packets/extension/informe.md
+AR  reviewed  ← -  research/packets/adaptativa/informe.md
+AA  reviewed  ← -  research/packets/universales/informe.md
+VRH  reviewed  ← -  research/packets/poisson_altos/alcance.md
+VRI  reviewed  ← -  research/packets/poisson_minimo/alcance.md
+VRJ  reviewed  ← -  research/packets/ofertas_fijas/alcance.md
+VRL  reviewed  ← -  research/reviews/orden_borde/alcance.md
+VRO  reviewed  ← VRH  research/packets/omisiones2/alcance.md
+VRP  reviewed  ← VRJ  research/packets/ofertas_prefijo/alcance.md
+VRQ  reviewed  ← VRH  research/packets/primer_acierto/alcance.md
+VRR  lean  ← -  AnchorTranslation.lean
+VRS  lean  ← VRR  AnchorCriterion.lean
+VRT  reviewed  ← VRJ  research/packets/listas_intervalo/alcance.md
+VRU  reviewed  ← VRT  research/packets/listas_intervalo/alcance.md
+VRV  reviewed  ← VRU  research/reviews/grados/alcance.md
+VRW  reviewed  ← VRV  research/packets/soporte_critico/alcance.md
+VRX  reviewed  ← VRU  research/packets/emparejadas/alcance.md
+VRY  reviewed  ← VRQ  research/packets/primer_libre/alcance.md
+VRZ  reviewed  ← VRU  research/reviews/rotaciones/alcance.md
+VSA  lean  ← -  SieveQuadratic.lean
+VSB  lean  ← VSA,VRS  SieveConclusion.lean
+VSC  lean  ← VSB  MenuCapacity.lean
+VSD  lean  ← VSC  MenuTarget.lean
+VSE  lean  ← VSB  MenuTarget.lean
+VSF  reviewed  ← VRU  research/packets/restriccion/alcance.md
+VSG  reviewed  ← VRY  research/reviews/variacion/alcance.md
+VSN  reviewed  ← VSG  research/packets/cargos_tardios/alcance.md
+VSP  reviewed  ← VSN  research/reviews/borde_sufijos/alcance.md
+VSV  reviewed  ← VSP  research/reviews/topes_geometricos/alcance.md
+
+[sesgo]
+SM  unchecked  ← -  research/packets/sesgo/informe.md
+MD  unchecked  ← -  research/packets/maximal/informe.md
+
+[descripcion]
+ML  reviewed  ← -  research/packets/menus/informe.md
+PU  reviewed  ← -  research/packets/unica/informe.md
+OR  reviewed  ← -  research/packets/orden/informe.md
+FP  reviewed  ← OR  research/packets/precios/informe.md
+CP  reviewed  ← OR  research/packets/secuencia/informe.md
+PL  lean  ← -  ProposalRounds.lean
+FL  lean  ← -  ForecastChoice.lean
+FPF  lean  ← -  TierResult.lean
+
+[kakeya]
+AP  reviewed  ← -  research/packets/pasos/informe.md
+KA  unchecked  ← -  research/packets/arbol/informe.md
+
+[muestreo]
+MTL  lean  ← -  SampleChain.lean
+
+[dilataciones]
+HI  reviewed  ← -  research/packets/dilataciones/informe.md
+HL  unchecked  ← -  research/packets/centroslibres/informe.md
+
+[capa]
+UD  reviewed  ← -  research/packets/huecosaltos/alcance.md
+UT  reviewed  ← UD  research/packets/transicion/alcance.md
+UV  reviewed  ← UT  research/packets/tramoancho/alcance.md
+UI  reviewed  ← UD  research/packets/aristascoste/alcance.md
+UL  reviewed  ← UD  research/packets/triplesinducidos/alcance.md
+UM  reviewed  ← UD  research/packets/ciclosprimos/alcance.md
+UN  reviewed  ← UD  research/packets/subgrupos/informe.md
+UO  reviewed  ← UN  research/packets/todosaltos/alcance.md
+UQ  lean  ← -  UpperGap.lean
+US  reviewed  ← UT  research/packets/estricta/alcance.md
+VD  unchecked  ← UN,UO  research/packets/cifrasesfera/informe.md
+VE  unchecked  ← UI,UN  research/packets/treslistas/informe.md
+VFQ  reviewed  ← UI  research/packets/todoslistas/alcance.md
+VHA  unchecked  ← VFQ  research/packets/admisible/informe.md
+VHB  unchecked  ← UI  research/packets/cribareal/informe.md
+VHC  reviewed  ← UI,UN,UO  research/packets/residuoexacto/alcance.md
+VHE  unchecked  ← VHC  research/packets/cortedos/informe.md
+VHF  reviewed  ← VHC  research/packets/listacritica/alcance.md
+VHG  reviewed  ← VHF  research/packets/dosintrusos/alcance.md
+VHH  reviewed  ← VHG  research/packets/mascaras_mixtas/alcance.md
+VHI  reviewed  ← VHG,VHH  research/packets/cuatroimpactos/alcance.md
+VTS  lean  ← VTQ  UpperWitnessNumbers.lean
+
+[concentración]
+VSH  reviewed  ← VRI  research/packets/recuperacion/alcance.md
+VSI  reviewed  ← VRW,VRX,VSH  research/packets/estrellas_criticas/alcance.md
+VSJ  reviewed  ← VSH  research/packets/penalizacion/alcance.md
+VSK  lean  ← VSH  RecoverBound.lean
+VSL  lean  ← VSK  RecoverCriterion.lean
+VSM  reviewed  ← -  research/packets/choque_entre_bandas/alcance.md
+VSO  reviewed  ← VSM  research/reviews/todos_residuos/alcance.md
+VSQ  reviewed  ← -  research/packets/sustitucion/alcance.md
+VSR  lean  ← VSJ,VSK  PriceFactor.lean
+VSS  lean  ← VSR  PriceTarget.lean
+VST  reviewed  ← VSJ  research/packets/comun_precio/alcance.md
+VSU  reviewed  ← VSO  research/reviews/entera_cuarta/alcance.md
+VSW  reviewed  ← VSQ,UDR  research/packets/etapas_potencia/alcance.md
+VSX  reviewed  ← VSQ,VSW,UDR  research/packets/precision_alta/alcance.md
+VSY  reviewed  ← VSU  research/reviews/frontera_entera/alcance.md
+VSZ  reviewed  ← VSM  research/packets/una_opcion/alcance.md
+VTA  reviewed  ← VSM,VSU  research/packets/ecos_traslados/alcance.md
+VTB  reviewed  ← VSZ  research/reviews/equilibrio/alcance.md
+VTC  lean  ← VSM  FirstRatio.lean
+VTD  lean  ← VTC  FirstTarget.lean
+VTE  reviewed  ← VSX  research/packets/prueba_extremo/alcance.md
+VTF  reviewed  ← VTE  research/packets/coste_mensaje/alcance.md
+VTJ  reviewed  ← VTB  research/reviews/anclaje_bloques/alcance.md
+VTK  reviewed  ← VTF  research/reviews/frontera_mensaje/alcance.md
+VTL  reviewed  ← VTK  research/reviews/lectura_centro/alcance.md
+VTM  reviewed  ← VTJ  research/reviews/lectura_global/alcance.md
+VTN  lean  ← VTC  HarmonyLimit.lean
+VTO  lean  ← VTN  HarmonyBarrier.lean
+VTP  reviewed  ← -  research/packets/todas_bandas/alcance.md
+VTQ  reviewed  ← -  research/packets/paresfinales/alcance.md
+VTR  reviewed  ← VTM  research/reviews/listas_globales/alcance.md
+VTT  reviewed  ← -  research/packets/incidencias_altas/alcance.md
+VVB  reviewed  ← VTT  research/packets/cinco_primos/alcance.md
+VVG  lean  ← -  GapMoment.lean
+VVH  lean  ← -  GapTranslate.lean
+VVN  reviewed  ← VVB,VTT  research/packets/listas_dobles/alcance.md
+VVO  reviewed  ← VTT,VVL  research/packets/curvatura/alcance.md
+VWF  reviewed  ← VWE  research/packets/copias_filas/alcance.md
+VWG  reviewed  ← -  research/packets/opus_superior/alcance.md
+VWH  reviewed  ← -  research/packets/espectro_farey/alcance.md
+VWI  reviewed  ← VTA  research/packets/giros_comunes/alcance.md
+VWJ  reviewed  ← VTA  research/packets/opus_particion/alcance.md
+VWK  reviewed  ←   research/packets/cuatro_colores/alcance.md
+VWL  reviewed  ←   research/packets/segmentos_crt/alcance.md
+VWM  reviewed  ← VRA,VWF  research/packets/operador_filas/alcance.md
+VWN  reviewed  ← -  research/packets/proceso_colores/alcance.md
+VWO  reviewed  ← -  research/packets/multiplicador_primos/alcance.md
+VWP  reviewed  ← VWO  research/packets/energia_breve/alcance.md
+VWQ  reviewed  ← VWP  research/packets/ventanas_farey/alcance.md
+VWR  reviewed  ← VWH,VWP  research/packets/ondas_exactas/alcance.md
+VWS  reviewed  ← VWO  research/packets/signos_primos/alcance.md
+VWT  reviewed  ← VWO,VWQ  research/packets/todos_denominadores/alcance.md
+VWU  reviewed  ← VWO,VWF  research/packets/operador_suave/alcance.md
+VWV  reviewed  ← VWS  research/packets/cuadrado_uniforme/alcance.md
+VWW  reviewed  ← VWU  research/packets/producto_analitico/alcance.md
+VWX  reviewed  ←   research/packets/ofertas_reales/alcance.md
+VWY  reviewed  ←   research/packets/ley_cotangente/alcance.md
+VWZ  reviewed  ←   research/packets/ley_opciones/alcance.md
+VXA  reviewed  ←   research/packets/grado_frec/alcance.md
+VXB  reviewed  ←   research/packets/consultas_distintas/alcance.md
+VXC  reviewed  ←   research/packets/entropia_p/alcance.md
+VXD  reviewed  ←   research/packets/maximo_primos/alcance.md
+VXE  reviewed  ←   research/packets/rango_producto/alcance.md
+VXF  reviewed  ←   research/packets/paso_primo/alcance.md
+VXG  reviewed  ←   research/packets/fases_por_pareja/alcance.md
+VXH  reviewed  ← VXE  research/packets/mezcla_planos/alcance.md
+VXI  reviewed  ← VXF  research/packets/dos_umbrales/alcance.md
+VXJ  reviewed  ← VXH  research/packets/arcos_cuadraticos/alcance.md
+VYA  reviewed  ← VXB,VXJ  research/packets/consistencia_local/alcance.md
+VYB  reviewed  ← VWL,VXO  research/packets/descuento_general/alcance.md
+VYD  reviewed  ← VYB  research/packets/reciprocidad_cruces/alcance.md
+VYE  reviewed  ← VYD  research/packets/traslado_unico/alcance.md
+VYF  reviewed  ← VYB  research/packets/rectas_digitos/alcance.md
+VYG  reviewed  ← VYB,VYD  research/packets/umbral_filas/alcance.md
+
+[certificados]
+VXK  reviewed  ← -  research/packets/tabla_fija/alcance.md
+VXL  reviewed  ← VXK  research/packets/ramas_cortas/alcance.md
+VXM  reviewed  ← -  research/packets/testigos_siete/alcance.md
+VXN  lean  ← VXK,VXM  research/packets/mascara_primos/alcance.md
+VXO  reviewed  ← VXM  research/packets/testigos_once/alcance.md
+VXP  reviewed  ← VXO  research/packets/once_trece/alcance.md
+VXQ  reviewed  ← VXK,VXL,VXM  research/packets/arbol_grande/alcance.md
+VXR  reviewed  ← VXO,VXP  research/packets/cuatro_trece/alcance.md
+VXS  lean  ← VXK,VXN  research/packets/precios_bits/alcance.md
+VXT  reviewed  ← VXM,VXP  research/packets/puente_siete/alcance.md
+VXU  reviewed  ← VXM,VXQ  research/packets/intermedio_siete/alcance.md
+VXV  lean  ← VXL,VXN,VXS  research/packets/arbol_bits/alcance.md
+VXW  lean  ← VXM,VXN,VXS,VXU  research/packets/siete_lean/alcance.md
+VXX  reviewed  ← VXO,VXP,VXR  research/packets/buscar_trece/alcance.md
+VXY  lean  ← VXO,VXP,VXS,VXT,VXW  research/packets/tablas_lean/alcance.md
+VXZ  lean  ← VXP,VXR,VXX,VXY  research/packets/once_lean/alcance.md
+VYC  reviewed  ← VXO,VXX  research/packets/precios_filas/alcance.md

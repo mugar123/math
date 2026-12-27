@@ -1,0 +1,9 @@
+# B-315 · Alcance de la clasificación en 734
+
+El [dictamen independiente de lectura_final315](../../reviews/lectura_final315/informe.md) es favorable a los §§1–4 del [informe](informe.md) y a los certificados del orquestador integrados en ae0801256a5cb9ea8e619a7498871a19f9a32a61. Copia de lectura 517b5bd057e5f7f24890f40c9a8e444d45652d68, revisión integrada en 277651d59fac7c455e92ab23ada8379166a47caf.
+
+* Los recorridos de los dos controles de autor y del [control independiente](../../reviews/lectura_final315/control.py) con la opción de exhaustividad coincidieron en 96 niveles, con 81 793 listas y 8 376 892 máximos. La ejecución breve del último control no certifica la exhaustividad. El orquestador repitió también la búsqueda desde el principio y obtuvo el mismo certificado.
+* En las 127 clases para los primos de 7 a 733 hay exactamente $2\cdot24!$ vectores que cubren 734 sitios. Los primeros cien primos de esa lista tienen dos prefijos posibles, uno reflejado del otro. El grado 21 se produce una vez por cobertura. Siempre hay 111 incidencias de exceso y 309 parejas con multiplicidad. La clase módulo 7 solo puede ser 1 o 6. Dos ventanas consecutivas de longitud 734 no pueden ser cubiertas simultáneamente.
+* Para $M=733\#/5\#$, con la convención del informe, $j(M)=735$. Los $2\cdot24!$ comienzos por periodo son los de bloques **de longitud máxima** 734 sin enteros coprimos. Se admiten bloques maximales por inclusión mucho más cortos. Tenemos $L(734)=7$ y $L(n)=5$ en 735–738. Con [B-312](../arbol_grande/alcance.md) y [B-316](../puente_siete/alcance.md) se obtiene una tabla sin huecos en 239–1290.
+
+Se conserva por separado la aportación adicional del revisor sobre el nivel 131 y las parejas después del 433. La clasificación y las exclusiones de 735–738 son pruebas por cálculo entero. El teorema de [SevenExact](../../../SevenExact.lean) solo determina el corte en el conjunto especificado por su dominio.

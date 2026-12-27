@@ -1,0 +1,5 @@
+# Objeto del arbitraje
+
+Se contrasta el borrador simultanea/prueba.md del 25 de diciembre de 2026 como está, antes de consultar veredictos de terceros. La referencia de D local, D global y C es CRIBA.md. La fuente de datos para los multiplicadores es solo la tupla KNOTS de conjunto.py. Se busca refutar o confirmar el argumento para toda progresión y todas las marcas admisibles cuando X es suficientemente grande, así como los cálculos para 12/5 y las tres cantidades de D. No se pretende demostrar L general.
+
+Prueba finita prevista. Recalcular los pesos locales desde sumas divisorias, signos y derivadas de la convolución. Comparar el núcleo directo y la identidad de energía en periodos cortos con pendientes coprimas a cada denominador retenido. Evaluar los intervalos logarítmicos e integrar la envolvente de las 2000 por 860 celdas con techos independientes de los originales. Inyectar un signo opuesto, una energía incompatible y márgenes imposibles. Ninguna repetición finita sustituye el análisis de uniformidad.

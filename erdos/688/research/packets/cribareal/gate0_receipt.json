@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "20cc75d130b7cf962fa5be388417a2423c29ee0389c1ab43c50ccd450780e5a9",
+  "status": "pass",
+  "stdout_bytes": 302,
+  "stdout_sha256": "bff7f6a83679accb7bf09621c42b415f3b64420339e3199c925f9c40d97ea5d6",
+  "stdout_tail": "y 2 intervalo d (aprox.) 1.1142030101371148 1.1316124321705072 margen a 2 0.8683875678294928\ny 3 intervalo d (aprox.) 1.6713045152056722 1.697418648255761 margen a 2 0.3025813517442391\ny 5 intervalo d (aprox.) 2.0891306440070903 2.121773310319701 margen a 2 0.08913064400709031\nCONTROL_OK momentos 126\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.324
+}

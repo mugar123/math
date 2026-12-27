@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "07a4dd814cc9152aae02a7637a0ccf583e78b3cb8facdee4f63f70fc4e17112b",
+  "status": "pass",
+  "stdout_bytes": 129,
+  "stdout_sha256": "7fdbf6f0e478f83b0ba02d538ab501bc0c2f40f2e2128de91e385ab18a7d01c6",
+  "stdout_tail": "CONTROL_OK grados=205 men\u00fas=17325 grupos=54 rellenos=64 traslaciones=216 colisiones=120 palabras=243 redondeos=1239 mitades=243\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.528
+}

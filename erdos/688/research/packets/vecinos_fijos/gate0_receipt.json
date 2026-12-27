@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "f548c62464585ba65931783cc1b353936ec95dfe8ce2933ec9b7936935c27213",
+  "status": "pass",
+  "stdout_bytes": 530,
+  "stdout_sha256": "3441b72c94807a1e189c8ec3439a268066b29460c47535e59c3210824f27a5d7",
+  "stdout_tail": "CONTROL_OK holguras (863, 36, 2, 1642, 1638, 875, 747, 743, 6, 18, 14, 463, 5, 84, 1597, 2521, 40) frecuencias (55, 281151, 24, 4, 20) caracteres (710, 14430, 1420) sitios (120, 40544, 36) ocupaci\u00f3n (12, 12, 12, 12, 12) caminos (61, 892, 307, 351) intervalos 216 ejemplo (3358588928, 1601, 3586, 1108, [268, 267, 258, 264], [227, 234, 223, 223, 233, 223], [(1048576, 42209, 1939902, 1939200), (1046616, 41527, 1930597, 1928149)]) muestras (23, 125, 2000, 463, 4144) exterior ([9, 15], 141, 148) respuestas (9200, 2623, 200, 593)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 3.079
+}

@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "4d11a6d724cd1597253ef9b5c1f9c10d27d711015869d853f9d7a5223fc271bc",
+  "status": "pass",
+  "stdout_bytes": 123,
+  "stdout_sha256": "0fa6f2f92fda9f6e95029a86710a86f1d41704e49f75758e9cc4fde9e71a6736",
+  "stdout_tail": "CONTROL_OK grupos 43292 maximo 73388/2856433 0.025692183222921734 margen 0.07430781677707826 transporte 945 auxiliares 132\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.869
+}

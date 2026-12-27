@@ -1,0 +1,9 @@
+{
+  "constants": {
+    "kappa": "22609/20000",
+    "margen": "764430653227/27132384000000000",
+    "registros": "766"
+  },
+  "script": "verify.py",
+  "script_sha256": "931441857149bc8ea1ad55f2327989c07c1292a49a0e8635c5566a3f8771d87a"
+}

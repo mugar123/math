@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "88f519c9bec977f4c44ea67482d09bd01fa7cd45f54e0bc792e4337581249226",
+  "status": "pass",
+  "stdout_bytes": 139,
+  "stdout_sha256": "a36563211658d63d616b84d306a67199c9def3aa7bfb983e5d7cb857b04ab11a",
+  "stdout_tail": "{'cases': 62790, 'pairs': 64787, 'moved_one': 43248, 'free': 69505, 'left': 346752}\nminimum finite margin 0.0012286296681730067\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.979
+}

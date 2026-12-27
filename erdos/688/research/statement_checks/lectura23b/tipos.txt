@@ -1,0 +1,267 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+PrimeBridge.lean · Erdos688.PrimeBridge · Admissible
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+Energy.lean · Erdos688.Energy · degree
+OverlapKernel.lean · Erdos688.Sync · weight diag
+BandLoss.lean · Erdos688.Redundancy · lost missing nominal
+Bands.lean · Erdos688.Bands · band
+AnchorTriples.lean · Erdos688.Anchor · B
+AnchorTranslation.lean · Erdos688.Anchor · translate
+AnchorPair.lean · Erdos688.Anchor · density
+AnchorCriterion.lean · Erdos688.Anchor · lowerCount upperCount Margin
+SieveQuadratic.lean · Erdos688.Sieve · constant
+MenuScale.lean · Erdos688.MenuBound · factor left right scale_root scale_margin
+MenuData.lean · Erdos688.MenuBound · u v σ P s α Q H r y z t diagScale Lists cap_identity y_identity Q_bound product_bound admissible density_range
+MenuLimits.lean · Erdos688.MenuBound · tendsto_s tendsto_alpha tendsto_r tendsto_y tendsto_z tendsto_t tendsto_diag
+MenuMargin.lean · Erdos688.MenuBound · tendsto_left tendsto_right margin_eventually pair_lower_eventually mass_upper mass_gap_eventually
+MenuLoss.lean · Erdos688.MenuBound · loss_eventually subband extended_loss_eventually missing_empty
+MenuCapacity.lean · Erdos688.MenuBound · gain threshold holes_eventually no_cover_eventually sup_eventually limsup_le_threshold
+MenuNumber.lean · Erdos688.MenuBound · mass_lower gain24 gain49 threshold24_lt threshold49_lt room49
+MenuTarget.lean · Erdos688.MenuBound · bound24 bound49 holes49 budget_eventually translated_necessary translated49
+
+def IsPrime (p : Nat) : Prop :=
+  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+def Admissible (n p : Nat) : Prop :=
+  IsPrime p ∧ n ^ 9 < p ^ 25 ∧ p ≤ n
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+noncomputable def weight (S : Finset ℕ) : ℝ := ∑ p ∈ S, (p:ℝ)⁻¹
+
+noncomputable def diag (S : Finset ℕ) : ℝ := ∑ p ∈ S, ((p:ℝ)⁻¹)^2
+
+def lost (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (degree P a m - 1)
+
+def missing (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  (List.range' 1 n).toFinset.filter fun m => degree P a m = 0
+
+noncomputable def nominal (n : ℕ) (P : Finset ℕ) :=
+  (P.toList.map (fun p => (n+p-1)/p)).sum
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def B (d : ℕ) := d.choose 2 - (d - 1)
+
+def translate (a : ℕ → ℕ) (h p : ℕ) := (a p + h) % p
+
+noncomputable def density (M : ℕ → Finset ℕ) (p : ℕ) : ℝ :=
+  ((M p).card : ℝ) * (p:ℝ)⁻¹
+
+noncomputable def lowerCount (n H : ℕ) (P : Finset ℕ) (W : ℝ) :=
+  (n:ℝ) * (Sync.weight P ^ 2 - Sync.diag P) / 2 -
+    (H:ℝ) * Sync.weight P ^ 2 / 2 - 3 * (P.card : ℝ)^2 / 2 - W
+
+noncomputable def upperCount (n : ℕ) (P : Finset ℕ) :=
+  (n:ℝ) * Sync.weight P ^ 2 / 2 + (P.card : ℝ)^2 / 2
+
+def Margin (n H : ℕ) (P : Finset ℕ) (W D c K b₀ b₁ Z : ℝ) : Prop :=
+  (H:ℝ) * (K + (P.card : ℝ)^2) + (n:ℝ)/2 * c^2 * (D * Sync.diag P) +
+      Real.sqrt (upperCount n P * ((P.card : ℝ)^2 * (D * (H * b₁^2 + Z^2)))) <
+    lowerCount n H P W * ((H * b₀^2 - Z^2) * b₀)
+
+noncomputable def constant (H : ℕ) := (2+2*(2*π)^2) * H
+
+noncomputable def factor : ℝ := 2+2*(2*π)^2
+
+noncomputable def left (a s y d z k : ℝ) : ℝ :=
+  (k+y) + (1/2)*40^2*factor*d +
+    Real.sqrt ((s^2/2+a^3*y/2)*y*factor*(1+z))
+
+noncomputable def right (a s y d z t r w : ℝ) : ℝ :=
+  ((s^2-a^2*d)/2 - t*s^2/2 - 3*a^3*y/2 - w) * ((r^2-z)*r)
+
+theorem scale_root {n H a : ℝ} (hn : 0 < n) (hH : 0 < H) (ha : 0 < a)
+    (s y z : ℝ) :
+    Real.sqrt ((n*s^2/2+n*a^3*y/2) * (n*a^3*y * (factor*H*a*(H*a^2+a^2*(H*z))))) =
+      H*n*a^3 * Real.sqrt ((s^2/2+a^3*y/2)*y*factor*(1+z))
+
+theorem scale_margin {n H : ℕ} (P : Finset ℕ) {a y d z t Q k r w : ℝ}
+    (hn : 0 < (n:ℝ)) (hH : 0 < (H:ℝ)) (ha : 0 < a)
+    (hy : (P.card : ℝ)^2 = n*a^3*y) (hd : Sync.diag P = a^2*d)
+    (hz : Q^2 = H*z) (ht : (H:ℝ) = n*t)
+    (h : left a (Sync.weight P) y d z k < right a (Sync.weight P) y d z t r w) :
+    Margin n H P (n*w) (Sieve.constant H * a) 40 (n*a^3*k) (a*r) a (a*Q)
+
+noncomputable abbrev u : ℝ := 37/100
+
+noncomputable abbrev v : ℝ := 99/200
+
+noncomputable abbrev σ : ℝ := 1/300
+
+noncomputable def P (n : ℕ) := band n u v
+
+noncomputable def s : ℝ := Real.log (v/u)
+
+noncomputable def α (n : ℕ) := (n:ℝ) ^ (-σ)
+
+noncomputable def Q (n : ℕ) := (n:ℝ) ^ v
+
+noncomputable def H (n : ℕ) := ⌊(n:ℝ) ^ ((199:ℝ)/200)⌋₊+1
+
+noncomputable def r (n : ℕ) := 1 - (n:ℝ) ^ (-(u-σ))
+
+noncomputable def y (n : ℕ) := (((P n).card:ℝ)/Q n)^2
+
+noncomputable def z (n : ℕ) := Q n ^ 2 / (H n:ℝ)
+
+noncomputable def t (n : ℕ) := (H n:ℝ) / n
+
+noncomputable def diagScale (n : ℕ) := Sync.diag (P n) / (α n)^2
+
+def Lists (n : ℕ) (d : ℝ) : Prop :=
+  ∃ M : ℕ → Finset ℕ,
+    (∀ p ∈ P n, ∀ b ∈ M p, b < p) ∧
+    (∀ p ∈ P n, (M p).card = ⌊α n * p⌋₊) ∧
+    ∀ A : Finset ℕ, A ⊆ P n → Sync.weight A ≤ 3/10 * α n →
+      ∀ b : ℕ → ℕ, (∀ p ∈ A, b p ∈ M p) →
+        d * (∑ x ∈ Icc 1 n, (B (degree A b x) : ℝ)) ≤ n * α n ^ 3
+
+theorem cap_identity {n : ℕ} (hn : 0 < n) :
+    (n:ℝ) * α n ^ 3 = Q n ^ 2
+
+theorem y_identity {n : ℕ} (hn : 0 < n) :
+    ((P n).card:ℝ)^2 = n*α n^3*y n
+
+theorem Q_bound {n : ℕ} (hn : 1 ≤ n) : Q n ^ 2 ≤ H n
+
+theorem product_bound {n : ℕ} (hn : 1 ≤ n) :
+    ∀ p ∈ P n, ∀ q ∈ P n, p*q ≤ H n
+
+theorem admissible {n : ℕ} (hn : 1 ≤ n) : ∀ p ∈ P n, Admissible n p
+
+theorem density_range {n : ℕ} {M : ℕ → Finset ℕ} (hn : 0 < n)
+    (hm : ∀ p ∈ P n, (M p).card = ⌊α n * p⌋₊) :
+    ∀ p ∈ P n, α n * r n ≤ density M p ∧ density M p ≤ α n ∧
+      ((M p).card:ℝ) ≤ α n * Q n
+
+theorem tendsto_s : Tendsto (fun n => Sync.weight (P n)) atTop (𝓝 s)
+
+theorem tendsto_alpha : Tendsto α atTop (𝓝 0)
+
+theorem tendsto_r : Tendsto r atTop (𝓝 1)
+
+theorem tendsto_y : Tendsto y atTop (𝓝 0)
+
+theorem tendsto_z : Tendsto z atTop (𝓝 0)
+
+theorem tendsto_t : Tendsto t atTop (𝓝 0)
+
+theorem tendsto_diag : Tendsto diagScale atTop (𝓝 0)
+
+theorem tendsto_left (k : ℝ) :
+    Tendsto (fun n => left (α n) (Sync.weight (P n)) (y n) (diagScale n) (z n) k)
+      atTop (𝓝 k)
+
+theorem tendsto_right (w : ℝ) :
+    Tendsto (fun n => right (α n) (Sync.weight (P n)) (y n) (diagScale n) (z n)
+      (t n) (r n) w) atTop (𝓝 (s^2/2-w))
+
+theorem margin_eventually {k w : ℝ} (hw : w < s^2/2-k) :
+    ∀ᶠ n : ℕ in atTop, Margin n (H n) (P n) (n*w) (Sieve.constant (H n) * α n) 40
+      (n*α n^3*k) (α n*r n) (α n) (α n*Q n)
+
+theorem pair_lower_eventually :
+    ∀ᶠ n : ℕ in atTop, (α n*Q n)^2 ≤ H n * (α n*r n)^2
+
+theorem mass_upper : s < 117/400
+
+theorem mass_gap_eventually :
+    ∀ᶠ n : ℕ in atTop,
+      40 * (α n * Sync.weight (P n)) ≤ (40-1) * (3/10 * α n)
+
+theorem loss_eventually {d w : ℝ} (hd : 0 < d) (hw : w < s^2/2-1/d) :
+    ∀ᶠ n : ℕ in atTop, Lists n d →
+      ∀ a : ℕ → ℕ, (n:ℝ)*w < (lost n (P n) a : ℝ)
+
+theorem subband {c : ℝ} (hc : c ≤ u) {n : ℕ} (hn : 1 ≤ n) :
+    P n ⊆ band n c 1
+
+theorem extended_loss_eventually {d w c : ℝ} (hd : 0 < d) (hw : w < s^2/2-1/d)
+    (hc : c ≤ u) :
+    ∀ᶠ n : ℕ in atTop, Lists n d →
+      ∀ a : ℕ → ℕ, (n:ℝ)*w < (lost n (band n c 1) a : ℝ)
+
+theorem missing_empty {c : ℝ} {a : ℕ → ℕ} {n : ℕ}
+    (h : ∀ m : ℕ, 1 ≤ m → m ≤ n → ∃ p : ℕ, p.Prime ∧ (n:ℝ)^c < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]) :
+    missing n (band n c 1) a = ∅
+
+noncomputable def gain (d : ℝ) := s^2/2 - 1/d
+
+noncomputable def threshold (d : ℝ) := Real.exp (-1 - gain d)
+
+theorem holes_eventually {d c h : ℝ} (hd : 0 < d) (hc : 0 < c) (hu : c ≤ u)
+    (hh : h < 1 + gain d - Real.log (1/c)) :
+    ∀ᶠ n : ℕ in atTop, Lists n d →
+      ∀ a : ℕ → ℕ, (n:ℝ)*h < ((missing n (band n c 1) a).card : ℝ)
+
+theorem no_cover_eventually {d c : ℝ} (hd : 0 < d) (hc : threshold d < c)
+    (hu : c ≤ u) :
+    ∀ᶠ n : ℕ in atTop, Lists n d → ¬ Erdos688Prop n c
+
+theorem sup_eventually {d c : ℝ} (hd : 0 < d) (hc : threshold d < c) (hu : c ≤ u)
+    (hl : ∀ᶠ n : ℕ in atTop, Lists n d) :
+    ∀ᶠ n : ℕ in atTop, epsilonFunction n ≤ c
+
+theorem limsup_le_threshold {d : ℝ} (hd : 0 < d) (hu : threshold d < u)
+    (hl : ∀ᶠ n : ℕ in atTop, Lists n d) :
+    limsup epsilonFunction atTop ≤ threshold d
+
+theorem mass_lower : 29105475/100000000 < s
+
+theorem gain24 : (68976:ℝ)/100000000 < gain 24
+
+theorem gain49 : (2194827:ℝ)/100000000 < gain 49
+
+theorem threshold24_lt : threshold 24 < 3676258/10000000
+
+theorem threshold49_lt : threshold 49 < 3598931/10000000
+
+theorem room49 : 297/1000000 < 1 + gain 49 - Real.log (1/((9:ℝ)/25))
+
+theorem bound24 (hl : ∀ᶠ n : ℕ in atTop, Lists n 24) :
+    limsup epsilonFunction atTop < 3676258/10000000 ∧
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem bound49 (hl : ∀ᶠ n : ℕ in atTop, Lists n 49) :
+    limsup epsilonFunction atTop < 3598931/10000000 ∧
+    limsup epsilonFunction atTop < 3599/10000
+
+theorem holes49 :
+    ∀ᶠ n : ℕ in atTop, Lists n 49 →
+      ∀ a : ℕ → ℕ, (n:ℝ)*(297/1000000) < ((missing n (band n (9/25) 1) a).card : ℝ)
+
+theorem budget_eventually {c h w : ℝ} (hc : 0 < c) (hu : c ≤ u)
+    (hw : h + Real.log (1/c) - 1 < w) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ, ((missing n (band n c 1) a).card:ℝ) ≤ n*h →
+      (lost n (P n) a:ℝ) ≤ n*w
+
+theorem translated_necessary {d c h : ℝ} (hd : 0 < d) (hc : 0 < c) (hu : c ≤ u)
+    (hh : h < 1 + gain d - Real.log (1/c)) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ, ((missing n (band n c 1) a).card:ℝ) ≤ n*h →
+      ∀ M : ℕ → Finset ℕ, (∀ p ∈ P n, ∀ b ∈ M p, b < p) →
+      (∀ p ∈ P n, (M p).card = ⌊α n * p⌋₊) →
+      ∃ j < H n, ∃ A : Finset ℕ, A ⊆ P n ∧ Sync.weight A ≤ 3/10 * α n ∧
+        (∀ p ∈ A, (a p + j) % p ∈ M p) ∧
+        n*α n^3 < d * ∑ x ∈ Icc 1 n, (B (degree A (translate a j) x) : ℝ)
+
+theorem translated49 :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      ((missing n (band n (9/25) 1) a).card:ℝ) ≤ n*(297/1000000) →
+      ∀ M : ℕ → Finset ℕ, (∀ p ∈ P n, ∀ b ∈ M p, b < p) →
+      (∀ p ∈ P n, (M p).card = ⌊α n * p⌋₊) →
+      ∃ j < H n, ∃ A : Finset ℕ, A ⊆ P n ∧ Sync.weight A ≤ 3/10 * α n ∧
+        (∀ p ∈ A, (a p + j) % p ∈ M p) ∧
+        n*α n^3 < 49 * ∑ x ∈ Icc 1 n, (B (degree A (translate a j) x) : ℝ)

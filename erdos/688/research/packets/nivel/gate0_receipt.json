@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "84ac92b17ab429f936c190b0de6492b754f90972c2fca321b17aca3c54f7855f",
+  "status": "pass",
+  "stdout_bytes": 110,
+  "stdout_sha256": "492b7e74d0af45345d179f3194b2f78bd366f00cbbaa24924a610206e83208a4",
+  "stdout_tail": "cortes 54 rect\u00e1ngulos dobles 2720 igualdades 1726\nm\u00e1rgenes 284\npalabras 9216 ramas [33, 75, 728]\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.819
+}

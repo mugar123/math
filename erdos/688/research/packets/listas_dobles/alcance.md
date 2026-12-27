@@ -1,0 +1,13 @@
+# B-239 · Decisión tras la revisión de las listas dobles
+
+El 27 de diciembre de 2026 UTC el orquestador incorpora los cuatro apartados del [enunciado de B-239](informe.md), bajo el [teorema 3 de Rudnev](https://arxiv.org/abs/1407.0426v5), [B-218](../incidencias_altas/alcance.md) y el recorte de grado precisado en la [lectura independiente de Codex](../../reviews/lectura_dobles/informe.md).
+
+Sea $1/e\le u\le0{,}37$, $\delta=(3u-1)/2$, $1<b<2$ fijos. En la franja $S=(n^u,bn^u]$ de primos se asigna una clase a cada uno. Si el exceso total $W_S$ es a lo sumo $n^{1-\delta+o(1)}$, entonces para traslaciones típicas del §1 se obtienen $n^{4u-o(1)}$ **parejas distintas de productos** con las condiciones simultáneas del teorema. Para parámetros y recuentos uniformes deben usarse los márgenes de $\beta>0$ fijo en (2) y en §8. La forma con $o(1)$ se obtiene por diagonalización.
+
+Las dos listas se refieren a cuatro sitios. Los primos que inciden en dos sitios diferentes del grupo se reducen al primo fijado. El recuento exige respetar las dos comparaciones interiores y las cuatro cruzadas, con las correspondientes alturas de los cocientes reducidos. La selección de los pares de listas depende del intervalo de direcciones. La ausencia de repetición de parejas cruzadas vale **después** de seleccionar y en todo ese intervalo. Una lista puede intervenir en varios pares. Por sí solas las dos primeras marcas no detectan siempre las repeticiones.
+
+Para el paso de la línea 356 a la constante 24 de B-232 (7) se adopta el argumento del §5 del dictamen. En los bloques planos se aplica B-218 (4) con $a=1$ y orígenes trasladados. La suma de normas de los bloques disjuntos es a lo sumo $(\sqrt{4/u}+o(1))N$ y su cuadrado es menor que $24N^2$. Esta precisión mantiene el recorte de grado. La cota en orden de magnitud basta para el teorema de B-239.
+
+El [control independiente](../../reviews/lectura_dobles/control.py) discrimina la repetición exclusiva entre segundas marcas en las direcciones 1140 y 4276. El otro ensayo, con dos presentaciones de la misma pareja cuando se fija como raíz, impide suponer unicidad a partir de las restricciones locales que se ensayaron. Ambos son controles finitos. La huella SHA-256 de la prueba es `556bdcf67986fdf1578a074bc0ad7f6f9d0959193126a7d6db7fc3d40d5bf1b8`.
+
+Para mejorar la potencia de $W_S$ habría que acotar la disponibilidad simultánea de las dos listas completas. Una prueba podría fijar una pareja de productos y medir la unión de las ventanas de traslaciones donde existe alguna presentación restante, como en §10 del dictamen. La cota trivial de todas las parejas posibles aún admite la cantidad exigida por el teorema.

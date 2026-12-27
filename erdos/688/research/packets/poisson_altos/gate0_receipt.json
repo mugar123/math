@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "af6abbe044b7ec15a804b6f4e3812f50fa6c9fef22553a0a721bdee79cbc61b9",
+  "status": "pass",
+  "stdout_bytes": 333,
+  "stdout_sha256": "4daff635718e683a0b9bf4856d0401c7851cbd01546b1936a483d99c9c95df15",
+  "stdout_tail": "CONTROL_OK arcos=5208 determinantes=114610 progresiones=1205 consultas=36992 m\u00ednimos_estrictos=1037 marcas_extra=48 omisiones=4455 costes=5184 energ\u00edas=243 transmisiones=792 recortes=3072 historias=216 elecciones=1248 pasos=2496 m\u00faltiples=280 ra\u00edces=(12421493/200000000,31053733/500000000) (4334337/200000000,10835843/500000000)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.224
+}

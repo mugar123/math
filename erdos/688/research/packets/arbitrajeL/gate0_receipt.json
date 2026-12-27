@@ -1,0 +1,30 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "42f21b6db71b144737d008e168a960554bc8e0f7a80a862cfc93625cb4f99812",
+  "status": "pass",
+  "stdout_bytes": 656,
+  "stdout_sha256": "fa386c811df11d3647ad2819fd69a31cf4984262e302e9fc44b84a2522282311",
+  "stdout_tail": "I inferior 945142174375565133241/9669379574180972233980 0.09774589642744702 T superior 1589470998715851820525898891573806673766613/58121656798977698053931817412376403808593750 0.027347310559526394\nC 12511721/100000000 0.12511721 margen 1.721e-05\nD 6262349/50000000 0.12524698 margen 6.98e-06\nciclo8 70079/100000000 0.00070079 margen 0.00010079\nciclo6 2244449/100000000 0.02244449 margen 0.00044449\nnucleo3 3173/4000000 0.00079325 margen 9.325e-05\nnucleo4 334393/50000000 0.00668786 margen 8.786e-05\nnucleo5 27837/25000000 0.00111348 margen 0.00011348\ngrafos no vac\u00edos de v\u00e9rtices 33867\ntriple [60013, 60017, 60029] a -216212465466408 factor 2\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.476,
+  "fuzz_checks": [
+    {
+      "name": "triple",
+      "regime": "L=10^6, d=1, C=2, m=1, tres primos exactos y t negativo",
+      "status": "pass"
+    },
+    {
+      "name": "grafos",
+      "regime": "Todos los grafos simples etiquetados de orden 1 a 6, k=1..4",
+      "status": "pass"
+    },
+    {
+      "name": "serie_C",
+      "regime": "k=0..17, dos expansiones racionales y cota del resto",
+      "status": "pass"
+    }
+  ]
+}

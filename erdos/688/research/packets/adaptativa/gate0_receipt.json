@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "1f017f5f90136b99db405ad29a74fd50788388b5b74e0fa88149273449777aab",
+  "status": "pass",
+  "stdout_bytes": 91,
+  "stdout_sha256": "38747d92a5cab613d258a9f9a8fe4b12e8eb3b93d36c3bfe53f3c79debde6bc1",
+  "stdout_tail": "cota 2709/125000 muestras 175 momentos 512\nCONTROL_OK elecciones adaptativas y filas 35420\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.319
+}

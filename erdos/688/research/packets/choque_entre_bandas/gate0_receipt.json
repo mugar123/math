@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "25152754e7a7128370dc3824890bf58c7b48f07282d67b994e0f503d10892f77",
+  "status": "pass",
+  "stdout_bytes": 173,
+  "stdout_sha256": "04006afd691268eedcde0d5064e01fc8d9b466f99e99a73f661028936e769b52",
+  "stdout_tail": "CONTROL_OK perfiles=1156 centro=234/4001 marcadas=3419 listas_m\u00faltiples=424 cambios=7356 auxiliares=5 intervalos=728 signos=81 brecha=224696/3699489 plano=289 m\u00e1rgenes=10\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 2.481
+}

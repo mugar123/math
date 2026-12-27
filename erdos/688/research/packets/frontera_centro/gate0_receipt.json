@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "3516c765fc1dba6e4449c657734c0ae63d85f8f6db4b67a34e5e4542ef099244",
+  "status": "pass",
+  "stdout_bytes": 85,
+  "stdout_sha256": "0a408ec2b8635621e909eef2763365520b449c765d7077edd4b6ca77b368b91a",
+  "stdout_tail": "posiciones 14472 residuos 3371259 parejas 20642\ngeometr\u00eda 301 restas 729\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 2.559
+}
