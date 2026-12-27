@@ -1,7 +1,7 @@
 {
   "state_version": 138,
   "priority_revision": 15,
-  "catalogue_revision": 289,
+  "catalogue_revision": 291,
   "priority_log": [
     {
       "revision": 1,
@@ -5043,7 +5043,7 @@
         "research/packets/rectas_digitos/verificar.py",
         "research/packets/descuento_general/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-338",
@@ -5067,7 +5067,7 @@
         "research/packets/umbral_filas/verificar.py",
         "research/packets/rectas_digitos/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-339",
@@ -5123,34 +5123,6 @@
   ],
   "claims": [
     {
-      "id": "B-337",
-      "role": "producer",
-      "key": "1de4d1dc091278c363e90775dea456774383dbbea7039ba3072c38be7ce002e2",
-      "worker": "nucleo_rigido",
-      "assigned": "2026-12-27T18:05:16+00:00",
-      "base": "8677b6f9adc365ab83c96e293f057f5da13054c9",
-      "head": "8677b6f9adc365ab83c96e293f057f5da13054c9",
-      "versions": {
-        "state_version": 135,
-        "priority_revision": 15,
-        "catalogue_revision": 285
-      }
-    },
-    {
-      "id": "B-338",
-      "role": "producer",
-      "key": "dc01e8f8209acbef183f733f6a0f909257e0e3faf3a9c1aa1249316439537561",
-      "worker": "filas_periodicas",
-      "assigned": "2026-12-27T18:28:30+00:00",
-      "base": "88ce32acbd852ea247cca50464d4af26a9974b19",
-      "head": "88ce32acbd852ea247cca50464d4af26a9974b19",
-      "versions": {
-        "state_version": 137,
-        "priority_revision": 15,
-        "catalogue_revision": 288
-      }
-    },
-    {
       "id": "B-339",
       "role": "producer",
       "key": "95506f3480891f2b31ebb2885f224d98af76924d2b1c3810b9addc1e377f4503",
@@ -5176,6 +5148,34 @@
         "state_version": 138,
         "priority_revision": 15,
         "catalogue_revision": 289
+      }
+    },
+    {
+      "id": "B-337",
+      "role": "reviewer",
+      "key": "1de4d1dc091278c363e90775dea456774383dbbea7039ba3072c38be7ce002e2",
+      "worker": "lectura_rigidez337",
+      "assigned": "2026-12-27T19:23:27+00:00",
+      "base": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
+      "head": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 291
+      }
+    },
+    {
+      "id": "B-338",
+      "role": "reviewer",
+      "key": "dc01e8f8209acbef183f733f6a0f909257e0e3faf3a9c1aa1249316439537561",
+      "worker": "lectura_periodos338",
+      "assigned": "2026-12-27T19:23:27+00:00",
+      "base": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
+      "head": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 291
       }
     }
   ],
@@ -12501,6 +12501,48 @@
         "research/reviews/lectura_septima/control.py": "69f7bf08aa6ada8b833090eb0f47c9dbb92303b1abcc6ec6daf03de175bd4f86"
       },
       "next": "Favorable como prueba escrita a (1)–(19) con extremos inferiores estrictos en la descripción finita de parejas de §4.1. La diferencia es O_c(n^{-c}) y el test de 1020 la distingue. Apéndices A y B del dictamen pendientes de otra revisión. Falta demostrar la hipótesis."
+    },
+    {
+      "id": "B-337",
+      "role": "producer",
+      "key": "1de4d1dc091278c363e90775dea456774383dbbea7039ba3072c38be7ce002e2",
+      "worker": "nucleo_rigido",
+      "assigned": "2026-12-27T18:05:16+00:00",
+      "base": "8677b6f9adc365ab83c96e293f057f5da13054c9",
+      "head": "8677b6f9adc365ab83c96e293f057f5da13054c9",
+      "versions": {
+        "state_version": 135,
+        "priority_revision": 15,
+        "catalogue_revision": 285
+      },
+      "finished": "2026-12-27T19:22:39+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/nucleo_rigido/informe.md": "4019ebbb555a11b634467cd282e20577d0d7ca0ddcf4ad82e02005f1e5364eaf",
+        "research/packets/nucleo_rigido/verificar.py": "9a54d34e0760ff19b8ad2b7b5a4b1708fe5051aac7c7fd39e517cdbd9dd3696e"
+      },
+      "next": "Contrastar de forma independiente el tamaño de los certificados y el uso de los primos de las progresiones. No se ha excluido la unión escasa."
+    },
+    {
+      "id": "B-338",
+      "role": "producer",
+      "key": "dc01e8f8209acbef183f733f6a0f909257e0e3faf3a9c1aa1249316439537561",
+      "worker": "filas_periodicas",
+      "assigned": "2026-12-27T18:28:30+00:00",
+      "base": "88ce32acbd852ea247cca50464d4af26a9974b19",
+      "head": "88ce32acbd852ea247cca50464d4af26a9974b19",
+      "versions": {
+        "state_version": 137,
+        "priority_revision": 15,
+        "catalogue_revision": 288
+      },
+      "finished": "2026-12-27T19:23:08+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/filas_periodicas/informe.md": "67ccb4e71c582ee3554c8f4708fccd264fe20e89af72139b7bb870ae6d331744",
+        "research/packets/filas_periodicas/verificar.py": "a41eaf8a43b88d78d5ea6e64333d3e0cfc9c407b5ef4620fb1faf182d06aac2b"
+      },
+      "next": "Auditar primero la densidad para periodos hasta cinco veces el cuadrado y los rangos de uniformidad. Las reglas con varias máscaras requieren una lectura aparte."
     }
   ]
 }
