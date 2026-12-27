@@ -1,0 +1,7 @@
+# B-334 · Cuotas simultáneas después de una sola traslación
+
+El [dictamen independiente de lectura_traslado334](../../reviews/lectura_traslado334/informe.md) es favorable a (1)–(16) del [informe](informe.md), integrado en bddfe5c00376676ea1439cf4beb08ba1dd1854d0. Copia de lectura fedf7179d40bc786006fe3328128a8c2dc78cb62, dictamen integrado en 48665f92d9fea5c5a17609663edbea5281d4d277. Es una prueba escrita. Se incorpora el [control independiente](../../reviews/lectura_traslado334/control.py) a la regresión.
+
+* La pérdida relativa tendente a cero en las dos franjas del §1 exige simultáneamente (1)–(4) con un solo traslado de todas las clases. La ventana de longitud $n^{0.3661}$ es más ancha que la de [B-332](../reciprocidad_cruces/alcance.md). La separación de frecuencias se conserva y se añade la separación (3). Los sitios reciben exactamente $k$ colores cada uno, sin dos sitios distintos con los mismos dos colores.
+* La estimación (4) permite elegir cualquier parte de los sitios después del reparto. El error se mide en unidades de $kL$ y puede superar la cuota de una parte pequeña. En (6) la condición $p\ne s$ se aplica tanto a la suma por extremo como a la suma completa de $a_{ps,e}$. La diagonal se trata en total.
+* El anexo A del lector sobre la escala $L/k$ queda pendiente de otra revisión. Falta excluir el reparto (1)–(4). El teorema es una condición necesaria para aproximarse a $1/e$ y no modifica la constante.
