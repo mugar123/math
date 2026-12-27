@@ -36,6 +36,10 @@ for num, page in enumerate(writer.pages, 1):
     c.showPage()
     c.save()
     page.merge_page(PdfReader(layer).pages[0])
+# pdfTeX hashes the absolute output path in its trailer. Derive a fresh
+# identifier from the finished PDF objects so two checkouts can agree.
+writer._ID = None
+writer.generate_file_identifiers()
 writer.write(root / 'rainbow.pdf')
 finished = PdfReader(root / 'rainbow.pdf')
 assert len(finished.pages)==len(reader.pages)

@@ -12,3 +12,8 @@ __pycache__/
 *.exe
 !sources/fetch.sh
 lean/.lake/
+# Local caches used by working notes
+team/810/*/sources/
+team/810/*/tmp/
+team/810/*/*.html
+team/810/*/[0-9]*.txt
