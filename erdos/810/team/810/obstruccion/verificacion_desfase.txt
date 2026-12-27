@@ -1,0 +1,3 @@
+orden 294 celdas 37044 colores 2700
+parejas ordenadas distintas con 0, 1, 2 cruces activos [310176, 620352, 116640]
+fracción de dos cruces en esta tabla 0.11138613861386139

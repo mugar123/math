@@ -1,0 +1,3 @@
+semilla 810271232 tablas 72 arcoíris 49 mapas 396 soluciones 3469
+grupo S 2 orden 2 masa 8 soluciones 8
+grupo S 3 orden 6 masa 108 soluciones 108

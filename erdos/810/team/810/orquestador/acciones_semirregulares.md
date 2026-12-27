@@ -4,6 +4,8 @@
 
 ## 1. La versión con acciones semirregulares es general
 
+La [condición de traslaciones de Xiuzhi Yang](https://github.com/HandsomeSteven666/math-physics/blob/main/erdos-810-rainbow-c4/stage-report-2026-12-25/translation-equivariant-mappings/proof.md) se refiere a conjuntos de diferencias en un grupo abeliano, con la misma traslación en filas, columnas y colores. Aquí el grupo binario sólo etiqueta filas. Las permutaciones de estados y los dominios varían libremente en esta primera sección. En la aplicación cuadrática de más abajo, la energía de las parejas de parámetros de las filas es distinta de [la energía de la gráfica de un transversal de Yang](https://github.com/HandsomeSteven666/math-physics/blob/main/erdos-810-rainbow-c4/stage-report-2026-12-25/additive-energy-obstruction/proof.md).
+
 Sean P_i permutaciones de un conjunto Y y D_i⊂Y con
 
     P_i D_j ∩ P_j D_i = ∅                     si i≠j.                    (1)

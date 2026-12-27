@@ -4,6 +4,8 @@
 
 ## 1. Resultado
 
+El informe de Xiuzhi Yang del 25 de diciembre de 2026 [descarta energía aditiva de orden cúbico en la gráfica de un transversal binario denso](https://github.com/HandsomeSteven666/math-physics/blob/main/erdos-810-rainbow-c4/stage-report-2026-12-25/additive-energy-obstruction/proof.md). La hipótesis de polarización que se usa aquí fuerza energía de orden a lo sumo cuadrático. En efecto, para cada desplazamiento de entrada no nulo, cada diferencia de salida admite a lo sumo 2^c preimágenes. El régimen de energía y la exigencia de disjunción en toda la extensión son diferencias relevantes entre ambas obstrucciones.
+
 Sea V un espacio de dimensión m sobre el cuerpo binario, n=2^m. Se identifica ξ del dual con el carácter χ_ξ(x)=(−1)^{ξ(x)}. Para una permutación α de V de grado algebraico a lo sumo dos sea
 
     B(d,x) = α(d+x)+α(d)+α(x)+α(0),       B_d x = B(d,x).

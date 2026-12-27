@@ -2,6 +2,14 @@
 
 27-XII-2026. Programa de construcción para 810. El color queda determinado por una función arbitraria de la suma de las dos coordenadas y por la primera coordenada. Las pruebas siguientes reducen esta vía a un sistema explícito de restricciones. Los ejemplos pequeños no dan una respuesta asintótica.
 
+## Antecedente directo y alcance de estos cálculos
+
+En la revisión de prioridades del 27 de diciembre el principal identificó el [informe de Xiuzhi Yang del 25 de diciembre de 2026](https://github.com/HandsomeSteven666/math-physics/tree/main/erdos-810-rainbow-c4/stage-report-2026-12-25). Su [criterio de aplicaciones parciales equivariantes por traslaciones](https://github.com/HandsomeSteven666/math-physics/blob/main/erdos-810-rainbow-c4/stage-report-2026-12-25/translation-equivariant-mappings/proof.md) es exactamente (1) en grupos abelianos. En las coordenadas de Yang, (r,u)=(c−a_s,c+b_s), basta poner x=−r, y=u, z=−c para obtener la fórmula de esta nota. Yang incluye la recíproca para coloraciones equivariantes, la cota de empaquetamiento |S_V||V|≤n y una obstrucción robusta para intervalos. Estas partes se conservaron aquí para explicar la búsqueda. No se reivindica prioridad.
+
+* La [desigualdad ponderada de Yang](https://github.com/HandsomeSteven666/math-physics/blob/main/erdos-810-rainbow-c4/stage-report-2026-12-25/fourier-concentration-obstruction/proof.md) implica la barrera de traslaciones casi invariantes del apartado 2. De hecho excluye que la energía de Fourier se concentre en un número acotado de caracteres.
+* Su [argumento de energía aditiva](https://github.com/HandsomeSteven666/math-physics/blob/main/erdos-810-rainbow-c4/stage-report-2026-12-25/additive-energy-obstruction/proof.md) descarta el acuerdo afín en un subconjunto de tamaño lineal sobre cuerpos primos fijos sin exigir invertibilidad. En grupos binarios demuestra E₊({(s,a_s):s∈S})=o(n³) usando Balog–Szemerédi–Gowers, Freiman–Ruzsa en característica dos y Hales–Jewett de densidad. La obstrucción afín del apartado 2 es más elemental y en ese régimen más restringida. En [energía de las transversales](energia_transversales.md) propongo una prueba que extiende la cota de energía a grupos abelianos finitos de exponente arbitrario.
+* El informe de Yang contiene ejemplos de traslaciones verificados hasta lado 512. La búsqueda de aquí destaca los máximos dentro del modelo en unos pocos órdenes pequeños, según la búsqueda exhaustiva que se describe al final. No mejora el alcance de sus ejemplos grandes.
+
 ## 1. Criterio suficiente
 
 Sea G un grupo abeliano de orden n. Búsquese un conjunto S⊂G de tamaño k y para cada s∈S elíjase una descomposición s=a_s+b_s, con la condición

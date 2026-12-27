@@ -2,6 +2,8 @@
 
 27-XII-2026. Reducción exacta, con ampliación de orden por un factor cuatro, para los [transversales](../construccion/transversales.md). Se admiten grupos finitos arbitrarios G. Los productos actúan por la izquierda.
 
+Como antecedente, Xiuzhi Yang dio el [criterio de transversales abelianos](https://github.com/HandsomeSteven666/math-physics/blob/main/erdos-810-rainbow-c4/stage-report-2026-12-25/translation-equivariant-mappings/proof.md) y una [desigualdad de concentración de Fourier para sus soportes](https://github.com/HandsomeSteven666/math-physics/blob/main/erdos-810-rainbow-c4/stage-report-2026-12-25/fourier-concentration-obstruction/proof.md) en su informe del 25 de diciembre de 2026. Aquí se estudia la condición de retorno para una extensión a todas las posiciones de un grupo mayor, incluidas las que quedan fuera del soporte.
+
 **Proposición.** Sean S⊂G y descomposiciones s=a_s b_s para s∈S con la propiedad de que si s,t∈S, s≠t, entonces no están simultáneamente en S ambos a_s b_t y a_t b_s. Se puede embeber G en un grupo H de orden 4|G| y extender s↦a_s a una permutación α de H de forma que, para todas las traslaciones U_h(x)=hx y sus conjugadas V_h=α⁻¹ U_h α,
 
     S ∩ U_h⁻¹ V_h U_h⁻¹ S = ∅             (h≠1 en H).                   (1)

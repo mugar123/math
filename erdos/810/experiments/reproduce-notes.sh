@@ -5,7 +5,9 @@ cd "$(dirname "$0")/.."
 mkdir -p outputs/scratch
 python3 -B review/blocks-check.py > outputs/scratch/blocks-review.txt
 diff -u outputs/blocks-review.txt outputs/scratch/blocks-review.txt
-for program in block_iteration commutators dual_neighbours orientations pivots swap_entropy tensor_rank tournament_spectrum
+python3 -B review/octahedra-check.py > outputs/scratch/octahedra-review.txt
+diff -u outputs/octahedra-review.txt outputs/scratch/octahedra-review.txt
+for program in block_iteration commutators dual_neighbours metric_lifts orientations pivots swap_entropy tensor_rank tournament_spectrum
 do
     log="${program//_/-}.txt"
     python3 -B "experiments/$program.py" > "outputs/scratch/$log"

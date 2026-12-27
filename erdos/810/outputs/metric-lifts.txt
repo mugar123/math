@@ -1,0 +1,8 @@
+order 6, ordinary and transposed: 4296 4296
+ordinary / n^5 = 179/324
+cyclic product of order 12 counts 137472 137472
+cyclic product of order 18 counts 1043928 1043928
+cyclic product of order 30 counts 13425000 13425000
+square product of order 36, counts 18455616 18455616
+trials with successful 2-by-2 restriction: 120 of 120
+of which exactly constant on difference data: 46

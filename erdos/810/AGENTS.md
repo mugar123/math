@@ -41,3 +41,9 @@ El usuario ha especificado que el equipo debe continuar hasta la resolución **c
 ## Segunda revisión y continuación
 
 El revisor independiente `/root/review_blocks` ha examinado desde cero el argumento para bloques anidados con hipótesis espectral. Quedan en [el informe](review/blocks.md) la objeción resuelta, la reducción de alcance y los hashes correspondientes. Las otras notas de trabajo siguen siendo exploratorias, salvo donde haya un informe explícito. El orquestador retoma el problema completo y distribuye las vías de construcción y de obstrucción. El principal investiga la eliminación de las hipótesis de bloques y rango. Registrar por separado cada cambio de hipótesis y no inferir la densidad máxima en la clase general a partir de una afirmación de probabilidad.
+
+## Transferencia desde el modelo métrico
+
+El subagente independiente `/root/review_octahedra` examina el recuento de octaedros ordinarios, las cubiertas, el muestreo y la reducción al grupo local. El [informe](review/octahedra.md) identifica la versión revisada y las comprobaciones. Se conserva la distinción entre la cota sublineal del número de valores singulares grandes, la acotación en probabilidad en la iteración de bloques y la densidad de la tabla. La primera no implica por sí sola las otras conclusiones.
+
+El orquestador coordina el paso al régimen de pocos octaedros. Sus dos investigadores contrastan las construcciones con signos y las correlaciones residuales de los cruces. El principal examina la independencia condicional, la propagación entre subtablas y la extracción de estructuras a partir de las restricciones de los emparejamientos. La condición de cierre continúa siendo una respuesta al enunciado completo del 810.

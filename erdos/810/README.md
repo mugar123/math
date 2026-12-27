@@ -32,6 +32,14 @@ The [block argument](notes/block-iteration.md) gives a zero-density conclusion f
 
 The model has many aligned Latin subsquares. A general Latin square need not have this structure. The [second review](review/blocks.md) explains the gap and gives a reduction of the original question to **arbitrary** Latin squares of orders that are powers of two. It checks the [transfer](notes/block-transfer.md), [coupling lemma](notes/block-coupling.md), iteration and application, including a correction to the scope of the [initial application](review/versions/random-triangular-input.md). These notes received an independent Codex review. The Lean verification covers the original paper only.
 
+## An obstruction for arbitrary partial Latin squares
+
+The [octahedron bound](notes/octahedra.md) concerns any partial Latin square of order $n$ with at most $Kn$ symbols for fixed $K$. If every full rectangle on distinct rows and columns is rainbow, the number of ordered pairs of rectangles with the same symbol matrix is $o_K(n^5)$. Equivalently, two copies of a three-corner pattern in such a table rarely agree at the fourth corner on the scale $n^5$. One consequence is $\operatorname{tr}(L^4)=o_K(n)$ for the normalised crossing operator $L$.
+
+The proof uses a [sampling argument](team/810/obstruccion/sanders.md), [short steps](notes/metric-paths.md), [a local group](notes/metric-quotient.md) and [Ramsey selection](notes/metric-ramsey.md). It rules out positive density in metric group models with a fixed small error. Gowers and Long's theorem then gives the octahedron estimate without assuming such a model. The [third review](review/octahedra.md) checks the argument and explains how to pass from graphs to properly coloured tables.
+
+This leaves the case of few octahedra open. The spectral estimate still allows an unbounded number of large singular values. It supplies neither the nested blocks nor the boundedness in probability used in the earlier result. These notes have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -43,6 +51,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Run just the referee's exhaustive check | `python3 -B review/referee-1-check.py` | Python 3 with assertions enabled |
 | Reproduce the checks for the additional notes | `bash experiments/reproduce-notes.sh` | Python 3 and NumPy |
 | Check the block identities independently | `python3 -B review/blocks-check.py` | Python 3 with assertions enabled |
+| Check the octahedron and trace counts independently | `python3 -B review/octahedra-check.py` | Python 3 with assertions enabled |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
 The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.
@@ -50,7 +59,7 @@ The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLa
 ## Research materials
 
 - [Research log](RESEARCH.md) and [team assignments](AGENTS.md) record the search in Spanish. [Source instructions](sources/README.md) give the pinned catalogue revisions. Third-party paper caches and build dependencies are omitted.
-- [Team notes](team/810/PLAN.md) and [operator experiments](notes/operator.md) record approaches to the full problem. They include preliminary claims, failed attempts and unresolved questions. The review covers the paper. The formal proof does not depend on these notes.
+- [Team notes](team/810/PLAN.md) and [operator experiments](notes/operator.md) record approaches to the full problem. They include preliminary claims, failed attempts and unresolved questions. Each review covers the files it names. The formal proof is independent of these notes.
 - [The first report](review/referee-1.md), [its test program](review/referee-1-check.py) and [the follow-up](review/referee-1-followup.md) document what was checked. The [first draft](review/versions/referee-1-input.tex) is preserved to identify the exact review input.
 - [Permutations](notes/commutators.md) and [orientations](notes/orientations.md) give two approaches to the full statement. [The column experiment](review/columns.md) explains why one density amplification fails. The other working notes in `notes/` are exploratory unless explicitly covered in a report.
 - The initial screening also covered other problems. Files named `carry_check`, `hall_ideas`, `644` and `rosen` belong to that preliminary search.

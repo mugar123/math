@@ -1,0 +1,5 @@
+semilla 810271231
+tablas parciales 144
+grupo S 2 orden 2 traza cuarta normalizada 2
+grupo S 3 orden 6 traza cuarta normalizada 3
+grupo S 4 orden 24 traza cuarta normalizada 5

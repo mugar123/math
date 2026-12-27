@@ -2,6 +2,8 @@
 
 27-XII-2026. El propósito era construir ejemplos de densidad 1/3 con clases perfectas por elevaciones sucesivas. El bloqueo es local y afecta a cualquier cuadrado latino inicial. La prueba incluye un lema finito verificado por enumeración exacta. Este argumento no acota el orden de un cuadrado latino arbitrario que permita un único desplazamiento.
 
+Como antecedente, [Xiuzhi Yang, 25-XII-2026, sobre elevaciones por permutaciones de las fibras](https://github.com/HandsomeSteven666/math-physics/blob/main/erdos-810-rainbow-c4/stage-report-2026-12-25/permutation-voltage-rank/proof.md) da una obstrucción de rango para una sola clase perfecta de bloques, con tamaño de fibra fijo y permutaciones arbitrarias. La cuestión aquí es si se pueden encadenar elevaciones ternarias aditivas, sin restringir sus rangos.
+
 ## Construcción y resultado
 
 Escribimos F para el cuerpo de tres elementos. Sea L un cuadrado latino. Una matriz H de valores en F sirve en este paso si

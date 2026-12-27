@@ -32,6 +32,10 @@ aristas. Se agrupan las parejas por el conjunto exacto I=X∩Y. Los pares de res
 
 3. **Rango de un soporte.** Si B es una matriz sobre cualquier cuerpo, exactamente no nula en las celdas de A, entonces |M| ≤ rango(B)² para cualquier emparejamiento compatible. En las filas y columnas de M, reordenadas en paralelo, el producto entrada a entrada de B con su traspuesta es diagonal e invertible. Su rango está acotado por el producto de los dos rangos, descomponiendo B en matrices de rango uno. Así, por ejemplo, sobre F_p con p fijo, los soportes gobernados por un polinomio de grado acotado en las coordenadas de F_p^r × F_p^r y una condición de pertenencia a un subconjunto de F_p tienen rango polinómico en r por interpolación, insuficiente para un emparejamiento de orden p^r.
 
+## Comparación bibliográfica posterior
+
+La vía abeliana de traslaciones y empaquetamiento se encuentra en [Xiuzhi Yang, informe del 25-XII-2026](https://github.com/HandsomeSteven666/math-physics/tree/main/erdos-810-rainbow-c4/stage-report-2026-12-25), identificado por el principal al volver a cotejar prioridades. Véase la [comparación detallada](transversales.md). Para el primer obstáculo de esta nota hay también un [resultado de Yang sobre productos completos](https://github.com/HandsomeSteven666/math-physics/blob/main/erdos-810-rainbow-c4/stage-report-2026-12-25/full-product-nonamplification/proof.md), que incluye la extracción de una subtabla densa coloreable en cualquier factor a partir de una coloración del producto. El argumento elemental de rectángulos de esta nota sólo da un límite al número de factores.
+
 ## Referencias de contexto
 
 - El enunciado se leyó en `sources/ErdosProblems/810.lean` y `sources/ledger810.json`, y las notas previas en `RESEARCH.md`. El estatus de abierto en esas fuentes no certifica que no existan otros avances.
