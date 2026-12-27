@@ -1,0 +1,12 @@
+order automorphisms compatible_nonempty occurrences perfect 2 4 1 2 1
+order automorphisms compatible_nonempty occurrences perfect 3 24 5 12 2
+order automorphisms compatible_nonempty occurrences perfect 4 264 23 60 3
+order automorphisms compatible_nonempty occurrences perfect 5 4080 159 520 44
+cube order triples max_YW 4 8 2
+cube order triples max_YW 8 32 3
+cube order triples max_YW 16 128 4
+cube order triples max_YW 32 512 7
+cube order triples max_YW 64 2048 11
+cube order triples max_YW 128 8192 19
+cube order triples max_YW 256 32768 32
+cube order triples max_YW 512 131072 57

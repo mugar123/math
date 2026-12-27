@@ -33,3 +33,11 @@ Conservar en `review/` la versión examinada, cada objeción y su resolución. V
 ## Integración del primer resultado parcial
 
 El revisor independiente `/root/revision_810` realizó el primer arbitraje interno sin compartir el contexto de investigación. El seguimiento del 27 de diciembre de 2026 cerró las objeciones al teorema cuantitativo y a su comparación bibliográfica. El agente principal mantiene la prueba formal en `lean/`, la salida de la auditoría y las instrucciones de compilación. El orquestador coordina la búsqueda del enunciado completo. Para separar borradores y resultados, `team/810/` reúne las notas de trabajo y `paper/` contiene la versión revisada. Tratar cada resultado nuevo como candidato hasta una revisión independiente.
+
+## Objetivo único desde las 14.14 UTC
+
+El usuario ha especificado que el equipo debe continuar hasta la resolución **completa del 810**. Concentrar los esfuerzos en este problema. Una cota positiva menor, incluso verificada formalmente, o una refutación restringida a una familia particular no resuelven el objetivo. Mantener el artículo ya publicado como resultado parcial hasta disponer de una demostración que responda a todos los cuantificadores.
+
+## Segunda revisión y continuación
+
+El revisor independiente `/root/review_blocks` ha examinado desde cero el argumento para bloques anidados con hipótesis espectral. Quedan en [el informe](review/blocks.md) la objeción resuelta, la reducción de alcance y los hashes correspondientes. Las otras notas de trabajo siguen siendo exploratorias, salvo donde haya un informe explícito. El orquestador retoma el problema completo y distribuye las vías de construcción y de obstrucción. El principal investiga la eliminación de las hipótesis de bloques y rango. Registrar por separado cada cambio de hipótesis y no inferir la densidad máxima en la clase general a partir de una afirmación de probabilidad.

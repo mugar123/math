@@ -1,0 +1,3 @@
+r=3 N=3 longitud=8 trayectorias=19683 con índices distintos=0 traza esperada sin constantes por nº letras=[(1, 9), (2, 2286), (3, 8316)]/6561
+r=4 N=4 longitud=6 trayectorias=1720 con índices distintos=0 traza esperada sin constantes por nº letras=[(1, 12), (2, 508), (3, 528), (4, 144)]/4096
+r=6 N=6 longitud=6 trayectorias=279936 con índices distintos=4320 traza esperada sin constantes por nº letras=[(1, 36), (2, 5580), (3, 28800), (4, 10800)]/46656

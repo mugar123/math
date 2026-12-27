@@ -1,0 +1,7 @@
+Seed 810271229. Finite checks only.
+p=3, r=7, N=18. Negative test -5/7.
+  Fourier identities 144. Max Weyl collisions 6 <= 36.
+p=5, r=21, N=50. Negative test -19/21.
+  Fourier identities 6400. Max Weyl collisions 40 <= 100.
+p=7, r=43, N=98. Negative test -41/43.
+  Fourier identities 63504. Max Weyl collisions 106 <= 196.

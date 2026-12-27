@@ -1,0 +1,4 @@
+Seed 810271230. Exact finite check with k=3, n=1024, s=256.
+pair (0, 1), internal counts (19, 17), strongly compatible.
+pair (0, 2), internal counts (16, 19), strongly compatible.
+pair (1, 2), internal counts (18, 18), strongly compatible.

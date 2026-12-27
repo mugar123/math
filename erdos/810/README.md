@@ -26,6 +26,12 @@ $$
 
 For $2/3<c<1$ the first term improves the limiting coefficient obtained from [Gyárfás and Sárközy, Theorem 2.2](https://doi.org/10.1556/012.2023.01539) by $(1-c)/(2c)$. The paper explains the comparison and its range.
 
+## A further result for nested Latin squares
+
+The [block argument](notes/block-iteration.md) gives a zero-density conclusion for nested Latin squares under a spectral hypothesis. One application concerns [random triangular Latin squares](notes/random-triangular.md). In this model, add the two binary strings digit by digit modulo two, with an independent fair random flip for each pair of earlier prefixes. For every fixed $\delta>0$, the probability that one can select a fraction $\delta$ of the cells with every complete rectangle rainbow tends to zero as the order grows. The selection can depend on the entire square.
+
+The model has many aligned Latin subsquares. A general Latin square need not have this structure. The [second review](review/blocks.md) explains the gap and gives a reduction of the original question to **arbitrary** Latin squares of orders that are powers of two. It checks the [transfer](notes/block-transfer.md), [coupling lemma](notes/block-coupling.md), iteration and application, including a correction to the scope of the [initial application](review/versions/random-triangular-input.md). These notes received an independent Codex review. The Lean verification covers the original paper only.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -35,6 +41,8 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Compile and replay formal proofs | `cd lean && lake exe cache get && bash check.sh` | [Elan](https://lean-lang.org/install/) |
 | Check the integer counts and examples | `bash experiments/reproduce.sh` | Python 3 and NumPy |
 | Run just the referee's exhaustive check | `python3 -B review/referee-1-check.py` | Python 3 with assertions enabled |
+| Reproduce the checks for the additional notes | `bash experiments/reproduce-notes.sh` | Python 3 and NumPy |
+| Check the block identities independently | `python3 -B review/blocks-check.py` | Python 3 with assertions enabled |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
 The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.
@@ -44,4 +52,5 @@ The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLa
 - [Research log](RESEARCH.md) and [team assignments](AGENTS.md) record the search in Spanish. [Source instructions](sources/README.md) give the pinned catalogue revisions. Third-party paper caches and build dependencies are omitted.
 - [Team notes](team/810/PLAN.md) and [operator experiments](notes/operator.md) record approaches to the full problem. They include preliminary claims, failed attempts and unresolved questions. The review covers the paper. The formal proof does not depend on these notes.
 - [The first report](review/referee-1.md), [its test program](review/referee-1-check.py) and [the follow-up](review/referee-1-followup.md) document what was checked. The [first draft](review/versions/referee-1-input.tex) is preserved to identify the exact review input.
+- [Permutations](notes/commutators.md) and [orientations](notes/orientations.md) give two approaches to the full statement. [The column experiment](review/columns.md) explains why one density amplification fails. The other working notes in `notes/` are exploratory unless explicitly covered in a report.
 - The initial screening also covered other problems. Files named `carry_check`, `hall_ideas`, `644` and `rosen` belong to that preliminary search.

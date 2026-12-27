@@ -1,0 +1,14 @@
+Plano de orden 9. Dimensión 11 e inecuaciones 36
+Ganancias normalizadas 126 y no bilineales 108
+Órbita del primer representante 108
+000000000
+012012012
+021021021
+000111222
+021210102
+012201120
+000222111
+021102210
+012120201
+Elevación de orden 27. Dimensión 29 e inecuaciones 981
+Sistema sin solución. Rango de las inecuaciones 28 y nodos visitados 4095

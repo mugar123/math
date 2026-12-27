@@ -1,0 +1,4 @@
+Seed 810271228. Finite checks only.
+Initial family r=7, N=18, |S|=4.
+20 lifts, M=73, all 980 two-step compositions correct on layer 0.
+All 420 pairs have disjoint products on S and generate Sym(73).

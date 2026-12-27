@@ -1,0 +1,10 @@
+r n q tested, initial, expected, max density 3 3 1 4 2/3 1/8 2/3
+r n q tested, initial, expected, max density 3 3 1 4 5/9 5/48 5/9
+r n q tested, initial, expected, max density 3 3 2 16 2/3 11/48 2/3
+r n q tested, initial, expected, max density 3 3 2 16 5/9 37/192 5/9
+r n q tested, initial, expected, max density 3 3 3 256 2/3 91/288 20/27
+r n q tested, initial, expected, max density 3 3 3 256 5/9 1853/6912 53/81
+incidence rows width colours density 4 4 6 3/4
+incidence rows width colours density 8 28 56 3/4
+incidence rows width colours density 12 220 495 3/4
+incidence rows width colours density 16 1820 4368 3/4

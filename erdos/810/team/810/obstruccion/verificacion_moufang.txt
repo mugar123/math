@@ -1,0 +1,5 @@
+Python 3.12.14 semilla 810271227
+orden 12 ternas no asociativas 756 isótopos comprobados 144
+orden 16 ternas no asociativas 1344 isótopos comprobados 256
+orden 81 ternas no asociativas 303264 isótopos comprobados 6
+Trialidad en S3^3 y bloques módulo A3^3. OK

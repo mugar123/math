@@ -1,0 +1,9 @@
+q characteristic permutations flag cutoff 3 3 6 True
+q k r N rank chosen grade_pairs 3 2 8 9 36 14 81
+q characteristic permutations flag cutoff 4 2 24 True
+q k r N rank chosen grade_pairs 4 2 8 16 102 32 81
+q characteristic permutations flag cutoff 5 5 120 True
+q k r N rank chosen grade_pairs 5 2 8 25 186 51 81
+q characteristic permutations flag cutoff 6 2 720 False
+q k r N rank chosen grade_pairs 6 2 8 36 272 73 81
+q k r N rank chosen grade_pairs 3 3 7 27 139 53 729

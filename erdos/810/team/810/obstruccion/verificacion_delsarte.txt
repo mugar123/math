@@ -1,0 +1,5 @@
+Exact finite checks. No random choices.
+n=3, s=1. Verified 9 pairs up to transitivity, 8 compatible. Pr(good)=8/9.
+n=5, s=2. Verified 200 pairs up to transitivity, 156 compatible. Pr(good)=39/50.
+n=6, s=2. Verified 450 pairs up to transitivity, 384 compatible. Pr(good)=64/75.
+n=7, s=3. Verified 7350 pairs up to transitivity, 4848 compatible. Pr(good)=856/1225.

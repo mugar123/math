@@ -1,0 +1,5 @@
+witness-3 orders 3 4 rounds 4 duplicate labels 3 kept 3 max residual < 1e-9
+witness-4 orders 4 4 rounds 4 duplicate labels 5 kept 5 max residual < 1e-9
+witness-5 orders 5 4 rounds 4 duplicate labels 8 kept 8 max residual < 1e-9
+witness-6 orders 6 4 rounds 4 duplicate labels 12 kept 12 max residual < 1e-9
+all-3 orders 3 8 rounds 16 duplicate labels 0 kept 0 max residual < 1e-9

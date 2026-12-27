@@ -1,0 +1,9 @@
+vertices tables valid 1 2 2
+vertices tables valid 2 35 33
+vertices tables valid 3 11776 7588
+vertices rounds trials sequences expected 3 5 3 125 366/125
+vertices rounds trials sequences expected 7 14 3 2744 547/98
+vertices rounds trials sequences expected 3 64 2 4096 45/16
+unrestricted example vertices rounds support 2 8 4
+unrestricted example vertices rounds support 3 64 8
+unrestricted example vertices rounds support 4 1024 16

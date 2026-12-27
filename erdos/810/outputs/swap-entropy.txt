@@ -1,0 +1,10 @@
+word products 26208 energy comparisons 144
+threshold comparisons 28420
+plane q 3 maps 9 two-point matches per map 3
+plane q 5 maps 25 two-point matches per map 10
+plane q 7 maps 49 two-point matches per map 21
+plane q 11 maps 121 two-point matches per map 55
+plane q 13 maps 169 two-point matches per map 78
+lift base 2 size 8 marked 32 cross pairs 256 error 1
+lift base 4 size 64 marked 2048 cross pairs 131072 error 1/2
+lift base 6 size 384 marked 73728 cross pairs 294912 error 1/3

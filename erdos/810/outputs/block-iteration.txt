@@ -1,0 +1,7 @@
+base 1 lifts 2 base trace 1 mean increment 1
+base 2 lifts 16 base trace 2 mean increment 2
+base 4 lifts 20 base trace 4 mean increment 379/256
+base 8 lifts 4 base trace 83/16 mean increment 7171/8192
+binary group full traces 1 2 4 8
+level 2 {'valid': 15, 'tested': 240, 'complete': 80}
+level 3 {'valid': 334, 'tested': 171008, 'complete': 17888}

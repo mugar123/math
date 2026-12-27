@@ -1,0 +1,12 @@
+Python 3.12.14 standard library, no randomness
+2 by 2 blocks: 209952 orientations checked, 19770 valid exact transfers including empty masks
+order 2: 2 distinct triangular tables, mean trace(T^6) = 2, range = [2, 2]
+order 4: 32 distinct triangular tables, mean trace(T^6) = 4, range = [4, 4]
+order 8: 12 further exact Fourier and sixth-trace tests passed
+xor orders 1, 2, 4, 8: T^2 = T and trace(T^6) = order
+xor parent 4: exact mean trace(B^6) = 91/64, mean trace((B-I/m)^6) = 93/256
+xor parent 8: exact mean trace(B^6) = 737/1024, mean trace((B-I/m)^6) = 1477/4096
+xor parent 16: exact mean trace(B^6) = 5629/16384, mean trace((B-I/m)^6) = 15765/65536
+xor order 4: 65536 masks, 34997 rainbow, maximum size 12/16
+carry rule order 4: 65536 masks, 28225 rainbow, maximum size 10/16
+All exact checks passed.

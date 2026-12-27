@@ -1,0 +1,5 @@
+Binario 4 ampliación 16 |S| 3 identidad de Walsh verificada
+Binario 8 ampliación 32 |S| 4 identidad de Walsh verificada
+Binario 16 ampliación 64 |S| 9 identidad de Walsh verificada
+Binario 32 ampliación 128 |S| 16 identidad de Walsh verificada
+Transversales y dos acciones verificadas {'z': 31, 'xor': 4}

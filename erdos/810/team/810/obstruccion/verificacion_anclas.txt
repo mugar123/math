@@ -1,0 +1,9 @@
+Deterministic exact rational checks.
+N=8, s=4, b=2. Largest nonconstant eigenvalue 4/9.
+N=12, s=4, b=2. Largest nonconstant eigenvalue 8/63.
+N=12, s=6, b=3. Largest nonconstant eigenvalue 9/25.
+N=16, s=8, b=2. Largest nonconstant eigenvalue 4/49.
+N=16, s=4, b=4. Largest nonconstant eigenvalue 7/22.
+N=32, s=16, b=2. Largest nonconstant eigenvalue 8/225.
+N=48, s=12, b=3. Largest nonconstant eigenvalue 92/1925.
+N=96, s=24, b=6. Largest nonconstant eigenvalue 94/1633.

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Checks cited in the technical notes following the original paper.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p outputs/scratch
+python3 -B review/blocks-check.py > outputs/scratch/blocks-review.txt
+diff -u outputs/blocks-review.txt outputs/scratch/blocks-review.txt
+for program in block_iteration commutators dual_neighbours orientations pivots swap_entropy tensor_rank tournament_spectrum
+do
+    log="${program//_/-}.txt"
+    python3 -B "experiments/$program.py" > "outputs/scratch/$log"
+    diff -u "outputs/$log" "outputs/scratch/$log"
+done
+python3 -B experiments/check_tournament.py
+echo 'The outputs of the technical note checks agree with the archived runs.'

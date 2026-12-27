@@ -1,0 +1,12 @@
+size equal_row_size admissible 1 2 2
+size equal_row_size admissible 2 15 13
+size equal_row_size admissible 3 1597 901
+order permutation_pairs disjoint valid_tables 2 1 0 1
+order permutation_pairs disjoint valid_tables 3 15 9 14
+order permutation_pairs disjoint valid_tables 4 276 56 200
+order permutation_pairs disjoint valid_tables 5 7140 1944 5616
+benchmark order permutations set_size 16 3 8
+benchmark order permutations set_size 64 5 32
+benchmark order permutations set_size 256 7 128
+benchmark order permutations set_size 1024 9 512
+benchmark order permutations set_size 8192 12 4096
