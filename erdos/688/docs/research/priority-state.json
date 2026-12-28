@@ -1,7 +1,7 @@
 {
-  "state_version": 176,
+  "state_version": 178,
   "priority_revision": 16,
-  "catalogue_revision": 366,
+  "catalogue_revision": 367,
   "priority_log": [
     {
       "revision": 1,
@@ -6174,35 +6174,65 @@
         "research/packets/espectro_farey/verificar.py"
       ],
       "status": "completed"
+    },
+    {
+      "id": "B-378",
+      "author": "encuentros_forzados",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Se estudia una sucesión de elecciones de clases con pérdida o(n) y corte tendiendo a 1/e. Para bandas móviles de exponentes 0.368+o(1) y 0.632+o(1), el producto de un primo de cada banda está entre n^{1-o(1)} y n^{1-η}. El teorema chino del resto impone visitas en todos los pares.",
+      "question": "¿Cuántos de esos pares pueden apoyar trayectorias de cuatro contactos en sitios de alta multiplicidad, en la proporción que exigiría una sucesión crítica? ¿Se obtiene una contradicción uniforme conservando las dos pendientes y los sitios reales?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Partir de la pérdida de masa real y de los intercambios de los cuatro pares sobre (I). Forzar simultáneamente visitas de casi todas las parejas, localizar las escalas que concentran los sitios y probar el recuento en ambos sentidos, reteniendo la relación entre las fases de los dos segmentos. Si una relación se satura, estudiar la estabilidad y la aportación del resto de parejas.",
+      "falsification": "Los encuentros de dos etiquetas dejan de ser únicos. Separar las ventanas en las que sigue habiendo unicidad de las que permiten una pérdida subpolinómica. Verificar los signos en los determinantes y no multiplicar medidas sin controlar el solapamiento. Examinar qué parte del recuento sobrevive también en una elección independiente, o tras cambiar clases de masa pequeña.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/desviacion_negativa/informe.md": "4049a381fc8607c2b28180292fcdadf114b847806ea65d5d91888a98e2c79855",
+        "research/packets/terceros_segmentos/alcance.md": "c8796693798a0f020980b005cfa4a1b23c7362d426d54cbf180f23220983213c",
+        "research/packets/segmentos_propios/alcance.md": "bb9665c5c5a24d4cc8b68da5da4d96a9e9acf47a53a1f8b0f77fe1bd7aeb2ae5",
+        "research/packets/filas_modulo_q/alcance.md": "0cf4cdcf416b362612c87fc9c57522264b088cdf19b98f7799dbb543a96536f3",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02",
+        "research/packets/choque_entre_bandas/alcance.md": "5a172873b0d3a2c77c879d2857e23fdc808b3b1a85cf3c555c2f4c9b9b5a333d"
+      },
+      "existing_checks": [
+        "research/packets/desviacion_negativa/verificar.py",
+        "research/packets/terceros_segmentos/verificar.py",
+        "research/packets/segmentos_propios/verificar.py",
+        "research/packets/filas_modulo_q/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py",
+        "research/packets/choque_entre_bandas/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
     {
-      "id": "B-375",
-      "role": "reviewer",
-      "key": "ff00ec319adfc98e0f0912321532cd33024e9bcd43e8a9c4f6830ae965dd668f",
-      "worker": "lectura_desviacion375",
-      "assigned": "2026-12-28T11:12:39+00:00",
-      "base": "c4d57b5745760325757ca9f0af091ba96284d74b",
-      "head": "c4d57b5745760325757ca9f0af091ba96284d74b",
+      "id": "B-378",
+      "role": "producer",
+      "key": "4e3dc7165295cdbc5aa74bc6a6b51053518b9fd188b5b21d1684343dad8812cb",
+      "worker": "encuentros_forzados",
+      "assigned": "2026-12-28T11:28:58+00:00",
+      "base": "f895a1606a7b7278cf2c91e08a034d336fe0baf4",
+      "head": "f895a1606a7b7278cf2c91e08a034d336fe0baf4",
       "versions": {
-        "state_version": 174,
+        "state_version": 176,
         "priority_revision": 16,
-        "catalogue_revision": 365
+        "catalogue_revision": 367
       }
     },
     {
-      "id": "B-376",
+      "id": "B-377",
       "role": "reviewer",
-      "key": "fe58c81d6292f31218ee5ede83ed85c070c799b62c89f9678507bc456aacc526",
-      "worker": "lectura_relaciones376",
-      "assigned": "2026-12-28T11:26:02+00:00",
-      "base": "7dd9f454f634d92a0a9a74c0ea823d5971147ecf",
-      "head": "7dd9f454f634d92a0a9a74c0ea823d5971147ecf",
+      "key": "b71912d71fc95f8e7535277ae7575d9782bd0ca51483204c69f23c70acb10726",
+      "worker": "lectura_entropia377",
+      "assigned": "2026-12-28T11:43:09+00:00",
+      "base": "db38a9a37abd08ceb75a5f2b1955af2e487c8e05",
+      "head": "db38a9a37abd08ceb75a5f2b1955af2e487c8e05",
       "versions": {
-        "state_version": 175,
+        "state_version": 178,
         "priority_revision": 16,
-        "catalogue_revision": 366
+        "catalogue_revision": 367
       }
     }
   ],
@@ -15237,6 +15267,48 @@
         "research/statement_checks/lectura33/lectura.md": "51b5f9639b82c382e6c0f0e4586551aa85a0ed8433f33913d42b0aaf2c198709"
       },
       "next": "Favorable a los §§1–6, a las fórmulas (1)–(6), a las catorce definiciones y a los 45 teoremas de los diez módulos, con las hipótesis indicadas. El anexo A sobre tuplas disjuntas queda separado. Las dos premisas de diámetro y densidad siguen abiertas."
+    },
+    {
+      "id": "B-375",
+      "role": "reviewer",
+      "key": "ff00ec319adfc98e0f0912321532cd33024e9bcd43e8a9c4f6830ae965dd668f",
+      "worker": "lectura_desviacion375",
+      "assigned": "2026-12-28T11:12:39+00:00",
+      "base": "c4d57b5745760325757ca9f0af091ba96284d74b",
+      "head": "c4d57b5745760325757ca9f0af091ba96284d74b",
+      "versions": {
+        "state_version": 174,
+        "priority_revision": 16,
+        "catalogue_revision": 365
+      },
+      "finished": "2026-12-28T11:39:01+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_desviacion375/informe.md": "646b06ffbf1a77ec6fdcb3274c334698f04d9f2c66039cc8f05bace87b0973c9",
+        "research/reviews/lectura_desviacion375/control.py": "eac4df59c45b947935d2462565d5cc4211bddaed650034ab72bb9b85a62ae9db"
+      },
+      "next": "Favorable como prueba escrita en sus dominios de A, B y (1)–(15). Las cotas sobre máximos y el grado de los detectores no excluyen una clase vacía por módulo. Tratar el anexo A del lector en revisión separada por su alcance adicional."
+    },
+    {
+      "id": "B-376",
+      "role": "reviewer",
+      "key": "fe58c81d6292f31218ee5ede83ed85c070c799b62c89f9678507bc456aacc526",
+      "worker": "lectura_relaciones376",
+      "assigned": "2026-12-28T11:26:02+00:00",
+      "base": "7dd9f454f634d92a0a9a74c0ea823d5971147ecf",
+      "head": "7dd9f454f634d92a0a9a74c0ea823d5971147ecf",
+      "versions": {
+        "state_version": 175,
+        "priority_revision": 16,
+        "catalogue_revision": 366
+      },
+      "finished": "2026-12-28T11:39:43+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_relaciones376/informe.md": "0421e9ce341683d82d7397e6d49dcc2f52864ceaf938058192b312a5bebf4c63",
+        "research/reviews/lectura_relaciones376/control.py": "e016188649061fcce927a42dac8397e499df20428deff157fcc47a687a0022d5"
+      },
+      "next": "Favorable como prueba escrita a los §§1–7 y (1)–(15). En §8, usar pasos consecutivos y la franja diádica completa para la razón de los tamaños. El anexo A sobre el rango y los recuentos requiere su propio contraste. Sigue abierta la positividad de la unión."
     }
   ]
 }

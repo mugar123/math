@@ -165,3 +165,78 @@ usando $s_P\to\log(369/368)<0.01$ y $\sum_{k\ge1}\log(1+c^2/k^2)\le(3+\log2)c$ p
 Los primeros $\lfloor c\lambda\sqrt{J/K_Y}\rfloor$ nodos tienen menos de $J$ visitas en total y quedan idénticos en la tabla corregida. Con $q\asymp n^b$ dan $d_q^\circ\gg R_q^{1/4}\lambda$. Además $d_q^\circ\gg R_q^{1/4}(q/n^b)^{1/4}\lambda$ en general, de modo que para toda $\xi>0$ fija se supera $R_q^{1/4-\xi}$ en una franja fija de masa positiva cercana a $b$. Se puede tomar $b-\epsilon$ como límite inferior con $(0.003-\epsilon)\xi>\epsilon/4$.
 
 Este argumento mide el grado necesario para aproximar la cola. Aún falta acotar el número de filas deficientes. El anexo A del dictamen desarrollará la prueba completa para que se pueda revisar separadamente.
+
+## Dictamen de B-375 y ensayo siguiente
+
+**11:36 UTC.** Dictamen favorable a A, B y (1)–(15) de B-375. Lote 300, copia de lectura 9743f477d5ac583f7d3561794b9bb4cc8656cf94, versiones 174/16/365. La carpeta research/reviews/lectura_desviacion375 de la copia contiene informe.md con SHA-256 646b06ffbf1a77ec6fdcb3274c334698f04d9f2c66039cc8f05bace87b0973c9 y control.py con SHA-256 eac4df59c45b947935d2462565d5cc4211bddaed650034ab72bb9b85a62ae9db. Los 48 procesos y las comprobaciones de espacios, pública y estática pasaron. Sin Lean. El anexo A separado formaliza el argumento anterior con el coste de restaurar los extremos en la prueba por Jensen. He pedido el contraste de [desviación negativa](desviacion_negativa.md) para el anexo.
+
+Estudio si se puede reforzar la información de visitas en las bandas móviles de [relaciones enteras](relaciones_enteras.md) usando ventanas separadas de una misma fila y una fase común. En cada pareja $(p,r)$ las visitas son periódicas y casi uniformes en subintervalos de longitud $\gg n^{1-\eta/2}$. La dificultad es distinguir sitios diferentes cuando muchas etiquetas comparten uno. Buscaré una prueba para dos ventanas con el mismo conjunto de etiquetas.
+
+## Una fase equidistribuida tras eliminar centros racionales en B-378
+
+**11:45 UTC. Propuesta 1 para los pares.** Tomo los dos bloques diádicos, las longitudes y la cuenta de caminos de [desviación negativa](desviacion_negativa.md), 11:39 UTC. Uso también sus exclusiones $A C\ne0$, $r\ne s$, $\min(|A|,|C|)>n/\lambda^{10}$ y la identificación $A=a_r-a_s$, $C=b_r-b_s$. En sus notaciones
+\[
+ m=n/(PR)\ge n^\eta/4,\quad K_0=n/R,\quad T=\lfloor\sqrt{K_0}/\lambda^3\rfloor,\quad
+ d_0=rt_r,\quad d_1=st_s,\quad L=d_0d_1/n\asymp R/\lambda^6,
+\]
+con $t_r,t_s\asymp T$ primos. Fijo los dos caminos con sus cuatro sitios y multiplicadores antes de elegir numeradores. Hay $O(P^2 R^2 m^4)$ candidatos por CRT y porque $(a_r-b_r)/r$ y $(a_s-b_s)/s$ tienen $O(1)$ divisores primos de ese tamaño. Cada candidato se cobra a lo sumo con $O(L)$ pares de numeradores, cada uno en un arco de longitud $O(1/n)$. Esta cota total es $O(n^2 T^2/P^2)$, frente a la cota inferior $\gg n^2 T^2/(P^2\lambda^{12})$ de la esperanza de ciclos de la hoja citada.
+
+### 1. Centros racionales
+
+Propongo desechar a la vez **todas** las resonancias
+\[
+   \ell A=m_0d_0+m_1d_1,\qquad
+   0<|\ell|\le n^{0.10},\qquad |m_i|\le n^{0.30}                 \tag{R}
+\]
+a coste relativo $O(\lambda^{12}/m^2)=o(1)$.
+
+En efecto, sea $z=\ell a_r-m_0 d_0=\ell a_s+m_1d_1$. Si las clases altas se escriben $c_r,c_s$, se cumple
+\[
+  z\equiv\ell c_r\bmod r,\qquad z\equiv\ell c_s\bmod s,
+  \qquad |z|\le n^{1.116+o(1)} .
+\]
+Para **todas** las resonancias de la pareja $r,s$, el racional $z/\ell$ es el mismo. En efecto $z\ell'-z'\ell$ es múltiplo de $rs=n^{1.264+o(1)}$ y tiene módulo $\le n^{1.216+o(1)}$. Sea $u_0/v_0$ ese único centro reducido. Ni $m_0$ ni $m_1$ son cero, pues $p\mid A$, $p\nmid d_0 d_1$, $|m_i|<p$ y $A\ne0$. Fijados ahora $p,q,r,s$ y $a_r,a_s$, los primos $t_r,t_s>|\ell|$ dividen respectivamente los dos enteros no nulos
+\[
+       v_0 a_r-u_0,\qquad v_0 a_s-u_0 .
+\]
+Su tamaño es polinómico, así que hay $O(1)$ opciones de cada multiplicador para el conjunto de todas las resonancias. Dado $t_r$, el sitio $b_r$ debe estar en la clase de $a_r$ módulo $rt_r$ y en la de $q$. Hay a lo sumo uno porque $qrt_r>n$. Igual para $b_s$. La cuenta es $O(P^2 R^2 m^2)$ al sumar las $O(m^2)$ parejas $a_r,a_s$. No he tomado la unión por separado para cada $\ell$.
+
+### 2. Distribución antes de activar los arcos
+
+Si no hay (R), pongo $\Delta=d_0h'-d_1h$ y sumo sobre $0\le h<d_0$, $0\le h'<d_1$ con numeradores reducidos. Para todo intervalo $I\subseteq[-1,1]$ e intervalo $J$ del círculo resulta
+\[
+  \#\left\{(h,h'):\ \Delta/L\in I,\quad h A/d_0\bmod1\in J\right\}
+    = L |I|\,|J| + O(L n^{-0.04}).                             \tag{E}
+\]
+Aquí $|I|$ es longitud ordinaria. Esta afirmación es sobre numeradores compatibles, antes de imponer las celdas y el recorte de fase.
+
+Escribo $g=(d_0,d_1)=(t_r,t_s)$. Para $\Delta=g k$ en el intervalo hay $g$ soluciones dadas por
+\[
+ h\equiv-k\,\overline{(d_1/g)}\pmod{d_0/g}.
+\]
+En la cuenta sin coprimalidad ni recorte de $h'$ se toman las $g$ elevaciones en $[0,d_0)$. El $h'$ calculado es entero y está en $[0,d_1)$ salvo a lo sumo $O(1)$ extremos, pues $L=o(\min(d_0,d_1))$. Si $r\mid h$ o $s\mid h'$ se pierden $O(T)$ opciones porque cada numerador determina al otro. Si $t_r\mid h$ entonces $t_r\mid\Delta$. Para $g=1$ cuesta $O(1+L/t_r)$, y para $g=t_r$ en cada grupo de elevaciones solo una es múltiplo de $t_r$ porque el paso es $r$. Igual para $t_s\mid h'$. Esto también prueba el término principal en la frecuencia cero, con error $O(T+L/T)$.
+
+Para $0<|\ell|\le n^{0.10}$ sumo $e(\ell hA/d_0)$ con $e(t)=\exp(2\pi i t)$. Las elevaciones se anulan salvo $g\mid\ell A$. En ese caso la suma sin coprimalidad ni recorte de $h'$ es
+\[
+  g\sum_{k\in (L/g)I}e\left(-k\,\frac{(\ell A/g)\overline{(d_1/g)}}{d_0/g}\right).
+\]
+Si su módulo superara $L n^{-0.10}$, la suma geométrica daría un representante $m_1$ de $(\ell A/g)\overline{(d_1/g)}$ módulo $d_0/g$ con
+\[
+ |m_1|\ll d_0 n^{0.10}/L=n^{0.284+o(1)} .
+\]
+Entonces $m_0=(\ell A-m_1d_1)/d_0$ sería entero del mismo orden máximo, contra la exclusión (R). Las omisiones por coprimalidad cuestan $o(L n^{-0.10})$.
+
+Para deducir (E), convoluciono el indicador del arco ampliado en $\epsilon=n^{-0.04}$ con el núcleo de Fejér de longitud $\lfloor n^{0.10}\rfloor$. La masa fuera de $[-\epsilon,\epsilon]$ es $O(1/(\epsilon n^{0.10}))$ por la suma geométrica al cuadrado e integración. Añadiendo esa constante se obtiene un mayorante. Los coeficientes no constantes valen $O(1/|\ell|)$ por la integral del indicador y el núcleo normalizado. La contribución total es $O(L n^{-0.10}\log n)$. El inferior sigue por el complemento, ajustando extremos de los arcos si están cerrados.
+
+### 3. Área grande sin dividir en rangos
+
+Con $j=d_0u-hA$, $j'=d_0v-hC=j+i_s\Delta$ de [relaciones enteras](relaciones_enteras.md) se tiene $|j/d_0|\le2/B<1/2$ en las celdas que cuentan. Es el representante centrado de $-hA/d_0$. Para $k=Av-Cu$,
+\[
+  \frac{k}{n}=\frac{A-C}{n}\frac{j}{d_0}
+       +\frac A n\frac{i_s d_1}{n}\frac{\Delta}{L}.
+\]
+El coeficiente del segundo término tiene módulo $\ge\lambda^{-12}$, porque $|A|>n/\lambda^{10}$ y $|i_s d_1|\ge n/\lambda^2$. El primero tiene módulo $\le2$. Parto $[-1/2,1/2]$ en intervalos de longitud $\le n^{-0.02}$ para $j/d_0$. En cada uno, el corte $|k|\le n/\lambda^{26}$ deja a $\Delta/L$ en una ventana de longitud $O(\lambda^{-14}+\lambda^{12}n^{-0.02})$. Uso (E) en los $O(n^{0.02})$ rectángulos así obtenidos, lo que cuesta $O(L/\lambda^{14})$ pares de numeradores. Incluso pagando arcos completos y omitiendo todos los demás filtros se pierde una fracción $O(\lambda^{-2})$ frente a la cota inferior de ciclos. Queda demostrado el recorte
+\[
+                        |k|>n/\lambda^{26}
+\]
+en las hipótesis de las dos hojas. La distribución (E) admite cortes en las dos variables a resolución de potencia, siempre antes de condicionar en las celdas. Aún no contradice la hipótesis de pérdida decreciente.

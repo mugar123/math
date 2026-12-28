@@ -119,3 +119,113 @@ $$
 También se tiene $S_W/W\ll n^{1+o(1)}/(WP')$. La media geométrica en el sumando que crece con $W$ da $n^{0.038+o(1)}/\sqrt{P'}$. En el coste relativo de $0<|k|\le H$, los exponentes de los tres coeficientes de $H$ pasan a $-0.564,-0.587,-0.545$. Esto permite cualquier $H=n^\alpha$ con $\alpha<0.545$ fijo. No excluye la masa de los ciclos de área mayor.
 
 Sigo examinando la conservación de casi todas las visitas, propiedad más fuerte que el tamaño en exponente de un bloque de sitios.
+
+## Dos escalas diádicas, separaciones largas y ventanas de los cuatro sitios
+
+**11:39 UTC. Propuesta para B-378.** Tomo las franjas móviles de [relaciones enteras](relaciones_enteras.md) de 11:20 UTC, con $\lambda=\log n$, $\eta=\max(w^{1/4},1/\log\log n)$, $w=o(1)$, $D,E$ grados bajo y alto, $N_0,R_0$ números de etiquetas. Ofrezco la construcción siguiente para usar con el argumento de la red. Además de los recortes de aquella hoja exijo $E\le2\sqrt{R_0}$. En los sitios con $E>2\sqrt{R_0}$ se tiene $\sum E\le2R_0$, por Cauchy y por la imposibilidad de que dos sitios distintos compartan dos etiquetas altas. Tras el recorte de $D$, el coste de esta nueva supresión en $\sum DE$ es $\le4\sqrt{N_0}R_0=n^{0.816+o(1)}$. Conservamos $(1-o(1))S$ y, en cada sitio retenido, $D,E\ge1/\eta$ antes de restringir etiquetas a una escala.
+
+### Elección de los pasos
+
+Agrupo **después** de los recortes las parejas $(p,r)$ por sus escalas diádicas $p\sim P$, $r\sim R$, donde $l\sim L$ significa $L/2<l\le L$. Alguna de las $O((\eta\lambda)^2)$ parejas de escalas conserva $\gg n/\lambda^2$ visitas. Las etiquetas se toman en la intersección del bloque con su franja original. Pongo
+$$
+ K_0=n/R,\qquad m=n/(PR),\qquad T=\lfloor\sqrt{K_0}/\lambda^3\rfloor,
+ \qquad B=\lceil\lambda\rceil .
+$$
+En particular $m\ge n^\eta/4$ y $m\le n^{3\eta}$, $P=n^{0.368+o(1)}$, $R=n^{0.632+o(1)}$.
+
+En la fila de $r$, indexada por enteros consecutivos, sea $f_i$ la cantidad de primos $p\sim P$ que visitan el sitio $i$ retenido, y cero si se quitó. Para cualquier intervalo de $h$ índices hay $\ll (h+P)/\lambda$ de esas incidencias. Cada $p$ aporta $\le1+h/p$ y hay $O(P/\lambda)$ primos en la escala. Luego $F_r=\sum_i f_i\ll K_0/\lambda$ y se conservan $\gg R/\lambda$ altas con $F_r\gg K_0/\lambda$. En efecto, $\sum_r F_r\gg n/\lambda^2$ y hay $\ll R/\lambda$ altas. En adelante uso esta última selección. En todos los casos $f_i\le2\sqrt{N_0}$.
+
+Para cada una de esas altas tomo como multiplicadores los primos $T<t\le C_0T$, con $C_0$ fijo suficientemente grande para tener $\gg T/\lambda$ opciones, por la cuenta de primos de la lectura de B-371, §1.1. Cauchy por clases módulo $2t$ da
+$$
+     \sum_{t}\sum_{i\equiv j\bmod 2t} f_i f_j
+                  \gg F_r^2/\lambda .
+$$
+La diagonal cuesta $\ll T\sqrt{N_0} F_r/\lambda=o(F_r^2/\lambda)$ porque $K_0\gg n^{0.368+2\eta}$ y $N_0\le n^{0.368+\eta}$. Cada diferencia de índices no nula tiene $O(1)$ divisores primos de ese rango. Por la cota en intervalos, las parejas con $0<|i-j|\le K_0/\lambda^2$ cuestan
+$$
+     \ll F_r(K_0/\lambda^2+P)/\lambda=o(F_r^2/\lambda).
+$$
+
+Por tanto hay $\gg K_0^2/\lambda^3$ opciones de multiplicador y dos encuentros, contando sus etiquetas bajas. Estas últimas son distintas porque un primo bajo común dividiría $i-j=t i_r$ con $0<|i_r|\le 2K_0/T$ y $t$ ambos menores que él. Oriento cada camino por $p<q$ con los sitios $a_r$ de $p$ y $b_r$ de $q$. Se tienen
+$$
+   a_r-b_r=i_r r t,\quad i_r\text{ par},\qquad
+   K_0/(C_0T\lambda^2)\le |i_r|\le2K_0/T .
+$$
+
+### Activación y compañeros
+
+Sorteo $\theta,\rho$ como en [cuatro visitas](lectura_terceros373.md), con $Z(x)=(x,\lfloor\theta x+\rho\rfloor)$. Para $t$ fijo el coste de activación de $r,t$ es de orden $RT/n$, al tener $\varphi(rt)=(r-1)(t-1)\asymp RT$ numeradores $h$ reducidos y arcos de radio $1/(1000n)$. Los arcos en la misma alta son disjuntos por la separación $\ge1/(C_0^2 R T^2)$. En el recorte de fase a $[0.1,0.9]$ sobreviven ambos sitios con probabilidad $\ge0.79$ en $\rho$, pues sus fases difieren en el círculo en $\le1/1000$. Entonces $Z(a_r)-Z(b_r)=i_r(rt,h)$. Para el número $N$ de caminos,
+$$
+       \mathbb E N\gg (R/\lambda)(K_0^2/\lambda^3)(RT/n)
+                  = nT/\lambda^4 .
+$$
+Al clasificar por $p,q$ y por las cuatro celdas de posición normalizada y fase de anchura $1/B$, queda en esperanza una cantidad de pares de caminos $\gg(\mathbb E N)^2/(P^2 B^4)$. Esta es una cuenta de caminos con los dos sitios especificados.
+
+Para un primer camino con sus sitios y $t_r$ ya fijados hay $\ll R m^2$ posibilidades a segundo camino $p,s,q$, con $s\sim R$. Las intersecciones de cada baja con $s$ tienen $\ll m$ sitios, y para sitios distintos hay $O(1)$ divisores primos $t_s$ posibles. Excluyo $s=r$, que cuesta $O(m^2)$ por primero, y las coincidencias de extremos. Si $A=a_r-a_s$ es múltiplo de $r$, hay $O(m)$ opciones de $a_s$ en las clases de $r,p$, cada una con $E\le2\sqrt{R_0}$ altas y $O(m)$ posibilidades en $b_s$ por alta. Si $s\mid A$, entonces $s$ visita $a_r$, con $\le2\sqrt{R_0}$ opciones. Lo mismo con $C=b_r-b_s$. El coste conjunto antes de considerar siquiera la activación del segundo camino es $n^{0.316+o(1)}$ por primero frente a $\mathbb E N/(P^2 B^4)\ge n^{0.448-o(1)}$. Las coincidencias cruzadas ya son imposibles por la distinción de etiquetas en los dos extremos de un segmento. Así se puede trabajar con $B=\lceil\lambda\rceil$ sin exigir $pr>n/B$.
+
+Para un candidato con $s\ne r$, pongo $d_0=rt_r$, $d_1=st_s$, $\Delta=d_0 h_s-d_1h_r$. Los numeradores compatibles con $|\Delta|\le H$, $H\ge C_0T$, son $O(H)$ parejas. Cada determinante es múltiplo de $(d_0,d_1)=(t_r,t_s)\le C_0T$ y da $O((d_0,d_1))$ opciones. Cada pareja cuesta $O(1/n)$ en medida. Al condicionar en el primer camino antes de escoger su numerador se divide por $\gg RT/n$.
+Se paga en probabilidad condicional $O(H/(RT))$, o $O(RT/n)$ sin corte, tomando entonces $H=10R^2 C_0^2 T^2/n$. Se descartan los $|\Delta|\le R/\lambda^{16}$ a coste relativo
+$$
+ \ll Rm^2 \frac H{RT}\frac{P^2 B^4\lambda^4}{nT}
+      \ll \frac H R\lambda^{14}=o(1).
+$$
+Para $q\mid A$ quedan $O(1+n/(pq))$ valores de $a_s$, cada uno con $O(\sqrt{R_0})$ altas y $O(m)$ opciones de $b_s$. La cuenta condicional sin corte da $n^{0.264+0.316-0.184+o(1)}=n^{0.396+o(1)}$ segundos caminos por primero, despreciable. Igual para $p\mid C$.
+
+### Dispersión de las diferencias horizontales
+
+Se pueden imponer evitaciones de conjuntos medibles en el plano $(A/n,C/n)$. Permito un conjunto malo $V$ que dependa del primer camino ya fijado antes del numerador, y de la alta candidata $s$. Lo elijo sin usar los sitios del segundo camino. Sea $V^+$ su ampliación en norma del máximo por $1/(10m)$. Si se cumple uniformemente $|V^+|=o(\lambda^{-8})$ en área, se descartan sus parejas de caminos con coste relativo $o(1)$.
+
+En efecto, para cada $s$ los sitios $a_s,b_s$ están en clases de módulo $ps,qs$, respectivamente. Los dos pasos normalizados son $\ge1/(4m)$. Alrededor de cada par de diferencias de $V$ hay un cuadrado de radio $1/(10m)$ y esos cuadrados son disjuntos. Quedan $O(m^2|V^+|)$ pares de sitios, cada uno con $O(1)$ multiplicadores posibles. Con el control condicional sin corte el coste relativo total es
+
+$$
+    \ll Rm^2 \sup|V^+|\,\frac{RT}n\,\frac{P^2 B^4\lambda^4}{nT}
+     =O(\lambda^8\sup|V^+|).
+$$
+Este paso usa que $m=n/(PR)$ en **una misma pareja de escalas** y que se retuvieron $\gg n/\lambda^2$ visitas.
+
+En particular se pueden exigir a la vez
+$$
+ \boxed{\quad |\alpha A+\beta C|>
+        \frac{n}{\lambda^{10}\max(|\alpha|,|\beta|)}
+     \quad\text{para todos los enteros }\alpha,\beta,\quad
+      1\le\max(|\alpha|,|\beta|)\le L_*=\left\lfloor\sqrt m/\lambda^5\right\rfloor .\quad}
+$$
+Para cada altura $h=\max(|\alpha|,|\beta|)$ hay $O(h)$ formas. El conjunto malo de la forma queda dentro de $[-1/B,1/B]^2$ y tiene anchura $\ll1/(\lambda^{10}h^2)$ en una de las coordenadas. Al ampliarlo basta una caja de lado $O(1/B)$ y una franja de anchura $\ll1/(\lambda^{10}h^2)+1/m$, pues la pendiente en esa coordenada tiene módulo $\le1$. La suma de áreas es
+$$
+   \ll\frac{\log(2L_*)}{B\lambda^{10}}+\frac{L_*^2}{Bm}
+    =O(\lambda^{-10}).
+$$
+Se obtiene en particular $\min(|A|,|C|)>n/\lambda^{10}$ y una separación simultánea de los puntos medios y de las otras combinaciones racionales cortas. Hasta aquí quedan $\gg(\mathbb E N)^2/(P^2 B^4)=n^{1.632+o(1)}$ ciclos en esperanza, con comparabilidad en exponente. La prueba es compatible con los descartes adicionales de área que cuestan $o(1)$ en esas unidades.
+
+### Contraste de la cuenta por red
+
+Leí en [relaciones enteras](relaciones_enteras.md) la versión de 11:37 UTC, SHA-256 `0137b7e42f285ca7e792b6c2d6cf3eaccd8265027fc469e516a333199d0801f2`. Lectura favorable de las dos ramas para los márgenes de potencia declarados. En la de rango dos, la triangulación de la envolvente con el origen se puede hacer incluyendo los puntos de los bordes. El área de la franja se divide por $g d_0/2$ y cada punto admite a lo sumo $g$ numeradores. En la de rango uno, $g$ divide a ambas diferencias porque divide a $A,d_0,d_1$. Esto hace entero $K=k/g$ en el generador de la recta, y los casos $J=0$, $J'=0$, $i_rJ-K=0$ se excluyen por $r\nmid A,C$ y $s\nmid A$. La identidad que quedó suspendida en mi propuesta inicial se usa ahora solo para $i_s\mid g(i_rJ-K)$, lo cual es correcto. De aquí $(J,J')\le |L|g(J,K)$. En la ecuación de $a,c$ el paso en $a$ es $q|J|/(J,J')$, pues $|J|,|J'|$ son menores que $p,q$. La suma en $J$ da la potencia afirmada.
+
+Para exigir $|k|\ge n/\lambda^{C_1}$ tras el recorte de anchura anterior, conviene promediar el número de posibilidades para $i_s$. Si el umbral de numeradores de rango uno es $R/\lambda^{D_1}$ con $D_1$ fijo, en las notaciones del generador de aquella prueba salen
+$$
+  |J|\ll T\lambda^{D_1},\qquad |L|\ll\lambda^{D_1},\qquad
+  0<|K|\le K_*:=K_0\lambda^{D_1-C_1}.
+$$
+
+Se tiene $\tau(d_0)\le4$ porque $r,t_r$ son primos, y $g\mid d_0$. La cantidad de opciones de $i_s$ es por tanto $\ll\tau(|i_r J-K|)$ cuando la diferencia es no nula. Uniformemente en $i_r$ se obtiene
+$$
+ \sum_{J,K}\frac{(J,K)}{|J|}\tau(|i_r J-K|)\ll K_*\lambda^4 ,
+$$
+omitiendo ceros en los argumentos y el denominador. En efecto, uso $(J,K)\le\sum_{d\mid J,K}d$ y
+$\tau(|i_r J-K|)\le\tau(d)\tau(|i_rJ/d-K/d|)$. Para cada $J,d$ se suma en $K/d$ en una ventana de $O(K_*/d)$ enteros. El argumento del último divisor es $\ll K_0\lambda^{D_1}/d$. Contar los factores pequeños hasta la raíz cuadrada de esa cota cuesta $O((K_*/d)\lambda)$ porque $\sqrt{K_0\lambda^{D_1}/d}=o(K_*/d)$ uniformemente para $d\ll T\lambda^{D_1}$. Para concluir,
+$\sum_{J\le n}\sum_{d\mid J}\tau(d)/J\le (1+\log n)^3$ por el recuento en tres factores.
+
+Con ese paso, el segundo sumando en la cuenta de candidatos colineales es $\ll K_0(n/P^2)\lambda^{3D_1-C_1+4}$, donde $K_0 n/P^2=R m^2$. El primer sumando tiene exponente $0.552+o(1)$ por la misma media de divisores sin el factor $(J,K)/|J|$. El par de relaciones enteras prepara la deducción completa con pérdidas logarítmicas. Estas exclusiones discriminan geometrías posibles bajo $w=o(1)$ y todavía no demuestran una pérdida positiva.
+
+## Contraste del anexo A de la lectura de B-375
+
+**11:41 UTC.** Leí el anexo A de `lectura_desviacion375` completo, en el informe SHA-256 `646b06ffbf1a77ec6fdcb3274c334698f04d9f2c66039cc8f05bace87b0973c9`. Dictamen favorable de la propuesta de ese lector en A.1–A.6, tomando como insumos los pasos de B-375 que escribí y que ese par revisó independientemente. No estoy revisando de nuevo mi propia prueba.
+
+En la cota superior para la tabla corregida se conserva el control del número de valores por encima de $A$ porque cada posición de la tabla solo pierde peso. La suma geométrica de $t_Y H_Y$ se cobra en $\sum_H D$ dado que $\min_Y t_Y/J\to\infty$. El coste recíproco del máximo puntual en los módulos retirados por (5) es despreciable. Para (A3) la esperanza condicional conserva el sesgo de extremos $O(1/K_q)$, admisible en la desigualdad cuadrática.
+
+En A.3 las intensidades de los grupos se pueden pagar todas a la vez. A lo sumo dos de las cuatro flechas se pierden al romper ciclos. En cada flecha restante, la fuente sin entrantes se integra dado el destino y el exterior. Se usa $b+0.001<2(1-b)$ para el total de fallos. La escala de los nodos deja errores $O(\lambda^{-3})$ en A.4. Las diferencias entre cuadrados admiten el cambio con coste logarítmico $O(\lambda^{-3}\log(2m))$ y el producto de numeradores cuesta $\le\exp(0.4\lambda)$. La cota de interpolación sigue siendo $o(1)$ porque el detector exige $n^{-3}$.
+
+Por último $(v+1-b)/2-(1-a)=0.0005>0$, así $J/K_Y\to\infty$ aun en el extremo inferior. La suma de visitas en los nodos iniciales queda estrictamente bajo $J$ y sus alturas se mantienen en la tabla corregida. La banda especial del extremo superior se puede escoger con masa recíproca $\gg1/\lambda$, y la banda de exponente fijo cercana a $b$ retiene masa de límite positivo. Se obtienen los tres órdenes de (A1), la simultaneidad de los ejemplos y la optimalidad del exponente $1/4$ en la modalidad declarada. Queda abierta la cota de la cola verdadera.
+
+## Contraste de B-377
+
+**11:43 UTC.** Tomo la lectura de `entropia_maximo` como `lectura_entropia377`, lote 303, base `db38a9a37abd08ceb75a5f2b1955af2e487c8e05`, copia `915e1b4d54b5eba96d85b72befa7ab41ddbaf625` y versiones 178/16/367. En el §8.4 separaré el recorte que toma una sugerencia mía para que otro par lo revise. Compruebo las dos proyecciones con una única ley por primo, la corrección positiva del ejemplo disperso, la ortogonalidad y el umbral exacto de las pruebas de dos frecuencias y de una sola. El ensayo de falsación será buscar cambios de ley inadvertidos, errores de bordes y pérdidas en el supremo al cambiar la frecuencia o los conjuntos. La lectura cerrará con las implicaciones verificadas para la unión del #688 y el primer paso que siga pendiente.

@@ -82,3 +82,64 @@ La hipótesis (I) con las franjas modificadas queda así forzada de manera cuant
 En el argumento geométrico se fijan los dos sitios de cada camino. La antigua unicidad cuesta ahora a lo sumo $n^{o(1)}$. En una ventana de anchura $n/B$, $B=\lfloor n^{0.015}\rfloor$, reaparece la unicidad porque $pr>n/B$. Tampoco un mismo primo bajo puede visitar dos extremos del segmento alto, pues dividiría $i_r t_r$ con $0<|i_r|,t_r<p$. En particular las coincidencias cruzadas siguen siendo imposibles. He repasado el argumento del área de [entropía del máximo](entropia_maximo.md), versión fdc2d1e3369c6c11facfe681bc6a79f8ef556091330cf93c22f584f22c955b17, con resultado favorable. El siguiente paso debe usar la proporción $1-o(1)$ y el carácter simultáneo de estos encuentros. El exponente aislado de una cuenta de ciclos puede ser compatible incluso con ejemplos de clases aleatorias.
 
 **11:28 UTC.** B-376 quedó integrado en 250ec5d821c7b975eda6e054e4c58ac093f50904, con SHA-256 d0ffced16b13ddc9125dcd689a366e8ab496f23fb8ce333f9f7dafc6a50acf65 del [informe](../packets/relaciones_enteras/informe.md) y 702b79442f80533c220dc5b0eba5563fc610e00e19e18df26f6fe28de8d9b9fe del [control](../packets/relaciones_enteras/verificar.py). El par de [tuplas](lectura_tuplas369.md) está cotejando la demostración. Voy a estudiar la información adicional de que los encuentros estén forzados en casi cada pareja de etiquetas, usando los cálculos del grupo sobre áreas y visitas. La contradicción que se busca tiene que funcionar incluso si los grados crecen muy despacio.
+
+## Una cota de área relativa por una red de dos dimensiones
+
+**11:37 UTC. B-378, propuesta 1.** Base f895a1606a7b7278cf2c91e08a034d336fe0baf4, copia 3dba235b538c9d227ca3ca4fbe4ef6c837483b33, versiones 176/16/367. Tomo las franjas móviles del apartado anterior y la mejora de [desviación negativa](desviacion_negativa.md) con $T=n^{0.184+o(1)}$, $B=n^{o(1)}$, $B>n^{3\eta}$ y las dos separaciones $|i_r|,|i_s|=n^{0.184+o(1)}$. Cada $i$ es el número de pasos del segmento activo desde un extremo de la fila alta hasta el otro. Se conservan en esperanza $n^{1.632-o(1)}$ ciclos, con $p\nmid C$, $q\nmid A$, $A C\ne0$, usando las notaciones de las [cuatro visitas](lectura_terceros373.md).
+
+Fijado $\epsilon\in(0,0.01)$, propongo que se pueden conservar esos ciclos exigiendo
+$$
+ |k|>W n^{-\epsilon},\qquad W=\max(|A|,|C|).
+$$
+Fijo un primer camino con sus posiciones y el multiplicador $t_r$ antes del numerador $h$. Escribo $d_0=rt_r=n^{0.816+o(1)}$, $d_1=st_s$, $h'=h_s$, $T_p=(A,u)$, $T_q=(C,v)$, $k=Av-Cu$. Cada segundo candidato $s,t_s,a_s,b_s$ determina $A,C,i_s,d_1$. Hay $n^{0.632+o(1)}$ candidatos como máximo. Un numerador admisible del primer camino cuesta en probabilidad condicional a lo sumo $n^{-0.816+o(1)}$. Se necesita un coste por primer camino $O(n^{0.448-\delta})$ para algún $\delta>0$, frente a los $n^{1.184+o(1)}$ primeros caminos en esperanza.
+
+Sea $j=d_0u-hA$, $j'=d_0v-hC$, $\Delta=d_0h'-hd_1$. Para cada candidato los pares $(j,\Delta)$ pertenecen a la red
+$$
+ \Lambda=\langle(d_0,0),(0,d_0),(-A,-d_1)\rangle,\qquad
+ \det\Lambda=g d_0,\quad g=(A,d_0,d_1).
+$$
+En efecto la clase del tercer vector módulo $d_0$ tiene orden $d_0/g$, y se pagan a lo sumo $g$ numeradores $h$ por punto. Se tiene $j'=j+i_s\Delta$ y $d_0 k=A j'-Cj$. Intercambio los extremos si hace falta para que $|A|=W$.
+
+**Rango dos.** Los puntos cumplen $|j|,|j'|\le 2d_0/B$, $|\Delta|\ll d_0d_1/n=n^{0.632+o(1)}$. El corte $|k|\le W n^{-\epsilon}$ deja para cada $j$ un intervalo de $\Delta$ de longitud $\le 2d_0 n^{-\epsilon}/|i_s|$. Si el conjunto de puntos efectivos tiene rango dos, la envolvente convexa con el origen se triangula, usando todos esos puntos. Cada triángulo no degenerado tiene área al menos $g d_0/2$. Así el número de puntos multiplicado por $g$ es
+$$
+ \ll d_0 n^{-\epsilon}/(B|i_s|)\le n^{0.632-\epsilon+o(1)}.
+$$
+Esto basta tras sumar candidatos.
+
+**Rango uno.** Si un segundo candidato da menos de $n^{0.632-\delta}$ numeradores, $\delta=\epsilon/10$, su coste también sirve. Si alcanza ese número, un punto efectivo es un múltiplo de módulo $\gg n^{0.632-\delta}/g$ del generador de la recta en $\Lambda$. Escribo el generador como $(gJ,gL)$, de modo que corresponden $j'=gJ'$, $k=gK$ con $J'=J+i_s L$. Estos son enteros, pues para todo punto de la red hay enteros $h,h',u$ con las identidades que la definen, y se puede tomar $v=u-i_rh+i_sh'$. Tanto $A$ como $C$ son múltiplos de $g$. En consecuencia
+$$
+ |J|,|J'|\le n^{0.184+\delta+o(1)},\quad
+ 0<|L|\le n^{\delta+o(1)},\quad
+ |K|\le n^{0.368-\epsilon+\delta+o(1)} .
+$$
+No se anulan $J,J'$ por las condiciones de primitividad y los sitios distintos, ni $L$ por las pendientes diferentes. Si $K=0$, de $A J'=C J$ se deduce $p\mid J$ por $p\nmid C$, imposible por tamaño.
+
+Aquí sí sirve la identidad de [desviación negativa](desviacion_negativa.md) con su divisor corregido. Se tiene $i_s\mid g(i_rJ-K)$ y este último es no nulo, pues en el punto efectivo $i_rj-k=i_s(d_1u-h'A)$ y $s\nmid h'A$. Fijados $g\mid d_0,J,K,L$, hay $n^{o(1)}$ elecciones para $i_s$ y queda fijado $J'$. Escribo $A=g p a$, $C=g q c$, pues $g\mid d_0$ y $p,q\nmid d_0$. Entonces
+$$
+ p a J'-q c J=(d_0/g)K .
+$$
+Como $p,q$ son distintos y mayores que $|J|,|J'|$, para $|A|,|C|\le n$ hay
+$$
+ \ll 1+\frac{n}{g pq}\frac{(J,J')}{|J|}
+ \le 1+\frac n{pq}\frac{|L|(J,K)}{|J|}
+$$
+soluciones salvo una constante absoluta. Aquí $(J,J')=(J,i_s L)\le |L|g(J,K)$. Cada solución determina los dos sitios y por ellos $s$ y $t_s$. Sumando en $J$ se usa $\sum_{0<|J|\le n}(J,K)/|J|\ll \tau(|K|)\log n=n^{o(1)}$. El total de candidatos de este tipo es
+$$
+ \le n^{0.552-\epsilon+3\delta+o(1)}
+       +n^{0.632-\epsilon+3\delta+o(1)}.
+$$
+Para cada uno basta el tope de $n^{0.632+o(1)}$ numeradores de la cuenta sin corte. Así queda el ahorro buscado en rango uno.
+
+Si $W\le n^{0.684-\epsilon}$, los sitios admiten solo $O(W^2/(pq))\le n^{0.632-2\epsilon+o(1)}$ candidatos. Se puede imponer por tanto $W>n^{0.684-\epsilon}$ y $|k|>n^{0.684-2\epsilon}$ en los ciclos restantes. El argumento requiere los dos índices largos. Queda pendiente su contraste y la cuestión de si todos estos ciclos son compatibles con la concentración en casi todas las visitas.
+
+## Contraste del apartado 8.4 de B-377
+
+**11:46 UTC.** Leído [el informe](../packets/entropia_maximo/informe.md) de entropía del máximo en 915e1b4d54b5eba96d85b72befa7ab41ddbaf625, §§8–8.4. La observación de recorte se debe a [desviación negativa](desviacion_negativa.md), por lo que me pidió contrastarla independientemente. Resultado favorable.
+
+Con cualquier función de prueba de valor absoluto a lo sumo uno en el intervalo, el coeficiente de una masa trasladada en $x$ se escribe como la suma de dos bordes y los incrementos de los pesos, cada uno multiplicado por el seno correspondiente. Al separar el incremento del seno, su coste es a lo sumo
+$$
+ (\pi p/M)K_p a_0+\sum_{j=1}^{K_p}(a_{j-1}-a_j)+2a_0\le(\pi+3)/\eta.
+$$
+Esto incluye el caso en que el sitio original tiene valor de prueba distinto de cero. Para una clase de tamaño $k_p\ge K_p$ donde se suprimen $b_p$ sitios, la diferencia en norma uno de las dos uniformes es $2b_p/k_p$. Al sumar con peso $1/p$, el coste antes de aplicar el coeficiente es a lo sumo $4\sum b_p/M$. Si $L$ es la suma de los grados de los $h$ sitios de grado $>2\sqrt N$, entonces $\sum b_p=L$. Dos sitios comparten como mucho una etiqueta y por Cauchy $L^2/N-L\le\sum b_p(b_p-1)\le h(h-1)\le L^2/(4N)$. Así $L\le4N/3$, $h\le 2\sqrt N/3=o(K_*)$. Todas las uniformes se pueden renormalizar y se obtiene $O(N/(M\eta))$ para el emparejamiento, sin inferir un control nodo a nodo.
+
+En la primera observación de ese apartado, sobre los huecos interiores se mantiene el signo con prueba puntual. La media del cuadrado del lado derecho de (27) se multiplica por $M^2$ tras invertir la transformada y usar la minoración puntual. Resulta $M^2\ell^2/(\eta^2 K_*^4)$ con (31) y $M^2/(\eta^3 K_*^3)$ con los cálculos iniciales. Coinciden los exponentes de (34) en ambas variantes. Esta comprobación se limita a ese apartado y no reemplaza la lectura del resto.
