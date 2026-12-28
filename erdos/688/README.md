@@ -10,6 +10,8 @@ Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el traba
 
 ## Qué leer primero
 
+**[Quinta sesión sobre los pasos con un mismo primo alto](research/packets/simultaneidad_r/informe.md).** Si falla la cota positiva de la tercera sesión, casi todas las visitas deberían entrar en [ciclos de hasta dieciséis sitios](research/packets/simultaneidad_r/d/refuerzo.md) con una elección común de columnas. Sigue abierto si esas columnas pueden sostener los ciclos en tantos centros diferentes.
+
 **[Cuarta sesión sobre el paso exacto de las progresiones](research/packets/paso_exacto/informe.md).** Para cada paso $pr$ fijado se acota el número de sitios que acumulan marcas en muchos saltos. Si falla la desigualdad de la tercera sesión, se necesitan muchos sitios en los que funcionen simultáneamente varios pasos con un mismo $r$ por sitio. La [estimación para un paso](research/packets/paso_exacto/c/informe.md) no resuelve esa elección.
 
 **[Tercera sesión sobre la compatibilidad de las listas](research/packets/compatibilidad_listas/informe.md).** La [transferencia de testigos](research/packets/compatibilidad_listas/a/informe.md) permite formular un [criterio suficiente con las clases de P como única entrada](research/packets/compatibilidad_listas/d/informe.md). Su cota inferior sigue abierta. El [modelo de particiones](research/packets/compatibilidad_listas/d/modelo.md) explica por qué las listas pueden ser unitarias y seguir admitiendo concentración si se pierde el paso de las progresiones.

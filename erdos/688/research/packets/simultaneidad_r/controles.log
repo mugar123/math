@@ -1,0 +1,11 @@
+a/control.py normal CONTROL_OK conflictos=99 margen=13/1000 caminos=3
+a/control.py alterado VIOLATION: columna compartida q=283
+b/control.py normal CONTROL_OK 252 cortes 115 visitas 76/345 10711/53475
+b/control.py alterado VIOLATION: intercambio dentro del color
+c/control.py normal CONTROL_OK ambigüedades y omisiones (1, 384) grupos 431
+c/control.py alterado VIOLATION: se ha omitido la sexta congruencia
+d/control_refuerzo.py normal CONTROL_OK 541 exponentes, márgenes 60 y 5 sobre 10000, conflictos 20
+d/control_refuerzo.py alterado VIOLATION: visita retirada con opciones supervivientes
+d/control.py normal CONTROL_OK 169 pares, masa 6/13 y núcleo exacto
+d/control.py alterado VIOLATION: intersección en dos saltos
+CONTROL_OK 5 programas con y sin -O y con sus controles negativos

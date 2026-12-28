@@ -1,7 +1,7 @@
 {
   "state_version": 179,
   "priority_revision": 16,
-  "catalogue_revision": 376,
+  "catalogue_revision": 378,
   "priority_log": [
     {
       "revision": 1,
@@ -6316,6 +6316,37 @@
       "existing_checks": [
         "research/packets/compatibilidad_listas/comprobar.py",
         "research/packets/compatibilidad_listas/d/verificar_lean.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "B-383",
+      "author": "simultaneidad_r",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Longitudes n=5^j suficientemente grandes. Clases enteras libres de P=(.368,.369], T=(.490,.493] en exponentes y S=(n^.4975,2n^.4975]. Criterio (D4)–(D5) de B-381 con listas de umbral .05 y pasos exactamente pr. Sitios E_{C,K} de B-382 para muchos p y un r común que puede depender del sitio.",
+      "question": "¿La simultaneidad de los saltos de muchos primos p con el mismo r en cada sitio obliga a que el mínimo de D_n(P) de (D4) esté separado de cero?",
+      "effect": "Excluir las concentraciones de B-382 para las clases de P con M pequeño daría una mejora estricta en 1/e.",
+      "first": "Contrastar colisiones entre centros, gran criba, no reutilización de q y saltos reiterados para una clase de r.",
+      "falsification": "Mantener la elección de r por sitio y el peso de las visitas, incluso a grados de crecimiento lento. Controlar el coste de sustituir las listas o los primos incidentes por familias libres.",
+      "stop": "Quinta sesión solicitada de 30 minutos. Se cierra con el balance de la desigualdad y una decisión sobre el método sin abrir otra sesión.",
+      "sources": {
+        "research/packets/paso_exacto/informe.md": "0ec4a51d28734b2e1e6144e238896f822a20c6f3d606377c7427fbdf024058bc",
+        "research/packets/paso_exacto/a/informe.md": "11d86ba36fc1a655677f587f68a65ea227641e014a143d6cdb37d3e82f1e4a96",
+        "research/packets/paso_exacto/b/informe.md": "0a87c7c60f37c8cc10b787d3aab71efe53298bc838672b1451acfae8b67376ad",
+        "research/packets/paso_exacto/c/informe.md": "88d6010416a79b814a268d7d47b83c62c81aea8796055aaa5948806d368cf93d",
+        "research/packets/paso_exacto/d/informe.md": "ed2c09ba0df97b8096a71e8f35fab4aa369eedaad404581cfe611158d32a318a",
+        "research/packets/paso_exacto/b/revision_c.md": "381186209a3e2199a8ef7e102dca498576cb249c50c36dbf1326b9414ec53728",
+        "research/packets/compatibilidad_listas/d/informe.md": "4dcfe768246441a54f4000223e2f6042ffacd06d40a796d2b69a48164ee84106",
+        "research/packets/visitas_aritmeticas/listas.md": "2e716c44bf1c83c4341f0a538a12cb2762492b1f6632890ccf00937da328c102",
+        "research/packets/operador_suave/informe.md": "2d9cb6b9d1093da9857d3ddbffe74399f7211e1ebd028ac37aa76d537fc49ec2",
+        "research/packets/copias_filas/informe.md": "3299ebb97ee63c4562cd6bf0a30939b13e79bfab8905977741182c35341adec1",
+        "research/pares/paso_exacto.md": "7a2de909d3eef232b68da453822edc5781623fdc1988315b8579e93ac0371985",
+        "OverlapSync.lean": "c8262c0ec2773d8fd12481985f78515b6e98302a25e8684a3ce9864a7ea3d321"
+      },
+      "existing_checks": [
+        "research/packets/paso_exacto/comprobar.py",
+        "research/packets/paso_exacto/d/verificar_lean.py"
       ],
       "status": "completed"
     }
@@ -15605,6 +15636,48 @@
         "research/packets/paso_exacto/informe.md": "0ec4a51d28734b2e1e6144e238896f822a20c6f3d606377c7427fbdf024058bc"
       },
       "next": "Cuarta sesión cerrada con cuatro dictámenes. Sigue abierta la cota positiva de (D4). La gran criba para un solo paso es insuficiente. Conservar la pregunta sobre muchos pasos con el mismo r por sitio en E_{C,K}. No se inicia otra sesión."
+    },
+    {
+      "id": "B-383",
+      "role": "producer",
+      "key": "7c46253bfcf3a368cc61f49bdbf30c2ca42676c7ceb4572985c3c20af6acd3a6",
+      "worker": "simultaneidad_r",
+      "assigned": "2026-12-28T15:39:26+00:00",
+      "base": "1c218da13e0e527ad41660b61b6a14ea9c1902e4",
+      "head": "1c218da13e0e527ad41660b61b6a14ea9c1902e4",
+      "versions": {
+        "state_version": 179,
+        "priority_revision": 16,
+        "catalogue_revision": 377
+      },
+      "finished": "2026-12-28T16:04:54+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/simultaneidad_r/a/control.py": "58f994c060713960494289d5b9ead552b9dcac427a6021e5e84d9821b7cb7d99",
+        "research/packets/simultaneidad_r/a/cuartetos.md": "9c278b28be5591eebe77a6efe80cd51cda09ccbb2a3dff282e64985d3bd061ee",
+        "research/packets/simultaneidad_r/a/informe.md": "cf3ad4dad1335133d6ebdc7cf1400bf986b66ae5ad6c3c5085f7e103909d8b10",
+        "research/packets/simultaneidad_r/a/revision_d.md": "0cd578fdc3e8a4ba8c7e6f644b2333cb15c41a47d7af930591882f697e13b387",
+        "research/packets/simultaneidad_r/a/revision_refuerzo.md": "187bfec596b6797fc117d7b1d20cb4462bca5a80804ac45e45544c4e564a50da",
+        "research/packets/simultaneidad_r/archivos.sha256": "364eace5e3fbb431b28971a12667d66d36eaa16568a23e384759997dd2df1f2e",
+        "research/packets/simultaneidad_r/b/control.py": "96bbacb1c3f273a50d1098e363dc2bb8c58bbc4eacfa730da3f3e4e0f1223750",
+        "research/packets/simultaneidad_r/b/informe.md": "caa4e0ba4187b6cca05331afb3651b2c36068d6a43b30b0add722546e19dbc93",
+        "research/packets/simultaneidad_r/b/revision_c.md": "9e17c1c0d0166a0d3525b6d0f2b80e43e949792b9d464f331a7b941beb263e4c",
+        "research/packets/simultaneidad_r/c/control.py": "4448d5ee70eb3ccb8661ad3fe29c99458095ff4051bb5a3c31feb562c76d1822",
+        "research/packets/simultaneidad_r/c/informe.md": "a26d32e634a1ff726a6fcf8ee048ef2eb77545381c61988b0acfb69fc6830a7c",
+        "research/packets/simultaneidad_r/c/revision_b.md": "01cddd62517147cf64ecfb28dfe15151fab0a631fe76c204a4f5e61304d32680",
+        "research/packets/simultaneidad_r/comprobar.py": "794f68b6af33999bb7f6377e03af605116d12700f0cbf93e7e74e71fa0968599",
+        "research/packets/simultaneidad_r/controles.log": "2e5aa59cf04aa90281e2963ad9c4641aec5f12cdcaaf550a4aa72a2775acd81f",
+        "research/packets/simultaneidad_r/d/control.py": "efbb6d855dff72741cd01f5927a766afd5c8cb78a306f4a9f5afc0a235706b26",
+        "research/packets/simultaneidad_r/d/control_refuerzo.py": "e57e68dcc37d96473f44c337cba13975586d90b1b7c52d4b89206e07b1d3065c",
+        "research/packets/simultaneidad_r/d/informe.md": "ed84d44ceb1d14badd506bdbb709a5f0f91fa50db312529168faf4bf7f592045",
+        "research/packets/simultaneidad_r/d/lean.log": "b3970300f129a0410a7a2b9c60c447bd57244842c04c8f1c97820abc65614efc",
+        "research/packets/simultaneidad_r/d/lean.md": "5d763d64727bdc6eb3ad29e66131132fb2b1fc5879fa53ec7abc1f73fc3056fe",
+        "research/packets/simultaneidad_r/d/refuerzo.md": "39fe3c46d527179919ac2f4ff88f6b0a8a98ca4c4bf4113be0839c10c1c4610e",
+        "research/packets/simultaneidad_r/d/revision_a.md": "1763a7e1994ac1aa76087a7889c9c32a6cd1ee905ea7d828e69ea5257cf84135",
+        "research/packets/simultaneidad_r/d/verificar_lean.py": "3e3b570e2bcc53e666a4e0630583ac79ae78e3a9fdc5a6568d82dde3f6feba74",
+        "research/packets/simultaneidad_r/informe.md": "51d2790728a0ff8d1f065f4af90cf1be9a91c05e354222ec75d539abd106f56d"
+      },
+      "next": "Quinta sesión cerrada con cinco dictámenes. Sigue abierta la cota positiva de (D4). Si fallase, casi toda visita estaría en ciclos alternantes de hasta dieciséis sitios. Falta limitar la reutilización de las mismas columnas entre muchos centros. No se inicia otra sesión."
     }
   ]
 }

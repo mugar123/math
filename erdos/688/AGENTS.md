@@ -44,3 +44,9 @@ El [control con particiones](research/packets/compatibilidad_listas/d/modelo.md)
 Lee el [balance y los cuatro dictámenes](research/packets/paso_exacto/informe.md). La [estimación para un paso fijo](research/packets/paso_exacto/c/informe.md) no se puede aplicar después de elegir el paso según el sitio. La [modificación condicional de las marcas](research/packets/paso_exacto/a/informe.md) mantiene todos los recorridos de $P,S$. Al evaluar una nueva prueba, localiza dónde requiere la traslación de cada residuo de $T$.
 
 Solo se recomienda estudiar la simultaneidad descrita en $E_{C,K}$ del balance, con un mismo $r$ para muchos $p$ incidentes en cada sitio y las listas calculadas a partir de esos mismos datos de $P$. Queda cerrado el ensayo para un único paso fijo. No se inicia otra sesión.
+
+## Quinta sesión · B-383 cerrada
+
+El [balance de los cuatro pares](research/packets/simultaneidad_r/informe.md) recoge una condición necesaria para el fallo de la cota positiva de (D4). La [selección de representantes](research/packets/simultaneidad_r/a/informe.md) y el [refuerzo de los ciclos](research/packets/simultaneidad_r/d/refuerzo.md) exigen cubrir casi todas las visitas con grupos de caminos de hasta ocho aristas. La aritmética que excluiría esos grupos sigue abierta.
+
+Para continuar por esta vía, estudiar la reutilización de las mismas columnas entre centros, preservando la elección de una clase por primo. Los [cuartetos](research/packets/simultaneidad_r/a/cuartetos.md) dan otro ensayo con una muestra común. Se cierran las sustituciones que pierden la incidencia del primo. No se inicia otra sesión.

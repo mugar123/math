@@ -1,0 +1,6 @@
+Lean 4.36.0 TwoJumpsTest 18e906fe9eda0cca5a18cf54d213b0479f930195198570afce870c128cf51ba9
+Reproducción del núcleo OK
+Erdos688.TwoJumps.jump_collision OK Classical.choice,Quot.sound,propext
+Erdos688.TwoJumps.absorb_diagonal OK Classical.choice,Quot.sound,propext
+Erdos688.TwoJumps.sum_messages OK Classical.choice,Quot.sound,propext
+CONTROL_OK 3 teoremas. Sin comprobación automática de fidelidad al enunciado.
