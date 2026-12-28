@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 178 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 179 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -42,6 +42,7 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Formalizado con hipótesis | [B-356](../research/packets/umbral_general_lean/alcance.md) parte de $0<\delta\le F_{a,b}$. Si $a>(1-\delta)/(e-1)$ deduce una mejora estricta en $1/e$. La premisa en las franjas pertinentes sigue abierta. |
 | Formalizado con hipótesis | [B-363](../research/packets/divisor_fijo_lean/alcance.md) prueba la identidad exacta mediante el divisor fijo y reduce la mejora a una minoración uniforme para un solo cardinal $\lfloor tM\rfloor$. |
 | Formalizado con hipótesis | [B-369](../research/packets/tuplas_lean/alcance.md) obtiene $E<0.367873$ bajo una de dos hipótesis de densidad o diámetro de tuplas admisibles. |
+| Revisión matemática escrita | [B-377](../research/packets/entropia_maximo/alcance.md) obtiene recuperación en media con dos nodos por control y separa el régimen de dos órdenes de intervalos largos. Sigue abierta la densidad mínima. |
 | Revisión matemática escrita | [B-376](../research/packets/relaciones_enteras/alcance.md) reconstruye clases a partir de ventanas largas de transformadas y construye relaciones de altura uno aun con una unión grande. |
 | Revisión matemática escrita | [B-375](../research/packets/desviacion_negativa/alcance.md) acota los picos de visitas después de retirar un sitio de cada clase y distingue el grado de los detectores de la ocupación. |
 | Revisión matemática escrita | [B-371](../research/packets/filas_modulo_q/alcance.md) reduce a cuatro los vecinos en cada uno de los dos dominios de B-362 y contrasta el coste de todas las proyecciones. |
@@ -563,3 +564,5 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v177.** [B-375](../research/packets/desviacion_negativa/alcance.md) valida A, B y (1)–(15). Tras retirar el sitio de mayor grado quedan $O(n^{0.372}/t^4)$ pares de módulo y clase con más de $t\sqrt{N K_q}$ visitas para $t\ge1000$. La presencia de filas vacías sigue abierta. [Dictamen](../research/reviews/lectura_desviacion375/informe.md).
 
 * **v178.** [B-376](../research/packets/relaciones_enteras/alcance.md) valida los §§1–7 y (1)–(15), y el cálculo de §8 con las precisiones del lector. En §6 la recuperación es en media y en §7 se excluye el orden cero. [Dictamen](../research/reviews/lectura_relaciones376/informe.md).
+
+* **v179.** [B-377](../research/packets/entropia_maximo/alcance.md) establece (1)–(38) con (2) abierta y (4) condicional. Con (27) y (31) la aproximación es en media recíproca. El anexo A del dictamen se deja aparte. [Dictamen](../research/reviews/lectura_entropia377/informe.md).

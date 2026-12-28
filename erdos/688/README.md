@@ -10,6 +10,8 @@ Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el traba
 
 ## Qué leer primero
 
+**[Propuesta de estrategia del 28 de diciembre](docs/estrategia-2026-12-28/README.md), pendiente de aprobación.** La [lectura bibliográfica](docs/estrategia-2026-12-28/bibliografia.md) y el [balance de las 33 rondas](docs/estrategia-2026-12-28/historial.md) explican por qué se propone una única prueba de viabilidad. El plan incluye su criterio de parada y mantiene $0{,}36$ como meta cuantitativa. Ninguna de sus desigualdades abiertas se ha añadido al estado como demostrada.
+
 La [ronda 33](RONDA_33.md) describe qué observación bastaría para descartar el caso límite. Si se alcanzara $1/e$, en ciertos intervalos largos todos los primos hasta $M^{3/20}$ pasarían simultáneamente la prueba del apartado inicial. No sabemos forzar un fallo en cada intervalo.
 
 La [ronda 32](RONDA_32.md) estudia el divisor común de los valores de un polinomio con raíces enteras distintas. Para bajar de $1/e$ basta una [cota inferior para todos los conjuntos de un solo tamaño](FixedSlice.lean). La cota es una hipótesis abierta. Además, la [conexión con el problema 1204](research/packets/primos_cofactores/alcance.md) implica que alcanzar $1/e$ exigiría tuplas admisibles de diámetro inferior a $0.8612\,k\log k$ para infinitos $k$.

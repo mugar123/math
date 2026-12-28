@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "c6b52b3b6f6a86a4c6a3e8048e0afc7de613e831414ace5c16f5993a43191d64",
+  "status": "pass",
+  "stdout_bytes": 89,
+  "stdout_sha256": "60879ef3357a8c49444619a34e7870dc0f76bc8e1f5485dffd9ece106b550ce5",
+  "stdout_tail": "CONTROL_OK potencia 1763/1000 columnas 420 elevaciones 220 orientacion_y_divisor 324 324\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.126
+}

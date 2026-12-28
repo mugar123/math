@@ -1,0 +1,7 @@
+# B-377 · Recuperar clases a partir de dos frecuencias por prueba
+
+Se incorporan como resultados escritos los §§1–11 del [informe de autor](informe.md) con los límites del [dictamen independiente](../../reviews/lectura_entropia377/informe.md). La identidad y las implicaciones de (1)–(38) conservan sus hipótesis. (2) expresa una condición abierta y (4) parte de otra condición sin demostrar. El segundo comentario del §8.4 se cotejó además en [la hoja de relaciones enteras](../../pares/relaciones_enteras.md) por la intervención previa del lector. El anexo A del dictamen queda separado de la aceptación de estas páginas.
+
+En la franja $M^{0.582}<p\le M^{0.5821}$, con los supuestos (27) y (31), los $8M$ controles fijados en §8 dan un error en media, con peso $1/p$, de orden a lo sumo $M^{-0.1679}\sqrt{\log M}$. La recuperación por primo de (5) requiere la familia de subconjuntos indicada allí. El contraejemplo con dos ordenaciones de intervalos largos se limita a ese conjunto de pruebas.
+
+Se comprobaron las huellas de las fuentes y el [control independiente](../../reviews/lectura_entropia377/control.py) en modo normal y optimizado, con salida 0 para las comprobaciones y 10 para las perturbaciones. No se asigna a estas pruebas escritas el rango de comprobaciones en Lean. Identificar las clases deja pendiente demostrar que la unión de sus soportes tiene densidad positiva. La cota general sigue en $1/e$.

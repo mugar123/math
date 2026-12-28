@@ -143,3 +143,39 @@ $$
 Esto incluye el caso en que el sitio original tiene valor de prueba distinto de cero. Para una clase de tamaño $k_p\ge K_p$ donde se suprimen $b_p$ sitios, la diferencia en norma uno de las dos uniformes es $2b_p/k_p$. Al sumar con peso $1/p$, el coste antes de aplicar el coeficiente es a lo sumo $4\sum b_p/M$. Si $L$ es la suma de los grados de los $h$ sitios de grado $>2\sqrt N$, entonces $\sum b_p=L$. Dos sitios comparten como mucho una etiqueta y por Cauchy $L^2/N-L\le\sum b_p(b_p-1)\le h(h-1)\le L^2/(4N)$. Así $L\le4N/3$, $h\le 2\sqrt N/3=o(K_*)$. Todas las uniformes se pueden renormalizar y se obtiene $O(N/(M\eta))$ para el emparejamiento, sin inferir un control nodo a nodo.
 
 En la primera observación de ese apartado, sobre los huecos interiores se mantiene el signo con prueba puntual. La media del cuadrado del lado derecho de (27) se multiplica por $M^2$ tras invertir la transformada y usar la minoración puntual. Resulta $M^2\ell^2/(\eta^2 K_*^4)$ con (31) y $M^2/(\eta^3 K_*^3)$ con los cálculos iniciales. Coinciden los exponentes de (34) en ambas variantes. Esta comprobación se limita a ese apartado y no reemplaza la lectura del resto.
+
+## Una zona en que las coincidencias con centro se fuerzan
+
+**11:52 UTC. B-378, propuesta 2.** Mantengo las bandas y los recortes de las 11:20 UTC con $E\le 2\sqrt{R_0}$. Sea $H\ge 4$ constante. Al contrario que con $t_r$ de orden $n^{0.184}$, tomo ahora
+$$
+ Hn/(Pr)\le t_r\le 2Hn/(Pr),\qquad d_r=r t_r .
+$$
+No exijo que $t_r$ sea primo. Inicialmente elijo una única escala diádica $P$ de las bajas, conservando **todas** las altas. Se puede hacer con $N_P\asymp P/\log n$ etiquetas bajas y $S_P=\sum_x D_P E\sim n s_P s_{\rm alto}$, reteniendo $(1-o(1))S_P$ en los sitios buenos $x$. Aquí $s$ es la suma de recíprocos de una familia. Basta promediar en las escalas completas de las bajas con esos pesos. Se pueden usar también las visitas que sobreviven a los recortes por pareja y a las repeticiones de [desviación negativa](desviacion_negativa.md), usando la medida de visitas en lugar de la de sitios.
+
+Para toda elección de los enteros $t_r$ anteriores, en cada alta $r$ separo por las $t_r$ clases de índices. Llamo pobre a un segmento si en él quedan menos de $\delta N_P/H$ visitas del bloque bajo retenidas. El número de visitas retenidas en los pobres es a lo sumo
+$$
+ \sum_r t_r\,\delta N_P/H\le 2\delta N_P(n/P)s_{\rm alto}\le(2+o(1))\delta S_P.
+$$
+Para $\delta$ fijo pequeño, en una proporción positiva de $S_P$ se puede tomar un centro $x$ bueno por el que pasan al menos $E(x)/2$ segmentos no pobres diferentes. En cada uno hay $\gg N_P/H$ **otros** primos bajos que visitan sitios buenos distintos de $x$. En efecto, a lo sumo $2\sqrt{N_0}$ se pierden en $x$, y cada primo bajo visita a lo sumo una vez, pues $p d_r>n$ y $t_r<p$.
+
+Dado $k\ge2$ fijo, la convexidad de la cuenta de subconjuntos de $k$ elementos en los grados por primo bajo da $k$ altas por $x$ con $\gg_k N_P/H^k$ visitantes externos comunes. Se pueden tomar $\gg_k N_P/(H^k\sqrt{N_0})$ visitantes de manera que todos los sitios sean distintos, pues dos altas no vuelven a concurrir tras $x$ y basta eliminar $2k\sqrt{N_0}$ etiquetas por visitante seleccionado. Para cada par de altas elegidas y cada visitante común se cumple
+$$
+ a_r-a_s=i_r d_r-i_s d_s,\qquad 0<|i_r|,|i_s|\le P/H .
+$$
+Esto obliga a que aparezca la versión con centro entero de la resonancia de [entropía del máximo](entropia_maximo.md), ajustando la altura a los pasos más cortos. Se puede hacer crecer $H=o(1/\eta)$ conservando lo anterior para cada $k$ fijo. No he impuesto un mismo ángulo para todos. Para dos altas concretas los denominadores $d_i$ todavía permiten comparar fases por $d_r d_s/n=n^{0.264+o(1)}$, pero seleccionar un solo ángulo antes de escoger las altas pierde demasiadas. La estimación que excluía los centros para pasos largos usaba que perder las dos libertades en los multiplicadores costaba un factor que tiende a cero. Aquí el problema tiene en cambio las restricciones de centro en todas las columnas del cuadro, sin elección de los pasos por el investigador que propone las clases.
+
+## Una gran criba da control cuadrático por cada fila
+
+**11:55 UTC. Propuesta 3.** Esta vez uso $P\asymp n^{0.368}$, $R\asymp n^{0.501}$, $K=n/R$, $m=K/P$, $T=\lfloor\sqrt K/\log^3 n\rfloor$. La elección coincide con el ensayo de [entropía del máximo](entropia_maximo.md) para lograr que $m^2/T$ crezca. Para cualquier alta $r\sim R$ tomo la matriz $X$ de filas en los índices $i$ de sitios de esa alta y columnas en los primos $p\sim P$. Escribo uno en las visitas $x_i$ de la clase de $p$ y cero fuera, dejando quitar visitas arbitrarias. Para los primos $T<t\le2T$ tomo
+$$
+ A_{ij}=\sum_t(1_{t\mid i-j}-1/t).
+$$
+La gran criba en las fracciones reducidas $h/t$ con $1\le h<t$ da $\|A\|_{\rm op}\ll (K+T^2)/T$. Los dos términos se obtienen también con la integral de un polinomio trigonométrico y su derivada sobre arcos disjuntos. El producto por ambos lados cumple
+$$
+ \|X^\top A X\|_F^2\le\|A\|_{\rm op}^2\|X^\top X\|_F^2
+  \ll (K/T)^2\big(Pm^2+P^2\big)
+  =o\left(P^2m^4/\log^C n\right)
+$$
+para todo $C$ fijo porque $K/m^4=n^{-0.025+o(1)}$. Cada columna tiene a lo sumo $O(m)$ visitas y dos columnas diferentes coinciden a lo sumo una vez por $K\ll P^2$. La primera desigualdad sale por Cauchy de matrices en la traza con $XX^\top$.
+
+Así la masa de los caminos por $p,q,r$ y multiplicadores $t$ es en media cuadrática la predicha por las masas de las columnas y $\sum_t1/t$, con ahorro de potencia uniforme en las clases y supresiones. La misma desigualdad cubre dos matrices de visitas distintas con esas cotas gracias a $\operatorname{tr}(XX^\top A YY^\top A^\top)$. El coste de la diagonal de sitios para $p\ne q$ queda acotado entrada por entrada por $O(T/\log n)=o(m^2/\log n)$. Si se quiere paridad común se separan las dos matrices en índices pares e impares. Para pesos en $t$ acotados se aplica la forma bilineal de la gran criba. Este control permite cotejar las masas de caminos y de ciclos con precisión relativa incluso después de suprimir una proporción $o(1)$ de las visitas sin exigencia sobre la velocidad. No distingue por sí solo las clases que concentran sus visitas.

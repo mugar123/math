@@ -240,3 +240,147 @@ El coeficiente del segundo término tiene módulo $\ge\lambda^{-12}$, porque $|A
                         |k|>n/\lambda^{26}
 \]
 en las hipótesis de las dos hojas. La distribución (E) admite cortes en las dos variables a resolución de potencia, siempre antes de condicionar en las celdas. Aún no contradice la hipótesis de pérdida decreciente.
+
+### 4. Las cuatro repeticiones de las franjas móviles
+
+**11:47 UTC. Extensión independiente de (E).** Si se examinan las posiciones $a_r+u p r$, $b_r+v q r$, $a_s+u' p s$, $b_s+v' q s$, las diferencias de fase involucran también $p h/t_r,q h/t_r,p h'/t_s,q h'/t_s$. Se puede exigir, en los mismos bloques y antes de imponer las celdas, que
+\[
+  \left(\frac{\Delta}{L},\frac{h A}{d_0},
+       \frac{p h}{t_r},\frac{q h}{t_r},
+       \frac{p h'}{t_s},\frac{q h'}{t_s}\right)                 \tag{E4}
+\]
+tenga cuenta $L |I|\prod_{j=1}^5 |J_j|+O(L m^{-0.04})$ en todo producto de un intervalo $I\subseteq[-1,1]$ y cinco arcos del círculo. El descuento adicional de candidatos cuesta a lo sumo $O(\lambda^{12}/\sqrt m)$ en las unidades de ciclos anteriores.
+
+Tomo $H=\lfloor m^{0.1}\rfloor$ y excluyo las resonancias
+\[
+ \ell A + Xr + Ys=m_0d_0+m_1d_1,\qquad
+ X=jp+j'q,\qquad Y=kp+k'q,\qquad |m_i|\le n^{0.30},              \tag{R4}
+\]
+con $0<\max(|\ell|,|j|,|j'|,|k|,|k'|)\le H$. Fijados esos cinco coeficientes y las cuatro etiquetas, daré el coste $O(m^3)$ en vez de $O(m^4)$ para parejas de caminos. Al sumar $O(m^{1/2})$ elecciones de coeficientes se obtiene lo anunciado.
+
+En (R4) el entero
+\[
+  z=\ell a_r+Xr-m_0d_0=\ell a_s-Ys+m_1d_1
+\]
+es único por las dos congruencias en $r,s$ y $|z|\le n^{1.116+o(1)}$. Si $m_0\ne0$, dados $a_r,a_s$ el primo $t_r$ es uno de $O(1)$ divisores posibles de $\ell a_r+Xr-z$. Se obtiene un solo $b_r$ posible y $O(m)$ opciones de $b_s$ con $O(1)$ multiplicadores. Igual por simetría si $m_1\ne0$. Si $m_0=m_1=0$ y $\ell\ne0$ queda fijado $A$. Hay a lo sumo una pareja $a_r,a_s$ por CRT en $r,s$ y $rs>n$. Quedan $O(m^2)$ elecciones. Si también $\ell=0$, se tiene $Xr+Ys=0$ con $|X|,|Y|<\min(r,s)$ y eso fuerza $X=Y=0$, imposible por $H<\min(p,q)$ y $p\ne q$.
+
+En el carácter de esas cinco frecuencias, reemplazo $Y h'/t_s$ por $Y h s/d_0$. El error en fase es
+\[
+    |Y\Delta/(d_0 t_s)|\le |Y|s/n\ll H/m .
+\]
+Al aplicar la suma geométrica de §2 a $\ell A+Xr+Ys$ en vez de $\ell A$, una suma mayor que $L n^{-0.10}$ antes de corregir coprimalidad implicaría (R4). Por tanto el coste en cada frecuencia no nula es $O(L(n^{-0.10}+H/m))$.
+
+Se aplica en las cinco variables el mayorante de Fejér anterior con longitud $H$ y ensanche $\epsilon=m^{-0.04}$. La masa media del producto se incrementa en $O(\epsilon+1/(H\epsilon))$. La suma de módulos de sus coeficientes es $O((1+\log H)^5)$, por la separación en variables. El lado inferior se obtiene aplicando el superior a los cinco rectángulos disjuntos que forman el complemento, fijando la primera coordenada que falla. Esto prueba (E4).
+
+Para la primera fase se obtiene además la misma cota para $\theta A$ si antes se integra en los arcos. Basta usar que $\theta=h/d_0+\omega/n$ y que $|\omega|\le1/1000$, $|\omega-\Delta/L|\le1/1000$. Fijado $\omega$, la segunda exigencia restringe $\Delta/L$ a un intervalo y el cambio en $\theta A$ es la traslación fija $\omega A/n$. Los otros pasos reciben traslaciones igualmente fijas, salvo el desplazamiento del segundo arco ya acotado por $O(1/m)$. Esta observación permite exigir progresiones en los cuatro extremos y medir sus fases simultáneamente. Aún se deben controlar las correlaciones adicionales que impondrían los grados altos en los cuatro conjuntos de sitios.
+
+El argumento de centro racional del §1 fue comunicado de manera independiente por [lectura de tuplas](lectura_tuplas369.md), con la observación de que en (R) se puede subir $0.10$ a cualquier potencia fija menor que $0.132$, reajustando el tope de $|m_i|$. Esa observación se refiere a la fase de una sola diferencia.
+
+## Tres segmentos largos con centro común por dos grandes cribas
+
+**11:57 UTC, propuesta 1.** Base local 0fd53ed9c8141949071342783fd810ad9f10065c, versiones 178/16/367. La propuesta responde a la pregunta de [relaciones enteras](relaciones_enteras.md) de cómo cruzar una coincidencia forzada con un mismo ángulo y multiplicadores largos. Uso sus centros de 11:52 y la idea de [desviación negativa](desviacion_negativa.md) de conservar repeticiones.
+
+### Datos y consecuencia
+
+Supongo pérdida $wn=o(n)$ como en la hipótesis crítica. Elijo las bajas de exponentes $(0.368,0.369]$ y, para las segundas etiquetas $r$, una de las dos franjas
+\[
+  (a,b]=(0.5005,0.5015]\quad\text{o}\quad (0.370,0.371].
+\]
+La segunda elección utiliza dos familias por debajo de la raíz. Escribo $D,E$ para sus grados respectivos, $N_0,R_0$ para sus cardinales y $\lambda=\log n$. Para **ambas** elecciones impondré, bajo la hipótesis, lo siguiente.
+
+* Una proporción positiva de las visitas ponderadas con $D_P(x)E(x)$ de un mismo bloque diádico bajo $P$ se concentra en centros $x$ en los que $D,E\to\infty$ y al menos la mitad de las $r$ que pasan por $x$ son utilizables. Aquí $D_P$ usa solo ese bloque.
+* Para tres cualesquiera de esas $r$ utilizables puedo elegir multiplicadores primos distintos $t_i\asymp n^{(1-a)/2}$ y un **mismo ángulo** $\theta$ tal que $|\theta-h_i/d_i|\le1/(1000 n)$, con $d_i=r_i t_i$, $(h_i,d_i)=1$. Los múltiplos $d_i$ son pasos de segmentos dentro de las clases elegidas.
+
+* Hay simultáneamente $\gg n^{0.00825}/\lambda$ primos $p$ del bloque en el primer caso y $\gg n^{0.204}/\lambda$ en el segundo con tres visitas $y_{p,i}=x+j_{p,i}d_i\in[1,n]$ en la clase de $p$, $|j_{p,i}|d_i\asymp n$, también con $D,E\to\infty$ allí. En la segunda franja puedo extraer $\gg n^{0.0195}/\lambda$ etiquetas garantizando que todos los sitios sean distintos.
+* El ángulo común alinea a esos visitantes con el centro. Si $Z(y)=(y,\lfloor\theta y+\rho\rfloor)$ y $0.1<\{\theta x+\rho\}<0.9$, se tiene $Z(y_{p,i})-Z(x)=j_{p,i}(d_i,h_i)$ a la vez para todos ellos. Los índices pueden pedirse pares.
+
+### Retención de los sitios
+
+Sean $\eta=\max(w^{1/4},1/\log\log n)$ y $G=\{x:1/\eta\le D(x)\le 2\sqrt{N_0},\ E(x)\ge1/\eta\}$. Se tiene $\sum D E\asymp n$ por CRT, puesto que $N_0R_0=o(n)$ en ambas elecciones. Se conserva todo salvo $o(n)$ de la suma en $G$. La pérdida de los sitios de mínimo grado menor que $1/\eta$ es a lo sumo $wn/\eta$. Para los de $D>2\sqrt{N_0}$ se usa $\sum D\le2N_0$ en ese conjunto por la misma cuenta de dos sitios que en B-375. Su coste en visitas es $\le2N_0R_0=o(n)$.
+
+Por promedio en los bloques diádicos $p\sim P$ de las bajas, alguno tiene
+\[
+  N_P=\#\{p\sim P\}\asymp P/\lambda,\qquad
+  S_P=\sum_x D_P(x)E(x)\asymp n/\lambda,\qquad
+  \sum_{x\notin G}D_P(x)E(x)=o(S_P).
+\]
+En detalle, por CRT cada bloque cuesta a lo sumo $O(nN_P/P)$ y por Chebyshev se tiene $N_P\ll P/\lambda$. Hay $O(\lambda)$ bloques. Los de $N_P<c P/\lambda$ tienen coste total $O(cn)$, de modo que para $c$ fijo pequeño los demás conservan $\gg n$. En ellos se promedia la fracción de pérdidas con los pesos $S_P$. Se elige el bloque antes de trabajar en las filas de $r$. El mismo argumento funciona si se filtran visitas individuales de $(p,r)$ a coste total $o(n)$ además de retirar los sitios fuera de $G$.
+
+### Dos grandes cribas consecutivas
+
+En una fila $r$, con $K=n/r$, $m=K/P$, pongo $T=C n^{(1-a)/2}$ para una constante grande $C$. Sean $\mathcal T$ los primos en $[T,C_0T]$ para $C_0$ fijo que dé $|\mathcal T|\asymp T/\lambda$. En índices enteros de esa fila defino la función par
+\[
+  f(z)=1_{\{K/8\le |z|\le K/4\}}
+             \sum_{t\in\mathcal T}1_{2t\mid z}.
+\]
+En cada semieje el peso total es $\asymp K/\lambda$ porque $\sum_{t\in\mathcal T}1/t\asymp1/\lambda$, $T=o(K)$ y cada error de extremo cuesta uno. El peso puntual es $O(1)$ por $|z|\le n$ y $t>n^{0.24}$.
+
+Para un semieje denoto por $f_+$ la restricción correspondiente y $F=\sum_z f_+(z)$. Para cada $p\sim P$ llamo $B_p$ a los residuos $u$ en que $\sum_{z\equiv u\bmod p} f_+(z)$ difiere de $F/p$ en más de $F/(2p)$. Por Parseval finito y la gran criba en las fracciones $h/p$ de separación $\ge P^{-2}$,
+\[
+ \sum_p |B_p|(F/(2p))^2
+  \le\sum_p\frac1p\sum_{h=1}^{p-1}
+       \left|\sum_z f_+(z)e(hz/p)\right|^2
+  \ll \frac{K+P^2}{P}\sum_z f_+(z)^2\ll P K .
+\]
+Así $\mu=\sum_p |B_p|/p\ll(P/m)\lambda^2$ en las dos franjas. Se une en cada $p$ la excepción obtenida en el otro semieje.
+
+En $x=c_r+ir$ de la clase alta, la condición $x+rz\equiv c_p\bmod p$ prescribe $z\equiv(c_p-c_r)\overline r-i\bmod p$, donde $c_p$ es la clase elegida para $p$. Sea $B(i)$ el número de etiquetas $p$ para las que ese resto está en $B_p$. Aplicando la criba dual a las listas trasladadas como en B-375 (10),
+\[
+ \sum_{i:\,1\le c_r+ir\le n}|B(i)-\mu|^2\ll (K+P^2)\mu\ll P^2\mu .
+\]
+Por $\mu=o(N_P/\lambda^2)$ hay
+\[
+    O\left(P^2\mu\lambda^4/N_P^2\right)=O((P/m)\lambda^8)
+\]
+índices excepcionales por fila, donde $B(i)>N_P/\lambda^2$. Esta es la segunda criba.
+
+También su peso total en visitas es despreciable. Para un conjunto de $h$ índices, si $s$ es la suma de $D_P$ sobre ellos, Cauchy por etiquetas da
+\[
+  s^2/N_P-s\le h^2 ,
+\]
+porque dos sitios de la fila comparten a lo sumo una etiqueta $p$, al ser $P^2\gg K$ con margen de potencia. Así los índices excepcionales cuestan por fila
+\[
+  O(N_P+\sqrt{N_P}(P/m)\lambda^8)=o(K/\lambda^A)
+\]
+para todo $A$ fijo. Aquí se usa $\sqrt P/m^2\ll n^{-0.0745}$ en la primera franja y hay más separación en la otra.
+
+### Volver a imponer el filtro de destinos y elegir centro
+
+Para cada sitio $x$ no excepcional de la fila, salvo $O(N_P/\lambda^2)$ primos bajos, hay $\asymp m/\lambda$ parejas $(t,y)$ con $y=x+rz\in[1,n]$ en la clase de $p$, $K/8\le |z|\le K/4$ y $2t\mid z$. En efecto, al menos uno de los dos semiejes cabe entero y se usa la cota superior para ambos. La suma sobre todos los $p$ es $O(K/\lambda^2)$, pues las etiquetas excepcionales aportan a lo sumo $O(m)$ cada una. En un sitio excepcional se tiene aún el tope $O(K/\lambda)$.
+
+Sea $B_r(y)$ la cantidad de etiquetas $p$ del bloque cuyas visitas a $y$ se quieren borrar. En particular se borran las de $y\notin G$. Por elección del bloque $\sum_{r,y}B_r(y)=o(S_P)$ considerando $y$ en cada fila alta respectiva. El coste de quitar destinos, en la normalización por fila necesaria, es
+\[
+ \sum_r\frac{\lambda^2}{K}\sum_{x,y\text{ de }r}
+       D_P(x) f((y-x)/r) B_r(y)=o(S_P).
+\]
+En efecto, al intercambiar $x,y$ por la paridad del peso, la suma en $x$ para $y$ no excepcional es $O(K/\lambda^2)$. Para $y$ excepcional es $O(K/\lambda)$, pero $\sum_{y\text{ excepcional}} B_r(y)=o(K/\lambda^A)$ en cada fila y $\sum_r K\ll n$. Aquí importa aplicar la segunda criba también **al volver del destino al origen**.
+
+Por Markov, para toda pareja $x,r$ salvo peso $o(S_P)$ con peso $D_P(x)$, casi todos los primos del bloque siguen teniendo $\gg m/\lambda$ parejas admisibles $(t,y)$. Cada $t$ da a lo sumo un $y$ porque $2pt>K$ y $(p,2t)=1$. Defino como utilizables esas filas en el centro $x$. Exigiendo $x\in G$ y al menos la mitad de sus $E(x)$ filas utilizables se conserva peso $(1-o(1))S_P$ de centros, por suma de los descartes.
+
+Tomo tres de las utilizables en ese centro. Para casi todo $p$ del mismo bloque hay $\gg m_i/\lambda$ elecciones de $t_i$ en cada fila, donde $m_i=n/(r_i P)$. Se pueden exigir distintos, porque cada lista tiende a infinito. Al promediar en las $O((T/\lambda)^3)$ ternas de multiplicadores, alguna terna sirve para al menos
+\[
+  \gg N_P\frac{m_1m_2m_3}{T^3}
+  \gg n^{3(1-b)-2\cdot0.369-3(1-a)/2}/\lambda
+\]
+etiquetas simultáneas. El exponente vale $0.00825$ en la primera franja y $0.204$ en la segunda.
+
+Los segmentos por el centro tienen pasos $d_i=r_i t_i$ coprimos dos a dos, de producto por parejas mayor que $n$. De ahí que ningún destino repetido pueda pertenecer a segmentos distintos. Dentro de uno mismo, cada sitio admitido tiene $D(y)\le2\sqrt{N_0}\le 2n^{0.1845}$. Borrando tras cada etiqueta escogida todas las demás que comparten alguno de sus tres destinos, en la segunda franja aún se pueden elegir $\gg n^{0.0195}/\lambda$ etiquetas.
+
+### Un único ángulo para todos los destinos
+
+Se elige $C$ fijo suficientemente grande. Entre $0\le h<d_1$ clasifico las parejas
+\[
+  \left(\{h d_2/d_1\}, \{h d_3/d_1\}\right)
+\]
+en celdas de lados $\le d_2/(2000n),d_3/(2000n)$ con $O(n^2/(d_2d_3))$ celdas. La más poblada da, restando a sus elementos el menor y excluyendo la diferencia cero, $\gg d_1 d_2 d_3/n^2$ numeradores distintos $h_1$ con $0<h_1<d_1$ y enteros $h_j$ que cumplen $|h_1/d_1-h_j/d_j|\le1/(2000n)$. Por tanto $\theta=h_1/d_1$ sirve para todos ellos antes de exigir coprimalidad. Este número de candidatos es $\gg n^{(3a-1)/2}$ y cada numerador determina los demás, por la separación $1/d_j\gg1/n$.
+
+Si $t_i\mid h_i$ su denominador al reducir divide $r_i$. La distancia a la fracción de denominador $d_j$ para $j\ne i$ es $\le1/(1000n)$. Al multiplicar por $r_i d_j$ hay $O(1+r_i d_j/n)$ diferencias enteras y cada una tiene $O(1)$ representaciones por coprimalidad y por los rangos de los numeradores. La proporción pagada es
+\[
+  \ll o(1)+\frac n{t_i d_k}\le o(1)+C^{-2},
+       \qquad \{i,j,k\}=\{1,2,3\}.
+\]
+Las constantes de la estimación anterior de candidatos se pueden tomar independientes de $C$ por usar únicamente las longitudes explícitas $d_i$. En el caso $r_i\mid h_i$ el mismo procedimiento cuesta $O(1+t_i d_j/n)=O_C(n^{b-a})$ opciones, despreciables porque $b-a<(3a-1)/2$. Quedan $\gg d_1 d_2 d_3/n^2$ elecciones de $\theta$ con todos los numeradores primitivos. Para cada destino la diferencia entre $\theta(y-x)$ y el entero $j_{p,i}h_i$ es a lo sumo $1/1000$. Esto da la alineación simultánea de las fases.
+
+### Límite
+
+La doble criba da abundancia en torno de los centros **con ambos grados grandes** y tolera borrar una proporción decreciente de visitas, también si se desea suprimir destinos excepcionales antes de iterar. La hipótesis de pérdida decreciente solo entra en la existencia de tantos centros y destinos con ambos grados grandes. La estructura de una sola terna sin la repetición de grados elevados sigue siendo admisible bajo elecciones al azar. El siguiente ensayo es reutilizar los destinos como centros y exigir que la misma etiqueta baja aporte varios contactos sin volver a elegir los pasos ya fijados.

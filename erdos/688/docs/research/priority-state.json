@@ -1,7 +1,7 @@
 {
-  "state_version": 178,
+  "state_version": 179,
   "priority_revision": 16,
-  "catalogue_revision": 367,
+  "catalogue_revision": 368,
   "priority_log": [
     {
       "revision": 1,
@@ -6203,39 +6203,10 @@
         "research/packets/umbral_general_lean/verificar.py",
         "research/packets/choque_entre_bandas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     }
   ],
-  "claims": [
-    {
-      "id": "B-378",
-      "role": "producer",
-      "key": "4e3dc7165295cdbc5aa74bc6a6b51053518b9fd188b5b21d1684343dad8812cb",
-      "worker": "encuentros_forzados",
-      "assigned": "2026-12-28T11:28:58+00:00",
-      "base": "f895a1606a7b7278cf2c91e08a034d336fe0baf4",
-      "head": "f895a1606a7b7278cf2c91e08a034d336fe0baf4",
-      "versions": {
-        "state_version": 176,
-        "priority_revision": 16,
-        "catalogue_revision": 367
-      }
-    },
-    {
-      "id": "B-377",
-      "role": "reviewer",
-      "key": "b71912d71fc95f8e7535277ae7575d9782bd0ca51483204c69f23c70acb10726",
-      "worker": "lectura_entropia377",
-      "assigned": "2026-12-28T11:43:09+00:00",
-      "base": "db38a9a37abd08ceb75a5f2b1955af2e487c8e05",
-      "head": "db38a9a37abd08ceb75a5f2b1955af2e487c8e05",
-      "versions": {
-        "state_version": 178,
-        "priority_revision": 16,
-        "catalogue_revision": 367
-      }
-    }
-  ],
+  "claims": [],
   "handoffs": [
     {
       "id": "B-141",
@@ -15309,6 +15280,48 @@
         "research/reviews/lectura_relaciones376/control.py": "e016188649061fcce927a42dac8397e499df20428deff157fcc47a687a0022d5"
       },
       "next": "Favorable como prueba escrita a los §§1–7 y (1)–(15). En §8, usar pasos consecutivos y la franja diádica completa para la razón de los tamaños. El anexo A sobre el rango y los recuentos requiere su propio contraste. Sigue abierta la positividad de la unión."
+    },
+    {
+      "id": "B-377",
+      "role": "reviewer",
+      "key": "b71912d71fc95f8e7535277ae7575d9782bd0ca51483204c69f23c70acb10726",
+      "worker": "lectura_entropia377",
+      "assigned": "2026-12-28T11:43:09+00:00",
+      "base": "db38a9a37abd08ceb75a5f2b1955af2e487c8e05",
+      "head": "db38a9a37abd08ceb75a5f2b1955af2e487c8e05",
+      "versions": {
+        "state_version": 178,
+        "priority_revision": 16,
+        "catalogue_revision": 367
+      },
+      "finished": "2026-12-28T12:26:34+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_entropia377/informe.md": "07012ccb5b16643f62a56f4e852ab68f5c7926a9a53c10d898cf142748b7d055",
+        "research/reviews/lectura_entropia377/control.py": "2e51d8c0bb0fc8c310c453d7d3d00e0d1dd58f2237c453235157d579028765de"
+      },
+      "next": "Favorable como prueba escrita a (1)–(38), con (2) como enunciado abierto, (4) condicional y §8.4 contrastado por otro par. El anexo A se deja separado."
+    },
+    {
+      "id": "B-378",
+      "role": "producer",
+      "key": "4e3dc7165295cdbc5aa74bc6a6b51053518b9fd188b5b21d1684343dad8812cb",
+      "worker": "encuentros_forzados",
+      "assigned": "2026-12-28T11:28:58+00:00",
+      "base": "f895a1606a7b7278cf2c91e08a034d336fe0baf4",
+      "head": "f895a1606a7b7278cf2c91e08a034d336fe0baf4",
+      "versions": {
+        "state_version": 176,
+        "priority_revision": 16,
+        "catalogue_revision": 367
+      },
+      "finished": "2026-12-28T12:28:04+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/encuentros_forzados/informe.md": "76f276ed356e581c50dda47eff83f18401e70b2639bd39b431df868a1064c1d7",
+        "research/packets/encuentros_forzados/verificar.py": "c6b52b3b6f6a86a4c6a3e8048e0afc7de613e831414ace5c16f5993a43191d64"
+      },
+      "next": "Separar los grados de los ciclos de las leyes sin marcas. Prueba escrita de autor pendiente de revisión independiente. Propuestas de continuación en pausa."
     }
   ]
 }

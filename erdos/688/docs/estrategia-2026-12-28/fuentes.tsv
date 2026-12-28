@@ -1,0 +1,71 @@
+grupo	id	referencia_publica	formato	sha256
+Criba	banthia	https://github.com/anotb/erdos-687-palomar/blob/daa62c0b6124da39daa1556fbae18be797492b3b/paper/rate.pdf	pdf	f584e511f9acb53baeee5de946becf188dce9e7a402d1abc06bf4ff221741c9c
+Criba	ext	https://doi.org/10.5281/zenodo.24701308	pdf	317de30020a5c67394964bf57a7ff9b76841bce24e3ce41b2957af8f9fa7360b
+Criba	ffkpy	https://arxiv.org/abs/math/0507374v3	pdf	60ee1a563d7306b14e3df04474cef4e59f1e0cec45ce9cc16bd2ec4b70e8e0c2
+Criba	fgkmt	https://arxiv.org/abs/1412.5029v3	pdf	6a2c86f06946315f2abafb11b25c60bef9ca780921e4b0c1f55a144430c48145
+Criba	gr	https://arxiv.org/abs/2010.01211v1	pdf	35a6aa6a7dac4b1af9b6c66dd1dc564270649be763253bb9b5a1d0b9a78d79ac
+Criba	ke	https://doi.org/10.5281/zenodo.25472547	pdf	04081ddbac9b14c5ca91804151a16e317c219f140015662ab7f8ba47442393b0
+Criba	kepair	https://doi.org/10.5281/zenodo.25472569	pdf	2ab7c41a9640f6a02824cb82066c116d5ff5ae69a345d4cc5a27f1715b2291aa
+Criba	log	https://doi.org/10.5281/zenodo.25373124	pdf	0f700d3ee6c7683a91b99e98ef1d7c5d18ba3345341667e4c134355ced1580d8
+Criba	mpz2	https://arxiv.org/abs/1407.4897v4	pdf	4085a675d4716db2b22e672d083d4e38262b88b37b8d05b06bcdceb7cb4086a7
+Criba	openai	https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf	pdf	f80267eebc82a9b8905057b45b35ef8734485b2b0b7b809a3051c06240cf0b1e
+Criba	regular	https://arxiv.org/abs/2609.25879v1	pdf	0a862acd884b98495aaedf0ff4c9da16e2f3c22ea5d79071cbd0b08a49664925
+Criba	semi	https://arxiv.org/abs/2112.02722v1	pdf	797865d8bfeb5c3dce0f14f3d3c14eee917b91b1400f37e782de2a7abb5111eb
+Criba	v	https://doi.org/10.5281/zenodo.25460632	pdf	6344768e3a478235242a1d444a8d96f4c71c0211b8d618e43c6a56b3bbe727d4
+Criba	xqq	https://github.com/xiao-qiu-qiu/jacobsthal-superlogarithmic-lean/blob/v2.0.0/paper/effective_h2_paper.pdf	pdf	6623e128fb2ae02d599cf14ee3ab73adf218f021f180356ca1c63082211a8711
+Enunciado y antecedentes	cituz6	https://doi.org/10.4064/aa115-4-1	pdf	8dae01d0ae03422f3264155a1e11321baa3b6032f0cd6a7e456652fe8f61966c
+Enunciado y antecedentes	er79b	https://users.renyi.hu/~p_erdos/1979-23.pdf	pdf	a4703a104adcbbde0ed605c9ff81379adee8b7ceda3714ea455b5b68ae720dfd
+Enunciado y antecedentes	er80b	https://users.renyi.hu/~p_erdos/1980-03.pdf	pdf	e2280c6cbba6bfecedb5c5134ce827c59695dccd7f3377d42658cbc30b8db3cf
+Enunciado y antecedentes	eruz	https://users.renyi.hu/~p_erdos/1980-29.pdf	pdf	9ec8981f4845f578fdd5a546d61042bae5d343b054d739433d38dccf25fe2be5
+Enunciado y antecedentes	green	https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf	pdf	e06971245914947f152550dee59bbb29fe0e798f0c51b2bc2557f824c2f9a44a
+Enunciado y antecedentes	kyoto	https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0958-1.pdf	pdf	6643654be92e4f4cc8c0c064375a90ce60049f40679e2a06f5fca7186e3ea8e0
+Enunciado y antecedentes	sieved	https://zenodo.org/records/25639462/files/sieved_intervals_extreme_counts_barrier.pdf	pdf	285d367d1f9d13509a80ae0b3bdc230266530cf51ad1960c9ece0d509a133cd4
+Enunciado y antecedentes	sievgreen0	https://ora.ox.ac.uk/objects/uuid:3b3e8f53-4674-42bb-bff2-66ba9bac3c24/files/m691ad952e9ee22a9b70b3c230f95b7d9	pdf	0bad120f4eb6b411f222ef90d2a17c5a5717336419a80c1a2362fbf821855a18
+Lagunas	1408.4505	https://arxiv.org/abs/1408.4505v2	pdf	cb1fed1ba4bd9e56eb282d996f15c433635f5daf71877f3926089a1b3df74d6a
+Lagunas	1408.5110	https://arxiv.org/abs/1408.5110v2	pdf	1b99c6e9d8cc3c8f8ba601563dbe91422a9545daee87ea27e3b367f0eb4cec1f
+Lagunas	1412.5029	https://arxiv.org/abs/1412.5029v3	pdf	6a2c86f06946315f2abafb11b25c60bef9ca780921e4b0c1f55a144430c48145
+Lagunas	1802.07604	https://arxiv.org/abs/1802.07604v4	pdf	f654a1bc16cffabe38e73e09bb5e79e77465be884090f2b948ab20a707528b58
+Lagunas	1908.08613	https://arxiv.org/abs/1908.08613v3	pdf	a8663873f2090f7a7433330f8f6b26222775fbd83285f349401be1d6615dbaba
+Lagunas	2511.11375	https://arxiv.org/abs/2511.11375v1	pdf	cad7ce8d7b2e7fc5562431d4178c5dcdf50be13d5b5b048ff5013e4970db653c
+Lagunas	astra	https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/long_gaps.pdf	pdf	e7ede84ba0b24b9d14c58d8a846876fd9f4d021b2101d0c43926ddb7f12f104b
+Lagunas	egj	https://arxiv.org/abs/1907.09946v1	pdf	e490839be716a520a53d2aa7373735ffc12601211df092decb42ca610dfd846a
+Lagunas	er80c	https://users.renyi.hu/~p_erdos/1980-03.pdf	pdf	e2280c6cbba6bfecedb5c5134ce827c59695dccd7f3377d42658cbc30b8db3cf
+Lagunas	fr	https://arxiv.org/abs/2609.28253v1	pdf	510d71a73b6e9c993d842d53850b60dc9d1cf260c8d35a53477b8ec8502b5199
+Lagunas	sol	https://github.com/DottedCalculator/ai-math/blob/main/Erdos_4_GPT_5.6_Sol.pdf	pdf	03af50fa63a9dd04a68bd1e4fdc5bbaa9bb1bedb3d649b7471e39f261f26992c
+Progresiones	affine	https://arxiv.org/abs/1911.03401v2	pdf	643b89df4f812a4787e5c74290121b70926e542aa9ae9d50714ecdae733f25eb
+Progresiones	bc	https://arxiv.org/abs/1502.00769v1	pdf	439665281e775e8369e222c959f2cad0221aa57dc7d1338efdae1c99029d7f20
+Progresiones	bcn	https://arxiv.org/abs/2302.04209v2	pdf	bf87250c4af45e5a7f2d924312d1b3c04a5c28a0014457a10fb0b159c95a202d
+Progresiones	chen	https://arxiv.org/abs/2607.26450v2	pdf	cacd3f7e470590204b05722e61242b8e4593a139578c14fb768589c1aac24be6
+Progresiones	curve	https://arxiv.org/abs/2612.28842v1	pdf	7cafd78da32c1e87d426d0c43c0b1fae61fcb1bda95501c1728d69ddadb5e949
+Progresiones	dahia	https://arxiv.org/abs/2610.18859v1	pdf	46c43906f9ac66c65c4685c3f24495f195d2147cb642f456d8c712849bf530a2
+Progresiones	davis	https://github.com/1337isnot1337/solved-conjectures/blob/b702ff9e56617de849103fcf6f596eb56e7eb03f/research/erdos-711-distinct-multiples/transfer.md	txt	5f3024be5af115036d7a701ebfda0bf6a6947d111232aef49b7fee87bdbd43be
+Progresiones	dominik	https://doi.org/10.5281/zenodo.25157734	pdf	e07516138d3020106cd1227c06efdbb2cbe8586e0297bcc2e5eccff16b80e803
+Progresiones	dong	https://arxiv.org/abs/2601.00292v3	pdf	ae5b7e64a372c2281cade6029b72456916f115c941e985acab461d78fe72120b
+Progresiones	farnamfar	https://arxiv.org/abs/2611.19594v1	pdf	df6d0c20bab227919584ce069256c14791281616a8da3c6154e98c668fc09e44
+Progresiones	gaussian	https://arxiv.org/abs/2612.36044v1	pdf	c567426d34ed1804720aafd01c43c0a1bed2915e94d913ac33c656570f89c30e
+Progresiones	gilboa	https://arxiv.org/abs/1310.4348v1	pdf	5d54fab44cf8a2b6f362fbb98197261cbaf1ba3388892977fc01116c25898c9a
+Progresiones	green	https://arxiv.org/abs/1712.02108v1	pdf	06b68eca50af717a9de8beeb6f79e561e5faea6656343fdbd2c8f7475ce4f53d
+Progresiones	hashing	https://arxiv.org/abs/2608.24866v2	pdf	da62d07e9626f2833ec37737cf6f04c80b91bad52c5f6f0c593734219eb4aabf
+Progresiones	hou	https://arxiv.org/abs/2609.07487v2	pdf	c679eab36c42fed645f6c7f94d2dd8f03446f9aa8e21a419f42c8eb387da1e05
+Progresiones	iansen	https://doi.org/10.5281/zenodo.25086046	pdf	d99de98da6efc5ab97e8b399613331bdd01e84b9a02ee2d5428f7bed4256a630
+Progresiones	koch	https://doi.org/10.5281/zenodo.25129822	pdf	3c2a8d28f8d2d037091cb7e88c997f128515a0842378fcafc0663a26d579cb18
+Progresiones	koch2	https://doi.org/10.5281/zenodo.25695166	zip	44544d9ba37882009cba5f8454c503aeebfe260c7d4a09c398984509365d9ee9
+Progresiones	koch2pruebas	https://zenodo.org/records/25695166/files/Koch-709-711_Proofs.pdf	pdf	913bbf137b3d15f73a4c146ff22925895a394c7c107531e3f3a3531a49bf2f24
+Progresiones	kt	https://arxiv.org/abs/math/0102135v1	pdf	8190c152f75a7b4ba8c0bb9fb5f93809ca946118c86b8d44c8d887117f2ff374
+Progresiones	ktold	https://arxiv.org/abs/math/9906097v3	pdf	4175c00f29cbc9de195ab998db8d907fc8b5f57ea490c218fb6e6780f4592841
+Progresiones	lewko	https://arxiv.org/abs/2609.27023v3	pdf	b02cd2d9525e8ff615f238ccbd422546383b34e2e278ed13af0d967693dd8fbe
+Progresiones	li	https://arxiv.org/abs/2612.38451v1	pdf	c00322e74d029cab5ea6796d58bae718bbd691044fde3b3a897ecb1ff20f7f73
+Progresiones	multiple	https://arxiv.org/abs/2611.36338v1	pdf	3ce753abd8392702bb84a260d9c1f6e9aa997d6c96bc3d4743921d29a1d59d32
+Progresiones	pack	https://arxiv.org/abs/2603.02786v1	pdf	061697d1499d584b8e43400042f496fd5893ddefae76a0060fd7701fc184840c
+Progresiones	pascadi	https://arxiv.org/abs/2611.34917v1	pdf	70c3a6d3f6d15cf5decd1b2c45af426e6ed93c88e69844c2c360d599094e85b8
+Progresiones	pohoata	https://arxiv.org/abs/2411.13395v1	pdf	05df1372280d2963ba714dc0ecfbabb2f9304f4509081ae3d2ae2ec4291fc53a
+Progresiones	rudnev	https://arxiv.org/abs/1407.0426v5	pdf	4b979249ef851d95e8c4dc45418ffaec8f6437e13e1518ebfdfbd063db624d70
+Progresiones	sdz	https://arxiv.org/abs/1609.06284v4	pdf	718dcbc18d8bc1f22e63547d8e18909f061623ea66693b8144780232203cefc5
+Progresiones	shin709	https://github.com/La5u/erdos-709/blob/1761232efe2d719034192ec4b3cbfb6000850285/paper/erdos709.tex	txt	db1b2ecce546032c281fd1d6e7ac6c06bf92d0535a538c7fed5b1bfba26776ab
+Progresiones	shin711	https://github.com/La5u/erdos-711/blob/2fb09395ff8c05374229210a0979ffa41f727a47/paper/erdos711.tex	txt	f7874151791feb0c3137626acd14a28faae7b5f96d295f9560abba011fbff1df
+Progresiones	sparse	https://arxiv.org/abs/2609.02041v2	pdf	60fb32194a773ccd1b717eda84c3d43b3586ced5266d175171a5e035ea947028
+Progresiones	tao	https://arxiv.org/abs/2511.15135v1	pdf	178bd5df3a3ceaf966511bb2eb1dfb59e183e7610295f667383bcb13069f1800
+Progresiones	tomar	https://doi.org/10.5281/zenodo.23716680	pdf	bb54ffeae22d75b52a7b632712ca568ae2461eb813cbf960ee74bb7acd0cbdd8
+Progresiones	watson	https://doi.org/10.5281/zenodo.25591969	pdf	f17ca5edc8c5892dfcd71505e9923539e06d2a5d27b198b981f36763e68b5084
+Progresiones	wright1	https://arxiv.org/abs/2604.25177v2	pdf	c2dfe4e9c470d483e1a8fd2929a5124739e9ec97ea403f4debf5f42c1ab31229
+Progresiones	wright2	https://arxiv.org/abs/2608.27732v1	pdf	b3e36691ec1119a74e9def05dd02913a2fc56e9f0c8f25b4dfa98ec19a333545

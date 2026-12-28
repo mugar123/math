@@ -229,3 +229,31 @@ Por último $(v+1-b)/2-(1-a)=0.0005>0$, así $J/K_Y\to\infty$ aun en el extremo 
 ## Contraste de B-377
 
 **11:43 UTC.** Tomo la lectura de `entropia_maximo` como `lectura_entropia377`, lote 303, base `db38a9a37abd08ceb75a5f2b1955af2e487c8e05`, copia `915e1b4d54b5eba96d85b72befa7ab41ddbaf625` y versiones 178/16/367. En el §8.4 separaré el recorte que toma una sugerencia mía para que otro par lo revise. Compruebo las dos proyecciones con una única ley por primo, la corrección positiva del ejemplo disperso, la ortogonalidad y el umbral exacto de las pruebas de dos frecuencias y de una sola. El ensayo de falsación será buscar cambios de ley inadvertidos, errores de bordes y pérdidas en el supremo al cambiar la frecuencia o los conjuntos. La lectura cerrará con las implicaciones verificadas para la unión del #688 y el primer paso que siga pendiente.
+
+## Una reconstrucción exacta con cuatro frecuencias para B-377
+
+**11:54 UTC. Variante propia, fuera del dictamen de revisión.** Parte del §8.3 de [B-377](../packets/entropia_maximo/informe.md), autor de la idea de dos nodos y del signo interior. Su autor y yo contrastamos la necesidad de garantizar masa interior. Al permitir dos bordes auxiliares obtengo una equivalencia exacta. La estimación directa para $1/e$ continúa pendiente.
+
+Fijados $M$ grande y $M^{0.582}<p\le M^{0.5821}$, $b=0.5821$, pongo $J=\lceil M^{0.975}\rceil$, $L=M+2J$, $G=2L+\lceil M^b\rceil+1$, $\eta=L^{-0.026}$, $K_p=\lfloor L/p\rfloor$. Para un conjunto $U\subset[1,M]$ se pregunta por probabilidades $\mu_p$ soportadas en $[1,J]\cup(J+U)\cup[L-J+1,L]$. Las etiquetas son las de $M$. Se pueden fijar de antemano $M+O(M^{0.975})$ controles lineales en valor absoluto de cuatro frecuencias próximas a lo sumo, cada uno sobre todas las etiquetas, de forma que su satisfacción sea equivalente a que $U$ contenga una clase **entera** por primo.
+
+Para la admisibilidad considero en $[1,L]$ la uniforme sobre los primeros $K_p$ sitios de la clase trasladada de $p$. Es admisible en el soporte descrito. El valor teórico $B_{K_p}(p/L)$ sin la fase inicial tiene módulo $O(1/K_p)$ por seno. La fase lo cambia en $\le 4\pi/K_p^2$ porque $1\le c_p\le p$ y $K_pp\le L<(K_p+1)p$. Con los primos enumerados $p_i$, $1\le i\le N$, exijo por ello los $N$ controles
+$$
+ \left|\sum_i e(hi/N)\left(\widehat\mu_{p_i}(1/L)-B_{K_{p_i}}(p_i/L)\widehat\mu_{p_i}(0)\right)\right|
+ \le4\pi\sum_p K_p^{-2},\qquad 0\le h<N .
+$$
+Por inversión basta el error $O(M^{3b-2})=o(1)$ para cada etiqueta. Se concluye $\widehat\mu_p(1/L)=o(1)$ uniformemente, de modo que $\mu_p([L/8,7L/8])\ge 1/4$ por la parte real.
+
+En (27) tomo $w(x)=\sin^3(\pi x/L)$, $a_j(p)=(1/(\eta+jp/L)-1/2)^3$, y sumo las dos orientaciones **antes** del módulo. La cota es
+$$
+ \left|\sum_{p,\sigma}\frac{D_p^\sigma(t)}{p}\widehat{(w g_p^\sigma)}(t)\right|
+ \le 2(2\pi)^3\sum_{p,\sigma}\frac{|D_p^\sigma(t)|}{pK_p^4},
+ \qquad t=k/G,\quad 0\le k\le\lfloor G/2\rfloor .
+$$
+Los nodos se separan de $t$ en $\pm1/(2L),\pm3/(2L)$ por el cubo. La uniforme elegida solo da dos términos de borde por signo a distancia $\le2p$ del extremo correspondiente, lo que prueba la admisibilidad. Para las demás leyes se recupera toda la malla por conjugación. Al invertir en un hueco $y\in J+([1,M]\setminus U)$ no hay vueltas, por $G>2L+p$. La media del módulo de $D$ es $\ll\eta^{-3}\log L$ por Abel y suma armónica en la malla $pt$, que consta de $G/(G,p)>K_p$ nodos equiespaciados con la misma multiplicidad. El valor inverso $R(y)$ satisface
+$$
+ |R(y)|\ll \eta^{-3}(\log L)M^{-4(1-b)}
+      \ll M^{-1.5936}\log M=o(1/(L M^b)).
+$$
+Por (30) puntual, $-R(y)$ es la suma de incrementos de $f(z)^3$ por masas divididas por $p$, para $f(z)=\sin(\pi z)(1/(v-z)-1/2)$, en las mismas coordenadas de (30) y con $L$ por $M$. Se tiene $2\eta L\le y\le(1-2\eta)L$ eventualmente. Así $f\ge0$, $f'\ge1/8$ y, para $x\in[L/8,7L/8]$, también $f\ge1/16$ en el tramo del incremento. Fijado $p$, alguna clase contiene masa interior $\ge1/(4p)$. Si faltase un solo $y$ de esa clase en $J+U$ dentro del intervalo original, $-R(y)\gg1/(Lp)$, contradicción. La clase entera vuelve al intervalo de partida al restar $J$.
+
+Con $d=\lceil\log L\rceil$, las potencias $d$ en lugar de los cubos, bordes $J=\lceil2^{17}M^b\rceil$ y $\eta=2^{15}/K_*$ con $K_*=\min K_p$, basta la cota trivial de $D$. Se obtiene $|R(y)|\ll(2\pi/2^{15})^d$ frente a la minoración $\gg d16^{1-d}/(Lp)$ si hay un solo hueco de la clase elegida. Ahora se piden $M+O(M^b)$ controles de a lo sumo $d+1$ frecuencias próximas. El anexo detallará ambas variantes. El argumento requiere permitir los bordes enteros para las leyes auxiliares y la primera batería de contrastes entre etiquetas.
