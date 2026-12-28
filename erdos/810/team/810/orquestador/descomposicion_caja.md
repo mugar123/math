@@ -4,11 +4,11 @@
 
 ## 1. Enunciado
 
-Los conjuntos X,I,Y tienen tamaño n, tras rellenar con etiquetas sin usar si hace falta. Para cada i en I se da una inyección parcial p_i de X en Y, de gráficos disjuntos. El conjunto de ternas es H={(u,i,p_i u)}. Para cada y sea P_y la matriz binaria en X por I de las parejas etiquetadas por y. Sea Ω(S) el número de octaedros ordinarios al retener sólo las ternas con y en S, contando degeneraciones. La hipótesis de toda esta nota es
+Los conjuntos X,I,Y tienen tamaño n, tras rellenar con etiquetas sin usar si hace falta. Para cada i en I se da una inyección parcial p_i de X en Y, de gráficos disjuntos. El conjunto de ternas es H={(u,i,p_i u)}. Para cada y sea P_y la matriz binaria en X por I de las parejas etiquetadas por y. Sea Ω(S) el número de octaedros ordinarios al retener sólo las ternas con y en S, contando degeneraciones. La hipótesis para los resultados analíticos (2) y (9) es
 
     Ω(S) ≤ η(s) s³ n²      si |S|=s,       η(s)→0.                (1)
 
-Se cumple para las tablas admisibles del 810 por [la cota rectangular](../../../notes/unbalanced-octahedra.md), pues los grados en Y no superan n. No se requiere la propiedad arcoíris al cambiar el papel de los colores. Es suficiente la cota (1) para las etiquetas Y.
+Se cumple para las tablas admisibles del 810 por [la cota rectangular](../../../notes/unbalanced-octahedra.md), pues los grados en Y no superan n. No se requiere la propiedad arcoíris al cambiar el papel de los colores. Para (2) y (9) basta la cota (1) para las etiquetas Y. En la aplicación a patrones de arcos se exigirá además que en el tablero X por Y, coloreado por I, todo rectángulo completo de filas y columnas distintas tenga cuatro colores distintos.
 
 Para toda matriz real B en X por Y con |B(x,y)|≤1, hay una **truncación de su descomposición en valores singulares** L tal que
 
@@ -157,7 +157,7 @@ En cada sumando telescópico hay un factor R y los demás son B o L. Para cada p
 
 La cuarta potencia de la norma de corte de un producto es a lo sumo la media del producto en las cuatro esquinas de un rectángulo por dos aplicaciones de Cauchy–Schwarz. Promediando en las capas independientes, cada factor truncado aporta a lo sumo T⁴ en valor absoluto. La media en la capa del R de su producto de cuatro factores es una función de las cuatro filas del rectángulo cuya media cuadrática es J(R), por intercambio de las sumas. Por Cauchy–Schwarz, la esperanza de la cuarta potencia del corte queda acotada por T^{4(t−1)} √J(R). Se deja crecer n con T fijo y luego T, lo que prueba (9).
 
-Para B=A−p, con A máscara de la tabla y 0≤p≤1/2, sean U las filas comunes a las t clases de color. En parejas distintas de U el indicador de un arco x→u en la capa i es A(x,p_i u), y el de ausencia de arcos es 1−A(x,p_i u)−A(u,p_i x). Los arcos opuestos son incompatibles. Al expandir las prescripciones conjuntas por capas, (9) muestra que se puede sustituir A por p+L en corte en cada patrón conjunto. La restricción a U no aumenta la norma de corte, incluso tras elegir los colores. Quitar la diagonal cuesta o(1) en media también para las expresiones con L, por el segundo momento puntual anterior.
+Supongamos ahora la condición arcoíris en el tablero X por Y coloreado por I. Para B=A−p, con A máscara de ese tablero y 0≤p≤1/2, sea U el conjunto de filas comunes a las t clases de color. En parejas distintas de U el indicador de un arco x→u en la capa i es A(x,p_i u), y el de ausencia de arcos es 1−A(x,p_i u)−A(u,p_i x). Dos arcos opuestos completarían un rectángulo con i en una diagonal. Por eso son incompatibles. Este paso utiliza la hipótesis adicional. Al expandir las prescripciones conjuntas por capas, (9) muestra que se puede sustituir A por p+L en corte en cada patrón conjunto. La restricción a U no aumenta la norma de corte, incluso tras elegir los colores. Quitar la diagonal cuesta o(1) en media también para las expresiones con L, por el segundo momento puntual anterior.
 
 El resultado no afirma que las expresiones con L estén en [0,1] en cada celda. La afirmación es sobre la distancia en corte. Si L tiene energía o(1) en media cuadrática, la conclusión se reduce a independencia con probabilidades p,p,1−2p.
 

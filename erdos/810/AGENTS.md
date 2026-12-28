@@ -55,3 +55,7 @@ El informe de `/root/review_unbalanced` en [review/unbalanced.md](review/unbalan
 ## Listas de intercambios y revisión de orientaciones
 
 El [informe de `/root/review_lists`](review/swap-lists.md) examina las cotas de entropía y paleta y especifica las versiones, los ensayos y las limitaciones. El revisor independiente `/root/review_box` recibe sin historial la descomposición singular, las pruebas por parejas, la estimación de patrones y el ejemplo de defecto hereditario. El principal mantiene separadas las dos preguntas sobre cruces. Una trata de un número fijo de colores independientes y la otra de dos posiciones en direcciones contrarias dentro de un mismo color. Debe conservarse la hipótesis exacta de ausencia de infracciones al atacar la segunda. El equipo mantiene las dos ramas de investigación bajo el orquestador.
+
+## Controles de la descomposición
+
+El [sexto informe](review/box.md) de `/root/review_box` acepta la versión corregida de la descomposición, el lema nuclear, la cuenta de patrones y la familia aproximada. El principal ha conservado la [versión inicial](review/versions/descomposicion-caja-input.md). El orquestador retoma el ataque al 810 y sus dos ramas. El principal estudia el transporte de la ocupación exacta entre muestras de filas y columnas y sus restricciones cuando ninguna pareja de arcos opuestos está permitida. La exigencia de una solución completa sigue en vigor.

@@ -1,0 +1,15 @@
+n 1 tablas y pruebas de rango 2 pruebas de caja y corte 6
+n 2 tablas y pruebas de rango 18 pruebas de caja y corte 1458
+n 3 tablas y pruebas de rango 1980 pruebas de caja y corte 1980
+trazas mixtas por bandas con entradas mayores que uno 1250
+primo 11 lado activo 2 pares ordenados con dos cruces 2 máximo no degenerado 1 octaedros 18
+primo 17 lado activo 4 pares ordenados con dos cruces 16 máximo no degenerado 2 octaedros 296
+primo 23 lado activo 5 pares ordenados con dos cruces 24 máximo no degenerado 2 octaedros 673
+primo 29 lado activo 7 pares ordenados con dos cruces 78 máximo no degenerado 2 octaedros 2727
+primo 41 lado activo 10 pares ordenados con dos cruces 238 máximo no degenerado 2 octaedros 11502
+primo 59 lado activo 14 pares ordenados con dos cruces 606 máximo no degenerado 2 octaedros 43310
+primo 83 lado activo 20 pares ordenados con dos cruces 1820 máximo no degenerado 2 octaedros 180284
+primo 89 lado activo 22 pares ordenados con dos cruces 2474 máximo no degenerado 2 octaedros 264562
+restricciones no vacías en la prueba polinómica 1202
+pares ordenados y vectores de la factorización exterior 324644
+bloque de lado 2, tablas propias 630 sucesos de probabilidad positiva 1447

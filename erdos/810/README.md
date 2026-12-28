@@ -61,6 +61,12 @@ $$
 
 where $A$ is the set of occupied cells and $m$ is the number of colours. Conversely, if $m\le n/2$, the table has at most $n^2/2-c n^2/(\log n)^2$ occupied cells. The proof uses the information a product of swaps reveals about each individual swap. The [fifth review](review/swap-lists.md) checks both estimates and gives explicit constants for the underlying entropy bound. These estimates leave open the case of small positive density and a linear number of colours. They have no Lean verification.
 
+## Looking at several colours
+
+Take two rows that both meet colour $i$. Cross their two edges by exchanging the columns, and draw an arrow for each occupied cross. The rainbow condition allows at most one arrow between distinct rows. For any fixed number of independently sampled colours, a [singular value decomposition](team/810/orquestador/descomposicion_caja.md) gives a matrix of rank $o(n)$ that can replace the occupancy matrix when estimating these patterns in expected cut norm. This means we can still test the patterns on arbitrary pairs of row subsets after seeing the colours. The proof also gives a [nuclear norm estimate](team/810/orquestador/rango_caja.md) for projections of products of functions of pairs.
+
+The two opposite crosses for **one** colour remain a problem. The [sixth review](review/box.md) gives both signs of the possible error under the octahedron estimate alone. It records the scope correction to the [first draft](review/versions/descomposicion-caja-input.md). A [separate construction](team/810/obstruccion/defecto_hereditario.md) has density $1/2$, few octahedra in every restriction and only $o(n^3)$ pairs of same-colour edges with both crosses occupied. Yet any rainbow restriction that keeps the original colours retains only $o(n^2)$ edges. Thus one cannot resolve the question by deleting a small number of entries from every such approximate example. These results have a separate Codex review and no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -75,6 +81,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the octahedron and trace counts independently | `python3 -B review/octahedra-check.py` | Python 3 with assertions enabled |
 | Check the unequal sizes and weights independently | `python3 -B review/unbalanced-check.py` | Python 3 with assertions enabled |
 | Check the swap lists and palette estimates independently | `python3 -B review/swap-lists-check.py` | Python 3 with assertions enabled |
+| Check the box norms and defect examples independently | `python3 -B review/box-check.py` | Python 3 with assertions enabled |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
 The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.
