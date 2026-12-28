@@ -88,15 +88,16 @@ $n^{-4}\exp(2h_j)$ por (3) y Jensen. Así, con $c=1-e^{-1}$,
 $$
                    h_{j+1}\le h_j-c n^{-4}\exp(2h_j)+\lambda .
 $$
-Si $W_j=n^4\exp(-2h_j)$, se sigue que $W_0\ge1$ y
-$W_{j+1}\ge e^{-2\lambda}(W_j+2c)$. Como $2c>1$,
+Pongamos $W_j=n^4\exp(-2h_j)$ y $t=2\lambda$. Siempre se tiene $W_j\ge1$,
+pues $h_j\le2\log n$. Para $t\ge1$ esto ya da
+$W_j\ge (j+1)/(1+t(j+1))$. Para $0\le t<1$, por $2c>1$,
 $$
-        W_j\ge\sum_{d=0}^{j} e^{-2\lambda d}
-             \ge \int_0^{j+1}e^{-2\lambda t}\,dt
-             \ge \frac{j+1}{1+2\lambda(j+1)} .
+       W_{j+1}\ge W_j\exp(2c/W_j-t)\ge (1-t)W_j+1 .
 $$
-En la última desigualdad se usa $1-e^{-x}\ge x/(1+x)$ para $x\ge0$,
-con el caso $\lambda=0$ por separado. Esto demuestra (4).
+Por inducción $W_j\ge\sum_{d=0}^{j}(1-t)^d\ge(j+1)/(1+t(j+1))$.
+La última desigualdad es igualdad para $t=0$ y en otro caso se obtiene
+sumando la progresión geométrica y usando
+$(1-t)^{j+1}\le e^{-t(j+1)}\le 1/(1+t(j+1))$. Esto demuestra (4).
 Sumando y descontando el orden aleatorio,
 $$
  \begin{split}

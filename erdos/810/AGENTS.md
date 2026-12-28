@@ -127,3 +127,7 @@ El [vigésimo primer informe](review/tiles.md) de `/root/review_tiles` reúne re
 ## Listas proyectivas y nuevas pruebas de recurrencia
 
 El [vigésimo segundo arbitraje](review/projective-swaps.md) de `/root/review_projective_swaps` acepta las seis notas del principal sobre transformaciones proyectivas, mezcla, caracteres y recurrencia. Su objeción sobre rectas horizontales y verticales se resolvió por recuento de pares. Se encarga a `/root/review_modes` un examen separado de las notas del orquestador sobre potencias, dispersión y rango, de la entropía de los giros de Obstrucción y de la propuesta del árbitro anterior sobre la constante tres en mosaicos. El orquestador busca una condición de retorno que pueda verificarse sin fijar coordenadas algebraicas. El principal investiga la amalgamación de configuraciones densas y la pérdida de densidad al iterar sobre bloques.
+
+## Modos, rango y recoloración
+
+El [vigésimo tercer informe](review/modes.md) de `/root/review_modes` acepta las tres notas del orquestador, la de Obstrucción tras corregir una recurrencia y la constante óptima que propuso `/root/review_tiles`. El orquestador ha preparado dos criterios, uno con tipos finitos y otro con etiquetas en un espacio métrico. Se reserva una revisión sin historial para estos argumentos. El principal comprueba hasta dónde llegan la formulación con caminos alternantes, la amalgamación sobre un modelo y las acciones de grupos.

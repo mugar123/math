@@ -1,0 +1,11 @@
+Intercambios. Particiones 5 máscaras 512 negativas 60 mínimo -2/11
+Longitud 4, filtro m=2. Enlaces distintos truncados 245 pérdida 9189305/96059601 Schatten y caja coinciden. Corte medio 3140126959172979297363907620545701037310443285133707/151496895663348768748898675092237242166299757478668896
+Alternancia. Ley de orden 49 882 mapas con umbral, 56742 pares. Fórmula y enumeración coinciden.
+n 49 suelos de 10^12 E[Lambda] sin centrar y centrada 3090368058 2137027209
+n 2401 suelos de 10^12 E[Lambda] sin centrar y centrada 227266025 -7204650
+Momento 10. Traza y Hilbert-Schmidt coinciden, esperanza 12743806/531441
+Rango. Pares no ordenados con repetición 195625 con valores cuadrados a ambos lados de 2 130448
+Índice oculto. Pruebas sobre prefijos, palabras y muestras 2916
+Entropía. Leyes de una clase 1479 marginales 10569 leyes bicolores 423
+Contraejemplo de orden 5. W1=625/576 < 10/9 < 1+exp(-2)
+Giros. Identidad de grado 2 verificada, giros 6 etiquetados 177147 igualdades positivas 2

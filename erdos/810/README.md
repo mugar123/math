@@ -206,6 +206,12 @@ Let $p$ tend to infinity through primes. On a square with both axes labelled by 
 
 The [mixing argument](notes/projective-pairs.md) separates a case governed by cross ratios. The affine case uses estimates for [scalars preserving small sumsets](notes/scalar-stabilizers.md), [the spectrum of the swap](notes/affine-spectrum.md) and [the invariant frequencies](notes/affine-invariants.md). A [weighted recurrence argument](notes/phase-return.md) handles the character tests in both cases. The [twenty-second review](review/projective-swaps.md) covers the six notes. The [author's checks](outputs/projective-swaps.txt) and [independent checks](outputs/projective-swaps-review.txt) include finite Fourier sums and weighted counts. These results have no Lean verification.
 
+## Repeated swaps, pairs of holes and recolouring
+
+For any putative dense family, a [single residual matrix](team/810/orquestador/recurrencia_intercambios.md) with vanishing cut norm must give a negative crossing average of fixed size. Its product on four corners correlates with every fixed even power of the simultaneous swap. The [example with alternating forms](team/810/orquestador/dispersion_alternante.md) shows that the negative average can persist even when long paths spread out and there are few octahedra. This example has forbidden rectangles. Under extra hypotheses on the singular values of the mask and the sizes of the colour classes, a [rank estimate](team/810/orquestador/rango_huecos.md) forces many linearly independent rows in the matrices recording pairs with both crosses empty.
+
+A [count by entropy](team/810/obstruccion/entropia_giros.md) shows that most of the large families of turns considered there give many conflicts under recolouring, even on large subfamilies. It leaves open exceptional choices. The [twenty-third review](review/modes.md) checks these four notes and the sharp coefficient $3$ in [Section 9 of the previous report on turns](review/tiles.md). The [independent checks](outputs/modes-review.txt) include a counterexample to an intermediate bound in the [original entropy argument](review/versions/entropia_giros-input.md). The corrected argument proves the stated estimate. These results have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -237,6 +243,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the simultaneous swaps independently | `python3 -B review/two-swaps-check.py` | Python 3 with assertions enabled |
 | Check the group recurrence and tournament patterns independently | `python3 -B review/tiles-check.py` | Python 3 with assertions enabled |
 | Check the projective and affine identities independently | `python3 -B review/projective-swaps-check.py` | Python 3 with assertions enabled |
+| Check the modes, ranks and recolourings independently | `python3 -B review/modes-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
