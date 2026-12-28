@@ -87,3 +87,10 @@ El [duodécimo informe](review/bilinear.md) de `/root/review_bilinear` acepta la
 
 El orquestador retoma el problema completo y la coordinación con las ramas de construcción y de obstrucción. El principal investiga la extensión de las estimaciones de cruces a permutaciones de alfabetos no conmutativos, la estructura de subgrupos aproximados en potencias de grupos finitos y la diferencia entre cobertura completa y densidad positiva. Eliminar las restricciones adicionales continúa siendo esencial.
 
+
+## Potencias de grupos finitos y giros
+
+El [decimocuarto dictamen](review/simple.md) de `/root/review_simple` acepta las notas del principal sobre [potencias de un grupo simple](notes/simple-powers.md) y [cruces](notes/simple-crossings.md) con las tres precisiones registradas en el informe. El revisor trabajó sin historial y aportó un programa independiente. Se ha solicitado otro arbitraje, a `/root/review_turns`, sobre los resultados de la rama de obstrucción y del orquestador que controlan los huecos de los rectángulos.
+
+El principal estudia ahora la pérdida de generación al restringir las filas. El objetivo inmediato es combinar, en un mismo problema de cruces, desplazamientos sobre campos primos y permutaciones afines con parte lineal no trivial, sin hipótesis probabilísticas sobre los tipos de fila. Las ramas de construcción y de obstrucción mantienen la búsqueda sin estructura de producto.
+

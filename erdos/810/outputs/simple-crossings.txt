@@ -1,0 +1,5 @@
+A5 normal closures 59 product-one triples 3600
+A5 letter indices [0, 1, 2, 30] gauge checks 80
+anchor arrays 21602 consistent 8 consistent without base row 2 pairs on full relations 194
+GL(3,2) max rank errors [(0, 6), (1, 162)] tests 10752 nonadditive triples at positive error 4752
+nonempty row sets 255 restriction checks by list size [(1, 7668), (2, 11064), (3, 872)]

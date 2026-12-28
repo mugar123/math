@@ -1,0 +1,13 @@
+GL(3,2) conjugacy sizes [1, 21, 24, 24, 42, 56] outer involution, degree 7
+gauge pairs 28224 wrong counts with unchanged domains 11502
+translated graph pairs 168 lost without conjugation 164
+weighted tensor dim 36, norm squared 1491097/2122849 level indices 1 70 largest translated mass 1440479/2122849
+singleton words 28224 commutator stages 59 mask order 7, ten-bit fibre histogram [(6, 152), (7, 16)]
+binary subspace fibre checks 522240 D+D covering radii [(0, 93), (1, 130), (2, 24), (3, 8)]
+GL(4,2) max rank errors [(0, 24), (1, 3072), (2, 17064)] Walsh truth tables 64
+anchor covers 7680 consistent 2 without base pair 1 linked entries 98
+proper subgroups 178 graph twists 336 last-step checks 6920 first-step failures 22
+weighted K^6 row paths 78125 groups 14311 cancellations 3946 unnormalised entry (-176977001362, 60492685302)
+twisted orbit products [147, 196] lifted positions 1411200
+row alphabets (3, 2, 2) supports 4095 bit restrictions 36464 test lists by length [(1, 314980), (2, 653232), (3, 57528)]
+row alphabets (2, 2, 2, 2) supports 256 bit restrictions 2032 test lists by length [(1, 17188), (2, 123024), (3, 47936), (4, 2032)]

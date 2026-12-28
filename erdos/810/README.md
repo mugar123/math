@@ -132,6 +132,14 @@ The coefficient on the left exceeds $2.09$. With at most $2q$ permutations one c
 
 For 810 it would suffice to cover a fixed positive fraction of the pairs using $O(q)$ rows for every sufficiently large $q$. The upper bound has an extra factor and the lower bound still permits linear growth. These results have no Lean verification.
 
+## Dependent rows over a finite simple group
+
+Take words of length $k$. Each letter of a word is acted on by a fixed nonabelian finite simple group $G$. A row specifies one label per letter from alphabets of bounded size. Each pair of rows specifies a permutation at each position using just the two labels there. The permutations must invert on reversing the pair and give the identity on the diagonal.
+
+The [crossing theorem](notes/simple-crossings.md) gives a positive average overlap whenever the domains have positive average density, under two assumptions. After changing coordinates relative to a base row, the permutations at each position must generate $G$. Also, the probability of satisfying $m$ disjoint proper tests of one or two labels must decrease exponentially in $m$. The rows can have dependencies. For example, take blocks of any fixed length at least three, with the ordered product of the letters in each block equal to the identity.
+
+The proof uses a [Fourier estimate for direct powers](notes/simple-powers.md) with arbitrary bounded scalar weights. A large operator norm would give an approximate subgroup whose coordinate relations contradict the tests. The proof and [finite checks](outputs/simple-crossings.txt) were the subject of the [fourteenth review](review/simple.md), including [independent calculations](outputs/simple-review.txt). The group generation condition can fail on restricting to fewer rows. Problem 810 has no corresponding group or test assumptions. This result has no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -154,6 +162,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the marked permutation constructions independently | `python3 -B review/marked-check.py` | Python 3 with assertions enabled |
 | Check the bilinear and moment calculations independently | `python3 -B review/bilinear-check.py` | Python 3 with assertions enabled |
 | Check the bounds on the number of rows independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/defect-check.py` | Python 3 with assertions enabled |
+| Check the simple group estimates independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/simple-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
