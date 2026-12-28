@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "1bcfb2692108e235ede19bb6c2410b056d0647e3c1978cf7bf05123b6275003e",
+  "status": "pass",
+  "stdout_bytes": 297,
+  "stdout_sha256": "886914f139485b1cae445ee2d2d0378240c57265b8f30bd20990d4ee26638705",
+  "stdout_tail": "centros=252 cruces=8 grado=3 excluidos=114 ceros=79\npotenciales=12 mixtos=1 masas=36 transiciones=1024 requieren_mascara=512\nmarginal=1/64 posterior=1/7\narcos=(9, 131) palabras=(4152, 4, 40, 89700) candidatos=(64, 3, 2, 2, 2, 2, 2, 2)\nmascaras=(648, 382, 640) borrado=(160, 320, 25440)\nCONTROL_OK\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.127
+}

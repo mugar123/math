@@ -1,7 +1,7 @@
 {
   "state_version": 143,
   "priority_revision": 15,
-  "catalogue_revision": 300,
+  "catalogue_revision": 304,
   "priority_log": [
     {
       "revision": 1,
@@ -5174,7 +5174,7 @@
         "research/packets/union_escalas/verificar.py",
         "research/packets/vecinos_fijos/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-343",
@@ -5201,7 +5201,7 @@
         "research/packets/filas_periodicas/verificar.py",
         "research/packets/union_escalas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-344",
@@ -5257,37 +5257,39 @@
         "research/packets/emparejadas/verificar.py"
       ],
       "status": "completed"
+    },
+    {
+      "id": "B-346",
+      "author": "etiquetas_previas",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Primos entre n^u y n^v con 1/3<u<v≤1/2, pérdida relativa w en el intervalo entero. Listas y perfiles calculados sobre una misma sucesión de etiquetas.",
+      "question": "¿Se puede fijar la muestra antes de elegir cualquier perfil de pérdida pequeña, con exponente (3v−1)/2 en las etiquetas? ¿Hasta qué tamaño de evento excepcional basta una obstrucción en dichas etiquetas para mejorar el exponente general?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Controlar la suma sobre todas las clases verdaderas del pago truncado de cada bloque por diferencias acotadas, indagando si se conserva un coste lineal en w. Combinar la concentración con un repertorio previo obtenido en una banda inferior. Contrastar la lectura literal de las respuestas con la elección de residuos auxiliares.",
+      "falsification": "Para una muestra fija, cambiar todas sus clases puede costar masa despreciable. Intentar engañar al procedimiento mediante traslaciones. No confundir la probabilidad por perfil con una afirmación simultánea ni una palabra para un perfil con una única palabra para todos. Indicar costes, objetivos y orden de cuantificadores.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/semilla_global/informe.md": "38e0da39773461a4211e630dbd5eca7643c7b69d8d22198a8076680c8f072d02",
+        "research/packets/distancia/informe.md": "b2f181e0b2c1bd3af9a40a21fcfe6a858283f3f044d9e0d3bde892cc73b651c9",
+        "research/packets/recuperacion/alcance.md": "a86884f1e38f9d647e1be0f54d5d358edfe097a5241827f178a3f9c0b837bdd0",
+        "research/packets/recuperacion/informe.md": "1a88f46f2fe5c97eca7925aaaaa3d65d51a578b88f9fa541a1b952d0ed502cab",
+        "research/packets/penalizacion/alcance.md": "18471051003fbb4bd2087fe6bfec5b42cee03c86ca419698a74ed52054746277",
+        "research/packets/penalizacion/informe.md": "40e289824d774c18b8393d0caf386fe15dc535fe3f1cf02456d581c67f4aa71b",
+        "research/packets/comun_precio/alcance.md": "cfb9b6231989808e632a3c4a0f685d860e40bca04c733a4e123e3a352bff63ab",
+        "research/packets/etapas_potencia/alcance.md": "1dfe28490936db0e81811d09d58a7a136c4f87fccfbc80af07e59db8993488b6"
+      },
+      "existing_checks": [
+        "research/packets/semilla_global/verificar.py",
+        "research/packets/distancia/verificar.py",
+        "research/packets/recuperacion/verificar.py",
+        "research/packets/penalizacion/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
-    {
-      "id": "B-342",
-      "role": "producer",
-      "key": "c68a7622cf8671e8dd421b5ad3052eb9ccbfcafbdfd14455d988a9c9e4e8a3d7",
-      "worker": "filas_desiguales",
-      "assigned": "2026-12-28T00:24:41+00:00",
-      "base": "9b86c575b92fb3c152a5ba5974ee530717f06cfb",
-      "head": "9b86c575b92fb3c152a5ba5974ee530717f06cfb",
-      "versions": {
-        "state_version": 138,
-        "priority_revision": 15,
-        "catalogue_revision": 295
-      }
-    },
-    {
-      "id": "B-343",
-      "role": "producer",
-      "key": "cadcdb6fb68893267f0dcab3adbb1673ef033c054b81c9d89dc9c2e3efe9ccdc",
-      "worker": "patrones_cubos",
-      "assigned": "2026-12-28T00:33:02+00:00",
-      "base": "f60eded12a530b67cc7f1439d224e820c42389ad",
-      "head": "f60eded12a530b67cc7f1439d224e820c42389ad",
-      "versions": {
-        "state_version": 141,
-        "priority_revision": 15,
-        "catalogue_revision": 296
-      }
-    },
     {
       "id": "B-344",
       "role": "producer",
@@ -5300,6 +5302,48 @@
         "state_version": 142,
         "priority_revision": 15,
         "catalogue_revision": 297
+      }
+    },
+    {
+      "id": "B-345",
+      "role": "reviewer",
+      "key": "6e9eed1923ca751e084aeea47b645c1faa716b7155fb7ba42261c61d1032bdb7",
+      "worker": "lectura_muestra345",
+      "assigned": "2026-12-28T01:33:15+00:00",
+      "base": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
+      "head": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 302
+      }
+    },
+    {
+      "id": "B-343",
+      "role": "reviewer",
+      "key": "cadcdb6fb68893267f0dcab3adbb1673ef033c054b81c9d89dc9c2e3efe9ccdc",
+      "worker": "lectura_menus343",
+      "assigned": "2026-12-28T01:33:15+00:00",
+      "base": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
+      "head": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 302
+      }
+    },
+    {
+      "id": "B-346",
+      "role": "producer",
+      "key": "4347beb75be0188c13bde1b3ff17b9a8402ae69edb049a3f0a170815fcfa0d25",
+      "worker": "etiquetas_previas",
+      "assigned": "2026-12-28T01:36:11+00:00",
+      "base": "7966edaa1d865144844df60d1740536cc91820d6",
+      "head": "7966edaa1d865144844df60d1740536cc91820d6",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 304
       }
     }
   ],
@@ -12864,6 +12908,48 @@
         "research/packets/semilla_global/verificar.py": "c3da34bf5cd25568d76f33c07ba622de6e6d8c1dabc8c04bdbdaff632478713b"
       },
       "next": "Revisión independiente de (1)–(17), en especial el truncamiento del segundo momento, las dependencias entre parejas y el presupuesto de listas. Falta excluir las salidas de pérdida pequeña."
+    },
+    {
+      "id": "B-342",
+      "role": "producer",
+      "key": "c68a7622cf8671e8dd421b5ad3052eb9ccbfcafbdfd14455d988a9c9e4e8a3d7",
+      "worker": "filas_desiguales",
+      "assigned": "2026-12-28T00:24:41+00:00",
+      "base": "9b86c575b92fb3c152a5ba5974ee530717f06cfb",
+      "head": "9b86c575b92fb3c152a5ba5974ee530717f06cfb",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 295
+      },
+      "finished": "2026-12-28T01:32:57+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/filas_desiguales/informe.md": "c7dd1c713f0f8d1df3308ee5283a77c9daa33a00d8ead0dff81294edb6cc0db8",
+        "research/packets/filas_desiguales/verificar.py": "72c17537d2d20e592c0ef9b82315aa29836a2e9e55cb7606b60afe998ee04b78"
+      },
+      "next": "Revisar independientemente los §§1–7, en particular las dos reglas de acierto, los exponentes y la construcción de la cota inferior en enteros. Falta deducir predicción desde la cercanía de medidas."
+    },
+    {
+      "id": "B-343",
+      "role": "producer",
+      "key": "cadcdb6fb68893267f0dcab3adbb1673ef033c054b81c9d89dc9c2e3efe9ccdc",
+      "worker": "patrones_cubos",
+      "assigned": "2026-12-28T00:33:02+00:00",
+      "base": "f60eded12a530b67cc7f1439d224e820c42389ad",
+      "head": "f60eded12a530b67cc7f1439d224e820c42389ad",
+      "versions": {
+        "state_version": 141,
+        "priority_revision": 15,
+        "catalogue_revision": 296
+      },
+      "finished": "2026-12-28T01:33:08+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/patrones_cubos/informe.md": "4d60bfb75e7b79745148c75e7cd3a23f0258cb7c2ccea9715c677e0667608165",
+        "research/packets/patrones_cubos/verificar.py": "1bcfb2692108e235ede19bb6c2410b056d0647e3c1978cf7bf05123b6275003e"
+      },
+      "next": "Revisión independiente de la validez y alcance de los §§1–8 y del paso a las filas, en particular el condicionamiento de la criba y (35). Sigue abierta la densidad para clases libres."
     }
   ]
 }
