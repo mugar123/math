@@ -6,6 +6,8 @@
 
 ## Dictamen de cierre
 
+La [propuesta posterior sobre posiciones y pesos](../../erdos-688-estrategia-global/README.md) conserva la información de fase y deja cerrados los recuentos locales.
+
 **Cuatro votos por cerrar este enfoque en su forma actual.** La cota universal de referencia sigue siendo $`2V`$. Quedan abiertas tanto la desigualdad $`Q\le0.75V`$ para clases libres como la versión suficiente con $`1.423V`$ bajo pérdida sublineal. No se ha mejorado $`1/e`$.
 
 El resultado que explica la decisión es el [anexo sobre retornos largos](c/anexo.md), con [revisión de D](d/revision_anexo.md). La obstrucción de C sobrevive incluso si se exige reproducir alrededor de casi toda visita una secuencia de retornos y huecos más larga que cualquier potencia fija de $`\log n`$. La fase puede cambiar al alejarse. La progresión auténtica mantiene la misma fase en toda la fila.
