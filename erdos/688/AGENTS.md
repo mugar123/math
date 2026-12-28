@@ -38,3 +38,9 @@ Lee el [balance de los cuatro pares](research/packets/visitas_aritmeticas/inform
 El [informe y los cuatro dictámenes](research/packets/compatibilidad_listas/informe.md) distinguen la recuperación de testigos en ventanas de una cobertura crítica de la hipótesis local (L) para entradas arbitrarias. En el primer caso se pueden conservar las listas originales. El [criterio (D4)–(D5)](research/packets/compatibilidad_listas/d/informe.md) deja una sola familia libre para una vía suficiente de mejora de $1/e$. La desigualdad central sigue abierta.
 
 El [control con particiones](research/packets/compatibilidad_listas/d/modelo.md) admite listas de a lo sumo una opción y concentración de visitas. Para volver a esta pregunta hace falta una propiedad aritmética que discrimine ese ejemplo. Queda cerrado el intento de demostrar incompatibilidad a partir de tamaños y coincidencias de las clases elegidas. No se inicia otra sesión.
+
+## Cuarta sesión · B-382 cerrada
+
+Lee el [balance y los cuatro dictámenes](research/packets/paso_exacto/informe.md). La [estimación para un paso fijo](research/packets/paso_exacto/c/informe.md) no se puede aplicar después de elegir el paso según el sitio. La [modificación condicional de las marcas](research/packets/paso_exacto/a/informe.md) mantiene todos los recorridos de $P,S$. Al evaluar una nueva prueba, localiza dónde requiere la traslación de cada residuo de $T$.
+
+Solo se recomienda estudiar la simultaneidad descrita en $E_{C,K}$ del balance, con un mismo $r$ para muchos $p$ incidentes en cada sitio y las listas calculadas a partir de esos mismos datos de $P$. Queda cerrado el ensayo para un único paso fijo. No se inicia otra sesión.

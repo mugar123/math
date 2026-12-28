@@ -1,0 +1,6 @@
+Lean 4.36.0 RowTrimTest 0587c00d621699e7d6cad6b7ee5b1a8b2698c48580cf2989345881224d40a240
+Reproducción del núcleo OK
+Erdos688.RowTrim.scalar_trim OK Classical.choice,Quot.sound,propext
+Erdos688.RowTrim.trim_columns OK Classical.choice,Quot.sound,propext
+Erdos688.RowTrim.mixed_square OK Classical.choice,Quot.sound,propext
+CONTROL_OK 3 teoremas. Sin comprobación automática de fidelidad al enunciado.

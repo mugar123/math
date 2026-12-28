@@ -1,0 +1,11 @@
+a/control.py normal CONTROL_OK A, 46 reparaciones y 24860 parejas de celdas
+a/control.py alterado VIOLATION terna repetida no cancelada
+b/control.py normal CONTROL_OK módulos 7 cocientes 65536 admitidos 12992
+b/control.py alterado VIOLATION: modo principal del cociente
+c/control.py normal CONTROL_OK visitas (8840, 209, 147, 36) medias 2604 armónicas ['4/11', '4/11', '4/11']
+c/control.py alterado VIOLATION: paso real en p=7, r=53, x=1
+c/control_b.py normal CONTROL_OK familias 12 residuos sumados 1148
+c/control_b.py alterado VIOLATION: testigos distintos para b=2
+d/control.py normal CONTROL_OK 13 recortes, 946 objetivos y márgenes exactos
+d/control.py alterado VIOLATION dos índices comparten dos etiquetas
+CONTROL_OK 5 programas con y sin -O y con sus controles negativos

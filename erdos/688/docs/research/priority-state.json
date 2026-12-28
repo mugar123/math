@@ -1,7 +1,7 @@
 {
   "state_version": 179,
   "priority_revision": 16,
-  "catalogue_revision": 374,
+  "catalogue_revision": 376,
   "priority_log": [
     {
       "revision": 1,
@@ -6286,6 +6286,36 @@
       "existing_checks": [
         "research/packets/visitas_aritmeticas/comprobar.py",
         "research/packets/visitas_aritmeticas/d/verificar_lean.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "B-382",
+      "author": "paso_exacto",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Longitudes n=5^j suficientemente grandes. Clases enteras libres de P=(.368,.369], T=(.490,.493] en exponentes y S=(n^.4975,2n^.4975]. Criterio (D4)–(D5) de B-381 con listas de umbral .05 y pasos exactamente pr.",
+      "question": "¿Se puede probar que el mínimo de D_n(P) de (D4) está separado de cero aprovechando que las visitas de cada p,r forman una progresión entera de paso pr, simultáneamente para todas las filas?",
+      "effect": "Una cota positiva uniforme en las clases de P implicaría una mejora estricta en 1/e. Se estudia también la obstrucción del modelo de particiones con listas de talla a lo sumo uno.",
+      "first": "Diferencias y ciclos, distribución de marcas sobre las filas, traslaciones de las progresiones y concentración de cruces dentro de cada clase de r. Verificar el coste a escala n/log n.",
+      "falsification": "Probar si se ha usado algo más que el número de visitas, los recuentos por parejas y la unicidad de ternas. Conservar los residuos comunes, el mínimo sobre z y las multiplicidades de crecimiento lento.",
+      "stop": "Cuarta sesión solicitada de 30 minutos. Se cierra con la cota probada o una restricción nueva y una descripción del obstáculo, sin abrir otra sesión.",
+      "sources": {
+        "research/packets/compatibilidad_listas/informe.md": "c91e68a908e1175d27d78a755a96b0e26a80829500ef634ea4a55d6454e6180f",
+        "research/packets/compatibilidad_listas/d/informe.md": "4dcfe768246441a54f4000223e2f6042ffacd06d40a796d2b69a48164ee84106",
+        "research/packets/compatibilidad_listas/d/modelo.md": "7cabb0b5bca3937d21c8b9af5d5b9b362bbca93ef1d547541132c983acaca879",
+        "research/packets/compatibilidad_listas/a/informe.md": "de00aa4ec74abc6d1904ea5445243babc051cb6a6c41bc83e1d303434d40e84b",
+        "research/packets/compatibilidad_listas/b/informe.md": "8605efbffdb78a5b0958e40cf4d93091449b4f457b5d2e06d1d4bb5e86701c62",
+        "research/packets/compatibilidad_listas/c/informe.md": "ac2a907d00df3570a7c9ed37bdeaa1e9c365bcf60e70a95c407a389a58454c7d",
+        "research/pares/compatibilidad_listas.md": "5a04ae11f1da35fbe20a39e8c2e0d346496f9c68acab2d5ba595cb9420be100d",
+        "research/packets/visitas_aritmeticas/d/informe.md": "5396d000161cacdecb478e8b66199fd26e203e88a24b5c488fe12d0de6aeb104",
+        "research/packets/contactos_consecutivos/d/informe.md": "e1e412fb6357d9a83583c7448d4a6bb4153613a64af1f76cab9c9acee82764af",
+        "research/packets/contactos_consecutivos/a/informe.md": "133db4ab362ccd107da9610a78f22b3aaba87895a584c0ca48e2b1673f5dc0e2",
+        "OverlapSync.lean": "c8262c0ec2773d8fd12481985f78515b6e98302a25e8684a3ce9864a7ea3d321"
+      },
+      "existing_checks": [
+        "research/packets/compatibilidad_listas/comprobar.py",
+        "research/packets/compatibilidad_listas/d/verificar_lean.py"
       ],
       "status": "completed"
     }
@@ -15536,6 +15566,45 @@
         "research/packets/compatibilidad_listas/informe.md": "c91e68a908e1175d27d78a755a96b0e26a80829500ef634ea4a55d6454e6180f"
       },
       "next": "Tercera sesión cerrada con cuatro dictámenes. El criterio intermedio (D4) exige una cota positiva que sigue abierta. No se puede deducir del tamaño de las listas y las parejas elegidas. Conservar para un argumento que use las progresiones enteras. No se inicia otra sesión."
+    },
+    {
+      "id": "B-382",
+      "role": "producer",
+      "key": "087ebe5b39f2ed66c62bbba13245996d8372d2198a8e53c4c1e57845bcf94f5c",
+      "worker": "paso_exacto",
+      "assigned": "2026-12-28T15:04:41+00:00",
+      "base": "212a5970007498f15e389222204c37ae4e48f2ae",
+      "head": "212a5970007498f15e389222204c37ae4e48f2ae",
+      "versions": {
+        "state_version": 179,
+        "priority_revision": 16,
+        "catalogue_revision": 375
+      },
+      "finished": "2026-12-28T15:30:59+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/paso_exacto/a/control.py": "21a88a3980315d06229175385d362c6155db8216909c235c1cf4eeb9ce969d47",
+        "research/packets/paso_exacto/a/informe.md": "11d86ba36fc1a655677f587f68a65ea227641e014a143d6cdb37d3e82f1e4a96",
+        "research/packets/paso_exacto/a/revision_d.md": "fbb255eaf9c921ec2fd41a8b17e953d7b4bd83dcde520651fd749669b5f68bca",
+        "research/packets/paso_exacto/archivos.sha256": "34f163efeac51094c223c2ffffdf4bf3f3640a9d9904ab61d912bd72981b7fc5",
+        "research/packets/paso_exacto/b/control.py": "8a154e3ea9f0086aaefd7b5242615d0c2f655ddcc2b9401a7fd6f7e27c699dbb",
+        "research/packets/paso_exacto/b/informe.md": "0a87c7c60f37c8cc10b787d3aab71efe53298bc838672b1451acfae8b67376ad",
+        "research/packets/paso_exacto/b/revision_c.md": "381186209a3e2199a8ef7e102dca498576cb249c50c36dbf1326b9414ec53728",
+        "research/packets/paso_exacto/c/control.py": "bb6d06c0f90818019505d06905796d70657d30104deccd4e0dc0e7f4d1e8073a",
+        "research/packets/paso_exacto/c/control_b.py": "28c7bc367a6ca828ff81537d0ebdd341f83e1c71ac2b693bf5e91da423c8ed11",
+        "research/packets/paso_exacto/c/informe.md": "88d6010416a79b814a268d7d47b83c62c81aea8796055aaa5948806d368cf93d",
+        "research/packets/paso_exacto/c/revision_b.md": "5bb543c6de153021e319ff7634b4353adbb6b664412cfafa5d8a89f2f7aca621",
+        "research/packets/paso_exacto/comprobar.py": "d0ab300e5a3fb632677fb12bbcb66bcd7210baac894fdbc59866acbf1af7f05f",
+        "research/packets/paso_exacto/controles.log": "e3add5f917eea87bb063ebde5f3d70704e86361b441c2f8de6d108de2dceef8f",
+        "research/packets/paso_exacto/d/control.py": "34992846d1c450506ff2c4993a0aeb476b9b875feb54ea4a5d74063654b02f8e",
+        "research/packets/paso_exacto/d/informe.md": "ed2c09ba0df97b8096a71e8f35fab4aa369eedaad404581cfe611158d32a318a",
+        "research/packets/paso_exacto/d/lean.log": "2a05d815e2bed2485bce0df9fc4c23317e351fd02670464b6a09c035f6955f0c",
+        "research/packets/paso_exacto/d/lean.md": "415420dd00e0ff1a9da73c2196b191928338aaacf6198c26d1e8f821251b3839",
+        "research/packets/paso_exacto/d/revision_a.md": "90b2aab47450ff0f5f072fe6983cd80b4939d07ec178d2a526ed1a0ceb7574c3",
+        "research/packets/paso_exacto/d/verificar_lean.py": "b85c2fbe4f7cb43e5b06d684da9c81db02a8ab0a2d7c9100727f0daa7462d4f5",
+        "research/packets/paso_exacto/informe.md": "0ec4a51d28734b2e1e6144e238896f822a20c6f3d606377c7427fbdf024058bc"
+      },
+      "next": "Cuarta sesión cerrada con cuatro dictámenes. Sigue abierta la cota positiva de (D4). La gran criba para un solo paso es insuficiente. Conservar la pregunta sobre muchos pasos con el mismo r por sitio en E_{C,K}. No se inicia otra sesión."
     }
   ]
 }
