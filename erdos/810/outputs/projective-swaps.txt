@@ -1,0 +1,9 @@
+p affine_frequencies slope_identities involution_pairs orbit_labels t1_sum t1_signed
+3 54 2 24 2 13 0
+5 500 4 280 6 22 0
+7 2058 6 1344 10 189 0
+11 13310 10 10120 18 719 0
+13 26364 12 20904 22 1428 -4
+17 78608 16 65824 30 4115 42
+19 123462 18 105336 34 5229 0
+All identities verified using integer arithmetic.

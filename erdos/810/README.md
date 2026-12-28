@@ -200,6 +200,12 @@ The [tournament argument](team/810/construccion/torneos_equilibrados.md) prescri
 
 A [recurrence lemma for finite groups](team/810/construccion/recurrencia_diamantes.md) gives a different obstruction. When the rows are identified with a group, only $o(n^2)$ marked cells can have their displacements to holes in their own column partitioned into a bounded number of product-free sets. [A rank argument](team/810/construccion/tipos_de_ciclos.md) treats masks determined by the cycle types of permutation quotients under a growth assumption. The [twenty-first review](review/tiles.md) covers the seven notes and separates an additional observation by the reviewer. The [finite checks](outputs/tiles-review.txt) use integer and rational arithmetic. These results have no Lean verification.
 
+## Arbitrary lists of lines and projective transformations
+
+Let $p$ tend to infinity through primes. On a square with both axes labelled by $\mathbb P^1(\mathbb F_p)$, assign each of $O(p)$ colours a projective transformation $p_z$. Choose any subset of its graph $y=p_z x$ as the cells of that colour, with at most one colour per cell. If every filled rectangle is rainbow, [the number of selected cells is $o(p^2)$](notes/projective-swaps.md). The same conclusion holds on the affine board for arbitrary lists of lines, including horizontal and vertical lines. Both the list and the selection can depend on $p$. The general problem allows colour matchings that need not admit such coordinates.
+
+The [mixing argument](notes/projective-pairs.md) separates a case governed by cross ratios. The affine case uses estimates for [scalars preserving small sumsets](notes/scalar-stabilizers.md), [the spectrum of the swap](notes/affine-spectrum.md) and [the invariant frequencies](notes/affine-invariants.md). A [weighted recurrence argument](notes/phase-return.md) handles the character tests in both cases. The [twenty-second review](review/projective-swaps.md) covers the six notes. The [author's checks](outputs/projective-swaps.txt) and [independent checks](outputs/projective-swaps-review.txt) include finite Fourier sums and weighted counts. These results have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -230,6 +236,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the arguments for definable rows independently | `python3 -B review/fields-check.py` | Python 3 with assertions enabled |
 | Check the simultaneous swaps independently | `python3 -B review/two-swaps-check.py` | Python 3 with assertions enabled |
 | Check the group recurrence and tournament patterns independently | `python3 -B review/tiles-check.py` | Python 3 with assertions enabled |
+| Check the projective and affine identities independently | `python3 -B review/projective-swaps-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 

@@ -1,0 +1,41 @@
+Bloques p=3  {'ejes': 24, 'hipérbola': 24, 'dos pasos': 288}  energía=6
+Invariantes p=3  identidades=1024  fallos usando k/a=0
+Bloques p=5  {'ejes': 160, 'hipérbola': 320, 'dos pasos': 9600}  energía=36
+Invariantes p=5  identidades=16  fallos usando k/a=0
+Bloques p=7  {'ejes': 504, 'hipérbola': 1512, 'dos pasos': 84672}  energía=90
+Invariantes p=7  identidades=24  fallos usando k/a=16
+Bloques p=11  {'ejes': 2200, 'hipérbola': 11000, 'dos pasos': 1452000}  energía=270
+Invariantes p=11  identidades=40  fallos usando k/a=32
+Bloques p=13  {'ejes': 3744, 'hipérbola': 22464, 'dos pasos': 4088448}  energía=396
+Invariantes p=13  identidades=48  fallos usando k/a=32
+Escalares  pivotes=2642  conjuntos I=32767  coste máximo=13
+Ejemplo de coordenadas sin dilatación propia  ((0, 0, 0), (2, 0, 0), (-1, 1, 0))
+Grupos p=5  |PSL|=60  normalizaciones=1500
+Estabilizadores p=5  productos XgY=216000
+Órbitas p=5  clases=6  cuádruplas=360
+Weil p=5  por número de raíces={2: 90, 3: 330, 4: 480}
+Grupos p=7  |PSL|=168  normalizaciones=8232
+Órbitas p=7  clases=10  cuádruplas=1680
+Weil p=7  por número de raíces={2: 315, 3: 1785, 4: 3780}
+Grupos p=11  |PSL|=660  normalizaciones=79860
+Órbitas p=11  clases=18  cuádruplas=11880
+Grupos p=13  |PSL|=1092  normalizaciones=184548
+Órbitas p=13  clases=22  cuádruplas=24024
+Weil p=13  por número de raíces={2: 2574, 3: 30030, 4: 123552}
+Grupos p=17  |PSL|=2448  normalizaciones=707472
+Órbitas p=17  clases=30  cuádruplas=73440
+Pesos afines p=5  (2)=384  (3)=96  exceso máximo con una fase=211/140
+Pesos afines p=7  (2)=2304  (3)=384  exceso máximo con una fase=3355/3549
+Pesos afines p=11  (2)=61440  (3)=45  exceso máximo con una fase=27012/52855
+Pesos afines p=13  (2)=540  (3)=45  exceso máximo con una fase=121501/288444
+Pesos afines p=17  (2)=720  (3)=45  exceso máximo con una fase=358175/1449488
+Pesos afines p=31  (2)=1350  (3)=45  exceso máximo con una fase=20961156/279079205
+Pesos afines p=61  (2)=2700  (3)=45  exceso máximo con una fase=15523724/793086315
+Pesos proyectivos p=5  (2)=120  (3)=192  exceso máximo con una fase=55/72
+Pesos proyectivos p=7  (2)=576  (3)=768  exceso máximo con una fase=123/320
+Pesos proyectivos p=11  (2)=12288  (3)=45  exceso máximo con una fase=30241/121680
+Pesos proyectivos p=13  (2)=540  (3)=45  exceso máximo con una fase=719/3024
+Pesos proyectivos p=17  (2)=720  (3)=45  exceso máximo con una fase=245/1296
+Pesos proyectivos p=31  (2)=1350  (3)=45  exceso máximo con una fase=3349969/39226368
+Pesos proyectivos p=61  (2)=2700  (3)=45  exceso máximo con una fase=1862197/25947000
+Comprobaciones exactas superadas.
