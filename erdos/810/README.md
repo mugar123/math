@@ -186,6 +186,14 @@ The implied constant depends on the formula. Thus pairwise disjointness for dist
 
 The proof uses [a partition from eight-step counts](notes/field-partitions.md) and [a formal curve through a generic point](notes/field-arcs.md). The [nineteenth review](review/fields.md) covers the three notes. The [author's checks](outputs/definable-rows.txt) compare exact walk counts. The [independent checks](outputs/fields-review.txt) include an example over five elements showing why the disjointness condition matters. On selecting part of a larger Latin square, the two coincident evaluations may be at unselected positions. The permutation reduction from the graph problem gives disjointness but does not guarantee a fixed formula. There is no Lean verification of these notes.
 
+## Arbitrary selections from some definable partial Latin squares
+
+For a symbol $z$ let $p_z$ take each of its rows to the corresponding column. Apply the partial map $(x,y)\mapsto(p_z^{-1}y,p_zx)$ to two cells using the same $z$. In [the walk condition](notes/two-swap-paths.md), almost all length-$l$ paths of these ordered pairs have at most $Cq^{l-4}$ paths with the same endpoints, counting exceptions on the scale $q^{4+l}$. The length and constant are fixed.
+
+For a partial Latin square given by a fixed ring formula over $\mathbb F_q$ satisfying this condition, **any** selection of at least $\delta q^2$ cells has $\Omega_\delta(q^3)$ ordered pairs of distinct cells with equal symbol and both crossed cells selected. The implicit constant can depend on the family. The [pair tests](notes/field-triangles.md) use finite covers, and a [crossing estimate](notes/lifted-masks.md) accounts for arbitrary choices of the lifts. The [example with four swaps](notes/rational-swaps.md) has density tending to one half in every characteristic. Neither the definability assumption nor the walk condition has been established for the unrestricted question.
+
+The [twentieth review](review/two-swaps.md) includes the correction about uniform fibre sizes. The [author's checks](outputs/two-swaps.txt) compute the Jacobian determinant by interpolation and count paths in two ways. The [independent checks](outputs/two-swaps-review.txt) include finite covers and singular paths. These notes have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -214,6 +222,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the finite-field arguments independently | `python3 -B review/linear-check.py` | Python 3 with assertions enabled |
 | Check the coverage and pair bounds independently | `python3 -B review/layers-check.py` | Python 3 with assertions enabled |
 | Check the arguments for definable rows independently | `python3 -B review/fields-check.py` | Python 3 with assertions enabled |
+| Check the simultaneous swaps independently | `python3 -B review/two-swaps-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 

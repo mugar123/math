@@ -43,6 +43,8 @@ python3 -B review/layers-check.py > outputs/scratch/layers-review.txt
 diff -u outputs/layers-review.txt outputs/scratch/layers-review.txt
 python3 -B review/fields-check.py > outputs/scratch/fields-review.txt
 diff -u outputs/fields-review.txt outputs/scratch/fields-review.txt
+python3 -B review/two-swaps-check.py > outputs/scratch/two-swaps-review.txt
+diff -u outputs/two-swaps-review.txt outputs/scratch/two-swaps-review.txt
 for testname in entropia_vecino bosque lateral prismas siete siete_completas
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
@@ -55,7 +57,7 @@ do
     python3 -B "team/810/obstruccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/obstruccion/verificacion_$testname.txt" "outputs/scratch/$testname.txt"
 done
-for program in bilinear_crossings block_iteration commutators definable_rows dual_neighbours five_letters linear_two marked_defect marked_theta metric_lifts orientations pivots probe_matchings simple_crossings swap_entropy swap_lists tensor_rank tournament_cycles tournament_gap tournament_spectrum unbalanced_octahedra
+for program in bilinear_crossings block_iteration commutators definable_rows dual_neighbours five_letters linear_two marked_defect marked_theta metric_lifts orientations pivots probe_matchings simple_crossings swap_entropy swap_lists tensor_rank tournament_cycles tournament_gap tournament_spectrum two_swaps unbalanced_octahedra
 do
     log="${program//_/-}.txt"
     python3 -B "experiments/$program.py" > "outputs/scratch/$log"

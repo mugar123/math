@@ -1,0 +1,38 @@
+Finitud q=3: 3 destinos por origen, 27 caminos por destino
+Finitud q=5: 5 destinos por origen, 125 caminos por destino
+Finitud q=7: 7 destinos por origen, 343 caminos por destino
+Finitud q=11: 11 destinos por origen, 1331 caminos por destino
+Finitud q=17: 17 destinos por origen, 4913 caminos por destino
+Jacobiano por interpolación: [[-4, 6, -1, 1], [-1, 2, 0, -1], [-1, 1, -1, -1], [-1, 1, -1, -2]] det = -1
+Caminos q=2: total=2, singulares=2, regulares con algún singular=0, máximo de regulares=0
+Caminos q=3: total=17, singulares=17, regulares con algún singular=0, máximo de regulares=0
+Caminos q=4: total=0, singulares=0, regulares con algún singular=0, máximo de regulares=0
+Caminos q=5: total=528, singulares=528, regulares con algún singular=0, máximo de regulares=0
+Caminos q=7: total=1431, singulares=1431, regulares con algún singular=0, máximo de regulares=0
+Caminos q=8: total=12224, singulares=12128, regulares con algún singular=0, máximo de regulares=1
+Caminos q=9: total=14104, singulares=14032, regulares con algún singular=64, máximo de regulares=1
+Caminos q=11: total=80543, singulares=79079, regulares con algún singular=0, máximo de regulares=1
+Caminos q=13: total=320262, singulares=306030, regulares con algún singular=120, máximo de regulares=2
+Celdas retenidas por orden: {2: 2, 3: 3, 4: 0, 5: 10, 7: 21, 8: 32, 9: 36, 11: 55, 13: 78, 16: 192, 17: 136, 19: 171, 23: 253, 25: 300, 27: 351, 29: 406, 31: 465, 32: 512, 49: 1176, 64: 1536}
+Ordenaciones S3 q=5: [6, 4, 4, 6, 6, 4], etiquetas con la primera elección=3
+Clase lateral de C3 q=5: 4 apariciones de cada transposición
+Ordenaciones S3 q=7: [6, 8, 8, 6, 6, 8], etiquetas con la primera elección=3
+Ordenaciones S3 q=11: [6, 8, 8, 12, 12, 8], etiquetas con la primera elección=3
+Clase lateral de C3 q=11: 10 apariciones de cada transposición
+Ordenaciones S3 q=13: [6, 12, 12, 12, 12, 12], etiquetas con la primera elección=3
+Ordenaciones S3 q=23: [18, 20, 20, 24, 24, 20], etiquetas con la primera elección=3
+Clase lateral de C3 q=23: 22 apariciones de cada transposición
+Ordenaciones S3 q=47: [42, 44, 44, 48, 48, 44], etiquetas con la primera elección=3
+Clase lateral de C3 q=47: 46 apariciones de cada transposición
+Ordenaciones S3 q=101: [102, 100, 100, 102, 102, 100], etiquetas con la primera elección=3
+Clase lateral de C3 q=101: 100 apariciones de cada transposición
+Triángulos q=13: compatibles=42/120, cambios=648, fallos por hojas fijas=42, fallos de compatibilidad global=6, suma de cajas de 2D=222
+Secciones de los dos primeros ejes con corte exacto: 4096
+Triángulos q=17: compatibles=120/336, cambios=1728, fallos por hojas fijas=108, fallos de compatibilidad global=24, suma de cajas de 2D=1464
+Triángulos q=29: compatibles=798/2184, cambios=10584, fallos por hojas fijas=690, fallos de compatibilidad global=126, suma de cajas de 2D=40362
+Triángulos q=41: compatibles=2460/6840, cambios=32400, fallos por hojas fijas=1968, fallos de compatibilidad global=420, suma de cajas de 2D=317700
+Triángulos q=53: compatibles=5616/15600, cambios=73008, fallos por hojas fijas=4404, fallos de compatibilidad global=936, suma de cajas de 2D=1250964
+Triángulos q=61: compatibles=8760/24360, cambios=113400, fallos por hojas fijas=7008, fallos de compatibilidad global=1530, suma de cajas de 2D=2773860
+Operadores q=2: tablas=35, ensayos=70, tablas arcoíris=33, máximo=3
+Operadores q=3: tablas=11776, ensayos=23552, tablas arcoíris=7588, máximo=6
+Máscaras en dos hojas: 64 secciones, 17152 casos, 1808 pares descartados
