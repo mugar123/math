@@ -26,7 +26,7 @@ lemma threshold_pos (C K : ℕ) (hC : 1 ≤ C) (hK : 1 ≤ K) : 0 < threshold C 
   lt_of_lt_of_le (by simpa using (by positivity : 0 < 32*C*K^2))
     (tower_mono (32*C*K^2) (Nat.zero_le (17*C*K)))
 
-private lemma twice_le_pow (r : ℕ) : 2*r ≤ 2^r := by
+lemma twice_le_pow (r : ℕ) : 2*r ≤ 2^r := by
   induction r with
   | zero => simp
   | succ r ih =>

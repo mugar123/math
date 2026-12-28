@@ -76,16 +76,13 @@ lemma restricted_count : sq (T.restrict S U).A = (count T.has S U : ℝ) := by
     _ = _ := by simp only [← sum_filter, filter_mem_eq_inter, univ_inter]
 
 
-/-- Theorem 1 for an array or a balanced bipartite graph. -/
-theorem local_bound [Fintype Z] {C K : ℕ} (hC : 1 ≤ C) (hK : 1 ≤ K)
-    (pal : Fintype.card Z ≤ C * Fintype.card X)
-    (large : threshold C K ≤ Fintype.card X) :
+/-- The last projection argument is independent of the bound on tower height. -/
+theorem local_of_gap [Nonempty X] {K : ℕ}
+    (upper : ∀ P : Rows X, P.k ≤ 2 → energyGap (T.restrict S U).A P < 1/(K:ℝ)) :
     (count T.has S U : ℝ) < S.card * (U.card : ℝ) / 2 + 2 * (Fintype.card X : ℝ)^2/K := by
-  have hn := (threshold_pos C K hC hK).trans_le large
-  let _ : Nonempty X := Fintype.card_pos_iff.mp hn
   let R := T.restrict S U
   let P := groupRows S
-  have h := mul_lt_mul_of_pos_right (R.gap_bound hC hK pal large P le_rfl)
+  have h := mul_lt_mul_of_pos_right (upper P le_rfl)
     (by positivity : 0 < (Fintype.card X : ℝ)^2)
   rw [gap_mul] at h
   have hl := sq_nonneg (P.avg R.A - halfMask S U)
@@ -94,6 +91,14 @@ theorem local_bound [Fintype Z] {C K : ℕ} (hC : 1 ≤ C) (hK : 1 ≤ K)
   unfold P R at *
   simp only [div_eq_mul_inv] at h hl ⊢
   linarith only [h,hl]
+/-- Theorem 1 for an array or a balanced bipartite graph. -/
+theorem local_bound [Fintype Z] {C K : ℕ} (hC : 1 ≤ C) (hK : 1 ≤ K)
+    (pal : Fintype.card Z ≤ C * Fintype.card X)
+    (large : threshold C K ≤ Fintype.card X) :
+    (count T.has S U : ℝ) < S.card * (U.card : ℝ) / 2 + 2 * (Fintype.card X : ℝ)^2/K := by
+  have hn := (threshold_pos C K hC hK).trans_le large
+  let _ : Nonempty X := Fintype.card_pos_iff.mp hn
+  exact T.local_of_gap S U ((T.restrict S U).gap_bound hC hK pal large)
 
 end Table
 end

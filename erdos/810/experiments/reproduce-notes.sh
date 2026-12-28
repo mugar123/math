@@ -71,6 +71,8 @@ python3 -B review/dispersion-check.py > outputs/scratch/dispersion-review.txt
 diff -u outputs/dispersion-review.txt outputs/scratch/dispersion-review.txt
 python3 -B review/ternary-check.py > outputs/scratch/ternary-review.txt
 diff -u outputs/ternary-review.txt outputs/scratch/ternary-review.txt
+python3 -B review/potential-check.py > outputs/scratch/potential-review.txt
+diff -u outputs/potential-review.txt outputs/scratch/potential-review.txt
 for testname in energia_cocientes dispersion_colores lecturas entropia_triangular energia_hamming entropia_vecino bosque lateral dispersion intercambios prismas siete siete_completas rango_huecos retorno
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
@@ -86,7 +88,7 @@ do
     python3 -B "team/810/obstruccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/obstruccion/verificacion_$testname.txt" "outputs/scratch/$testname.txt"
 done
-for program in ternary_words projective_extensions affine_high affine_extensions affine_limits bilinear_crossings block_iteration commutators definable_rows dual_neighbours five_letters linear_two marked_defect marked_theta metric_lifts orientations pivots probe_matchings projective_swaps simple_crossings swap_entropy swap_lists tensor_rank tournament_cycles tournament_gap tournament_spectrum two_swaps unbalanced_octahedra
+for program in color_potential ternary_words projective_extensions affine_high affine_extensions affine_limits bilinear_crossings block_iteration commutators definable_rows dual_neighbours five_letters linear_two marked_defect marked_theta metric_lifts orientations pivots probe_matchings projective_swaps simple_crossings swap_entropy swap_lists tensor_rank tournament_cycles tournament_gap tournament_spectrum two_swaps unbalanced_octahedra
 do
     log="${program//_/-}.txt"
     python3 -B "experiments/$program.py" > "outputs/scratch/$log"

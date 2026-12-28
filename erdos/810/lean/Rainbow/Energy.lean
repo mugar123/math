@@ -46,15 +46,15 @@ private lemma small_drift (hC : 1 ≤ C) (K : ℕ) (pal : Fintype.card Z ≤ C *
 private lemma some_color (hC : 1 ≤ C) (hK : 1 ≤ K)
     (pal : Fintype.card Z ≤ C * Fintype.card X)
     (big : 16*C*P.k*K^2 ≤ Fintype.card X) (hh : 1/(K:ℝ) ≤ energyGap T.A P)
-    {Q : Rows X} (g : P.Finer Q)
-    (small : energyGap T.A Q - energyGap T.A P < energyGap T.A P ^ 2 / (16*C)) :
+    {Q : Rows X}
+    (hd : -(energyGap T.A P * (Fintype.card X : ℝ)^2 / 4) ≤
+      dot (Q.avg T.A - P.avg T.A) (bundle (T.W P K))) :
     ∃ z, energyGap T.A P * (Fintype.card X : ℝ) ≤
       (4*C : ℝ) * dot (Q.avg T.A - T.A) (T.W P K z) := by
   let n : ℝ := Fintype.card X
   let h := energyGap T.A P
   have hp : 0 < h := lt_of_lt_of_le (by positivity) hh
   have hl := T.correlation P hC hK pal big hh
-  have hd := T.small_drift P hC K pal hp g small
   have hb : h*n^2 / 4 ≤ dot (Q.avg T.A - T.A) (bundle (T.W P K)) := by
     rw [dot_sub] at hl hd ⊢
     unfold h n
@@ -72,14 +72,15 @@ private lemma some_color (hC : 1 ≤ C) (hK : 1 ≤ K)
   linarith only [hsum, htop, hlow]
 
 
-private lemma split_gain (hC : 1 ≤ C) (hK : 1 ≤ K)
+lemma split_of_drift (hC : 1 ≤ C) (hK : 1 ≤ K)
     (pal : Fintype.card Z ≤ C * Fintype.card X)
     (big : 16*C*P.k*K^2 ≤ Fintype.card X) (hh : 1/(K:ℝ) ≤ energyGap T.A P)
     {Q : Rows X} (g : P.Finer Q)
-    (small : energyGap T.A Q - energyGap T.A P < energyGap T.A P ^ 2 / (16*C)) :
+    (hd : -(energyGap T.A P * (Fintype.card X : ℝ)^2 / 4) ≤
+      dot (Q.avg T.A - P.avg T.A) (bundle (T.W P K))) :
     ∃ S : Rows X, Q.Finer S ∧ S.k = Q.k * 2 ∧
       energyGap T.A P ^ 2 ≤ 64*(C:ℝ)^2*P.k*K * (energyGap T.A S - energyGap T.A Q) := by
-  obtain ⟨z, hz⟩ := T.some_color P hC hK pal big hh g small
+  obtain ⟨z, hz⟩ := T.some_color P hC hK pal big hh hd
   let S := Q.split (T.test P K z)
   let W := T.W P K z
   have gf : Q.Finer S := Q.finer_split _
@@ -116,7 +117,9 @@ private lemma many_splits (hC : 1 ≤ C) (hK : 1 ≤ K)
     rw [pow_succ, ← mul_assoc]
     by_cases h : energyGap T.A P ^ 2 / (16*C) ≤ energyGap T.A Q - energyGap T.A P
     · exact ⟨Q, g, by omega, Or.inl h⟩
-    obtain ⟨S, gf, he, hs⟩ := T.split_gain P hC hK pal big hh g (lt_of_not_ge h)
+    have hp : 0 < energyGap T.A P := lt_of_lt_of_le (by positivity) hh
+    have hd := T.small_drift P hC K pal hp g (lt_of_not_ge h)
+    obtain ⟨S, gf, he, hs⟩ := T.split_of_drift P hC hK pal big hh g hd
     refine ⟨S, Rows.finer_trans g gf, by omega, Or.inr ?_⟩
     rw [Nat.cast_succ]
     linarith only [hs,hq.resolve_left h]

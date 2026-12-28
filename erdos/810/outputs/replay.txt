@@ -1,11 +1,16 @@
 replaying Rainbow
+replaying Rainbow.ColorRounds
 replaying Rainbow.Graph
+replaying Rainbow.Potential
+replaying Rainbow.ColorTower
 replaying Rainbow.Block
 replaying Rainbow.Table
 replaying Rainbow.Energy
 replaying Rainbow.Means
 replaying Rainbow.Weights
+replaying Rainbow.ColorDrift
 replaying Rainbow.Tower
 replaying Rainbow.Rectangle
+replaying Rainbow.ColorStar
 replaying Rainbow.Classes
 replaying Rainbow.LogStar

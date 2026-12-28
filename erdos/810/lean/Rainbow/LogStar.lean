@@ -50,7 +50,7 @@ private lemma seed {m : ℕ} (h : 1 ≤ m) : 32*m^2 ≤ tower (m+3) 1 := by
     _ = 2^(2*m+5) := by rw [pow_add, mul_comm 2 m, pow_mul]; ring
     _ ≤ _ := Nat.pow_le_pow_right (by decide) he
 
-private lemma tower_shift {n m : ℕ} (hn : n ≤ tower m 1) (j : ℕ) :
+lemma tower_shift {n m : ℕ} (hn : n ≤ tower m 1) (j : ℕ) :
     tower j n ≤ tower (m+j) 1 := by
   induction j with
   | zero => exact hn

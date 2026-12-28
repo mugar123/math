@@ -1,0 +1,16 @@
+Logarithmic inequalities: 600 scalar cases. Reciprocal bound: 25 cases.
+Order 4: 877 graph colorings up to relabeling, 351 rainbow, 1 valid with complete support. Restricted pairs: 89856, above half: 20727.
+Order 3: 115975 tables up to color relabeling, 10601 rainbow, 6963 improper, 2914 with a full rectangle among rainbow tables.
+After row and column permutations: 391 representatives, 4692 nested pairs, 2416 with both potentials changing.
+Pairing signs: 128 negative, 1904 positive. Recomputing weights at Q changes 943 pairings.
+Measured correlation and h threshold: 25 pairs, 20 meeting (7), 7 admissible bit splits tested.
+Stationary one-column boards: n=16, K=1 fails the h premise. n=2, K=4 fails the size premise.
+Order 17: 768 partition and parameter choices, 1225 nonempty blocks below tau, 1603 at tau, 201 nonzero light contributions.
+Original column frequencies discard four further cells after the repeated row group.
+Measured (4) drives a split on each of two improper boards and three successive rounds at n=18, K=54, with n^2*h = 6, 7, 8, 9.
+One direct sum with 4096 blocks: (7) first holds after 38 successive splits on previously untouched blocks.
+Tower check: 2646 round budgets, 6 strict-comparison examples. Heights lower/equal/higher than 17CK: 336/0/105.
+  C=1, K=4: least J=213, previous height=68.
+  C=1, K=1024: least J=4806, previous height=17408.
+  C=1024, K=4: least J=6791, previous height=69632.
+Asymptotic choices: 117 positive K, 81 trivial K=0, 90 positive palette factors for fixed edge excess.

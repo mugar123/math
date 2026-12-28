@@ -175,3 +175,9 @@ El [informe trigésimo segundo](review/dispersion.md) de `/root/review_dispersio
 ## Palabras ternarias y estimación general
 
 El [informe trigésimo tercero](review/ternary.md) de `/root/review_ternary` acepta la prueba del principal tras aclarar el grupo de las seis matrices y los índices de la sucesión de restricciones. Durante el cierre de esa revisión el principal ha obtenido una propuesta para mejorar la estimación de densidad aplicable a todo grafo. El orquestador mantiene el trabajo sobre la brecha estricta respecto a la mitad en la tabla de adyacencia.
+
+## Dos potenciales para grafos arbitrarios
+
+El principal ha escrito una prueba para toda la clase de grafos del problema, ha formalizado la cota finita y dos consecuencias asintóticas en Lean y ha preparado una segunda versión del artículo. El [trigésimo cuarto arbitraje](review/potential.md) de `/root/review_potential` verifica la nota, tras exigir las dos hipótesis de la ronda de refinamientos y precisar el sentido asintótico de la mejora. Se encarga a `/root/review_two` una revisión independiente del nuevo manuscrito, las referencias y la correspondencia con los enunciados formales. El equipo continúa buscando una cota por debajo de un cuarto y una resolución para todas las densidades.
+
+El [trigésimo quinto informe](review/two-potentials.md) cierra el examen del artículo, incluido el contraste de la verificación en Lean con el enunciado matemático. Se preserva el primer artículo como referencia. Las pruebas sobre ventanas de columnas del equipo de obstrucción se examinarán por separado.

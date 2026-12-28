@@ -1,0 +1,427 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=31mm,top=30mm,bottom=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153F54}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Two potentials for graphs with rainbow four-cycles},
+pdfauthor={Nicol\'as Mu\~noz Garc\'ia}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\hs}{h}
+\newcommand{\tower}{T}
+\newcommand{\lstar}{\log^*}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\pagestyle{empty}
+\title{\textbf{Two potentials for graphs\\ with rainbow four-cycles}}
+\author{Nicol\'as Mu\~noz Garc\'ia\\[3pt]
+\small With research and writing assistance from OpenAI Codex}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+Let $G$ be a simple graph with $n\ge2$ vertices and at most $Cn$ edge colours, with four
+different colours on every four-cycle. Write $L=\lstar n$.
+We prove that $G$ has at most
+$(1/4+O(C\log(2L)/L^2))n^2$ edges for $C\ge1$. At any fixed density
+above $1/4$ the number of colours must be at least a constant times
+$nL^2$. Both bounds allow colours to repeat at a vertex. The proof
+tracks the distribution of colours as we refine a partition of the
+rows of the adjacency matrix. When the mean square row average grows
+slowly, a second potential, based on the logarithm of each colour's
+frequency, must drop quickly. Whether a positive density is possible
+with $n$ colours remains open.
+\end{abstract}
+
+\section{The question}
+
+Burr, Erd\H os, Graham and S\'os \cite[pp.~273, 278]{BEGS} asked how few
+colours suffice to make all copies of a prescribed graph rainbow.
+For four-cycles, the question recorded as Erd\H os problem 810
+\cite{EP} asks whether there is an $\eps>0$ such that for every sufficiently
+large $n$ one can colour at least $\eps n^2$ edges on $n$ vertices with
+at most $n$ colours so that each four-cycle is rainbow. Cycles with chords count.
+S\'ark\"ozy and Selkow \cite{SS} proved that, at any fixed positive
+edge density, the number of colours must grow superlinearly for a
+connected bipartite target that is not complete bipartite. The four-cycle
+falls outside their theorem because $C_4=K_{2,2}$.
+
+A useful special case is a regular bipartite graph coloured by perfect
+matchings \cite{GSW}. For a single monochromatic perfect matching on two parts of
+size $n$, at most one of the two cross edges between each pair of matched
+edges can be present. This gives at most $n(n+1)/2$ edges in the graph.
+Gy\'arf\'as and S\'ark\"ozy \cite{GS} study proper colourings with
+equal-sized colour classes. A single monochromatic matching of size $m$
+gives this bound only in the $m$ by $m$ submatrix on its endpoints.
+We need to combine such bounds even when the submatrices have
+different sizes and overlap.
+
+In an earlier version \cite{first} we used the mean square of row
+averages to give a local density bound with error $O(C/\lstar n)$.
+Here we keep the weights from that argument and estimate their
+projection on the newly distinguished rows. A change in the projected
+weights requires a change in the frequencies of the colours. This
+gives a second quantity to sum over refinements. It reduces the height
+of the tower needed for an error of order $1/K$ from $17CK$ to
+$O(\sqrt{CK\log(2K)})$ as $CK$ tends to infinity.
+
+\section{Bounds}
+
+Put $\tower_0(t)=t$, $\tower_{j+1}(t)=2^{\tower_j(t)}$ and
+$L=\lstar n=\min\{j:n\le\tower_j(1)\}$. All other logarithms are natural.
+Write $e_G(S,U)$ for the number of ordered adjacent pairs in $S\times U$.
+
+\begin{theorem}\label{thm:main}
+Let $C,K,J$ be positive integers satisfying
+\begin{equation}\label{eq:size}
+ J^2>2048 CK(2+\log(1+8K)),\qquad n\ge\tower_J(512C^2K^3).
+\end{equation}
+Suppose $G$ is a simple graph on $n$ vertices with at most $Cn$ edge
+colours and every four-cycle rainbow. For any two vertex sets $S,U$,
+\[
+ e_G(S,U)<\frac{|S||U|}{2}+\frac{2n^2}{K},
+ \qquad
+ |E(G)|<\left(\frac14+\frac1K\right)n^2.
+\]
+The bound on $e_G(S,U)$ also holds for bipartite graphs with $n$
+vertices on each side under the same colouring assumptions, with $S$
+on one side and $U$ on the other.
+\end{theorem}
+
+\begin{corollary}\label{cor:asymptotic}
+Let $C\ge1$ be real and $n\ge2$. In either setting, with at most $Cn$
+colours and every four-cycle rainbow,
+\[
+ e_G(S,U)\le |S||U|/2+O\left(\frac{C\log(2L)}{L^2}\,n^2\right).
+\]
+For every fixed $\eps>0$, any colouring of a simple $n$-vertex graph
+with at least $(1/4+\eps)n^2$ edges that makes every four-cycle
+rainbow uses $\Omega_\eps(nL^2)$ colours for all sufficiently large $n$.
+\end{corollary}
+
+\begin{proof}
+Round $C$ up and let $J=\lfloor L/2\rfloor$. For a sufficiently small
+absolute $a>0$, take $K=\lfloor aL^2/(C\log(2L))\rfloor$.
+If $K<1$, the trivial bound $e_G(S,U)\le n^2$ suffices. Otherwise
+$C,K\le L^2$, so $\lstar(512C^2K^3)=o(L)$ uniformly. For large $L$
+we have $\lstar(\tower_J(512C^2K^3))<L$, which gives the required
+size inequality. Since $\log(1+8K)=O(\log(2L))$, our choice of $a$
+also gives the strict inequality for $J^2$. The theorem proves the
+first assertion, enlarging the implied constant for bounded $L$.
+
+For the second assertion fix an integer $K>1/\eps$. Now the logarithm
+in \eqref{eq:size} is constant. The same choice of $J$ works with
+$C=\lfloor a_\eps L^2\rfloor$ for sufficiently small $a_\eps>0$ and
+large $L$. A graph as in the second assertion must therefore use more
+than $Cn$ colours.
+\end{proof}
+
+\section{A table and its row averages}
+
+Work with two sets $X,Y$ of size $n$. An occupied cell of $X\times Y$ has
+one of at most $Cn$ colours. A rectangle consists of two distinct rows
+and two distinct columns. Whenever all four cells of a rectangle are
+occupied, their colours must be distinct.
+Write $A$ for the zero-one matrix of occupied cells and
+$d=n^{-2}\sum_{x,y}A(x,y)$. Use the unnormalised Frobenius inner
+product and norm on real matrices.
+
+Given a partition $\cP$ of $X$ into $k$ nonempty parts, define
+\[
+ A_\cP(x,y)=p_I(y)=\frac{1}{|I|}\sum_{u\in I}A(u,y)
+ \quad(x\in I\in\cP),\qquad
+ \ee_\cP=\frac{\|A_\cP\|^2}{n^2},\qquad
+ \hs_\cP=\ee_\cP-\frac d2 .
+\]
+Averaging is the orthogonal projection onto matrices whose rows are equal
+within each part. In particular,
+\begin{equation}\label{eq:excess}
+  n^2\hs_\cP=\sum_{(x,y)\text{ occupied}}\big(A_\cP(x,y)-1/2\big),
+  \qquad \ee_\cP\le d.
+\end{equation}
+If $\cQ$ refines $\cP$, then
+\begin{equation}\label{eq:increment}
+  \|A_\cQ-A_\cP\|^2=n^2(\ee_\cQ-\ee_\cP).
+\end{equation}
+We will show that $\hs_\cP\ge1/K$ forces a larger value on a refinement
+of controlled size. The threshold $1/2$ in \eqref{eq:excess} comes from exchanging
+the columns of two cells of the same colour.
+
+\section{Counting the crosses}
+
+\begin{lemma}\label{lem:w}
+Suppose $h=\hs_\cP\ge1/K$ and $n\ge16CkK^2$.
+There are real matrices $W_z$, one for each colour $z$, with the
+following properties. Write $W=\sum_z W_z$. Then
+\begin{align}
+  \ip{A_\cP-A}{W}&\ge hn^2/2, \label{eq:corr}\\
+  \|W_z\|^2&\le4kK. \label{eq:norm}
+\end{align}
+For each $z$, splitting each part of $\cP$ into at most two parts
+suffices to make the rows of $W_z$ equal within each new part.
+\end{lemma}
+
+\begin{proof}
+We first set aside two types of cells. All comparisons still use
+the original matrix $A$.
+
+Fix a row $x\in I$ and a colour $z$ that appears in $r\ge2$ columns
+$D$ of this row. Every other row meets $D$ in at most one occupied cell,
+since two would complete a rectangle with a repeated colour.
+Thus
+\[
+  \sum_{y\in D}p_I(y)\le\frac{r+|I|-1}{|I|}
+                      \le\frac r2+\frac r{|I|}.
+\]
+Set aside all such groups. Their total contribution to \eqref{eq:excess} is at most
+$kn$, since each part $I$ has at most $|I|n$ cells.
+
+Let $b_z(y)$ be the number of occurrences of colour $z$ in column $y$
+of the original table. Any two distinct rows occur together with the
+same colour in at most one column, even if the colour is allowed to
+depend on the column. Hence
+\[
+ \sum_{z,y} b_z(y)^2
+ \le n^2+2\binom n2\le 2n^2 .
+\]
+Among the remaining cells set aside those with $b_z(y)>4K$.
+There are at most $n^2/(2K)$ of them. Their contribution to \eqref{eq:excess} is
+at most $n^2/(4K)$.
+
+Now fix $I,z$. The retained cells of colour $z$ in $I\times Y$ have
+distinct rows. Denote the set of these rows by $R$, put $m=|R|$,
+and let $b(y)$ count the retained cells of this colour in column $y$
+within the part. Thus $\sum_y b(y)=m$ and $b(y)\le 4K$.
+On $I\times Y$ define
+\begin{equation}\label{eq:block}
+ W_z(x,y)=\frac{\one_R(x)b(y)}{m},
+\end{equation}
+with value zero when $m=0$. This gives the asserted binary split.
+For $m>0$ this block contributes $\sum_y b(y)^2/m\le4K$ to $\|W_z\|^2$.
+
+Pairing this block with $A_\cP$ gives exactly the sum of $p_I(y)$
+over its retained cells. Pairing it with $A$ counts occupied crosses,
+divided by $m$. Indeed, if the retained cells are $(x_i,y_i)$ for
+$1\le i\le m$, the numerator is $\sum_{i,j}A(x_i,y_j)$.
+For $y_i\ne y_j$, at most one of $(x_i,y_j),(x_j,y_i)$ can be occupied.
+There are $\sum_y b(y)^2$ ordered pairs with $y_i=y_j$, including $i=j$.
+So the block contributes at most
+\[
+   \frac{m}{2}+\frac{\sum_y b(y)^2}{2m}\le \frac m2+2K
+\]
+to $\ip{A}{W_z}$. Summing the blocks and using \eqref{eq:excess} gives
+\[
+ \ip{A_\cP-A}{W}
+ \ge hn^2-kn-\frac{n^2}{4K}-2KkCn
+ \ge \frac{hn^2}{2}.
+\]
+The last step uses $n\ge16CkK^2$ and $h\ge1/K$.
+\end{proof}
+
+\section{The distribution of colours}
+
+The decision to retain a cell in Lemma~\ref{lem:w} depends only on
+the table and $K$. Write $B(x,z)=1$ if row $x$ has a retained cell
+of colour $z$, and $0$ otherwise. Row averaging acts on $B$ just as
+it does on $A$. Set
+\[
+ \tau=\frac{1}{8CK},\qquad
+ \Psi_\cP=\frac1{n^2}\sum_{x,z}\log(1+B_\cP(x,z)/\tau).
+\]
+Since $\sum_{x,z}B_\cP(x,z)\le n^2$, the inequalities
+$1+b/\tau\le(1+8K)(1+Cb)$ and $\log(1+Cb)\le Cb$ for $b\ge0$ give
+\begin{equation}\label{eq:budget}
+ 0\le \Psi_\cP\le C(1+\log(1+8K)).
+\end{equation}
+For a refinement $\cQ$ of $\cP$, write
+$\Delta h=h_\cQ-h_\cP$ and $\Delta\Psi=\Psi_\cP-\Psi_\cQ$.
+
+\begin{lemma}\label{lem:drift}
+For $W$ constructed at $\cP$ in Lemma~\ref{lem:w} and any refinement
+$\cQ$ of $\cP$, we have $\Delta\Psi\ge0$ and
+\[
+ \frac{|\ip{A_\cQ-A_\cP}{W}|}{n^2}\le C\tau+4\sqrt{\Delta h\,\Delta\Psi}.
+\]
+\end{lemma}
+
+\begin{proof}
+At $(x,z)$ put $p=B_\cP(x,z)$, $q=B_\cQ(x,z)$ and
+$t=(q+\tau)/(p+\tau)$. Applying $\log u\le u-1$ to $u=\sqrt t$
+gives
+\[
+ t-1-\log t\ge(\sqrt t-1)^2
+ =\frac{(q-p)^2}{(p+\tau)(\sqrt{q+\tau}+\sqrt{p+\tau})^2}
+ \ge \frac{(q-p)^2}{8(p+\tau)}.
+\]
+We used $0\le p,q,\tau\le1$. For each colour the average of $q$
+on every old part is $p$. Thus the linear terms $t-1$ sum to zero,
+and
+\begin{equation}\label{eq:slope}
+ \sum_{x,z}\frac{(q-p)^2}{p+\tau}\le 8n^2\Delta\Psi.
+\end{equation}
+
+On $I\in\cP$ restore the indices $z$ in \eqref{eq:block}, writing
+$m_z,b_z(y)$ for counts of retained cells within $I$.
+Here $p_z=m_z/|I|$ and $q_z=B_\cQ(x,z)$. Drop the blocks
+with $p_z<\tau$ from the sum defining $W$, leaving $W^+$.
+Each dropped block has total weight $m_z<\tau|I|$. Since
+$|A_\cQ-A_\cP|\le1$ entrywise, their combined contribution in
+absolute value is at most $C\tau n^2$.
+
+In the pairing with $A_\cQ-A_\cP$, orthogonality allows us to
+replace $W^+$ by $D=(W^+)_\cQ-(W^+)_\cP$. For $x\in I$,
+\[
+ D(x,y)=\sum_{z:p_z\ge\tau} b_z(y)\,\frac{q_z-p_z}{m_z}.
+\]
+The column counts satisfy $\sum_z b_z(y)\le |I|$. Hence by
+Cauchy--Schwarz and $\sum_y b_z(y)=m_z$,
+\[
+ \sum_y D(x,y)^2
+ \le |I|\sum_{z:p_z\ge\tau}\sum_y b_z(y)\frac{(q_z-p_z)^2}{m_z^2}
+ =\sum_{z:p_z\ge\tau}\frac{(q_z-p_z)^2}{p_z}
+ \le2\sum_z\frac{(q_z-p_z)^2}{p_z+\tau}.
+\]
+Sum over $x$ and use \eqref{eq:slope} to get
+$\|D\|^2\le16 n^2\Delta\Psi$. By \eqref{eq:increment},
+$\|A_\cQ-A_\cP\|^2=n^2\Delta h$. Cauchy--Schwarz now gives the claim.
+\end{proof}
+
+\section{Refining and summing}
+
+\begin{lemma}\label{lem:inc}
+Under the hypotheses of Lemma~\ref{lem:w}, there is a refinement
+$\cQ$ of $\cP$ with
+\[
+ |\cQ|\le k\,2^{128C^2 k K^3},\qquad
+ \Delta h\,\Delta\Psi\ge h^2/1024.
+\]
+\end{lemma}
+
+\begin{proof}
+Keep the matrices $W_z$ fixed at $\cP$. Start with $\cQ=\cP$.
+While the product is below $h^2/1024$, Lemma~\ref{lem:drift} bounds
+$|\ip{A_\cQ-A_\cP}{W}|$ by $hn^2/4$, since $C\tau=1/(8K)\le h/8$.
+By \eqref{eq:corr}, some colour $z$ satisfies
+$\ip{A_\cQ-A}{W_z}\ge hn/(4C)$. Split each part of $\cQ$ according
+to $B(x,z)$ to obtain $\cQ'$. The rows of $W_z$ are equal within
+each new part. Therefore
+\[
+ \frac{hn}{4C}\le\ip{A_\cQ-A_{\cQ'}}{W_z}
+ \le n\sqrt{\ee_{\cQ'}-\ee_\cQ}\sqrt{4kK}.
+\]
+The increase in $\ee$ is at least $h^2/(64C^2kK)\ge1/(64C^2kK^3)$.
+Since $0\le\ee\le1$, we cannot perform $128C^2kK^3$ such splits.
+Each split at most doubles the number of parts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We claim that any initial row partition into at most two parts has
+$h_\cP<1/K$. Suppose otherwise. Each application of
+Lemma~\ref{lem:inc} takes $h$ to $h'=h+\Delta h$ with
+\begin{equation}\label{eq:round}
+ \left(\frac1h-\frac1{h'}\right)(\Delta h+\Delta\Psi)\ge\frac1{2048}.
+\end{equation}
+Indeed, for $\Delta h\le h$ use $hh'\le2h^2$ and the product bound
+of the lemma. For $\Delta h>h$ use $(\Delta h)^2/(hh')\ge1/2$.
+
+There is room for $J$ applications. With $k$ current parts, let
+$v=256C^2kK^3$. Initially $v\le512C^2K^3$. Each application gives
+$v'\le v\,2^{v/2}\le2^v$ since $v\le2^{v/2}$ for even $v\ge4$.
+Thus $16CkK^2\le v\le n$ at every start by \eqref{eq:size},
+and $h$ never decreases. Sum the square roots in \eqref{eq:round}
+and apply Cauchy--Schwarz. Both sums on the right below telescope,
+so \eqref{eq:budget} yields
+\[
+ \frac{J^2}{2048}
+ \le \left(\sum(1/h-1/h')\right)\left(\sum(\Delta h+\Delta\Psi)\right)
+ \le K\big(1+C(1+\log(1+8K))\big).
+\]
+This contradicts \eqref{eq:size} and proves the claim.
+
+Retain only the cells of $S\times U$, and use the partition into $S$
+and its complement, discarding empty parts. Write $\alpha=|S||U|/n^2$
+and let $d$ refer to the restricted table. If $\alpha>0$, then
+$A_\cP$ is supported on this rectangle and has sum $dn^2$,
+so $\ee_\cP\ge d^2/\alpha$. If $d\ge\alpha/2+2/K$, this gives
+\[
+  \hs_\cP\ge \frac{d}{\alpha}(d-\alpha/2)\ge 1/K,
+\]
+a contradiction. The case $\alpha=0$ is immediate.
+
+Finally use the adjacency table of $G$, putting the colour of an edge
+in both corresponding cells. In a full rectangle the two row labels
+are distinct from the two column labels because the diagonal is empty.
+Thus every full rectangle is rainbow. Taking $S=U=V(G)$ counts each
+edge twice.
+\end{proof}
+
+\section{What the bound leaves open}
+
+The proof measures the excess of the mean square row average over half
+the edge density. On a table of density $d$ the initial one-part test
+only guarantees $d^2-d/2$, which is nonpositive throughout $[0,1/2]$.
+To extend this argument to a negative answer, one would need to control
+the simultaneous presence of both crosses at smaller densities.
+An affirmative answer would require a construction at a fixed positive
+density for every sufficiently large order.
+
+\paragraph{Verification.}
+The \href{https://github.com/mugar123/math/tree/main/erdos/810/lean}{Lean 4 development}
+proves Theorem~\ref{thm:main} and the two estimates in
+Corollary~\ref{cor:asymptotic}. Its explicit error for ordered pairs
+is $524288 C(2+\log(1+8L^2))n^2/L^2$. The numerical constants are
+large. For instance, with $C=1$ and $K=1024$, the least admissible
+tower height in \eqref{eq:size} is $4806$, compared to $17408$ in
+\cite{first}. At $K=4$ the earlier threshold is smaller.
+
+\paragraph{Provenance.}
+Nicol\'as Mu\~noz Garc\'ia initiated the project and directed the
+research workflow. OpenAI Codex (GPT-6) developed the mathematical
+argument, wrote the manuscript and implemented the experiments and
+Lean code. Separate Codex agents reviewed the proof. The argument
+uses finite sums and inequalities and does not rely on the experiments.
+The manuscript has not undergone human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BEGS}
+S.~A. Burr, P.~Erd\H os, R.~L. Graham and V.~T. S\'os,
+\href{https://doi.org/10.1002/jgt.3190130302}{Maximal antiramsey graphs
+and the strong chromatic number}, \emph{J. Graph Theory}
+\textbf{13} (1989), 263--282.
+\bibitem{EP}
+T.~Bloom, \emph{Erd\H os Problems}, \href{https://www.erdosproblems.com/810}{problem 810}.
+See also \href{https://erdosproblemaday.com/problem/810}{Erd\H os Problem a Day}
+and \href{https://github.com/google-deepmind/formal-conjectures/blob/43e3765f4d82ffb28063d87c8baa201f2f010031/FormalConjectures/ErdosProblems/810.lean}{Google DeepMind, Formal Conjectures}.
+\bibitem{first}
+N.~Mu\~noz Garc\'ia,
+\href{https://github.com/mugar123/math/blob/main/erdos/810/paper/rainbow.pdf}{A local density bound for graphs with rainbow four-cycles},
+research note, 27 December 2026.
+\bibitem{GS}
+A.~Gy\'arf\'as and G.~N. S\'ark\"ozy,
+\href{https://doi.org/10.1556/012.2023.01539}{\textquotedblleft Less\textquotedblright\
+strong chromatic indices and the $(7,4)$-conjecture},
+\emph{Studia Sci. Math. Hungar.} \textbf{60} (2023), 109--122.
+\bibitem{GSW}
+A.~Gy\'arf\'as, G.~N. S\'ark\"ozy and A.~Z. Wagner,
+\href{https://doi.org/10.1016/j.disc.2026.115005}{Perfect proper edge
+colorings of regular bipartite graphs with rainbow $C_4$-s},
+\emph{Discrete Math.} \textbf{349} (6) (2026), article 115005.
+\bibitem{SS}
+G.~N. S\'ark\"ozy and S.~Selkow,
+\href{https://doi.org/10.1002/jgt.20148}{On an anti-Ramsey problem
+of Burr, Erd\H os, Graham, and T.~S\'os},
+\emph{J. Graph Theory} \textbf{52} (2006), 147--156.
+\end{thebibliography}
+\end{document}

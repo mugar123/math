@@ -1,4 +1,5 @@
 """Typeset the paper and add the running furniture. Run from any directory."""
+import argparse
 from pathlib import Path
 from io import BytesIO
 from subprocess import run
@@ -11,9 +12,17 @@ root = Path(__file__).resolve().parent
 cache = root.parent / 'outputs' / 'scratch' / 'tex'
 cache.mkdir(parents=True, exist_ok=True)
 env = dict(environ, SOURCE_DATE_EPOCH='1798372800', FORCE_SOURCE_DATE='1')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("paper", nargs="?", choices=("rainbow", "two-potentials"),
+                    default="two-potentials")
+name = parser.parse_args().paper
+title = {"rainbow": "A local density bound for graphs with rainbow four-cycles",
+         "two-potentials": "Two potentials for graphs with rainbow four-cycles"}[name]
+if name == 'two-potentials':
+    env['SOURCE_DATE_EPOCH'] = '1798459200'
 run(['latexmk', '-pdf', '-g', '-interaction=nonstopmode', '-halt-on-error',
-     '-outdir='+str(cache), 'rainbow.tex'], cwd=root, env=env, check=True)
-reader = PdfReader(cache / 'rainbow.pdf')
+     '-outdir='+str(cache), name+'.tex'], cwd=root, env=env, check=True)
+reader = PdfReader(cache / (name+'.pdf'))
 writer = PdfWriter(clone_from=reader)
 for num, page in enumerate(writer.pages, 1):
     w, h = float(page.mediabox.width), float(page.mediabox.height)
@@ -28,7 +37,7 @@ for num, page in enumerate(writer.pages, 1):
     c.setFont('Helvetica', 8.5)
     if num > 1:
         c.drawString(x, h-54, 'Nicolás Muñoz García')
-        c.drawRightString(w-x, h-54, 'A local density bound for graphs with rainbow four-cycles')
+        c.drawRightString(w-x, h-54, title)
         c.line(x, h-62, w-x, h-62)
     c.line(x, 62, w-x, 62)
     c.drawString(x, 47, 'Problem 810   /   Research note')
@@ -40,9 +49,9 @@ for num, page in enumerate(writer.pages, 1):
 # identifier from the finished PDF objects so two checkouts can agree.
 writer._ID = None
 writer.generate_file_identifiers()
-writer.write(root / 'rainbow.pdf')
-finished = PdfReader(root / 'rainbow.pdf')
+writer.write(root / (name+'.pdf'))
+finished = PdfReader(root / (name+'.pdf'))
 assert len(finished.pages)==len(reader.pages)
 assert finished.metadata.author == 'Nicolás Muñoz García'
 assert sum(len(p.get('/Annots',[])) for p in finished.pages)==sum(len(p.get('/Annots',[])) for p in reader.pages)
-print(root / 'rainbow.pdf')
+print(root / (name+'.pdf'))

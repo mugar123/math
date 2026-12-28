@@ -7,7 +7,7 @@ lake build
 audit="$(mktemp)"
 trap 'rm -f "$audit"' EXIT
 lake env lean Audit.lean | tee "$audit"
-test "$(grep -c 'depends on axioms:' "$audit")" -eq 9
+test "$(grep -c 'depends on axioms:' "$audit")" -eq 16
 if grep 'depends on axioms:' "$audit" | grep -vF '[propext, Classical.choice, Quot.sound]'; then
   echo 'Unexpected axiom list.' >&2
   exit 1
@@ -17,4 +17,4 @@ if grep -nE '\b(sorry|admit|axiom|native_decide|unsafe)\b' Rainbow.lean Rainbow/
   exit 1
 fi
 lake env leanchecker -v Rainbow
-echo 'Lean build, nine axiom checks and kernel replay passed.'
+echo 'Lean build, sixteen axiom checks and kernel replay passed.'

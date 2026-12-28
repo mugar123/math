@@ -2,19 +2,23 @@
 
 **Partial result.** A simple graph on $n$ vertices with at most $Cn$ colours, all of whose four-cycles are rainbow, has at most $(1/4+o(1))n^2$ edges for any fixed $C\ge1$. The argument also bounds the number of ordered adjacent pairs between every two vertex sets. It allows colours to repeat at a vertex.
 
-[Read the paper (PDF)](paper/rainbow.pdf) · [LaTeX](paper/rainbow.tex) · [Lean 4 verification](lean/README.md) · [Review and responses](review/responses.md) · [Research log](RESEARCH.md)
+[Revised article (PDF)](paper/two-potentials.pdf) · [LaTeX](paper/two-potentials.tex) · [Lean 4 verification](lean/README.md) · [Review](review/two-potentials.md) · [Research log](RESEARCH.md)
 
-**Nicolás Muñoz García** initiated and directed this project. OpenAI Codex (GPT-6) developed the mathematical argument, wrote the paper and implemented the experiments and Lean proofs. A separate Codex agent reviewed the manuscript. Human peer review and independent assessment of priority are still needed.
+[Original paper (PDF)](paper/rainbow.pdf) · [Original LaTeX](paper/rainbow.tex) · [First review and responses](review/responses.md)
+
+**Nicolás Muñoz García** initiated and directed this project. OpenAI Codex (GPT-6) developed the mathematical argument, wrote the paper and implemented the experiments and Lean proofs. Separate Codex agents reviewed the manuscripts. Human peer review and independent assessment of priority are still needed.
 
 ## Question and result
 
 [Problem 810](https://erdosproblemaday.com/problem/810) asks whether some constant $\varepsilon>0$ works for **every** sufficiently large order $n$. The requirement is a simple graph with at least $\varepsilon n^2$ edges, a palette of at most $n$ colours and four distinct edge colours on each four-cycle, including cycles with chords. See the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/43e3765f4d82ffb28063d87c8baa201f2f010031/FormalConjectures/ErdosProblems/810.lean).
 
-Let $e(S,U)$ count ordered adjacent pairs in $S\times U$. The explicit version proved in Lean gives, for $n\ge2$,
+Let $e(S,U)$ count ordered adjacent pairs in $S\times U$. Write $L=\log^* n$ in base two for $n\ge2$. The two estimates proved in Lean give
 
 $$
-e(S,U)\le \frac{|S||U|}{2}+\frac{168 C n^2}{\log^* n}.
+e(S,U)\le \frac{|S||U|}{2}+C n^2\min\left(\frac{168}{L},\frac{524288(2+\log(1+8L^2))}{L^2}\right).
 $$
+
+The second estimate is asymptotically stronger. If the number of edges is at least $(1/4+\varepsilon)n^2$ for fixed $\varepsilon>0$, then at least $c_\varepsilon nL^2$ colours are necessary for all sufficiently large $n$. This uses the finite version of the theorem with the excess fixed before choosing the palette.
 
 Taking both sets to be the entire vertex set counts each edge twice. For problem 810 this forces $\varepsilon\le1/4$. **The existence of a positive $\varepsilon$ remains open.**
 
@@ -24,13 +28,13 @@ $$
 \frac{t}{n}\le \frac{1}{2c}+\frac{168}{c^2\log^*n}.
 $$
 
-For $2/3<c<1$ the first term improves the limiting coefficient obtained from [Gyárfás and Sárközy, Theorem 2.2](https://doi.org/10.1556/012.2023.01539) by $(1-c)/(2c)$. The paper explains the comparison and its range.
+For $2/3<c<1$ the first term improves the limiting coefficient obtained from [Gyárfás and Sárközy, Theorem 2.2](https://doi.org/10.1556/012.2023.01539) by $(1-c)/(2c)$. The original paper explains the comparison and its range.
 
 ## A further result for nested Latin squares
 
 The [block argument](notes/block-iteration.md) gives a zero-density conclusion for nested Latin squares under a spectral hypothesis. One application concerns [random triangular Latin squares](notes/random-triangular.md). In this model, add the two binary strings digit by digit modulo two, with an independent fair random flip for each pair of earlier prefixes. For every fixed $\delta>0$, the probability that one can select a fraction $\delta$ of the cells with every complete rectangle rainbow tends to zero as the order grows. The selection can depend on the entire square.
 
-The model has many aligned Latin subsquares. A general Latin square need not have this structure. The [second review](review/blocks.md) explains the gap and gives a reduction of the original question to **arbitrary** Latin squares of orders that are powers of two. It checks the [transfer](notes/block-transfer.md), [coupling lemma](notes/block-coupling.md), iteration and application, including a correction to the scope of the [initial application](review/versions/random-triangular-input.md). These notes received an independent Codex review. The Lean verification covers the original paper only.
+The model has many aligned Latin subsquares. A general Latin square need not have this structure. The [second review](review/blocks.md) explains the gap and gives a reduction of the original question to **arbitrary** Latin squares of orders that are powers of two. It checks the [transfer](notes/block-transfer.md), [coupling lemma](notes/block-coupling.md), iteration and application, including a correction to the scope of the [initial application](review/versions/random-triangular-input.md). These notes received an independent Codex review. The Lean verification covers the general density bounds in the two papers. It does not cover this application.
 
 ## An obstruction for arbitrary partial Latin squares
 
@@ -292,6 +296,12 @@ Let $n=3^k$. Each of $O(n)$ symbols may occupy any subset of the graph of a perm
 
 First, the [translation lemma](notes/rich-translations.md) bounds the number of translations with a fixed positive proportion of marks in each graph. The [Fourier estimate](notes/ternary-spectrum.md) allows many pairs of signs to agree identically. Random restriction then removes Fourier terms on bounded nonempty sets of positions and distinguishes the bilinear phases that can survive a swap. The [thirty-third review](review/ternary.md) records two clarifications and compares the [finite checks](outputs/ternary-words.txt) with [independent tests](outputs/ternary-review.txt). The proof is written, with no Lean formalization of this restriction.
 
+## A sharper error term for arbitrary colourings
+
+The [logarithmic potential](notes/color-potential.md) tracks how often each colour appears in a part of the row partition. A refinement must increase the mean square row average, reduce the potential, or do both in a way quantified by a product inequality. The required tower height for an error $1/K$ in the graph density drops from $17CK$ to order $\sqrt{CK\log(2K)}$. The [comparison table](outputs/color-potential.txt) uses rational bounds on the logarithm and records the different seeds through the inverse tower heights.
+
+The [thirty-fourth review](review/potential.md) checks the argument and [small examples](outputs/potential-review.txt). The proof of the round lemma needs both hypotheses on the initial partition. The [revised article](paper/two-potentials.pdf) and the [formal proof](lean/README.md) give the bound for arbitrary colourings, including those with adjacent edges of the same colour. The [thirty-fifth review](review/two-potentials.md) compares the paper with the Lean statements and includes an independent finite checker. The leading coefficient $1/4$ is unchanged.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -338,11 +348,14 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the dispersion and list estimates independently | `python3 -B review/dispersion-check.py` | Python 3.10+ with assertions enabled |
 | Check the ternary identities | `python3 -B experiments/ternary_words.py` | Python 3 with assertions enabled |
 | Check the argument for ternary words independently | `python3 -B review/ternary-check.py` | Python 3.10+ with assertions enabled |
+| Compare the explicit thresholds | `python3 -B experiments/color_potential.py` | Python 3 with assertions enabled |
+| Check the two-potential inequality independently | `python3 -B review/potential-check.py` | Python 3.10+ with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
-| Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
+| Typeset the revised article | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
+| Typeset the original paper | `python3 paper/build.py rainbow` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
-The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.
+The experiments were run with Python 3.12 and NumPy 2.3.5. The PDFs use ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.
 
 The [numerical theta search](outputs/permutation-theta.txt) suggested the certificate. The proof does not depend on its output or the accuracy of the solver. This exploratory search falls outside the ninth review.
 

@@ -10,6 +10,14 @@ def Rainbow.count : {X : Type} → (X → X → Prop) → Finset X → Finset X 
 fun {X} E S U => {p ∈ S ×ˢ U | E p.1 p.2}.card
 def Rainbow.threshold : ℕ → ℕ → ℕ :=
 fun C K => Rainbow.tower (17 * C * K) (32 * C * K ^ 2)
+def Rainbow.colorThreshold : ℕ → ℕ → ℕ → ℕ :=
+fun C K J => Rainbow.tower J (512 * C ^ 2 * K ^ 3)
+def Rainbow.roundLimit : ℕ → ℕ → ℝ :=
+fun C K => 2048 * ↑C * ↑K * (2 + Real.log (1 + 8 * ↑K))
+def Rainbow.logLoss : ℕ → ℝ :=
+fun L => 2 + Real.log (1 + 8 * ↑L ^ 2)
+def Rainbow.paletteLoss : ℕ → ℝ :=
+fun K => 25 * Rainbow.roundLimit 1 K
 def Rainbow.tower : ℕ → ℕ → ℕ :=
 fun x x_1 => Nat.brecOn (motive := fun x => ℕ → ℕ) x Rainbow.tower._f x_1
 def Rainbow.logStar : ℕ → ℕ :=
@@ -48,6 +56,45 @@ Rainbow.Table.equal_classes {X Z : Type} [Fintype X] [Fintype Z] (T : Rainbow.Ta
 Rainbow.coefficient_difference {c : ℝ} (hc : 2 / 3 < c) : 1 / c - 1 / 2 - 1 / (2 * c) = (1 - c) / (2 * c)
 Rainbow.erdos810_density {ε : ℝ}
   (hex : ∀ᶠ (n : ℕ) in Filter.atTop, ∃ G f, ε * ↑n ^ 2 ≤ ↑G.edgeSet.ncard ∧ Rainbow.RainbowC4 G f) : ε ≤ 1 / 4
+Rainbow.Table.local_color_bound {X Z : Type} [Fintype X] [Fintype Z] {C K J : ℕ} (T : Rainbow.Table X Z)
+  (S U : Finset X) (hC : 1 ≤ C) (hK : 1 ≤ K) (pal : Fintype.card Z ≤ C * Fintype.card X)
+  (steps : Rainbow.roundLimit C K < ↑J ^ 2) (large : Rainbow.colorThreshold C K J ≤ Fintype.card X) :
+  ↑(Rainbow.count T.has S U) < ↑S.card * ↑U.card / 2 + 2 * ↑(Fintype.card X) ^ 2 / ↑K
+Rainbow.graph_color_bound {X Z : Type} [Fintype X] [Fintype Z] {C K J : ℕ} (G : SimpleGraph X) {f : X → X → Z}
+  (hC : 1 ≤ C) (hK : 1 ≤ K) (pal : Fintype.card Z ≤ C * Fintype.card X) (steps : Rainbow.roundLimit C K < ↑J ^ 2)
+  (large : Rainbow.colorThreshold C K J ≤ Fintype.card X) (h : Rainbow.RainbowC4 G f) :
+  (∀ (S U : Finset X), ↑(Rainbow.count G.Adj S U) < ↑S.card * ↑U.card / 2 + 2 * ↑(Fintype.card X) ^ 2 / ↑K) ∧
+    ↑G.edgeSet.ncard < (1 / 4 + 1 / ↑K) * ↑(Fintype.card X) ^ 2
+Rainbow.erdos810_color_upper {K J n : ℕ} (hK : 1 ≤ K) (steps : Rainbow.roundLimit 1 K < ↑J ^ 2)
+  (hn : Rainbow.colorThreshold 1 K J ≤ n) (H : SimpleGraph (Fin n)) (col : Fin n → Fin n → Fin n)
+  (h : Rainbow.RainbowC4 H col) : ↑H.edgeSet.ncard < (1 / 4 + 1 / ↑K) * ↑n ^ 2
+Rainbow.Table.color_log_bound {X Z : Type} [Fintype X] [Fintype Z] (T : Rainbow.Table X Z) (S U : Finset X) {c : ℝ}
+  (hc : 1 ≤ c) (hn : 2 ≤ Fintype.card X) (pal : ↑(Fintype.card Z) ≤ c * ↑(Fintype.card X)) :
+  ↑(Rainbow.count T.has S U) ≤
+    ↑S.card * ↑U.card / 2 +
+      524288 * c * Rainbow.logLoss (Rainbow.logStar (Fintype.card X)) * ↑(Fintype.card X) ^ 2 /
+        ↑(Rainbow.logStar (Fintype.card X)) ^ 2
+Rainbow.graph_color_log_bound {X Z : Type} [Fintype X] [Fintype Z] (G : SimpleGraph X) {f : X → X → Z}
+  (h : Rainbow.RainbowC4 G f) {c : ℝ} (hc : 1 ≤ c) (hn : 2 ≤ Fintype.card X)
+  (pal : ↑(Fintype.card Z) ≤ c * ↑(Fintype.card X)) :
+  (∀ (S U : Finset X),
+      ↑(Rainbow.count G.Adj S U) ≤
+        ↑S.card * ↑U.card / 2 +
+          524288 * c * Rainbow.logLoss (Rainbow.logStar (Fintype.card X)) * ↑(Fintype.card X) ^ 2 /
+            ↑(Rainbow.logStar (Fintype.card X)) ^ 2) ∧
+    ↑G.edgeSet.ncard ≤
+      (1 / 4 +
+          262144 * c * Rainbow.logLoss (Rainbow.logStar (Fintype.card X)) / ↑(Rainbow.logStar (Fintype.card X)) ^ 2) *
+        ↑(Fintype.card X) ^ 2
+Rainbow.finite_palette {K n m : ℕ} (H : SimpleGraph (Fin n)) {f : Fin n → Fin n → Fin m} (h : Rainbow.RainbowC4 H f)
+  (hn : 2 ≤ n) (hk : 1 ≤ K) (hd : (1 / 4 + 1 / ↑K) * ↑n ^ 2 ≤ ↑H.edgeSet.ncard) :
+  ↑n * ↑(Rainbow.logStar n) ^ 2 ≤ Rainbow.paletteLoss K * (↑m + ↑n)
+Rainbow.many_colors_squared {ε : ℝ} (he : 0 < ε) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (m : ℕ) (H : SimpleGraph (Fin n)) (f : Fin n → Fin n → Fin m),
+          Rainbow.RainbowC4 H f → (1 / 4 + ε) * ↑n ^ 2 ≤ ↑H.edgeSet.ncard → c * ↑n * ↑(Rainbow.logStar n) ^ 2 ≤ ↑m
 'Rainbow.Table.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Rainbow.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Rainbow.erdos810_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -57,3 +104,10 @@ Rainbow.erdos810_density {ε : ℝ}
 'Rainbow.Table.equal_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Rainbow.coefficient_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Rainbow.erdos810_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.Table.local_color_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.graph_color_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.erdos810_color_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.Table.color_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.graph_color_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.finite_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.many_colors_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
