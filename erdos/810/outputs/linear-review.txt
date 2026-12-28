@@ -1,0 +1,65 @@
+Afines y máximos por permutación y dominio
+Afines q=3 pares triangulares=36 celdas=324 fallos al invertir signo=144
+  n=3 t=1 vértices=18 raíces=1 nodos=6 óptimo=6 testigo=[(0, 0), (5, 1), (5, 0), (4, 0), (2, 1), (1, 2)]
+Afines q=4 pares triangulares=144 celdas=2304 fallos al invertir signo=0
+  n=4 t=2 vértices=72 raíces=1 nodos=6 óptimo=6 testigo=[(0, 0), (11, 3), (9, 2), (7, 1), (4, 4), (1, 5)]
+Afines q=5 pares triangulares=400 celdas=10000 fallos al invertir signo=3200
+  n=5 t=2 vértices=200 raíces=1 nodos=114 óptimo=5 testigo=[(0, 0), (19, 4), (18, 3), (13, 8), (14, 2)]
+Afines q=7 pares triangulares=1764 celdas=86436 fallos al invertir signo=21168
+  n=7 t=3 vértices=1470 raíces=2 nodos=104 óptimo=7 testigo=[(0, 0), (39, 4), (41, 15), (18, 17), (16, 9), (7, 20), (1, 14)]
+Afines q=8 pares triangulares=3136 celdas=200704 fallos al invertir signo=0
+  n=8 t=4 vértices=3920 raíces=2 nodos=186 óptimo=8 testigo=[(0, 0), (55, 46), (52, 23), (38, 9), (39, 9), (12, 49), (11, 20), (3, 69)]
+Afines q=9 pares triangulares=5184 celdas=419904 fallos al invertir signo=82944
+  n=9 t=4 vértices=9072 raíces=3 nodos=649 óptimo=3 testigo=[(0, 0), (70, 50), (69, 45)]
+Caracteres aditivos sobre gráficos de Frobenius
+  q=4 cruces=21 energía=21 rangos y frecuencias [(0, 2), (2, 2)]
+  q=8 cruces=173 energía=301 rangos y frecuencias [(0, 1), (2, 7)]
+  q=9 cruces=182 energía=456 rangos y frecuencias [(0, 3), (2, 6)]
+  q=16 cruces=1741 energía=3165 rangos y frecuencias [(0, 1), (2, 5), (4, 10)]
+  q=27 cruces=4783 energía=16926 rangos y frecuencias [(0, 1), (2, 26)]
+  q=64 rangos y frecuencias [(0, 1), (4, 21), (6, 42)]
+  q=81 rangos y frecuencias [(0, 1), (2, 20), (4, 60)]
+Clase proyectiva, rectángulos y productos
+q=4 |S|=60 toros o unipotentes=21
+  n=5 t=2 vértices=600 raíces=1 nodos=1112 óptimo=7 testigo=[(0, 0), (58, 3), (53, 2), (48, 1), (32, 7), (13, 6), (19, 8)]
+  rectángulos sobre la recta (591, 12, 6)
+  cuartetos por número de raíces [(1, 1), (2, 27), (3, 8)]
+  Schur k=4 |D|=60 |D′|=60
+  Schur k=64 |D|=12 |D′|=60
+  subcampo s=2 conjugados=10 incidencias=414 máx. D=3 máx. clases=1 fibras con dos signos=0
+  secciones por órbitas [('2', 34), ('plano', 34), ('singular', 9)]
+  rectángulos sobre G/H (271, 6, 4)
+  l=2 descartes (identidad, recta)=[63, 48]/343 máx. átomo=3/7
+  l=5 t=4/9 descartes (solapes, igualdad)=(15408,6104) retenido=32312/117649 máx. clase=263/2401
+  l=11 t=1/11 descartes (solapes, igualdad)=(500522748,24505344) retenido=519037252/13841287201 máx. clase=3206692/282475249
+  l=23 t=1/180 descartes (solapes, igualdad)=(58830510580776400,3473085524999894) retenido=207096072857935210/191581231380566414401 máx. clase=591079014080087/3909821048582988049
+q=5 |S|=60 toros o unipotentes=31
+  n=6 t=3 vértices=1200 raíces=2 nodos=3 óptimo=2 testigo=[(0, 0), (59, 3)]
+  rectángulos sobre la recta (543, 10, 4)
+  cuartetos por número de raíces [(1, 3), (2, 27), (3, 10)]
+  Schur k=5 |D|=60 |D′|=60
+  Schur k=125 |D|=10 |D′|=60
+  K^5 caminos=15625 entradas=125 fallos orden inverso=120 fallos al identificar signos=120
+q=7 |S|=168 toros o unipotentes=57
+  n=8 t=4 vértices=11760 raíces=3 nodos=62 óptimo=6 testigo=[(0, 0), (137, 69), (162, 19), (157, 27), (128, 50), (11, 42)]
+  rectángulos sobre la recta (7738, 21, 6)
+  cuartetos por número de raíces [(1, 10), (2, 66), (3, 50)]
+  Schur k=7 |D|=21 |D′|=168
+  Schur k=343 |D|=21 |D′|=168
+q=8 |S|=504 toros o unipotentes=73
+  rectángulos sobre la recta (412643, 56, 14)
+  cuartetos por número de raíces [(1, 27), (2, 147), (3, 216), (4, 2)]
+  Schur k=8 |D|=56 |D′|=504
+  Schur k=512 |D|=56 |D′|=504
+  subcampo s=2 conjugados=84 incidencias=6102 máx. D=3 máx. clases=1 fibras con dos signos=0
+  secciones por órbitas [('2', 630), ('plano', 390), ('singular', 63)]
+  rectángulos sobre G/H (3422, 9, 4)
+q=9 |S|=360 toros o unipotentes=91
+  rectángulos sobre la recta (80043, 36, 8)
+  cuartetos por número de raíces [(1, 8), (2, 133), (3, 147)]
+  Schur k=9 |D|=36 |D′|=360
+  Schur k=729 |D|=36 |D′|=36
+  subcampo s=3 conjugados=30 incidencias=9600 máx. D=10 máx. clases=2 fibras con dos signos=96
+  secciones por órbitas [('2', 278), ('plano', 174), ('singular', 24)]
+  rectángulos sobre G/H (28528, 24, 12)
+Comprobaciones finitas superadas.

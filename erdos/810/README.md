@@ -158,6 +158,16 @@ The list can contain repetitions and the letters can be dependent. The earlier [
 
 The proof follows the subgroups generated when fewer rows are used. It merges affine actions that have a common cyclic quotient and transfers translations to a bilinear map. A [weighted operator bound](notes/mixed-powers.md) handles the remaining noncommutative factors. An [extension of the moment and limit estimates](notes/mixed-alternating.md) allows the three primes to occur together. The [sixteenth review](review/five.md) covers these arguments and provides [independent checks](outputs/five-review.txt) in addition to the [author's checks](outputs/five-letters.txt). General permutations of a set of $5^n$ points can mix the positions. Nothing in problem 810 guarantees the separate actions used here. These notes have no Lean verification.
 
+## Linear groups over growing finite fields
+
+Let $\operatorname{GL}_2(q)$ act on any finite nonempty set $\Omega$. Take any list of elements $P_i$ and sets $D_i\subseteq\Omega$ with $P_jD_i\cap P_iD_j=\varnothing$ for all $i\ne j$. The [two-dimensional result](notes/linear-two.md) gives, for every fixed $\delta>0$,
+$$
+                 \#\{i: |D_i|\ge\delta|\Omega|\}=o_\delta(q)
+$$
+as $q$ grows through prime powers. It also applies to actions of the special linear group and both projective groups. In particular a list of at least $cq$ Möbius transformations has vanishing mean domain density for any fixed $c>0$.
+
+For [affine maps](team/810/construccion/area_afin.md) a change of variables produces a determinant, and a large Fourier coefficient forces additive structure. For rows escaping all proper subgroups, [incidences on the projective line and on subfield cosets](notes/projective-incidence.md) control the [operator for paths of length 23](notes/projective-operator.md). The [seventeenth review](review/linear.md) examines these proofs. The [author's checks](outputs/linear-two.txt) enumerate matrices over fields of orders $4,9,25$. The [independent checks](outputs/linear-review.txt) include finite optimizations and the use of weights on individual paths. The original problem allows arbitrary permutations, which need not arise from these actions. This result has no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -183,6 +193,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the simple group estimates independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/simple-check.py` | Python 3 with assertions enabled |
 | Check rectangle selection and colour collisions independently | `python3 -B review/turns-check.py` | Python 3 with assertions enabled |
 | Check the five-letter argument independently | `python3 -B review/five-check.py` | Python 3 with assertions enabled |
+| Check the finite-field arguments independently | `python3 -B review/linear-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 

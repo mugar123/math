@@ -1,0 +1,6 @@
+q=4, subfield=2, cosets=10, trace bound counts=[(1, 18), (2, 18), (3, 18)]
+  pairs checked for fibres=480, pairs in subfield=64, triangular identity pairs=144
+q=9, subfield=3, cosets=30, trace bound counts=[(2, 12), (3, 24), (4, 204), (6, 168), (7, 168), (8, 60), (10, 60)]
+  pairs checked for fibres=9360, pairs in subfield=690, triangular identity pairs=5184
+q=25, subfield=5, cosets=130, trace bound counts=[(2, 60), (5, 240), (7, 840), (8, 5340), (10, 2280), (12, 2700), (13, 3120), (15, 360), (18, 540)]
+  pairs checked for fibres=234000, pairs in subfield=4020, triangular identity pairs=360000
