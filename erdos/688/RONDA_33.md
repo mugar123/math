@@ -23,3 +23,13 @@ Ninguna de las dos hipótesis de la tabla está demostrada. Para la primera impl
 ## Qué más tiene que ocurrir en el mismo intervalo
 
 La prueba completa pide además el mismo exceso para todas las potencias de primo y para todos los enteros con un número acotado de factores primos, con multiplicidad, hasta un exponente positivo menor que puede depender de esa cota. Se conservan las exigencias de media de la ronda anterior. El [programa de control](research/packets/cocientes_sin_excepciones/verificar.py) comprueba las identidades finitas y las perturbaciones especificadas en el informe. La afirmación para longitudes arbitrariamente grandes sigue siendo un argumento escrito.
+
+## Qué sigue sin resolverse
+
+El dato que mediría un avance en la cota general es una pérdida de proporción positiva **sin hipótesis adicionales**. El [estado del problema](docs/research/bottleneck-brief.md) explica por qué las parejas de solapamientos por sí solas no bastan. En esta ronda no se ha probado una pérdida así.
+
+Hay tres investigaciones adicionales pendientes de dictamen. No se usan como premisas aceptadas.
+
+* [B-370](research/packets/optimo_anidado/informe.md) estudia la elección de las clases que se añaden a una familia casi óptima y las restricciones para cadenas de potencias de un primo. El apartado 8 da un ejemplo de por qué cambiar el orden de los cuantificadores sobre los divisores puede fallar.
+* [B-371](research/packets/filas_modulo_q/informe.md) encuentra conjuntos de progresiones que admiten muchas visitas en todos sus puntos, incluso sin reutilizar las posiciones de cada visita. La suma de los inversos de sus pasos tiende a cero. No hay un ejemplo de masa positiva.
+* [B-374](research/packets/divisores_completos/informe.md) estudia el perfil de los cocientes para los productos con un número acotado de factores hasta $M^{3/20}$ y un intervalo prefijado de primos. Conserva la normalización por $\log M$, aunque al dividir los enteros por $d$ se acorte el intervalo. El argumento requiere que exista una unión de densidad decreciente en la franja alta, condición que estamos tratando de refutar.

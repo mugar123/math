@@ -1,7 +1,7 @@
 {
   "state_version": 170,
   "priority_revision": 15,
-  "catalogue_revision": 355,
+  "catalogue_revision": 359,
   "priority_log": [
     {
       "revision": 1,
@@ -5962,7 +5962,7 @@
         "research/packets/primos_cofactores/verificar.py",
         "research/packets/umbral_general_lean/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-371",
@@ -5994,7 +5994,7 @@
         "research/packets/anclas_rigidas/verificar.py",
         "research/packets/segmentos_propios/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-372",
@@ -6055,6 +6055,35 @@
         "research/packets/umbral_general_lean/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-374",
+      "author": "divisores_completos",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Si E=1/e entonces F_{0.582,1}=0. En esa eventualidad B-368 obtiene densidades de muchos grupos de cocientes en una misma traslación. B-372 propone exigir todos los primos hasta M^0.15 y todos los productos con un número acotado de factores hasta un exponente σ posiblemente muy pequeño.",
+      "question": "¿Se puede mantener el exponente completo 0.15 para todos los productos con un número fijo arbitrario de factores? ¿Podemos además mejorar el nivel 1.16125 para cada primo de una colección prefijada, con la misma traslación y las mismas condiciones simultáneas?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Usar el intervalo natural del perfil B-367 en lugar de optimizar de nuevo. Separar los factores de conductores con sumas de caracteres grandes en la expansión de la franja intermedia y asignarles el centro natural. Estudiar el perfil después de quitar un divisor del traslado natural. Cribar los primos más pequeños y aplicar concentración para las demás elecciones. Medir aparte la pérdida causada por la unión escasa de clases altas mediante diferencias de Möbius.",
+      "falsification": "Solo se supone densidad decreciente de la unión alta, sin tasa. Si se fijan las cifras de algún primo, sus efectos en todos los múltiplos y su peso en la criba deben contarse. No deducir uniformidad de un promedio ni introducir hipótesis de distribución no demostradas sobre primos en progresiones. Verificar los cambios de longitud, denominador y normalización de cada grupo.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/cocientes_sin_excepciones/informe.md": "a98e42c83a8438d3fb62dbe3545795dd0b4d852be10ab73fb36a95781b5e8c48",
+        "research/packets/cocientes_simultaneos/alcance.md": "7b21165a98a6b1837def264e2daa8b265a17adf5c96e69f0d70d5ac216ec3f5f",
+        "research/packets/cocientes_simultaneos/informe.md": "99c4d2b209f6000e6b7974cb5d32ed64882d04234b594903712254c1585df2d0",
+        "research/packets/primos_cofactores/alcance.md": "8b1004efa1e5018c8d96f5d26928978358e20dc3f75e95ef5d95bf520177a8e3",
+        "research/packets/primos_cofactores/informe.md": "a14b16fe087b9d08ee23eed6d2212e370516eadd24ff7bc9ae6c007f865c4af7",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02",
+        "research/packets/cola_logaritmica/alcance.md": "d5aee19452b6f84ab06650268ccf6cb45cbb627d293ffb17931a139c47db7d9a"
+      },
+      "existing_checks": [
+        "research/packets/cocientes_sin_excepciones/verificar.py",
+        "research/packets/cocientes_simultaneos/verificar.py",
+        "research/packets/primos_cofactores/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py"
+      ],
+      "status": "completed"
     }
   ],
   "claims": [
@@ -6073,34 +6102,6 @@
       }
     },
     {
-      "id": "B-370",
-      "role": "producer",
-      "key": "1d9dca9ce7fcdec42123f452ecea0b992767e76865090f91b553825266664933",
-      "worker": "optimo_anidado",
-      "assigned": "2026-12-28T08:41:24+00:00",
-      "base": "2339e7583fbf7c134aa348e2aeb7ae4d54a813ea",
-      "head": "2339e7583fbf7c134aa348e2aeb7ae4d54a813ea",
-      "versions": {
-        "state_version": 167,
-        "priority_revision": 15,
-        "catalogue_revision": 351
-      }
-    },
-    {
-      "id": "B-371",
-      "role": "producer",
-      "key": "b450dc657901aef1fe2861488cba397f518636d969614f94c271cceb5c2ddc68",
-      "worker": "filas_modulo_q",
-      "assigned": "2026-12-28T08:51:05+00:00",
-      "base": "7b8fca9ace20b7dc42d319719a7f1e38433eeb9b",
-      "head": "7b8fca9ace20b7dc42d319719a7f1e38433eeb9b",
-      "versions": {
-        "state_version": 168,
-        "priority_revision": 15,
-        "catalogue_revision": 352
-      }
-    },
-    {
       "id": "B-373",
       "role": "producer",
       "key": "c588539096af0e520cc3dc24bd9abc6497c004dc2ae88ecd0a84a3e2488ee2c0",
@@ -6112,6 +6113,34 @@
         "state_version": 170,
         "priority_revision": 15,
         "catalogue_revision": 354
+      }
+    },
+    {
+      "id": "B-372",
+      "role": "reviewer",
+      "key": "b6de64c19e5f56bab44924cb9fac3c482fdf4bf348da1a4aa09d8b7bee4802b4",
+      "worker": "lectura_todos372",
+      "assigned": "2026-12-28T09:41:06+00:00",
+      "base": "b392f174c92cc755aa28d773cf6b69276e5d7e43",
+      "head": "b392f174c92cc755aa28d773cf6b69276e5d7e43",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 15,
+        "catalogue_revision": 356
+      }
+    },
+    {
+      "id": "B-370",
+      "role": "reviewer",
+      "key": "1d9dca9ce7fcdec42123f452ecea0b992767e76865090f91b553825266664933",
+      "worker": "lectura_optimo370",
+      "assigned": "2026-12-28T09:43:47+00:00",
+      "base": "ca80f3501d232b93f783052dc219243aaa9edb52",
+      "head": "ca80f3501d232b93f783052dc219243aaa9edb52",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 15,
+        "catalogue_revision": 357
       }
     }
   ],
@@ -14841,6 +14870,69 @@
         "research/packets/cocientes_sin_excepciones/verificar.py": "06ce9d6f72a959bd625e7c477e20d8494beb9ec5612e82819f93917b45f72aef"
       },
       "next": "Revisar B-372 §§1–12, en particular la suma espectral sin pesos, el lema maximal, la elección con cargas, el paso a los primos largos, los criterios de B-367 y los ejemplos reales de §11.2."
+    },
+    {
+      "id": "B-370",
+      "role": "producer",
+      "key": "1d9dca9ce7fcdec42123f452ecea0b992767e76865090f91b553825266664933",
+      "worker": "optimo_anidado",
+      "assigned": "2026-12-28T08:41:24+00:00",
+      "base": "2339e7583fbf7c134aa348e2aeb7ae4d54a813ea",
+      "head": "2339e7583fbf7c134aa348e2aeb7ae4d54a813ea",
+      "versions": {
+        "state_version": 167,
+        "priority_revision": 15,
+        "catalogue_revision": 351
+      },
+      "finished": "2026-12-28T09:42:41+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/optimo_anidado/informe.md": "65e4a7c32c0ad6d8954129c85d16c2ca2b0c631a0a4a7152a8f4311e9a213f42",
+        "research/packets/optimo_anidado/verificar.py": "5896681655c50ee7a2357b15bd187dd15b11c02cd1ba4c951eb4bb9238a0164e"
+      },
+      "next": "Revisar B-370 §§1–13. Comprobar especialmente el árbol adaptativo, la cota maximal, el ejemplo de códigos de Hamming y los caracteres de §§10–11, la compatibilidad con los promedios y la aplicación al corte. Identificar con precisión los resultados admitidos."
+    },
+    {
+      "id": "B-371",
+      "role": "producer",
+      "key": "b450dc657901aef1fe2861488cba397f518636d969614f94c271cceb5c2ddc68",
+      "worker": "filas_modulo_q",
+      "assigned": "2026-12-28T08:51:05+00:00",
+      "base": "7b8fca9ace20b7dc42d319719a7f1e38433eeb9b",
+      "head": "7b8fca9ace20b7dc42d319719a7f1e38433eeb9b",
+      "versions": {
+        "state_version": 168,
+        "priority_revision": 15,
+        "catalogue_revision": 352
+      },
+      "finished": "2026-12-28T09:44:52+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/filas_modulo_q/informe.md": "ba42be928dc9c64bf06bb5d2604e398714f8a9901f43fc7328b5088feafa2345",
+        "research/packets/filas_modulo_q/verificar.py": "7f48ac7030f4d30e985263d9ff13f46b52574f77a8b72bb7f10b7b192c4e116e"
+      },
+      "next": "Revisar B-371 en los dominios de B-362, el filtro de divisores y el ejemplo de muchos visitantes. No trasladar el ejemplo a una franja de masa fija."
+    },
+    {
+      "id": "B-374",
+      "role": "producer",
+      "key": "09fbf46acb28a0637f25aacf54450ee5ee68897ab995c254906091e37dcb516d",
+      "worker": "divisores_completos",
+      "assigned": "2026-12-28T09:36:10+00:00",
+      "base": "c6298c4704087d152ac78a4b8bb8cd63e73fc3c3",
+      "head": "c6298c4704087d152ac78a4b8bb8cd63e73fc3c3",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 15,
+        "catalogue_revision": 356
+      },
+      "finished": "2026-12-28T09:47:34+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/divisores_completos/informe.md": "e2122858e92e52a4139791e7b4e292937a4ac9900a9a9cbdd05d3b368f83281d",
+        "research/packets/divisores_completos/verificar.py": "f24170cf9118cdd9d535c9a73a35b6b5cf6aabe616c518e1d3bf904b7c1bf357"
+      },
+      "next": "Revisar B-374 §§1–10 incluyendo la estimación de progresiones, excepciones de conductores, tamaño variable del cofactor, densidad decreciente sin tasa, simultaneidad y los dos niveles numéricos."
     }
   ]
 }

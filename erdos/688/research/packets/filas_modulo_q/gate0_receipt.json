@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "7f48ac7030f4d30e985263d9ff13f46b52574f77a8b72bb7f10b7b192c4e116e",
+  "status": "pass",
+  "stdout_bytes": 144,
+  "stdout_sha256": "a728608420c8a6b318b4e3478c0fddc4a71ba8f60268314df69b14b67b6db0b3",
+  "stdout_tail": "CONTROL_OK margenes=34 caminos=3069 cajas=384 intersecciones=(19096, 30636, 13680) productos=97048 compresion=(33550, 69) ternas=(6, 8, 10, 12)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.569
+}
