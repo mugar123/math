@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "215187ca898cd364aa0303ad3e7a66b5cb4bb64e79ec520122501be8fc517122",
+  "status": "pass",
+  "stdout_bytes": 242,
+  "stdout_sha256": "71b83147470af576433ced661078e5520fa6b48d84aa76b2e7776e40eb958350",
+  "stdout_tail": "CONTROL_OK potencias 25 determinantes (8720, ((17, 2, 3), (19, 8, 10), (7, 16, 38))) cajas_lotes_podas_saltos ((1000, 9), (40960, 7680), (1225, 24, 4), (39, 4, '867932/1786151325')) filas (((489527, 26, 16, 5838), (487154, 24, 16, 5385)), 7)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.267
+}

@@ -1,7 +1,7 @@
 {
   "state_version": 148,
   "priority_revision": 15,
-  "catalogue_revision": 314,
+  "catalogue_revision": 316,
   "priority_log": [
     {
       "revision": 1,
@@ -5396,7 +5396,7 @@
         "research/packets/patrones_cubos/verificar.py",
         "research/packets/filas_desiguales/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-351",
@@ -5426,38 +5426,10 @@
         "research/packets/incidencias_altas/verificar.py",
         "research/packets/pares_activos/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     }
   ],
   "claims": [
-    {
-      "id": "B-350",
-      "role": "producer",
-      "key": "fde781a0261a64d5feb803f5b283c62a4a224a0f38c1ad9b31886c2ce11ac227",
-      "worker": "filas_compartidas",
-      "assigned": "2026-12-28T02:27:50+00:00",
-      "base": "8d56bb31916c805110083c77064e430eab134f73",
-      "head": "8d56bb31916c805110083c77064e430eab134f73",
-      "versions": {
-        "state_version": 148,
-        "priority_revision": 15,
-        "catalogue_revision": 310
-      }
-    },
-    {
-      "id": "B-351",
-      "role": "producer",
-      "key": "89b50ad7b815cbb4ce442d66809803864080164bb92784c43971ccf68fd9c9fb",
-      "worker": "sumas_conjuntas",
-      "assigned": "2026-12-28T02:59:31+00:00",
-      "base": "1d96935f782e6c6e0f5a990a9d18b21f0a61026f",
-      "head": "1d96935f782e6c6e0f5a990a9d18b21f0a61026f",
-      "versions": {
-        "state_version": 148,
-        "priority_revision": 15,
-        "catalogue_revision": 312
-      }
-    },
     {
       "id": "B-347",
       "role": "reviewer",
@@ -5484,6 +5456,20 @@
         "state_version": 148,
         "priority_revision": 15,
         "catalogue_revision": 313
+      }
+    },
+    {
+      "id": "B-348",
+      "role": "reviewer",
+      "key": "4131b33253562f7c7b2c0a0613aaf31f974a90a00cbe0a95f84116363a08917d",
+      "worker": "lectura_variacion348",
+      "assigned": "2026-12-28T03:13:44+00:00",
+      "base": "67f492539a6f04773be9bb6894ee9ee46420d2e3",
+      "head": "67f492539a6f04773be9bb6894ee9ee46420d2e3",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 314
       }
     }
   ],
@@ -13300,6 +13286,48 @@
         "research/packets/variacion_filas/verificar.py": "ef4ed53859e0cea1f2a1d3d4ce77598c6d99a25d7ab0be74c7961bdf4a532936"
       },
       "next": "Revisión independiente de B-348, en particular §1.4–5 sobre las condiciones alternativas y el detector, el umbral de las listas, la extensión a frecuencias arbitrarias de §4, los límites del recorte de §6 y la reducción cúbica (32). Sigue pendiente la cota superior de §7.3."
+    },
+    {
+      "id": "B-350",
+      "role": "producer",
+      "key": "fde781a0261a64d5feb803f5b283c62a4a224a0f38c1ad9b31886c2ce11ac227",
+      "worker": "filas_compartidas",
+      "assigned": "2026-12-28T02:27:50+00:00",
+      "base": "8d56bb31916c805110083c77064e430eab134f73",
+      "head": "8d56bb31916c805110083c77064e430eab134f73",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 310
+      },
+      "finished": "2026-12-28T03:14:13+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/filas_compartidas/informe.md": "f1d27be6682dbdff28ff1332208b26805d0373b51e4859824f4a04ed62c03eba",
+        "research/packets/filas_compartidas/verificar.py": "215187ca898cd364aa0303ad3e7a66b5cb4bb64e79ec520122501be8fc517122"
+      },
+      "next": "Revisión independiente de B-350, en particular estimación de determinantes de §3 y rectas, inversa de §4, recortes y ventanas tras la muestra de §6 y paso a (30) en §7. Falta acotar la segunda línea de (33) para los sitios distintos."
+    },
+    {
+      "id": "B-351",
+      "role": "producer",
+      "key": "89b50ad7b815cbb4ce442d66809803864080164bb92784c43971ccf68fd9c9fb",
+      "worker": "sumas_conjuntas",
+      "assigned": "2026-12-28T02:59:31+00:00",
+      "base": "1d96935f782e6c6e0f5a990a9d18b21f0a61026f",
+      "head": "1d96935f782e6c6e0f5a990a9d18b21f0a61026f",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 312
+      },
+      "finished": "2026-12-28T03:21:26+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/sumas_conjuntas/informe.md": "067c35ed4e3d7d55c5d03f193e5a938e27da17b0592a1a1de63125828eaf1f5e",
+        "research/packets/sumas_conjuntas/verificar.py": "2aa7b686ee699470a291d0529f953113345dc20c3cd90d0863e75b720a05854a"
+      },
+      "next": "Revisión independiente de B-351, en particular uniformidad del recorte de (3), colas con y sin permutaciones de (8)–(11), las tres marginales de (14), cambio simultáneo de franja de (20) a (23) y cuantificadores de la lista de (24). Queda sin construir el detector con ventaja de §6.3."
     }
   ]
 }
