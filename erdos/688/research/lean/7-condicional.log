@@ -1,0 +1,32 @@
+095412f7d1e74d384c6cca2a1bf6a62103230eaa48d28781c7c818e845f960ba  SeventhBlocks.lean
+'Erdos688.Seventh.tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SeventhBlocks
+3514dd2bc693f2ad8a42fe72733fee93cb3cefacafcdc073dbad7f3f6f82f466  SeventhCompletion.lean
+'Erdos688.Seventh.conserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.missed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SeventhCompletion
+0ed0fcbe4d86ed15e51599ab07146c86d291977a1e9709a0bb93a0a53d0a5d2e  SeventhCubes.lean
+'Erdos688.Seventh.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SeventhCubes
+508fb50ae8b4fff07c34b2ad16e550aadc8293258ab7f511a61b27f8f913f329  SeventhLoss.lean
+'Erdos688.Seventh.gain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.loss_for_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SeventhLoss
+aead8b1b320362343f49fa09d7aea2f199311506eab43910d36881e3ad9d8571  SeventhProduct.lean
+'Erdos688.Seventh.toll_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.eta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.cap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.ratio_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.inverse_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SeventhProduct
+57d7482c223a85dcf6f4916086c51753e385007fc0250ce2ef576a8ce547446b  SeventhResult.lean
+'Erdos688.Seventh.gain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Seventh.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SeventhResult
+4860f3812b2bb911f5960e2f2b8c800738c4f4c0e606b646a62fe708eadffc39  SeventhTail.lean
+'Erdos688.Seventh.kernel_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SeventhTail

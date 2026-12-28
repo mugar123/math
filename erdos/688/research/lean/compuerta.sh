@@ -1161,4 +1161,22 @@ python3 "$verifier" --root . "${args[@]}" \
  --theorem Erdos688.Wide.exact_eleven \
  --theorem Erdos688.Wide.split_eleven \
  --theorem Erdos688.Wide.exact_2477 \
- --theorem Erdos688.Wide.split_2477 "$@"
+ --theorem Erdos688.Wide.split_2477 \
+ --theorem Erdos688.Seventh.conserve \
+ --theorem Erdos688.Seventh.missed_card \
+ --theorem Erdos688.Seventh.complete \
+ --theorem Erdos688.Seventh.kernel_eventually \
+ --theorem Erdos688.Seventh.toll_upper \
+ --theorem Erdos688.Seventh.eta_pos \
+ --theorem Erdos688.Seventh.cap_pos \
+ --theorem Erdos688.Seventh.ratio_one \
+ --theorem Erdos688.Seventh.inverse_product \
+ --theorem Erdos688.Seventh.tile \
+ --theorem Erdos688.Seventh.blocks \
+ --theorem Erdos688.Seventh.row \
+ --theorem Erdos688.Seventh.gain_le \
+ --theorem Erdos688.Seventh.loss_for_cut \
+ --theorem Erdos688.Seventh.gain_lower \
+ --theorem Erdos688.Seventh.holes \
+ --theorem Erdos688.Seventh.exclude \
+ --theorem Erdos688.Seventh.limit "$@"

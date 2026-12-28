@@ -1,0 +1,85 @@
+Espacios de nombres de las definiciones y declaraciones
+PrimeBridge.lean · Erdos688.PrimeBridge · testPrime_iff mem_primes primes_nodup
+Bands.lean · Erdos688.Bands · mem_band
+RepairGreedy.lean · Erdos688.Repair · mem_missed
+PrimeMass.lean · Erdos688.PrimeMass · mertens_explicit
+AbelPrime.lean · Erdos688.AbelPrime · abs_sum_inv_sub_log_log_le
+BandLimit.lean · Erdos688.Bands · tendsto_band_mass tendsto_band_ceil primes_eq_band smallPrimes_eq_band
+LocalRow.lean · Erdos688.Local · transfer sum_active
+LocalReduction.lean · Erdos688.Local · row_parameters row_length
+OverlapLimit.lean · Erdos688.Sync · band_inside
+EnergyPeak.lean · Erdos688.Energy · degree_hits
+FirstRound.lean · Erdos688.First · lost_le_partial
+BandLoss.lean · Erdos688.Redundancy · lost_le
+MenuLoss.lean · Erdos688.MenuBound · missing_empty
+RealBridge.lean · Erdos688 · sup_le_of_no_cover sup_nonneg
+
+theorem testPrime_iff (p : Nat) : testPrime p = true ↔ IsPrime p
+
+theorem mem_primes (n p : Nat) : p ∈ primes n ↔ Admissible n p
+
+theorem primes_nodup (n : Nat) : (primes n).Nodup
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem mem_missed {X P : Finset ℕ} {g : ℕ → ℕ} {i : ℕ} :
+    i ∈ missed X P g ↔ i ∈ X ∧ ¬ Hit P g i
+
+theorem mertens_explicit {X : ℝ} (hX : 1 ≤ X) :
+    |(∑ p ∈ (Icc 1 ⌊X⌋₊).filter Nat.Prime, Real.log p / (p : ℝ)) - Real.log X| ≤ 3
+
+theorem abs_sum_inv_sub_log_log_le {x y C : ℝ} (hx : 1 < x) (hxy : x ≤ y) (_hC : 0 ≤ C)
+    (h : ∀ X ∈ Set.Icc x y,
+      |(∑ p ∈ (Finset.Icc 1 ⌊X⌋₊).filter Nat.Prime, Real.log p / (p : ℝ)) - Real.log X| ≤ C) :
+    |(∑ p ∈ (Finset.Ioc ⌊x⌋₊ ⌊y⌋₊).filter Nat.Prime, (p : ℝ)⁻¹) -
+      (Real.log (Real.log y) - Real.log (Real.log x))| ≤ 2 * C / Real.log x
+
+theorem tendsto_band_mass {u v : ℝ} (hu : 0 < u) (huv : u < v) :
+    Tendsto (fun n : ℕ => ∑ p ∈ band n u v, (p : ℝ)⁻¹) atTop (𝓝 (Real.log (v / u)))
+
+theorem tendsto_band_ceil {P : ℕ → List ℕ} {u v : ℝ}
+    (hnd : ∀ n, (P n).Nodup) (hP : ∀ n, 1 < n → (P n).toFinset = band n u v)
+    (hu : 0 < u) (huv : u < v) (hv : v ≤ 1) :
+    Tendsto (fun n : ℕ => (((P n).map (fun p => (n + p - 1) / p)).sum : ℝ) / n)
+      atTop (𝓝 (Real.log (v / u)))
+
+theorem primes_eq_band (n : ℕ) (_hn : 1 < n) :
+    (primes n).toFinset = band n (9 / 25) 1
+
+theorem smallPrimes_eq_band (n : ℕ) (_hn : 1 < n) :
+    (smallPrimes n).toFinset = band n (9 / 25) (1 / 2)
+
+theorem transfer (n p : ℕ) (a : ℕ → ℕ) (hp : p ∈ (smallPrimes n).toFinset) :
+    ∃ b : ℕ → ℕ, (covered (n/p) p b).card ≤ rowActive n a p
+
+theorem sum_active (n : ℕ) (a : ℕ → ℕ) :
+    (∑ p ∈ (smallPrimes n).toFinset, rowActive n a p) ≤ Rows.redundancy n a
+
+theorem row_parameters {n p : ℕ} (hp : p ∈ (smallPrimes n).toFinset) :
+    p.Prime ∧ p ≤ n/p ∧ (n/p)^9 < p^16
+
+theorem row_length {n p M : ℕ} (hp : p ∈ (smallPrimes n).toFinset) (hn : M^2 ≤ n) :
+    M ≤ n/p
+
+theorem band_inside {n : ℕ} (hn : 1 ≤ n) {u v x y : ℝ} (hux : u ≤ x) (hyv : y ≤ v) :
+    band n x y ⊆ band n u v
+
+theorem degree_hits {ps : List ℕ} (a : ℕ → ℕ) (m : ℕ) (hnd : ps.Nodup) :
+    degree ps.toFinset a m = (hits ps a m).length
+
+theorem lost_le_partial {A T : Finset ℕ} (n : ℕ) (a : ℕ → ℕ) (h : A ⊆ T) :
+    (lost n A a:ℝ) ≤ lost n T a
+
+theorem lost_le {n : ℕ} {P : Finset ℕ} (a : ℕ → ℕ) (hp : ∀ p ∈ P, 0 < p) :
+    n + lost n P a ≤ nominal n P + (missing n P a).card
+
+theorem missing_empty {c : ℝ} {a : ℕ → ℕ} {n : ℕ}
+    (h : ∀ m : ℕ, 1 ≤ m → m ≤ n → ∃ p : ℕ, p.Prime ∧ (n:ℝ)^c < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]) :
+    missing n (band n c 1) a = ∅
+
+theorem sup_le_of_no_cover {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 0 ≤ c)
+    (h : ¬ Erdos688Prop n c) : epsilonFunction n ≤ c
+
+theorem sup_nonneg {n : ℕ} (hn : 1 ≤ n) : 0 ≤ epsilonFunction n

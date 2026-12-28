@@ -1,12 +1,12 @@
 # Auditoría de Lean · Erdős 688
 
-**2519 teoremas públicos en 515 módulos** con `leanprover/lean4:v4.36.0`.
+**2537 teoremas públicos en 522 módulos** con `leanprover/lean4:v4.36.0`.
 
 El script [auditar.py](auditar.py) recompila cada fuente con los avisos tratados como errores y pide a Lean la lista de axiomas de cada teorema público. Rechaza dependencias distintas de `propext`, `Classical.choice` y `Quot.sound`. Cada módulo incluye el SHA-256 de la fuente comprobada.
 
 Este informe comprueba las declaraciones escritas. Las implicaciones condicionales conservan sus hipótesis. Las conjeturas que solo se han definido como proposiciones no se cuentan entre los teoremas.
 
-La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemático está en [RONDA_28.md](RONDA_28.md).
+La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemático está en [RONDA_30.md](RONDA_30.md).
 
 ## [APMass.lean](APMass.lean)
 
@@ -5035,6 +5035,73 @@ La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemát
 | [`Erdos688.Seven.exclude_839_886`](SevenPrices.lean#L48) | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Erdos688.Seven.exclude_887_906`](SevenPrices.lean#L71) | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Erdos688.Seven.no_eleven`](SevenPrices.lean#L80) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [SeventhBlocks.lean](SeventhBlocks.lean)
+
+`095412f7d1e74d384c6cca2a1bf6a62103230eaa48d28781c7c818e845f960ba`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Seventh.tile`](SeventhBlocks.lean#L57) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.blocks`](SeventhBlocks.lean#L86) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [SeventhCompletion.lean](SeventhCompletion.lean)
+
+`3514dd2bc693f2ad8a42fe72733fee93cb3cefacafcdc073dbad7f3f6f82f466`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Seventh.conserve`](SeventhCompletion.lean#L42) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.missed_card`](SeventhCompletion.lean#L70) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.complete`](SeventhCompletion.lean#L79) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [SeventhCubes.lean](SeventhCubes.lean)
+
+`0ed0fcbe4d86ed15e51599ab07146c86d291977a1e9709a0bb93a0a53d0a5d2e`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Seventh.row`](SeventhCubes.lean#L78) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [SeventhLoss.lean](SeventhLoss.lean)
+
+`508fb50ae8b4fff07c34b2ad16e550aadc8293258ab7f511a61b27f8f913f329`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Seventh.gain_le`](SeventhLoss.lean#L51) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.loss_for_cut`](SeventhLoss.lean#L90) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [SeventhProduct.lean](SeventhProduct.lean)
+
+`aead8b1b320362343f49fa09d7aea2f199311506eab43910d36881e3ad9d8571`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Seventh.toll_upper`](SeventhProduct.lean#L24) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.eta_pos`](SeventhProduct.lean#L53) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.cap_pos`](SeventhProduct.lean#L54) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.ratio_one`](SeventhProduct.lean#L55) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.inverse_product`](SeventhProduct.lean#L58) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [SeventhResult.lean](SeventhResult.lean)
+
+`57d7482c223a85dcf6f4916086c51753e385007fc0250ce2ef576a8ce547446b`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Seventh.gain_lower`](SeventhResult.lean#L42) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.holes`](SeventhResult.lean#L53) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.exclude`](SeventhResult.lean#L74) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Seventh.limit`](SeventhResult.lean#L83) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [SeventhTail.lean](SeventhTail.lean)
+
+`4860f3812b2bb911f5960e2f2b8c800738c4f4c0e606b646a62fe708eadffc39`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Seventh.kernel_eventually`](SeventhTail.lean#L102) | `Classical.choice`, `Quot.sound`, `propext` |
 
 ## [ShiftCapacity.lean](ShiftCapacity.lean)
 

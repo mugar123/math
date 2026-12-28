@@ -1,0 +1,167 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+Overlap.lean · Erdos688 · testPrime hits total
+PrimeBridge.lean · Erdos688.PrimeBridge · Admissible primes
+PairCount.lean · Erdos688.PrimeBridge · smallPrimes
+Rows.lean · Erdos688.Rows · redundancy
+Bands.lean · Erdos688.Bands · band
+Energy.lean · Erdos688.Energy · degree
+BandLoss.lean · Erdos688.Redundancy · lost missing nominal
+LocalProblem.lean · Erdos688.Local · mods covered rowActive
+RepairGreedy.lean · Erdos688.Repair · Hit missed
+SeventhCompletion.lean · Erdos688.Seventh · toll conserve missed_card complete
+SeventhProduct.lean · Erdos688.Seventh · eta cap ratio toll_upper eta_pos cap_pos ratio_one inverse_product
+SeventhTail.lean · Erdos688.Seventh · wt kernel kernel_eventually
+SeventhBlocks.lean · Erdos688.Seventh · width fee tile blocks
+SeventhCubes.lean · Erdos688.Seventh · Cubes row
+SeventhLoss.lean · Erdos688.Seventh · gain gain_le loss_for_cut
+SeventhResult.lean · Erdos688.Seventh · gain_lower holes exclude limit
+
+def IsPrime (p : Nat) : Prop :=
+  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+def testPrime (p : Nat) : Bool :=
+  2 ≤ p && (List.range' 2 (p-2)).all (fun j => p % j != 0)
+
+def hits (ps : List Nat) (a : Nat → Nat) (m : Nat) : List Nat :=
+  ps.filter (fun p => a p % p == m % p)
+
+def total (ps : List Nat) (a : Nat → Nat) (m : Nat) :=
+  (hits ps a m).length
+
+def Admissible (n p : Nat) : Prop :=
+  IsPrime p ∧ n ^ 9 < p ^ 25 ∧ p ≤ n
+
+def primes (n : Nat) : List Nat :=
+  (List.range (n + 1)).filter (fun p => testPrime p && decide (n ^ 9 < p ^ 25))
+
+def smallPrimes (n : Nat) : List Nat :=
+  (primes n).filter (fun p => p * p ≤ n)
+
+def redundancy (n : ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (total (primes n) a m - 1)
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+def lost (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (degree P a m - 1)
+
+def missing (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  (List.range' 1 n).toFinset.filter fun m => degree P a m = 0
+
+noncomputable def nominal (n : ℕ) (P : Finset ℕ) :=
+  (P.toList.map (fun p => (n+p-1)/p)).sum
+
+def mods (L p : ℕ) := (Finset.Ioc p L).filter Nat.Prime
+
+def covered (L p : ℕ) (b : ℕ → ℕ) :=
+  (Finset.Icc 1 L).filter fun i => ∃ q ∈ mods L p, b q % q = i % q
+
+def rowActive (n : ℕ) (a : ℕ → ℕ) (p : ℕ) :=
+  ((List.range' 1 n).toFinset.filter fun m =>
+    a p % p = m % p ∧ ∃ q ∈ mods (n/p) p, a q % q = m % q).card
+
+def Hit (P : Finset ℕ) (g : ℕ → ℕ) (i : ℕ) : Prop :=
+  ∃ p ∈ P, g p % p = i % p
+
+noncomputable def missed (X P : Finset ℕ) (g : ℕ → ℕ) := by
+  classical
+  exact X.filter fun i => ¬ Hit P g i
+
+noncomputable def toll (P : Finset ℕ) : ℝ := ∑ p ∈ P, ((p : ℝ) - 1)⁻¹
+
+theorem conserve (X P : Finset ℕ) (hp : ∀ p ∈ P, 1 < p) :
+    ∃ g : ℕ → ℕ, (X.card : ℝ) ≤ Real.exp (toll P) * (missed X P g).card
+
+theorem missed_card (M k : ℕ) (b : ℕ → ℕ) :
+    (covered M k b).card + (missed (Icc 1 M) (mods M k) b).card = M
+
+theorem complete {M k : ℕ} {d : ℝ}
+    (h : ∀ g, d * M ≤ ((covered M k g).card : ℝ)) (p : ℕ) (b : ℕ → ℕ) :
+    (1 - (1-d) * Real.exp (toll (mods p k))) * M ≤ ((covered M p b).card : ℝ)
+
+noncomputable def eta : ℝ := 1/10000000
+
+noncomputable def cap : ℝ := 6/7+1/1000000
+
+noncomputable def ratio (S : ℝ) (p : ℕ) := max 1 (3 * Real.log p / (2*S))
+
+theorem toll_upper {k p : ℕ} (hk : 1 < k) (h : k ≤ p) :
+    toll (mods p k) ≤ Real.log (Real.log p) - Real.log (Real.log k) + 7 / Real.log k
+
+theorem eta_pos : 0 < eta
+
+theorem cap_pos : 0 < cap
+
+theorem ratio_one (S : ℝ) (p : ℕ) : 1 ≤ ratio S p
+
+theorem inverse_product {S : ℝ} {k : ℕ} (p : ℕ)
+    (hk : 1 < k) (hs : 0 < S)
+    (hb : 7 / Real.log k ≤ Real.log (1+eta))
+    (hscale : 2*S ≤ 3 * Real.log k * (1+eta)) :
+    Real.exp (toll (mods p k)) ≤ (1+eta)^2 * ratio S p
+
+noncomputable def wt (p : ℕ) := Real.log p / (p:ℝ)
+
+noncomputable def kernel (L : ℝ) (p : ℕ) := wt p / (L - Real.log p)
+
+theorem kernel_eventually {u v e : ℝ} (hu : 0 < u) (huv : u < v) (hv : v < 1) (he : 0 < e) :
+    ∀ᶠ n : ℕ in atTop, ∑ p ∈ band n u v, kernel (Real.log n) p ≤
+      Real.log ((1-u)/(1-v)) + e
+
+def width : ℕ := 10000000
+
+noncomputable def fee : ℝ := (6/7+eta) * (1+eta)^2
+
+theorem tile {m p : ℕ} {d : ℝ}
+    (h : ∀ g, d * m ≤ ((covered m p g).card : ℝ)) (v : ℕ) (b : ℕ → ℕ) :
+    (v:ℝ) * (d*m) ≤ ((covered (v*m) p b).card : ℝ)
+
+theorem blocks {n p m : ℕ} {t : ℝ} (hp : 0 < p) (hm : 0 < m)
+    (hv : width * m ≤ n / p) (ht : 1 ≤ t)
+    (hc : ∀ g, (1-fee*t)*m ≤ ((covered m p g).card : ℝ)) (b : ℕ → ℕ) :
+    (1-cap*t) * ((n:ℝ)/p) ≤ ((covered (n/p) p b).card : ℝ)
+
+def Cubes : Prop :=
+  ∀ d : ℝ, d < 1/7 → ∀ᶠ j : ℕ in atTop, ∀ b : ℕ → ℕ,
+    d * ((8^j : ℕ) : ℝ) ≤ ((covered (8^j) (4^j) b).card : ℝ)
+
+theorem row (h : Cubes) :
+    ∀ᶠ n : ℕ in atTop, ∀ p ∈ (smallPrimes n).toFinset, ∀ a : ℕ → ℕ,
+      (1-cap*ratio (Real.log n - Real.log p) p) * ((n:ℝ)/p) ≤ (rowActive n a p : ℝ)
+
+noncomputable def gain (n : ℕ) : ℝ :=
+  (1-cap) * (∑ p ∈ band n (9/25) (2/5), (p:ℝ)⁻¹) +
+    ((∑ p ∈ band n (2/5) (7/16), (p:ℝ)⁻¹) -
+      3/2*cap*(∑ p ∈ band n (2/5) (7/16), kernel (Real.log n) p))
+
+theorem gain_le (h : Cubes) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ, (n:ℝ)*gain n ≤ (Rows.redundancy n a : ℝ)
+
+theorem loss_for_cut {c : ℝ} (hc : c ≤ 9/25) (h : Cubes) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ, (n:ℝ)*gain n ≤ (lost n (band n c 1) a:ℝ)
+
+theorem gain_lower :
+    ∀ᶠ n : ℕ in atTop, (2168530:ℝ)/100000000 < gain n
+
+theorem holes (h : Cubes) :
+    ∀ᶠ n : ℕ in atTop, ∀ a : ℕ → ℕ,
+      (n:ℝ)*(6/1000000) < ((missing n (band n (35999/100000) 1) a).card : ℝ)
+
+theorem exclude (h : Cubes) :
+    ∀ᶠ n : ℕ in atTop, ¬ Erdos688Prop n (35999/100000)
+
+theorem limit (h : Cubes) :
+    limsup epsilonFunction atTop ≤ (35999:ℝ)/100000

@@ -1,6 +1,6 @@
 name = "erdos688"
 version = "0.1.0"
-defaultTargets = ["WideExact", "WideLast", "WideMiddle", "WideThirteen", "WidePrice", "TableExact", "TablePrices", "TableEleven", "TableSeven", "SevenExact", "SevenPrices", "SevenCovers", "PriceMore", "PriceBranch", "PriceLift", "PriceExact", "PriceBlocks", "PriceCover", "PriceWindow", "PriceLeaf", "PricePrime", "PriceOrder", "PriceCyclic", "PricePack", "CoverRecords", "CoverData", "CoverCut", "CoverMask", "ArcLine", "ArcModel", "ArcCounts", "ArcRigidity", "ArcParameters", "EdgeTrim", "SieveSlice", "CutEstimateScale", "PassRange", "MobileTrim", "SieveMass", "ShortSieve", "AbelPrime", "PrimeMass", "JumpPrice", "MixTransfer", "GapResult", "DualCut", "UpperWitnessNumbers", "HarmonyBarrier", "FirstTarget", "PriceTarget", "RecoverCriterion", "MenuTarget", "SieveConclusion", "AnchorCriterion", "AnchorTail", "AnchorTranslation", "ElevenSets", "TenSets", "CrossCut", "RowMass", "DilationNumber", "ScaleFrequency", "RecycleThreshold", "UpperGap", "WeightedLimit", "OutsideBalance", "ShiftLimit", "DenseResult", "ParityLimit", "TierResult", "ForecastChoice", "ProposalRounds", "SampleChain", "RampResult", "GridNeighbor", "CenterUniform", "CenterParity", "CriticalMiddle", "Exact71", "BandLoss", "TripleUnion", "LongUnion", "APModerate", "Baseline", "EnergyColor", "FixedExample", "FixedLower", "FixedUnion", "LocalReduction", "LocalThreshold", "MomentBarrier", "RedundancyBound", "SixCenters", "TripleBound", "concentracion.Aligned", "concentracion.TriangleCRT"]
+defaultTargets = ["SeventhResult", "SeventhLoss", "SeventhCubes", "SeventhBlocks", "SeventhProduct", "SeventhTail", "SeventhCompletion", "WideExact", "WideLast", "WideMiddle", "WideThirteen", "WidePrice", "TableExact", "TablePrices", "TableEleven", "TableSeven", "SevenExact", "SevenPrices", "SevenCovers", "PriceMore", "PriceBranch", "PriceLift", "PriceExact", "PriceBlocks", "PriceCover", "PriceWindow", "PriceLeaf", "PricePrime", "PriceOrder", "PriceCyclic", "PricePack", "CoverRecords", "CoverData", "CoverCut", "CoverMask", "ArcLine", "ArcModel", "ArcCounts", "ArcRigidity", "ArcParameters", "EdgeTrim", "SieveSlice", "CutEstimateScale", "PassRange", "MobileTrim", "SieveMass", "ShortSieve", "AbelPrime", "PrimeMass", "JumpPrice", "MixTransfer", "GapResult", "DualCut", "UpperWitnessNumbers", "HarmonyBarrier", "FirstTarget", "PriceTarget", "RecoverCriterion", "MenuTarget", "SieveConclusion", "AnchorCriterion", "AnchorTail", "AnchorTranslation", "ElevenSets", "TenSets", "CrossCut", "RowMass", "DilationNumber", "ScaleFrequency", "RecycleThreshold", "UpperGap", "WeightedLimit", "OutsideBalance", "ShiftLimit", "DenseResult", "ParityLimit", "TierResult", "ForecastChoice", "ProposalRounds", "SampleChain", "RampResult", "GridNeighbor", "CenterUniform", "CenterParity", "CriticalMiddle", "Exact71", "BandLoss", "TripleUnion", "LongUnion", "APModerate", "Baseline", "EnergyColor", "FixedExample", "FixedLower", "FixedUnion", "LocalReduction", "LocalThreshold", "MomentBarrier", "RedundancyBound", "SixCenters", "TripleBound", "concentracion.Aligned", "concentracion.TriangleCRT"]
 
 [[lean_lib]]
 name = "Overlap"
@@ -1551,3 +1551,24 @@ name = "WideLast"
 
 [[lean_lib]]
 name = "WideExact"
+
+[[lean_lib]]
+name = "SeventhCompletion"
+
+[[lean_lib]]
+name = "SeventhTail"
+
+[[lean_lib]]
+name = "SeventhProduct"
+
+[[lean_lib]]
+name = "SeventhBlocks"
+
+[[lean_lib]]
+name = "SeventhCubes"
+
+[[lean_lib]]
+name = "SeventhLoss"
+
+[[lean_lib]]
+name = "SeventhResult"

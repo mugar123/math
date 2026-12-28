@@ -1,0 +1,35 @@
+# Ronda 30 · Una condición para bajar de 0,36
+
+28 de diciembre de 2026 UTC. [Estado matemático](docs/STATE.md) · [Ronda anterior](RONDA_29.md) · [Registro de encargos](docs/research/priority-state.json)
+
+**Las dos preguntas de Erdős 688 siguen abiertas. La cota general verificada aquí sigue siendo $1/e=0{,}36787944\ldots$.** Hemos separado lo que bastaría para mejorarla de lo que ya se puede demostrar.
+
+## 1. Qué bastaría demostrar
+
+Se toma $N=2^j$. Para cada primo $N^2<q\le N^3$ se elige un resto cualquiera. Se cuentan los enteros entre $1$ y $N^3$ que pertenecen a una o varias de las clases, una sola vez por entero. La [hipótesis del cubo](SeventhCubes.lean) pide que **toda elección** ocupe al menos una fracción $1/7-o(1)$ del intervalo. Concretamente, para cada $d<1/7$ todos los $j$ suficientemente grandes deben dar densidad al menos $d$, de manera uniforme en las clases.
+
+| Si se consigue | Qué se deduce |
+|---|---|
+| Una fracción positiva fija, tan pequeña como sea, en esos cubos | Una mejora estricta en $1/e$ por [B-336, §1.2](research/packets/umbral_filas/informe.md). |
+| Una fracción $1/7-o(1)$ | Más de seis huecos por millón al corte $35999/100000$ para todo $n$ suficientemente grande. En particular, $\limsup\varepsilon_n\le0{,}35999$. |
+
+La segunda implicación está escrita en [siete módulos de Lean](research/packets/septima_lean/informe.md) y termina en [tres teoremas](SeventhResult.lean). La hipótesis aparece explícitamente en cada uno. La estimación de las sumas sobre primos funciona [ordenando de mayor a menor y cancelando logaritmos consecutivos](SeventhTail.lean). El [control aritmético](research/packets/septima_lean/verificar.py) deja un margen de $6{,}26$ por millón después de redondear las cotas. El enunciado público retiene seis. Aún no se ha establecido la hipótesis.
+
+## 2. Qué se sabe sobre la hipótesis
+
+* [B-338](research/packets/filas_periodicas/alcance.md) prueba que si un conjunto periódico de periodo a lo sumo $5N^2$ contiene la unión, ese conjunto ocupa al menos $1/7-o(1)$ del intervalo. La unión podría ocupar menos.
+* [B-339](research/packets/union_escalas/alcance.md) da una densidad de $1/5-o(1)$ para la unión de $N$ copias trasladadas, con desplazamientos distintos y diámetro $o(N^3)$. Para alcanzar $1/7-o(1)$ bastan $\lceil 2N/3\rceil$ copias. La hipótesis del cubo solo permite una.
+* [B-340](research/packets/ciclos_cubos/alcance.md) exige más de $0{,}0024665N^3$ ciclos de ocho primos distintos si la séptima parte falla con margen fijo en una sucesión de cubos crecientes. Los ciclos tienen que ser compatibles entre sí. Falta excluirlos.
+
+Para cualquier mejora de primer orden hay otra vía. En una hipotética sucesión de coberturas con cortes tendiendo a $1/e$, el exceso de incidencias sobre la primera en cada entero tendría que ser $o(n)$. En una banda con exponentes estrictamente entre $1/e$ y $1/2$, el teorema chino del resto fija, en cambio, un número de parejas de incidencias de orden $n$. El [obstáculo central](docs/research/bottleneck-brief.md) sigue siendo impedir que casi todas las parejas se concentren en muy pocos enteros.
+
+## 3. Verificación
+
+El [índice de 2.537 declaraciones](AUDITORIA.md) reúne la recompilación de 515 módulos y el [control focalizado de los siete nuevos](research/lean/7-condicional.log). En ambos se trataron los avisos como errores y se comprobaron los axiomas de las declaraciones públicas. Los 515 módulos anteriores ya tenían una [reproducción del núcleo](research/lean/515-serial.log) y se ejecutó también `leanchecker -v` por separado sobre cada módulo nuevo. Queda en curso la repetición conjunta de los 522 módulos y la lectura independiente de los [tipos](research/statement_checks/lectura30/tipos.txt).
+
+Para reproducir la comprobación completa desde la raíz de este proyecto con el entorno de Lean de la versión indicada en [lean-toolchain](lean-toolchain),
+
+~~~sh
+bash research/lean/compuerta.sh --serial --timeout 10800
+bash verificar.sh
+~~~

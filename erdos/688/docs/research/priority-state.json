@@ -1,7 +1,7 @@
 {
   "state_version": 142,
   "priority_revision": 15,
-  "catalogue_revision": 297,
+  "catalogue_revision": 299,
   "priority_log": [
     {
       "revision": 1,
@@ -5147,7 +5147,7 @@
       "existing_checks": [
         "research/packets/umbral_filas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-342",
@@ -5228,23 +5228,38 @@
         "research/packets/vecinos_fijos/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-345",
+      "author": "semilla_global",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Clases globales en (n^u,√n] con pérdida sublineal. Predicción aritmética desde escasas etiquetas con sus clases verdaderas y sin posiciones de encuentro.",
+      "question": "¿Se puede obtener una lista de masa recíproca total acotada que contenga casi todas las clases verdaderas, y una unión múltiple de pérdida o(n), con una muestra de solo n^((3v−1)/2+o(1)) primos de la banda inicial (n^u,n^v] para todo 1/e<u<v<1/2?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Usar muestras dobles frescas de etiquetas bajas para construir mediante pesos multiplicativos un conjunto de densidad cero que capte el segundo momento factorial. En la justificación contra una clase verdadera, dividir solo para la prueba por el grado menos dos en los cruces grandes. Usar muestras simples para pasar del conjunto a listas, con el presupuesto de B-196. Intentar que la suma de las masas de listas casi minimizadoras y el número de alternativas queden determinados a partir de los datos mínimos.",
+      "falsification": "Una sola intersección puede dominar la media de parejas. Las parejas que comparten una etiqueta no son independientes. No pasar de capturar casi toda la masa a excluir una cobertura ni a recuperar las clases sin justificarlo. Controlar el carácter explícito y la ausencia de información lateral en el algoritmo.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/choque_entre_bandas/alcance.md": "5a172873b0d3a2c77c879d2857e23fdc808b3b1a85cf3c555c2f4c9b9b5a333d",
+        "research/packets/choque_entre_bandas/informe.md": "76d422178e34b0c84fe03f46f1ede73e64c11367b5b966dea977df199db12a59",
+        "research/reviews/choque/informe.md": "08e086997a758272e7f88f880a99e0f2fc4bddbc32a5c08715cf11c75bc4ec2c",
+        "research/packets/traslado_unico/informe.md": "9ed54811b250193e43644bc80b67e68157d5b1465267c735bd597ae8a30b9a37",
+        "research/packets/reciprocidad_cruces/informe.md": "bb857d5c19cc874a6da6b6d536047a564458b5186cb3d0da6911f028ddfc6d36",
+        "research/packets/emparejadas/alcance.md": "4b44e058af54aa253b81e292e9877735393a005867284df1848927745e9d7513",
+        "research/packets/emparejadas/informe.md": "c0d9b3140d50f30bc10238ca6797b41be07dfcc31259f53b6ec009a062e22b07",
+        "research/packets/ciclos_cubos/alcance.md": "b7523ff8cdfe6c808782da74ed6c49f9cb315a5376a4d416b627c95466960495"
+      },
+      "existing_checks": [
+        "research/packets/choque_entre_bandas/verificar.py",
+        "research/packets/traslado_unico/verificar.py",
+        "research/packets/emparejadas/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
-    {
-      "id": "B-341",
-      "role": "producer",
-      "key": "6740d07dc6418c90fa524c76ad798a79666d1c28f63d913bee9dce4d3df5f55c",
-      "worker": "septima_lean",
-      "assigned": "2026-12-28T00:17:25+00:00",
-      "base": "70ba792628fbf10315d71d1fa280644fb5474dd7",
-      "head": "70ba792628fbf10315d71d1fa280644fb5474dd7",
-      "versions": {
-        "state_version": 138,
-        "priority_revision": 15,
-        "catalogue_revision": 294
-      }
-    },
     {
       "id": "B-342",
       "role": "producer",
@@ -5285,6 +5300,34 @@
         "state_version": 142,
         "priority_revision": 15,
         "catalogue_revision": 297
+      }
+    },
+    {
+      "id": "B-345",
+      "role": "producer",
+      "key": "6e9eed1923ca751e084aeea47b645c1faa716b7155fb7ba42261c61d1032bdb7",
+      "worker": "semilla_global",
+      "assigned": "2026-12-28T01:06:22+00:00",
+      "base": "f14731945618b7ac3cba26a429912a9a19a28a02",
+      "head": "f14731945618b7ac3cba26a429912a9a19a28a02",
+      "versions": {
+        "state_version": 142,
+        "priority_revision": 15,
+        "catalogue_revision": 298
+      }
+    },
+    {
+      "id": "B-341",
+      "role": "reviewer",
+      "key": "6740d07dc6418c90fa524c76ad798a79666d1c28f63d913bee9dce4d3df5f55c",
+      "worker": "lectura_cubo341",
+      "assigned": "2026-12-28T01:08:17+00:00",
+      "base": "e70361ab1b794c49c428dd7be2572461fc181673",
+      "head": "e70361ab1b794c49c428dd7be2572461fc181673",
+      "versions": {
+        "state_version": 142,
+        "priority_revision": 15,
+        "catalogue_revision": 299
       }
     }
   ],
@@ -12778,6 +12821,34 @@
         "research/reviews/lectura_ciclos340/control.py": "04af8ef907dc7f5c552800eba6dbe229176a0a5520333a9c22f65d554951c80e"
       },
       "next": "Favorable a (1)–(11) y a la aplicación condicional de §6.3. Verifica los 16 lugares de incidencia, la dirección necesaria para recuperar clases y la distinción entre las familias extraídas y todas las ternas. No se ha excluido la existencia de las familias."
+    },
+    {
+      "id": "B-341",
+      "role": "producer",
+      "key": "6740d07dc6418c90fa524c76ad798a79666d1c28f63d913bee9dce4d3df5f55c",
+      "worker": "septima_lean",
+      "assigned": "2026-12-28T00:17:25+00:00",
+      "base": "70ba792628fbf10315d71d1fa280644fb5474dd7",
+      "head": "70ba792628fbf10315d71d1fa280644fb5474dd7",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 294
+      },
+      "finished": "2026-12-28T01:07:33+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/septima_lean/informe.md": "f800e517f244a4f331e75ebc3ebf380d388aca13a6bbacfe019ea753a1d32799",
+        "research/packets/septima_lean/verificar.py": "5878bef9778537981b00aa88efe226509497e2745bdca56376a6f322560212fc",
+        "SeventhCompletion.lean": "3514dd2bc693f2ad8a42fe72733fee93cb3cefacafcdc073dbad7f3f6f82f466",
+        "SeventhTail.lean": "4860f3812b2bb911f5960e2f2b8c800738c4f4c0e606b646a62fe708eadffc39",
+        "SeventhProduct.lean": "aead8b1b320362343f49fa09d7aea2f199311506eab43910d36881e3ad9d8571",
+        "SeventhBlocks.lean": "095412f7d1e74d384c6cca2a1bf6a62103230eaa48d28781c7c818e845f960ba",
+        "SeventhCubes.lean": "0ed0fcbe4d86ed15e51599ab07146c86d291977a1e9709a0bb93a0a53d0a5d2e",
+        "SeventhLoss.lean": "508fb50ae8b4fff07c34b2ad16e550aadc8293258ab7f511a61b27f8f913f329",
+        "SeventhResult.lean": "57d7482c223a85dcf6f4916086c51753e385007fc0250ce2ef576a8ce547446b"
+      },
+      "next": "Revisión independiente de la lectura de las 18 declaraciones y del uso de las filas, los extremos y el supremo. Hipótesis de los cubos abierta. Verificar de nuevo el proyecto integrado."
     }
   ]
 }

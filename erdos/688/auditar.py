@@ -1174,6 +1174,24 @@ required = {
     'Erdos688.Local.limsup_le_of_eighth',
     'Erdos688.Local.eventual_union_explicit',
     'Erdos688.Local.eventual_union_power',
+    'Erdos688.Seventh.conserve',
+    'Erdos688.Seventh.missed_card',
+    'Erdos688.Seventh.complete',
+    'Erdos688.Seventh.kernel_eventually',
+    'Erdos688.Seventh.toll_upper',
+    'Erdos688.Seventh.eta_pos',
+    'Erdos688.Seventh.cap_pos',
+    'Erdos688.Seventh.ratio_one',
+    'Erdos688.Seventh.inverse_product',
+    'Erdos688.Seventh.tile',
+    'Erdos688.Seventh.blocks',
+    'Erdos688.Seventh.row',
+    'Erdos688.Seventh.gain_le',
+    'Erdos688.Seventh.loss_for_cut',
+    'Erdos688.Seventh.gain_lower',
+    'Erdos688.Seventh.holes',
+    'Erdos688.Seventh.exclude',
+    'Erdos688.Seventh.limit',
 }
 if required - set(names) or len(names) != len(set(names)):
     raise SystemExit(f'Revisar duplicados y resultados ausentes {required - set(names)}')
@@ -1221,7 +1239,7 @@ if options.report:
         '',
         'Este informe comprueba las declaraciones escritas. Las implicaciones condicionales conservan sus hipótesis. Las conjeturas que solo se han definido como proposiciones no se cuentan entre los teoremas.',
         '',
-        'La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemático está en [RONDA_28.md](RONDA_28.md).',
+        'La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemático está en [RONDA_30.md](RONDA_30.md).',
         '',
     ]
     for path in sources:
