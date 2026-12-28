@@ -163,3 +163,7 @@ El [vigésimo noveno informe](review/signs.md) de `/root/review_signs` acepta la
 ## Extensiones de cuerpo y lecturas triangulares
 
 El [trigésimo arbitraje](review/extensions.md) de `/root/review_extensions` acepta la prueba proyectiva, incluidas las precisiones sobre la norma de corte compleja y el contenido de los cálculos. Se encarga a `/root/review_readings` el examen independiente de las dos notas del orquestador sobre lecturas triangulares y su coste de entropía. El principal investiga la restricción a sublistas de traslaciones en productos de conjuntos de cardinal fijo y el paso a permutaciones generales.
+
+## Lecturas triangulares, dispersión de colores y listas
+
+El [informe trigésimo primero](review/readings.md) de `/root/review_readings` acepta las notas del orquestador una vez precisadas la ley de referencia, la finitud de las entradas y la cota de tamaño en las tres partes. Se encarga a `/root/review_dispersion` el examen independiente de la dispersión de colores, la entropía sobre soporte fijo, la estimación mixta y la cota para listas de letras. El principal trabaja en el argumento de restricciones aleatorias para alfabetos ternarios.

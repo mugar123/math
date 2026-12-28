@@ -1,0 +1,21 @@
+seed 810280906
+order 2 coins 1 weighted False restricted False atoms 8 glued 64 bound equality
+order 2 coins 1 weighted False restricted True atoms 6 glued 18 bound strict
+order 2 coins 1 weighted True restricted False atoms 8 glued 64 bound strict
+order 2 coins 1 weighted True restricted True atoms 6 glued 18 bound strict
+order 2 coins 2 weighted False restricted False atoms 16 glued 256 bound strict
+order 2 coins 2 weighted False restricted True atoms 12 glued 72 bound strict
+order 2 coins 2 weighted True restricted False atoms 16 glued 256 bound strict
+order 2 coins 2 weighted True restricted True atoms 12 glued 72 bound strict
+order 3 coins 1 weighted False restricted False atoms 27 glued 729 bound equality
+order 3 coins 1 weighted False restricted True atoms 24 glued 378 bound strict
+order 3 coins 1 weighted True restricted False atoms 27 glued 729 bound strict
+order 3 coins 1 weighted True restricted True atoms 24 glued 378 bound strict
+order 2 power 1 restricted False atoms 8 bound equality
+order 2 power 1 restricted True atoms 6 bound strict
+order 2 power 2 restricted False atoms 64 bound equality
+order 2 power 2 restricted True atoms 36 bound strict
+order 3 power 1 restricted False atoms 27 bound equality
+order 3 power 1 restricted True atoms 24 bound strict
+order 3 power 2 restricted False atoms 729 bound equality
+order 3 power 2 restricted True atoms 576 bound strict

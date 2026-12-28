@@ -1,0 +1,11 @@
+Order 3 tables, complete, rainbow, roots, roots with padding 11776 12 7588 56619 56079
+Binary table and reader combinations, positive sharp maxima over h 4862025 1288
+Three failures on dropping a conditional cap, octahedra vs 5^5 1949 3125
+Diagonal counts with a shared coin at n = 1 through 12 equal n
+Skew local filters, survivors under P and Q, cube under Q 64/125 1/8 1/64
+Uniform inputs, skew reference  exp(2D) = 4/3
+Oriented binary entropy inequalities, sharp 6120 6
+S3 multiplication  6 equalities, octahedra 7776
+Glued atoms, common denominator, corner marginals, block tests 2048 11520 8 10
+Four faces over permuted binary and ternary factors, sharp 16 1
+Failures without conditioning on W for one row at n = 2 through 12 11

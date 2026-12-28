@@ -266,6 +266,16 @@ Let the rows and columns both be copies of the projective line over a field of o
 
 The proof treats a quadratic subfield by finding a large sublist with two prescribed images. For involutions with a nontrivial field automorphism it keeps conjugate characters together. See the [thirtieth review](review/extensions.md), [finite field computations](outputs/projective-extensions.txt) and [independent checks](outputs/extensions-review.txt). This restricted theorem has a written proof only. The Lean project covers the general density bound.
 
+## Independent inputs and repeated patterns of symbols
+
+Let $H$ be a partial Latin square with each part of size at most $n$. Write $O(H)$ for the number of ordered pairs of rectangles with the same four symbols in the same positions, allowing degeneracies. Give three readers independent inputs $a,b,c$. Each reader sees a different pair of inputs and may also use private randomness. Given either input, the chance of any particular output must be at most $1/n$. If $\beta$ is the supremum of the probability of reading a triple of $H$, then
+$$
+                   \beta^8\le O(H)/n^5\le\beta .
+$$
+The [proof](team/810/orquestador/lecturas_triangulares.md) uses three duplications in one direction and roots a pair of rectangles at one cell in the other. The [entropy inequality](team/810/orquestador/entropia_triangular.md) quantifies the cost of using dependent inputs, including for large powers of a table. These results restrict an approach to finding a repeated diagonal. They leave open how to find the required readings on an arbitrary dense board.
+
+The [thirty-first review](review/readings.md) discusses which hypotheses are needed and extends an equality example to nonabelian groups. See the [independent checks](outputs/readings-review.txt). These notes have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -308,6 +318,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the signed equations and polynomial phases independently | `python3 -B review/signs-check.py` | Python 3.10+ with assertions enabled |
 | Check projective maps and twists | `python3 -B experiments/projective_extensions.py` | Python 3 with assertions enabled |
 | Check the projective argument over extensions independently | `python3 -B review/extensions-check.py` | Python 3.10+ with assertions enabled |
+| Check the reading and entropy bounds independently | `python3 -B review/readings-check.py` | Python 3.10+ with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

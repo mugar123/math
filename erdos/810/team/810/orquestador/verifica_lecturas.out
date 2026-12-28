@@ -1,0 +1,14 @@
+seed 810280901
+cyclic restrictions 1 tested 2
+cyclic restrictions 2 tested 16
+cyclic restrictions 3 tested 512
+anchors 4 full (1024, 64) sub (193, 20)
+anchors 5 full (3125, 125) sub (661, 47)
+anchors 6 full (6240, 176) sub (1071, 64)
+anchors 7 full (16807, 343) sub (4999, 162)
+readers 2 2 prob 1/2 cube 1/128 octahedra hit 32
+readers 2 2 prob 3/8 cube 185/65536 octahedra hit 32
+readers 3 1 prob 1 cube 1 octahedra hit 243
+readers 3 1 prob 7/9 cube 71/243 octahedra hit 71
+readers 4 1 prob 1 cube 1 octahedra hit 1024
+readers 4 1 prob 13/16 cube 373/1024 octahedra hit 373
