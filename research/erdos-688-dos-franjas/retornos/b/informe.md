@@ -114,16 +114,16 @@ Para verlo, tomar $`k=10\ell`$ y denotar por $`\Delta`$ la norma $`L^{2k}`$ del 
 Para matrices simétricas fijas $`A_i`$, escribir $`S=\sum_i g_i A_i`$. Por integración por partes en la densidad normal,
 
 ```math
- \mathbb E\operatorname{tr} S^{2j}
+ \mathbb E\mathop{\mathrm{tr}} S^{2j}
  =\sum_i\sum_{l=0}^{2j-2}
- \mathbb E\operatorname{tr}(A_i S^l A_i S^{2j-2-l})
+ \mathbb E\mathop{\mathrm{tr}}(A_i S^l A_i S^{2j-2-l})
  \le (2j-1)\left\|\sum_i A_i^2\right\|
-       \mathbb E\operatorname{tr} S^{2j-2}.
+       \mathbb E\mathop{\mathrm{tr}} S^{2j-2}.
 ```
 
 En una base ortonormal de autovectores de $`S`$, cada producto de potencias de dos autovalores se acota por la media ponderada de sus potencias absolutas de orden $`2j-2`$ con pesos $`l/(2j-2)`$ y su complemento. Los coeficientes son los cuadrados de las entradas de $`A_i`$ y son simétricos. Para $`j=1`$ se usa directamente la traza de $`\sum_i A_i^2`$.
 
-Iterar hasta $`j=k`$ da el factor $`O(\sqrt k)`$ tras tomar la raíz de orden $`2k`$, pues la dimensión elevada a $`1/(2k)`$ es acotada y $`\|S\|^{2k}\le\operatorname{tr}S^{2k}`$. Condicionando en los $`Z_i`$ y usando $`\sum Z_i^2\preceq R_0\sum Z_i`$, resulta
+Iterar hasta $`j=k`$ da el factor $`O(\sqrt k)`$ tras tomar la raíz de orden $`2k`$, pues la dimensión elevada a $`1/(2k)`$ es acotada y $`\|S\|^{2k}\le\mathop{\mathrm{tr}}S^{2k}`$. Condicionando en los $`Z_i`$ y usando $`\sum Z_i^2\preceq R_0\sum Z_i`$, resulta
 
 ```math
  \Delta\ll\sqrt{kR_0}\sqrt{M_0+\Delta}.

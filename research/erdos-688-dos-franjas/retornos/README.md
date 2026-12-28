@@ -4,6 +4,24 @@
 
 **Investigación del 28 de diciembre de 2026.** El techo general del [problema 688](../../../erdos/688/docs/STATE.md) sigue en $`1/e`$. La reserva corresponde a una continuación de la misma pregunta. Se compararon `main` en `d5b9ddf` y `research` en `d62b56c`, las instrucciones de las dos ramas, ambos catálogos y las incidencias y PR abiertas y cerradas. No había otra reserva para este objetivo. Se mantiene la [revisión de fuentes y controles](../verificacion.md) del ensayo anterior, sin atribuir prioridad a un examen parcial.
 
+## Dictamen de cierre
+
+**Cuatro votos por cerrar este enfoque en su forma actual.** La cota universal de referencia sigue siendo $`2V`$. Quedan abiertas tanto la desigualdad $`Q\le0.75V`$ para clases libres como la versión suficiente con $`1.423V`$ bajo pérdida sublineal. No se ha mejorado $`1/e`$.
+
+El resultado que explica la decisión es el [anexo sobre retornos largos](c/anexo.md), con [revisión de D](d/revision_anexo.md). La obstrucción de C sobrevive incluso si se exige reproducir alrededor de casi toda visita una secuencia de retornos y huecos más larga que cualquier potencia fija de $`\log n`$. La fase puede cambiar al alejarse. La progresión auténtica mantiene la misma fase en toda la fila.
+
+El ejemplo finito de Martini motivó [una construcción distinta cerca del exponente crítico](contraste/perfiles.md). Se fija una tabla de referencia genuina. Se registran íntegramente los sitios de un intervalo central de longitud $`\lceil n^{2/3}\rceil`$ y los recuentos en celdas de todas las intersecciones de producto hasta $`n^{1+(\log n)^{-1/3}}`$. Esos datos permiten una tabla abstracta cubierta, con exceso sublineal y $`Q>1.438V`$. Al exigir progresiones verdaderas, el mínimo de huecos para **ese mismo perfil** es $`(0.0862872539\ldots+o(1))n`$ por [el refuerzo de C](c/revision_perfiles.md). Se usa que el centro fija todos los primos que intervienen en una pareja de la referencia. No se conoce ninguna razón para que toda elección tenga ese perfil.
+
+### Qué conservar y cuándo reabrir
+
+- [A](a/revision_prefijos.md#4-voto-de-a) y [B](b/revision_global.md#5-voto) obtienen [control de selección de retornos en cuatro franjas](a/global.md) y [lectura con un prefijo](b/prefijos.md). Los ahorros reducen errores de muestreo. Falta forzar una reducción de una proporción fija de los propios cruces.
+- Los [intervalos de A](a/intervalos.md), el [ajuste con ocho prefijos de B](b/revision_global.md), [la variante con más tramos](a/revision_r9.md) y [el redondeo de B](b/revision_intervalos.md) permiten aproximar el defecto mínimo al fijar las clases complementarias. La incógnita es una cota positiva uniforme en esos complementos.
+- [C](c/espectro.md) excluye la concentración de visitas reales en las máscaras que explican su ejemplo. Para reabrir, D exigiría un argumento inverso que obligue a que una proporción fija de visitas caiga en conjuntos de ese tipo, o una obstrucción comparable que use la fase completa. (C15) garantiza concentración en conjuntos arbitrarios y no controla su complejidad. Refinar solo la longitud de los retornos locales no aporta ese paso.
+
+### Verificación y alcance
+
+[Diez lemas de Lean](d/lean.md) cubren la suma por todas las ventanas y el criterio finito de un grupo. El resto del trabajo tiene pruebas escritas y revisión interna de IA. Los nuevos controles `a/control_global.py`, `b/control_prefijos.py`, `c/control_anexo.py` y `c/control_perfiles.py` pasaron en modo normal y optimizado, también con las alteraciones deliberadas de `--self-test` que debían dar código 10. Tras las lecturas solo se corrigió la presentación de las trazas en el informe de B y del signo menor en sus prefijos, y se quitó una línea vacía del control del anexo de C. La incidencia se mantiene abierta por el objetivo original.
+
 ## Qué haría falta
 
 Se elige una clase por primo de cada franja, siempre la misma en todo el intervalo $`[1,n]`$. Usamos [la notación y las escalas del ensayo](../README.md#objetivo-que-se-puso-a-prueba). Las afirmaciones siguientes tienen alcances distintos.
