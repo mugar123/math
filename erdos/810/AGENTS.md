@@ -51,3 +51,7 @@ El orquestador coordina el paso al régimen de pocos octaedros. Sus dos investig
 ## Tamaños desiguales y continuación del 28 de diciembre
 
 El informe de `/root/review_unbalanced` en [review/unbalanced.md](review/unbalanced.md) acepta la extensión a una parte acotada y los recuentos con pesos. El orquestador coordina la búsqueda de contradicciones en las coincidencias que aún permite el teorema y los intentos de construir ejemplos. El principal trabaja en la formulación con orientaciones de ley común, en la información que se transporta por las permutaciones y en la publicación de los resultados dictaminados. Distinguir las comprobaciones exactas con enteros, el arbitraje entre agentes y la verificación en Lean, que de momento cubre el primer artículo.
+
+## Listas de intercambios y revisión de orientaciones
+
+El [informe de `/root/review_lists`](review/swap-lists.md) examina las cotas de entropía y paleta y especifica las versiones, los ensayos y las limitaciones. El revisor independiente `/root/review_box` recibe sin historial la descomposición singular, las pruebas por parejas, la estimación de patrones y el ejemplo de defecto hereditario. El principal mantiene separadas las dos preguntas sobre cruces. Una trata de un número fijo de colores independientes y la otra de dos posiciones en direcciones contrarias dentro de un mismo color. Debe conservarse la hipótesis exacta de ausencia de infracciones al atacar la segunda. El equipo mantiene las dos ramas de investigación bajo el orquestador.

@@ -1,0 +1,11 @@
+order 3 sign/matching pairs 17408 satisfying (4) 11636 mixed marks 2736 exact off diagonal 10112 false positives from one order 1692
+order 3 palette 3 representatives 1222 proper rainbow boards 7588 at least half full 3096
+order 4 palette 2 representatives 5787 proper rainbow boards 25905 at least half full 144
+order 4 palette 3 representatives 130186 proper rainbow boards 1230721 at least half full 160848
+capacity profiles 843 strict colour selection 482
+weighted word/sample pairs 512 candidate checks 8192 steps within budget 640 large scores there 976 lists clipped 800
+step 1 joint mass 1104/4802 product mass 4464/33614
+step 2 joint mass 1554/4802 product mass 6678/33614
+step 3 joint mass 1176/4802 product mass 3528/33614
+step 4 joint mass 2058/4802 product mass 6174/33614
+binary data processing and chain rule verified exactly

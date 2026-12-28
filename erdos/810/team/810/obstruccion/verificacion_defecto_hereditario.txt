@@ -1,0 +1,10 @@
+semilla 810281
+m 2 q 1 N 8 colores 12 fallos ordenados 10
+  octaedros 504 máxima multiplicidad no degenerada 2
+m 2 q 2 N 16 colores 24 fallos ordenados 130
+  octaedros 8662 máxima multiplicidad no degenerada 2
+m 2 q 3 N 24 colores 36 fallos ordenados 404
+  octaedros 44422 máxima multiplicidad no degenerada 3
+m 4 q 1 N 64 colores 96 fallos ordenados 4716
+m 4 q 2 N 128 colores 192 fallos ordenados 40142
+m 4 q 3 N 192 colores 288 fallos ordenados 138750

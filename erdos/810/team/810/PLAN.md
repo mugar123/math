@@ -144,3 +144,20 @@ El principal investiga por separado la localización de máscaras, su transporte
 * Obstrucción estudia intercambios ponderados por la suma de las dos orientaciones. En su soporte, fuera de la diagonal, el signo de ocupación cambia exactamente. El reto es que completar esas matrices a operadores positivos añade peso en la diagonal.
 
 Se mantienen activas las dos líneas mientras coordinación deja plaza para la revisión independiente por encargo del principal.
+
+## 00.39 UTC. Regreso tras la revisión rectangular
+
+La [cota rectangular](../../notes/unbalanced-octahedra.md) ha superado la revisión. El régimen de pocas coincidencias de rectángulos sigue siendo necesario para resolver el 810.
+
+* Construcción busca prolongar el [transporte a densidad 1/2](construccion/transporte_mitad.md) a densidades menores y prescindir de la estructura anidada. Si ese camino queda agotado, se estudiarán máscaras de umbral por producto escalar de rango creciente.
+* Obstrucción sigue la ponderación de intercambios o su interacción con las matrices de cada color y la aproximación en rango bajo.
+* Coordinación estudia agrupaciones de filas y columnas a partir de sus correlaciones, el coste en variación de aproximar el soporte y una posible versión sin hipótesis de los [patrones conjuntos](orquestador/patrones_conjuntos.md).
+
+El principal trabaja por separado en transporte de información y representaciones de la ley de orientaciones.
+
+## 01.14 UTC. Representación de las orientaciones tras eliminar el rango alto
+
+* Coordinación obtuvo una [cota de dispersión y un criterio de concentración en subtablas equilibradas](orquestador/concentracion_mascaras.md). Para una máscara densa, la aproximación en error cuadrático medio suficientemente pequeño requiere rango al menos c log n. El [lema de pruebas proyectadas](orquestador/rango_caja.md) controla en norma nuclear toda proyección a filas y columnas de un producto de funciones de dos variables.
+* El paso nuevo es una [descomposición singular sin hipótesis extra sobre la máscara](orquestador/descomposicion_caja.md), con [comprobaciones enteras](orquestador/verifica_descomposicion.out). Para una matriz acotada B, hay una truncación L de rango o(n) tal que el residuo R=B−L, evaluado en x,p_i u, tiene norma de caja tridimensional o(1). El paso usa la cota rectangular revisada y una separación entre intervalos de valores singulares. Las pruebas de corte de patrones en un número fijo de colores independientes permiten sustituir B por L. No hay tal conclusión todavía para las dos orientaciones del mismo color.
+* Obstrucción documentó una [barrera a la eliminación de infracciones](obstruccion/defecto_hereditario.md). Incluso O(s⁴ log s) octaedros en cada restricción de orden s y una fracción evanescente de violaciones admiten densidad 1/2 sin ninguna restricción arcoíris de densidad positiva conservando las etiquetas.
+* Los dos investigadores siguen activos. Coordinación deja sitio para la revisión independiente solicitada por el principal.

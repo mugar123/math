@@ -50,6 +50,17 @@ $$
 
 The note also proves a weighted version and a comparison with an arbitrary second partial Latin table. The [fourth review](review/unbalanced.md) checks the estimates and gives an example in which the largest singular value of the weighted operator remains one. This is a partial result with a separate Codex review. Lean covers only the first paper.
 
+## How many colours does a half-full table need?
+
+In a properly coloured $n$ by $n$ table with every full rectangle rainbow, each colour can cover at most $n$ positions. At density $1/2$ this gives $n/2$ as a first lower bound on the number of colours. The [list argument](notes/swap-lists.md) shows that the excess over this bound must grow. For some absolute $c>0$ and all sufficiently large $n$,
+
+$$
+|A|\ge n^2/2 \quad\Longrightarrow\quad
+m\ge n/2+c n\frac{\log\log n}{(\log n)^2},
+$$
+
+where $A$ is the set of occupied cells and $m$ is the number of colours. Conversely, if $m\le n/2$, the table has at most $n^2/2-c n^2/(\log n)^2$ occupied cells. The proof uses the information a product of swaps reveals about each individual swap. The [fifth review](review/swap-lists.md) checks both estimates and gives explicit constants for the underlying entropy bound. These estimates leave open the case of small positive density and a linear number of colours. They have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -63,6 +74,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the block identities independently | `python3 -B review/blocks-check.py` | Python 3 with assertions enabled |
 | Check the octahedron and trace counts independently | `python3 -B review/octahedra-check.py` | Python 3 with assertions enabled |
 | Check the unequal sizes and weights independently | `python3 -B review/unbalanced-check.py` | Python 3 with assertions enabled |
+| Check the swap lists and palette estimates independently | `python3 -B review/swap-lists-check.py` | Python 3 with assertions enabled |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
 The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.

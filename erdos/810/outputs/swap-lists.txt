@@ -1,0 +1,3 @@
+word products 5152
+candidate checks 138564 within coordinate budget 1086
+large scores within budget 462 including actual step 420
