@@ -1,0 +1,6 @@
+Semilla 8102846
+Orden 12 marcas 48 cruces 144 conflictos de cada capa [0, 0, 0]
+  Recortes 40 parejas 1320 de peso positivo tras el ajuste 1060
+Orden 18 marcas 108 cruces 324 conflictos de cada capa [18, 0, 0]
+  Recoloración mixta, primer conflicto (17, 6) (10, 3) color 0 cruces (17, 3) (10, 6)
+  Recortes 40 parejas 4903 de peso positivo tras el ajuste 3548

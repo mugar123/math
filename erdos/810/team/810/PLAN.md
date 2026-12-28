@@ -231,3 +231,17 @@ Obstrucción continúa la vía general de grafos de filas y construcción sigue 
 
 Obstrucción demostró el [lema de selección de familias de rectángulos](obstruccion/giros_equilibrados.md). Combinado con la [dispersión de orígenes](orquestador/prismas.md) permite que los huecos se reutilicen con colores de origen distintos en varias familias. El [dictamen independiente](../../review/turns.md) precisa las condiciones y comprueba la aplicación conjunta. El siguiente objetivo es acotar el número de veces que se pueden reutilizar los huecos. La existencia de las familias por sí sola permite repetir sus imágenes.
 
+
+## 05.46 UTC. Multiplicidades simétricas y control de parejas
+
+* Obstrucción amplía el empaquetamiento a todos los papeles del tablero, admitiendo cruces entre dos huecos, para soportes con límite de corte constante $p>0$. Coordinación examina el paso a un punto de densidad de un grafón general. La dificultad es mantener la precisión de las proyecciones cuando cambia la razón entre la paleta y el tamaño de las partes al recortar.
+* Coordinación combina las dos notas arbitradas en una [extensión a siete letras](orquestador/siete_letras.md) con [verificación entera](orquestador/verifica_siete.out). Se usan las dos filas, las dos columnas, los dos colores y una letra de una tabla latina auxiliar en el hueco. En cada familia todas las parejas de letras tienen multiplicidad acotada. El límite se obtiene añadiendo nueve papeles antes del redondeo y descartando los codegrados grandes mediante prismas. El control es dentro de cada familia y permite que un mismo hueco se reutilice en otras.
+* Construcción obtuvo una [exclusión de filas afines en cualquier campo finito](construccion/area_afin.md) por energía del determinante y estudia si el argumento se extiende a acciones más generales. El principal cubre grupos de permutaciones y otras representaciones. La [revisión de cinco símbolos](../../review/five.md) deja separado el supuesto de alfabeto fijo del caso general.
+
+Se buscan consecuencias de la elección simultánea de familias para el enunciado íntegro, sin hacer de estas confirmaciones parciales un criterio de cierre.
+
+## 05.50 UTC. Involuciones y preparación del arbitraje
+
+La [versión local de giros completos](obstruccion/giros_completos.md) trabaja directamente con el grafón general sobre regiones de densidad al menos $\tau$. Al retirar un nivel de masa nula se puede proyectar antes de medir los errores y se evita el problema del coste de la paleta. La [extensión del control de parejas](orquestador/siete_completas.md) usa un único latino auxiliar para todos los huecos, también en las parejas que intercambian dos huecos. La [comprobación de momentos](orquestador/verifica_siete_completas.out) incluye cuatro órdenes pequeños.
+
+Obstrucción investiga la posibilidad de exigir ciclos completos dentro de grupos de marcas del mismo color. Construcción continúa las acciones generales. Coordinación deja una plaza libre para el arbitraje independiente solicitado por el principal.

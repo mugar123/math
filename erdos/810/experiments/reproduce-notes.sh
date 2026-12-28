@@ -39,14 +39,16 @@ python3 -B review/five-check.py > outputs/scratch/five-review.txt
 diff -u outputs/five-review.txt outputs/scratch/five-review.txt
 python3 -B review/linear-check.py > outputs/scratch/linear-review.txt
 diff -u outputs/linear-review.txt outputs/scratch/linear-review.txt
-for testname in entropia_vecino bosque lateral prismas
+python3 -B review/layers-check.py > outputs/scratch/layers-review.txt
+diff -u outputs/layers-review.txt outputs/scratch/layers-review.txt
+for testname in entropia_vecino bosque lateral prismas siete siete_completas
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
     diff -u "team/810/orquestador/verifica_$testname.out" "outputs/scratch/$testname.out"
 done
 python3 -B team/810/construccion/verifica_inversiones.py > outputs/scratch/inversiones.txt
 diff -u team/810/construccion/verifica_inversiones.txt outputs/scratch/inversiones.txt
-for testname in acoplamiento_huecos cubos_de_fila defecto_hereditario desfase giros_equilibrados marcadas orientaciones_acotadas picos_singulares rango_por_productos tetraedros_orientados
+for testname in acoplamiento_huecos cubos_de_fila defecto_hereditario desfase giros_completos giros_equilibrados marcadas orientaciones_acotadas picos_singulares rango_por_productos tetraedros_orientados
 do
     python3 -B "team/810/obstruccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/obstruccion/verificacion_$testname.txt" "outputs/scratch/$testname.txt"

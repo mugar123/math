@@ -168,6 +168,14 @@ as $q$ grows through prime powers. It also applies to actions of the special lin
 
 For [affine maps](team/810/construccion/area_afin.md) a change of variables produces a determinant, and a large Fourier coefficient forces additive structure. For rows escaping all proper subgroups, [incidences on the projective line and on subfield cosets](notes/projective-incidence.md) control the [operator for paths of length 23](notes/projective-operator.md). The [seventeenth review](review/linear.md) examines these proofs. The [author's checks](outputs/linear-two.txt) enumerate matrices over fields of orders $4,9,25$. The [independent checks](outputs/linear-review.txt) include finite optimizations and the use of weights on individual paths. The original problem allows arbitrary permutations, which need not arise from these actions. This result has no Lean verification.
 
+## Covering empty cells and controlling pairs of labels
+
+For a properly coloured table as in the rectangle selection result, record the two row labels, two column labels, the colour shared by a diagonal and the two labels at the opposite corners. Label empty cells with symbols from a single auxiliary Latin square, disjoint from the original palette. The [seven-label result](team/810/orquestador/siete_letras.md) controls all 21 pairs of these labels at once. Within any one of the selected families, prescribing the values in any two of the seven positions leaves only a bounded number of rectangles.
+
+Now suppose the occupancy masks tend in cut norm to a constant $p>0$. By allowing both opposite corners to be empty, we can [cover almost the whole board](team/810/obstruccion/giros_completos.md) with the opposite corners, with no repeats in the family. For every fixed $\epsilon>0$ the coverage is at least $(1-\epsilon)n^2$ for all large orders. There are at least $cn$ such families without repeating a same-colour diagonal pair, and [the pair bounds persist](team/810/orquestador/siete_completas.md). A local version covers regions of positive limiting density in a nonconstant limit.
+
+The [eighteenth review](review/layers.md) checks the arguments, including a correction to [the description of an example of order 18](review/versions/giros_completos-input.md). The [independent calculation](outputs/layers-review.txt) exhibits a repeated colour after reassignment of the diagonal colours to opposite corners. A cell can also recur in several families. These restrictions leave the original problem open. The results have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -194,6 +202,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check rectangle selection and colour collisions independently | `python3 -B review/turns-check.py` | Python 3 with assertions enabled |
 | Check the five-letter argument independently | `python3 -B review/five-check.py` | Python 3 with assertions enabled |
 | Check the finite-field arguments independently | `python3 -B review/linear-check.py` | Python 3 with assertions enabled |
+| Check the coverage and pair bounds independently | `python3 -B review/layers-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
