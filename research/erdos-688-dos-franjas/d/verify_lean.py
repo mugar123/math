@@ -10,10 +10,10 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[2] / "erdos/688"
-MODULE = "HalfEnergy"
+MODULES = ("HalfEnergy", "Transfer")
 PREFIX = "Erdos688.HalfEnergy."
-SOURCE = HERE / (MODULE + ".lean")
-REQUIRED = {"stability", "local_energy", "budget", "exp_split", "move"}
+REQUIRED = {"HalfEnergy": {"stability", "local_energy", "budget", "exp_split", "move"},
+            "Transfer": {"boundary", "scaled_bound", "increment_nonneg", "increment"}}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -38,9 +38,15 @@ def main():
     for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json"):
         require((base / name).read_bytes() == (PROJECT / name).read_bytes(), "Version " + name)
     audit = PROJECT / "tools/verification/lean/GateAudit.lean"
-    source = SOURCE.read_text()
+    for module in MODULES:
+        verify_module(module, base, audit)
+
+
+def verify_module(module, base, audit):
+    src = HERE / (module + ".lean")
+    source = src.read_text()
     names = re.findall(r"^theorem (\w+)", source, re.M)
-    require(REQUIRED.issubset(names) and len(names) == len(set(names)), "Theorems")
+    require(REQUIRED[module].issubset(names) and len(names) == len(set(names)), "Theorems")
     names = [PREFIX + name for name in names]
     clean = dict(os.environ)
     clean.pop("LEAN_PATH", None)
@@ -49,18 +55,18 @@ def main():
     checker = root / "bin/leanchecker"
     version = execute([lean, "--version"], base, clean)
     require("version 4.36.0," in version, version)
-    print("Lean 4.36.0", MODULE, hashlib.sha256(SOURCE.read_bytes()).hexdigest(), flush=True)
+    print("Lean 4.36.0", module, hashlib.sha256(src.read_bytes()).hexdigest(), flush=True)
     envpath = execute(["lake", "env", "printenv", "LEAN_PATH"], base, clean).strip()
     envpath = os.pathsep.join(str((base / p).resolve()) for p in envpath.split(os.pathsep) if p)
     with tempfile.TemporaryDirectory(prefix="half-energy-") as target:
-        shutil.copyfile(SOURCE, Path(target) / SOURCE.name)
+        shutil.copyfile(src, Path(target) / src.name)
         paths = target + os.pathsep + envpath
         env = dict(clean, LEAN_PATH=paths)
-        execute([lean, "-DwarningAsError=true", "-o", MODULE + ".olean", SOURCE.name], target, env)
-        out = execute([checker, "-v", MODULE], target, env)
-        require(("replaying " + MODULE) in out.splitlines(), "No replay")
+        execute([lean, "-DwarningAsError=true", "-o", module + ".olean", src.name], target, env)
+        out = execute([checker, "-v", module], target, env)
+        require(("replaying " + module) in out.splitlines(), "No replay")
         report = execute([lean, "--run", audit, "--nonce", "halves", "--path", paths,
-                          "--modules", MODULE, "--theorems", ",".join(names)], target, clean)
+                          "--modules", module, "--theorems", ",".join(names)], target, clean)
         rows = [s.split("\t")[1:] for s in report.splitlines() if s.startswith("halves\t")]
         for name in names:
             require(["KIND", name, "theorem"] in rows, "Missing " + name)
