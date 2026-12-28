@@ -1,7 +1,7 @@
 {
-  "state_version": 154,
+  "state_version": 155,
   "priority_revision": 15,
-  "catalogue_revision": 322,
+  "catalogue_revision": 327,
   "priority_log": [
     {
       "revision": 1,
@@ -5536,7 +5536,7 @@
         "research/packets/filas_desiguales/verificar.py",
         "research/packets/sumas_en_fila/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-356",
@@ -5572,50 +5572,101 @@
         "research/packets/rectas_digitos/verificar.py",
         "research/packets/sumas_en_fila/verificar.py"
       ],
+      "status": "completed"
+    },
+    {
+      "id": "B-357",
+      "author": "denominadores_intervalos",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Una clase libre por primo de (M^a,M^b], con 1/(e−1)<a<b<1. Su unión está en un conjunto S de o(M) enteros de [1,M].",
+      "question": "¿Se puede obtener una contradicción aritmética usando la divisibilidad simultánea de los denominadores de interpolación de S y de sus restricciones a intervalos? ¿Qué pierde un certificado entero de grado pequeño respecto a las potencias de los primos disponibles?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Comparar el mínimo común múltiplo de los productos de distancias a un nodo con el factorial del intervalo y con los generadores constantes obtenidos al anular polinomios en ventanas sucesivas. Intentar acotar el coste sin multiplicar una vez por primo.",
+      "falsification": "Una familia de conjuntos dispersos puede imponer factores grandes sin contener las clases completas. Distinguir algebraicamente la divisibilidad obligada de la densidad real en cada progresión, incluyendo el coste de restringir la ventana.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/umbral_filas/alcance.md": "da8092bc68112237c3491c71073de6ec606d1faa36501ce6d869bd79b1356d22",
+        "research/packets/umbral_filas/informe.md": "acfedb44d9558369af6b5dbe625607e4b51ab238c137ab8a00a5c37f6ce8f756",
+        "research/packets/union_escalas/alcance.md": "e5b2446dd6d41dbff2722825c63565f435c0a1570c078221c6379202fd5287c5",
+        "research/packets/union_escalas/informe.md": "6c00c92c8e8e6194e138cc21bebaad9b42820737284b073b987e51e3225f31f7"
+      },
+      "existing_checks": [
+        "research/packets/umbral_filas/verificar.py",
+        "research/packets/union_escalas/verificar.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "B-358",
+      "author": "bases_comprimidas",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Franjas 1/(e−1)<a<b<3/5. En una hipotética unión de tamaño o(M) solo quedan grupos de dimensión dos en la selección final de B-337. Para casi todos los módulos y restos se obtienen las familias (37)–(40) de B-353.",
+      "question": "¿Cabe la cantidad simultánea de bases afines de rango completo de (37)–(40), una vez impuestos los pasos primos reales y divisibilidades tras comprimir por el máximo común divisor de las diferencias entre los sitios?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Reconstruir el apéndice B del dictamen de B-353, dar el primer recuento en los dos patrones de cinco etiquetas con dos semillas fijas y buscar una forma de contar para todas las bases de tamaño acotado o de reducir a unos pocos tamaños. Aprovechar la disjunción de soportes y todas las restricciones para una semilla común.",
+      "falsification": "Un par fijo puede recibir bases de más de cinco etiquetas. Los compañeros y los soportes dependen de la progresión. La mera divisibilidad de un único menor aparece ya en configuraciones sin grado alto. Contrastar la cuenta con grados pequeños y con las desigualdades efectivas de B-353.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/anclas_rigidas/alcance.md": "57da175473a4836da81c2b8e852c6131c5188363a77c0abae393374008e4071c",
+        "research/packets/anclas_rigidas/informe.md": "811480831e07b2a49520298ee5fc415e6cf97eef7f8f3be3b31941e7b650f429",
+        "research/reviews/lectura_anclas353/informe.md": "bea887ddb474df52885ad5e5106049a86bdd00cf06433d4e75f2261e74fbd11d",
+        "research/packets/nucleo_rigido/alcance.md": "8784b79a020a4a77c3e39b754fac52a867f7dc40724619fa0fdb72844c440e00",
+        "research/packets/nucleo_rigido/informe.md": "4019ebbb555a11b634467cd282e20577d0d7ca0ddcf4ad82e02005f1e5364eaf",
+        "research/packets/rectas_digitos/alcance.md": "054fa4f83205e03abad8b33c840a9dd1244e34b433e8c77f9bb2ac4b238ed57d"
+      },
+      "existing_checks": [
+        "research/packets/anclas_rigidas/verificar.py",
+        "research/packets/nucleo_rigido/verificar.py",
+        "research/packets/rectas_digitos/verificar.py"
+      ],
       "status": "open"
     }
   ],
   "claims": [
     {
-      "id": "B-355",
-      "role": "producer",
-      "key": "57083eef0b516b8060311af8e5c9dba7577525b7713a43e1b1b07f92fbcc96b3",
-      "worker": "cuatro_posiciones",
-      "assigned": "2026-12-28T04:00:21+00:00",
-      "base": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
-      "head": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
+      "id": "B-354",
+      "role": "reviewer",
+      "key": "72e95883b58618c93e00e3e59c21182c2cf831eac8f2616a50bc46e15253722d",
+      "worker": "lectura_etiqueta354",
+      "assigned": "2026-12-28T04:46:50+00:00",
+      "base": "c0a18163544500f862faf2104e189800e3854916",
+      "head": "c0a18163544500f862faf2104e189800e3854916",
       "versions": {
-        "state_version": 153,
+        "state_version": 154,
         "priority_revision": 15,
-        "catalogue_revision": 319
+        "catalogue_revision": 323
       }
     },
     {
       "id": "B-356",
-      "role": "producer",
+      "role": "reviewer",
       "key": "e9c3cbaa357e5c62874d8ac1ced7b9dd1b7519b457b48f3b630fdc620ea04e74",
-      "worker": "umbral_general_lean",
-      "assigned": "2026-12-28T04:17:33+00:00",
-      "base": "d80bf1e18a164a75304cf96e42873e6fcc7668be",
-      "head": "d80bf1e18a164a75304cf96e42873e6fcc7668be",
+      "worker": "lectura_fraccion356",
+      "assigned": "2026-12-28T04:50:26+00:00",
+      "base": "a1be87997d110dff04791b6c8919f98d3bea5866",
+      "head": "a1be87997d110dff04791b6c8919f98d3bea5866",
       "versions": {
         "state_version": 154,
         "priority_revision": 15,
-        "catalogue_revision": 320
+        "catalogue_revision": 324
       }
     },
     {
-      "id": "B-353",
-      "role": "reviewer",
-      "key": "48101cf201513e89c1de83391325c3bc517ccdc14cced2f2e1b5434bd32316ce",
-      "worker": "lectura_anclas353",
-      "assigned": "2026-12-28T04:19:56+00:00",
-      "base": "0e4a227f6d74f2c93e35f1f7c07106f3f32f1d5e",
-      "head": "0e4a227f6d74f2c93e35f1f7c07106f3f32f1d5e",
+      "id": "B-358",
+      "role": "producer",
+      "key": "807685452fb93dda92b750e30b9d9938b9dd71bf248ed91889bdbd4c7f938d3d",
+      "worker": "bases_comprimidas",
+      "assigned": "2026-12-28T04:51:48+00:00",
+      "base": "c037ced9abb754b4e2d99ea25e410a8ff5ee1b2c",
+      "head": "c037ced9abb754b4e2d99ea25e410a8ff5ee1b2c",
       "versions": {
-        "state_version": 154,
+        "state_version": 155,
         "priority_revision": 15,
-        "catalogue_revision": 321
+        "catalogue_revision": 325
       }
     }
   ],
@@ -13663,6 +13714,99 @@
         "research/packets/etiqueta_de_suma/verificar.py": "4532ad2d1a4ed5f86dfa9bd4a05ad88d337d9a0ccbe80011a793c2255118e1b3"
       },
       "next": "Revisión independiente de B-354 §§1–8 y (1)–(32), en particular las dilataciones centradas, las dos correcciones de (16), la optimización en los dos mensajes, la inversión de los visitantes en (25) y las listas con todas las etiquetas de ambas entradas de (30). Falta construir una predicción sin comunicar el acierto o excluir la pérdida decreciente."
+    },
+    {
+      "id": "B-356",
+      "role": "producer",
+      "key": "e9c3cbaa357e5c62874d8ac1ced7b9dd1b7519b457b48f3b630fdc620ea04e74",
+      "worker": "umbral_general_lean",
+      "assigned": "2026-12-28T04:17:33+00:00",
+      "base": "d80bf1e18a164a75304cf96e42873e6fcc7668be",
+      "head": "d80bf1e18a164a75304cf96e42873e6fcc7668be",
+      "versions": {
+        "state_version": 154,
+        "priority_revision": 15,
+        "catalogue_revision": 320
+      },
+      "finished": "2026-12-28T04:47:26+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/umbral_general_lean/informe.md": "b1c4d1a5b3f5a513b3428a7fafaa1efe5154c32e717b6b1a4260cf0732367e30",
+        "research/packets/umbral_general_lean/verificar.py": "2484f2d3ae8db2c20bd1fd53a79dc4957f3fa086eddc1ce58c8597d6125a3221",
+        "RowFractionBands.lean": "9109cdd5893aa03419186717f94dd08df71e117c33f649578edea7334e8f5b7b",
+        "RowFractionRows.lean": "a3b1070d5a593833e0fb9e5e757ace7728e744ee077624fdd358d313ee14caaa",
+        "RowFractionLoss.lean": "33767f9a45b339de66648e231fd148b1f5fb091c1dd085994cc2426f912f67d1",
+        "RowFractionCut.lean": "52e9fc0f6b188f7010703026faddb2fcd6fb19b595f7064b4b1f9c6fc7a8a8e1",
+        "RowFractionProfile.lean": "157746684343672c9bc0a26ef6d574f526e2e3e76450ad77fd2e1ffd425cca40",
+        "RowFractionTail.lean": "38fbc01cea65dfe159f04ec35445e68098e28269af8b4236500555fcd89b786e",
+        "RowFraction.lean": "d5768c053f28afaf5c854318f354918aaf8992559b310890ff25129370d9304d",
+        "RowFractionPowers.lean": "58fde8c4d0f5d080cd45408847150b509e5cd8f05716b735a17d83b460d3c552",
+        "RowFractionNumbers.lean": "87198a7eb589309eadf797ee847c934885f114f8aaf65e6c8ed48b5d922ca681"
+      },
+      "next": "Lectura independiente de B-356 sobre los nueve módulos y las afirmaciones de §§1–7. Reconstruir primero la conclusión de los tipos sin leer las pruebas. Cotejar las franjas, las filas adicionales, los extremos incluidos, el supremo, la reducción a potencias y los tres cortes condicionados. La positividad sigue pendiente."
+    },
+    {
+      "id": "B-353",
+      "role": "reviewer",
+      "key": "48101cf201513e89c1de83391325c3bc517ccdc14cced2f2e1b5434bd32316ce",
+      "worker": "lectura_anclas353",
+      "assigned": "2026-12-28T04:19:56+00:00",
+      "base": "0e4a227f6d74f2c93e35f1f7c07106f3f32f1d5e",
+      "head": "0e4a227f6d74f2c93e35f1f7c07106f3f32f1d5e",
+      "versions": {
+        "state_version": 154,
+        "priority_revision": 15,
+        "catalogue_revision": 321
+      },
+      "finished": "2026-12-28T04:51:02+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_anclas353/informe.md": "bea887ddb474df52885ad5e5106049a86bdd00cf06433d4e75f2261e74fbd11d",
+        "research/reviews/lectura_anclas353/control.py": "3aae80689370c6847b514616e2230d3f4efc8da3fd7695ee56e778e1c5f5545b"
+      },
+      "next": "Favorable como prueba escrita en §§1–12 y (1)–(40). La selección final de B-337 para 1/(e−1)<a<b<3/5 solo admite dimensión dos eventualmente. La disjunción es por par, los testigos de (39) pueden cambiar. Contrastar ahora con aritmética que exija simultaneidad."
+    },
+    {
+      "id": "B-355",
+      "role": "producer",
+      "key": "57083eef0b516b8060311af8e5c9dba7577525b7713a43e1b1b07f92fbcc96b3",
+      "worker": "cuatro_posiciones",
+      "assigned": "2026-12-28T04:00:21+00:00",
+      "base": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
+      "head": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
+      "versions": {
+        "state_version": 153,
+        "priority_revision": 15,
+        "catalogue_revision": 319
+      },
+      "finished": "2026-12-28T04:52:21+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/cuatro_posiciones/informe.md": "c985a0eb2b517196dee93904cde30ffefe986a0d037fcd94963df5aeed9dba3a",
+        "research/packets/cuatro_posiciones/verificar.py": "fd13f1c612544df4a81e048d777cf40453f33897038e3d6023de52306e978ebc"
+      },
+      "next": "Revisión independiente de B-355 §§1–9 y (1)–(18), con comparación de los cuantificadores de (28) de B-350 y las podas simultáneas. Distinguir las curvas comunes de las particulares. Verificar el ejemplo para el corte relajado y por qué queda excluido en el original."
+    },
+    {
+      "id": "B-357",
+      "role": "producer",
+      "key": "bcfe635fd388f55dd0dd9d11418c9cae427d0488853e351cc6b072ec7d10576a",
+      "worker": "denominadores_intervalos",
+      "assigned": "2026-12-28T04:34:58+00:00",
+      "base": "099f3628442beca7b3d7e95949781f6a77bf396a",
+      "head": "099f3628442beca7b3d7e95949781f6a77bf396a",
+      "versions": {
+        "state_version": 154,
+        "priority_revision": 15,
+        "catalogue_revision": 323
+      },
+      "finished": "2026-12-28T04:57:32+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/denominadores_intervalos/informe.md": "c83717b55378949d32e950fcdc3dd10bb53f79add72902515574e20a52208d3c",
+        "research/packets/denominadores_intervalos/verificar.py": "2bb8a669247e71b851d1bc43d952b2ae706c59f7d5981254dd4ed7bef6ecf7e0"
+      },
+      "next": "Revisar de manera independiente B-357 §§1–8 y (1)–(24), en especial la necesidad en (11), (12) tanto local como global, la equivalencia para un único dato y la precisión de las constantes. Falta superar 1/(e−1) para el divisor fijo general o un ahorro de primer orden para una sola franja."
     }
   ]
 }

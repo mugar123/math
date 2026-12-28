@@ -1,0 +1,61 @@
+d5768c053f28afaf5c854318f354918aaf8992559b310890ff25129370d9304d  RowFraction.lean
+'Erdos688.RowFraction.combined_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.combined_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.tail_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RowFraction
+9109cdd5893aa03419186717f94dd08df71e117c33f649578edea7334e8f5b7b  RowFractionBands.lean
+'Erdos688.RowFraction.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.minimum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.fraction_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.le_density_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.le_density_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RowFractionBands
+52e9fc0f6b188f7010703026faddb2fcd6fb19b595f7064b4b1f9c6fc7a8a8e1  RowFractionCut.lean
+'Erdos688.RowFraction.holes_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.exclude_of_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.limit_of_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.limit_of_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.below_baseline_of_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.below_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RowFractionCut
+33767f9a45b339de66648e231fd148b1f5fb091c1dd085994cc2426f912f67d1  RowFractionLoss.lean
+'Erdos688.RowFraction.finite_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.tendsto_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.charged_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RowFractionLoss
+87198a7eb589309eadf797ee847c934885f114f8aaf65e6c8ed48b5d922ca681  RowFractionNumbers.lean
+'Erdos688.RowFraction.cut_10504' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.cut_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.cut_seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.below36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.limit_of_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.limit_of_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RowFractionNumbers
+58fde8c4d0f5d080cd45408847150b509e5cd8f05716b735a17d83b460d3c552  RowFractionPowers.lean
+'Erdos688.RowFraction.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.powers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.cubes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RowFractionPowers
+157746684343672c9bc0a26ef6d574f526e2e3e76450ad77fd2e1ffd425cca40  RowFractionProfile.lean
+'Erdos688.RowFraction.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RowFractionProfile
+a3b1070d5a593833e0fb9e5e757ace7728e744ee077624fdd358d313ee14caaa  RowFractionRows.lean
+'Erdos688.RowFraction.sum_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.length_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.RowFraction.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RowFractionRows
+38fbc01cea65dfe159f04ec35445e68098e28269af8b4236500555fcd89b786e  RowFractionTail.lean
+'Erdos688.RowFraction.tail_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RowFractionTail

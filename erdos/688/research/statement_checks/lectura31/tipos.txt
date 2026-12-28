@@ -1,0 +1,337 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+Overlap.lean · Erdos688 · testPrime hits total
+PrimeBridge.lean · Erdos688.PrimeBridge · Admissible primes
+PairCount.lean · Erdos688.PrimeBridge · smallPrimes
+Rows.lean · Erdos688.Rows · redundancy
+Bands.lean · Erdos688.Bands · band
+Energy.lean · Erdos688.Energy · degree
+BandLoss.lean · Erdos688.Redundancy · lost missing nominal
+LocalProblem.lean · Erdos688.Local · mods covered rowActive
+RepairGreedy.lean · Erdos688.Repair · Hit missed
+SeventhCompletion.lean · Erdos688.Seventh · toll conserve missed_card complete
+SeventhProduct.lean · Erdos688.Seventh · toll_upper
+SeventhTail.lean · Erdos688.Seventh · wt kernel kernel_eventually
+SeventhCubes.lean · Erdos688.Seventh · Cubes
+FixedUnion.lean · Erdos688.Local · target OneEighth
+RowFractionBands.lean · Erdos688.RowFraction · sites Uniform minimum fraction density attained minimum_le fraction_bounds le_density_of_uniform le_density_iff
+RowFractionRows.lean · Erdos688.RowFraction · charged sum_charged length_bounds scale transfer
+RowFractionLoss.lean · Erdos688.RowFraction · lower finite_charged tendsto_lower charged_lower loss
+RowFractionCut.lean · Erdos688.RowFraction · holes_of_margin holes exclude_of_holes exclude limit_of_exclusion limit_of_liminf limit critical below_baseline_of_liminf below_baseline
+RowFractionProfile.lean · Erdos688.RowFraction · product_bound completed density_le
+RowFractionTail.lean · Erdos688.RowFraction · tailGain tail_charged
+RowFraction.lean · Erdos688.RowFraction · combined_loss combined_holes tail_positive improvedCut improved strict shifted
+RowFractionPowers.lean · Erdos688.RowFraction · trim blocks powers_iff cubes_iff
+RowFractionNumbers.lean · Erdos688.RowFraction · cut_10504 cut_eighth cut_seventh below36 limit_of_eighth limit_of_cubes
+
+def IsPrime (p : Nat) : Prop :=
+  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+def testPrime (p : Nat) : Bool :=
+  2 ≤ p && (List.range' 2 (p-2)).all (fun j => p % j != 0)
+
+def hits (ps : List Nat) (a : Nat → Nat) (m : Nat) : List Nat :=
+  ps.filter (fun p => a p % p == m % p)
+
+def total (ps : List Nat) (a : Nat → Nat) (m : Nat) :=
+  (hits ps a m).length
+
+def Admissible (n p : Nat) : Prop :=
+  IsPrime p ∧ n ^ 9 < p ^ 25 ∧ p ≤ n
+
+def primes (n : Nat) : List Nat :=
+  (List.range (n + 1)).filter (fun p => testPrime p && decide (n ^ 9 < p ^ 25))
+
+def smallPrimes (n : Nat) : List Nat :=
+  (primes n).filter (fun p => p * p ≤ n)
+
+def redundancy (n : ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (total (primes n) a m - 1)
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def degree (S : Finset ℕ) (a : ℕ → ℕ) (m : ℕ) :=
+  (S.filter fun p => a p % p = m % p).card
+
+def lost (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  ∑ m ∈ (List.range' 1 n).toFinset, (degree P a m - 1)
+
+def missing (n : ℕ) (P : Finset ℕ) (a : ℕ → ℕ) :=
+  (List.range' 1 n).toFinset.filter fun m => degree P a m = 0
+
+noncomputable def nominal (n : ℕ) (P : Finset ℕ) :=
+  (P.toList.map (fun p => (n+p-1)/p)).sum
+
+def mods (L p : ℕ) := (Finset.Ioc p L).filter Nat.Prime
+
+def covered (L p : ℕ) (b : ℕ → ℕ) :=
+  (Finset.Icc 1 L).filter fun i => ∃ q ∈ mods L p, b q % q = i % q
+
+def rowActive (n : ℕ) (a : ℕ → ℕ) (p : ℕ) :=
+  ((List.range' 1 n).toFinset.filter fun m =>
+    a p % p = m % p ∧ ∃ q ∈ mods (n/p) p, a q % q = m % q).card
+
+def Hit (P : Finset ℕ) (g : ℕ → ℕ) (i : ℕ) : Prop :=
+  ∃ p ∈ P, g p % p = i % p
+
+noncomputable def missed (X P : Finset ℕ) (g : ℕ → ℕ) := by
+  classical
+  exact X.filter fun i => ¬ Hit P g i
+
+noncomputable def toll (P : Finset ℕ) : ℝ := ∑ p ∈ P, ((p : ℝ) - 1)⁻¹
+
+theorem conserve (X P : Finset ℕ) (hp : ∀ p ∈ P, 1 < p) :
+    ∃ g : ℕ → ℕ, (X.card : ℝ) ≤ Real.exp (toll P) * (missed X P g).card
+
+theorem missed_card (M k : ℕ) (b : ℕ → ℕ) :
+    (covered M k b).card + (missed (Icc 1 M) (mods M k) b).card = M
+
+theorem complete {M k : ℕ} {d : ℝ}
+    (h : ∀ g, d * M ≤ ((covered M k g).card : ℝ)) (p : ℕ) (b : ℕ → ℕ) :
+    (1 - (1-d) * Real.exp (toll (mods p k))) * M ≤ ((covered M p b).card : ℝ)
+
+theorem toll_upper {k p : ℕ} (hk : 1 < k) (h : k ≤ p) :
+    toll (mods p k) ≤ Real.log (Real.log p) - Real.log (Real.log k) + 7 / Real.log k
+
+noncomputable def wt (p : ℕ) := Real.log p / (p:ℝ)
+
+noncomputable def kernel (L : ℝ) (p : ℕ) := wt p / (L - Real.log p)
+
+theorem kernel_eventually {u v e : ℝ} (hu : 0 < u) (huv : u < v) (hv : v < 1) (he : 0 < e) :
+    ∀ᶠ n : ℕ in atTop, ∑ p ∈ band n u v, kernel (Real.log n) p ≤
+      Real.log ((1-u)/(1-v)) + e
+
+def Cubes : Prop :=
+  ∀ d : ℝ, d < 1/7 → ∀ᶠ j : ℕ in atTop, ∀ b : ℕ → ℕ,
+    d * ((8^j : ℕ) : ℝ) ≤ ((covered (8^j) (4^j) b).card : ℝ)
+
+noncomputable def target (L : ℕ) (b : ℕ → ℕ) := by
+  classical
+  exact (Finset.Icc 1 L).filter fun i => ∃ q ∈ band L (3/4) (99/100), b q % q = i % q
+
+def OneEighth : Prop :=
+  ∀ᶠ L : ℕ in atTop, ∀ b : ℕ → ℕ, L ≤ 8 * (target L b).card
+
+noncomputable def sites (a b : ℝ) (M : ℕ) (z : ℕ → ℕ) : Finset ℕ := by
+  classical
+  exact (Icc 1 M).filter fun i => ∃ q ∈ band M a b, z q % q = i % q
+
+def Uniform (a b δ : ℝ) : Prop :=
+  ∀ᶠ M : ℕ in atTop, ∀ z : ℕ → ℕ, δ * M ≤ ((sites a b M z).card : ℝ)
+
+noncomputable def minimum (a b : ℝ) (M : ℕ) : ℕ :=
+  sInf (Set.range fun z => (sites a b M z).card)
+
+noncomputable def fraction (a b : ℝ) (M : ℕ) : ℝ :=
+  (minimum a b M : ℝ) / M
+
+noncomputable def density (a b : ℝ) : ℝ :=
+  liminf (fraction a b) atTop
+
+theorem attained (a b : ℝ) (M : ℕ) :
+    ∃ z, (sites a b M z).card = minimum a b M
+
+theorem minimum_le (a b : ℝ) (M : ℕ) (z : ℕ → ℕ) :
+    minimum a b M ≤ (sites a b M z).card
+
+theorem fraction_bounds (a b : ℝ) (M : ℕ) :
+    0 ≤ fraction a b M ∧ fraction a b M ≤ 1
+
+theorem le_density_of_uniform {a b δ : ℝ} (h : Uniform a b δ) :
+    δ ≤ density a b
+
+theorem le_density_iff {a b δ : ℝ} :
+    δ ≤ density a b ↔ ∀ d : ℝ, d < δ → Uniform a b d
+
+def charged (n : ℕ) (P : Finset ℕ) (z : ℕ → ℕ) (p : ℕ) : ℕ :=
+  ((List.range' 1 n).toFinset.filter fun m =>
+    z p % p = m % p ∧ ∃ q ∈ P, p < q ∧ z q % q = m % q).card
+
+theorem sum_charged (n : ℕ) (P : Finset ℕ) (z : ℕ → ℕ) :
+    ∑ p ∈ P, charged n P z p = lost n P z
+
+theorem length_bounds {n p : ℕ} {v : ℝ} (hn : 1 ≤ n) (hp : p.Prime)
+    (hpv : (p:ℝ) ≤ (n:ℝ)^v) :
+    (n:ℝ)^(1-v) ≤ (n:ℝ)/p ∧ (n:ℝ)/p < ((n/p+1:ℕ) : ℝ)
+
+theorem scale {n p : ℕ} {a b v : ℝ} (hn : 1 ≤ n) (hp : p.Prime)
+    (hpv : (p:ℝ) ≤ (n:ℝ)^v) (ha : 0 < a) (hb : b ≤ 1) (hv : v ≤ a/(1+a)) :
+    (n:ℝ)^(1-v) ≤ (n:ℝ)/p ∧ (n:ℝ)/p < ((n/p+1:ℕ) : ℝ) ∧
+      ∀ q ∈ band (n/p+1) a b, p < q ∧ q ≤ n
+
+theorem transfer {n p : ℕ} {P Q : Finset ℕ} (z : ℕ → ℕ)
+    (hp : 0 < p) (hQ : ∀ q ∈ Q, q.Prime ∧ p < q ∧ q ∈ P) :
+    ∃ y : ℕ → ℕ, ((Icc 1 (n/p+1)).filter fun i => ∃ q ∈ Q, y q % q = i % q).card ≤
+      charged n P z p + 1
+
+noncomputable def lower (u v d : ℝ) (n : ℕ) : ℝ :=
+  d * (∑ p ∈ band n u v, (p:ℝ)⁻¹) - ((band n u v).card : ℝ) / n
+
+theorem finite_charged {n : ℕ} {a b u v d c : ℝ} (hn : 1 ≤ n)
+    (ha : 0 < a) (hb : b ≤ 1) (hv : v ≤ a/(1+a)) (hd : 0 ≤ d)
+    (h : ∀ M : ℕ, (n:ℝ)^(1-v) ≤ M → ∀ y : ℕ → ℕ, d*M ≤ ((sites a b M y).card : ℝ))
+    (hc : c ≤ u) (z : ℕ → ℕ) :
+    (n:ℝ) * lower u v d n ≤ ∑ p ∈ band n u v, (charged n (band n c 1) z p : ℝ)
+
+theorem tendsto_lower {u v : ℝ} (hu : 0 < u) (huv : u < v) (hv : v ≤ 1) (d : ℝ) :
+    Tendsto (lower u v d) atTop (𝓝 (d * Real.log (v/u)))
+
+theorem charged_lower {a b u v δ w : ℝ} (ha : 0 < a) (hb : b ≤ 1)
+    (hu : 0 < u) (huv : u < v) (hv : v ≤ a/(1+a))
+    (hδ : 0 < δ) (h : δ ≤ density a b) (hw : w < δ * Real.log (v/u)) :
+    ∀ᶠ n : ℕ in atTop, ∀ c : ℝ, c ≤ u → ∀ z : ℕ → ℕ,
+      (n:ℝ) * w < ∑ p ∈ band n u v, (charged n (band n c 1) z p : ℝ)
+
+theorem loss {a b u v δ w : ℝ} (ha : 0 < a) (hb : b ≤ 1)
+    (hu : 0 < u) (huv : u < v) (hv : v ≤ a/(1+a))
+    (hδ : 0 < δ) (h : δ ≤ density a b) (hw : w < δ * Real.log (v/u)) :
+    ∀ᶠ n : ℕ in atTop, ∀ c : ℝ, c ≤ u → ∀ z : ℕ → ℕ,
+      (n:ℝ) * w < (lost n (band n c 1) z : ℝ)
+
+theorem holes_of_margin {c ρ r : ℝ} (hc : 0 < c) (hc1 : c < 1)
+    (h : ∀ w < ρ, ∀ᶠ n : ℕ in atTop, ∀ z : ℕ → ℕ,
+      (n:ℝ) * w < (lost n (band n c 1) z : ℝ))
+    (hr : r < 1 + ρ + Real.log c) :
+    ∀ᶠ n : ℕ in atTop, ∀ z : ℕ → ℕ,
+      (n:ℝ) * r < ((missing n (band n c 1) z).card : ℝ)
+
+theorem holes {a b u v δ c r : ℝ} (ha : 0 < a) (hb : b ≤ 1)
+    (huv : u < v) (hv : v ≤ a/(1+a)) (hδ : 0 < δ) (h : δ ≤ density a b)
+    (hc : 0 < c) (hcu : c ≤ u) (hr : r < 1 + δ * Real.log (v/u) + Real.log c) :
+    ∀ᶠ n : ℕ in atTop, ∀ z : ℕ → ℕ,
+      (n:ℝ) * r < ((missing n (band n c 1) z).card : ℝ)
+
+theorem exclude_of_holes {c : ℝ}
+    (h : ∀ᶠ n : ℕ in atTop, ∀ z : ℕ → ℕ,
+      (n:ℝ) * 0 < ((missing n (band n c 1) z).card : ℝ)) :
+    ∀ᶠ n : ℕ in atTop, ¬ Erdos688Prop n c
+
+theorem exclude {a b u v δ c : ℝ} (ha : 0 < a) (hb : b ≤ 1)
+    (huv : u < v) (hv : v ≤ a/(1+a)) (hδ : 0 < δ) (h : δ ≤ density a b)
+    (hc : Real.exp (-1 - δ * Real.log (v/u)) < c) (hcu : c ≤ u) :
+    ∀ᶠ n : ℕ in atTop, ¬ Erdos688Prop n c
+
+theorem limit_of_exclusion {C v : ℝ} (hC : 0 < C) (hv : C < v)
+    (h : ∀ c : ℝ, C < c → c < v → ∀ᶠ n : ℕ in atTop, ¬ Erdos688Prop n c) :
+    limsup epsilonFunction atTop ≤ C
+
+theorem limit_of_liminf {a b u v δ : ℝ} (ha : 0 < a) (hb : b ≤ 1)
+    (hu : Real.exp (-1) ≤ u) (huv : u < v) (hv : v ≤ a/(1+a))
+    (hδ : 0 < δ) (h : δ ≤ density a b) :
+    limsup epsilonFunction atTop ≤ Real.exp (-1 - δ * Real.log (v/u))
+
+theorem limit {a b u v δ : ℝ} (ha : 0 < a) (hb : b ≤ 1)
+    (hu : Real.exp (-1) ≤ u) (huv : u < v) (hv : v ≤ a/(1+a))
+    (hδ : 0 < δ) (h : Uniform a b δ) :
+    limsup epsilonFunction atTop ≤ Real.exp (-1 - δ * Real.log (v/u))
+
+theorem critical {a : ℝ} (ha : 1/(Real.exp 1 - 1) < a) :
+    0 < a ∧ Real.exp (-1) < a/(1+a)
+
+theorem below_baseline_of_liminf {a b δ : ℝ}
+    (ha : 1/(Real.exp 1 - 1) < a) (hb : b ≤ 1)
+    (hδ : 0 < δ) (h : δ ≤ density a b) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem below_baseline {a b δ : ℝ}
+    (ha : 1/(Real.exp 1 - 1) < a) (hb : b ≤ 1)
+    (hδ : 0 < δ) (h : Uniform a b δ) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem product_bound {a C : ℝ} (ha : 0 < a) (hC : 1 < C) :
+    ∀ᶠ M : ℕ in atTop, ∀ S : ℝ, 0 < S → S ≤ Real.log M →
+      ∀ p : ℕ, a*S ≤ Real.log p →
+        Real.exp (toll (mods p ⌊(M:ℝ)^a⌋₊)) ≤ C^2 * (Real.log p / (a*S))
+
+theorem completed {a b d : ℝ} (ha : 0 < a) (hb : b ≤ 1) (hd : d < 1)
+    (h : d < density a b) :
+    ∀ᶠ M : ℕ in atTop, ∀ S : ℝ, 0 < S → S ≤ Real.log M →
+      ∀ p : ℕ, a*S ≤ Real.log p → ∀ z : ℕ → ℕ,
+        (1 - (1-d)/a * (Real.log p / S)) * M ≤ ((covered M p z).card : ℝ)
+
+theorem density_le {a b : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) (hb : b ≤ 1) :
+    density a b ≤ 1-a
+
+noncomputable def tailGain (a v s δ : ℝ) : ℝ :=
+  Real.log (s/v) - (1-δ)/a * Real.log ((1-v)/(1-s))
+
+theorem tail_charged {a b δ v s w : ℝ} (ha : 0 < a) (hb : b ≤ 1)
+    (hv : a/(1+a) ≤ v) (hvs : v < s) (hs : s < 1)
+    (hδ : δ ≤ 1) (h : δ ≤ density a b) (hw : w < tailGain a v s δ) :
+    ∀ᶠ n : ℕ in atTop, ∀ c : ℝ, c ≤ v → ∀ z : ℕ → ℕ,
+      (n:ℝ) * w < ∑ p ∈ band n v s, (charged n (band n c 1) z p : ℝ)
+
+theorem combined_loss {a b c v s δ w : ℝ} (ha : 0 < a) (hb : b ≤ 1)
+    (hc : 0 < c) (hcv : c < v) (hv : v = a/(1+a)) (hvs : v < s) (hs : s < 1)
+    (hδ : 0 < δ) (hδ1 : δ ≤ 1) (h : δ ≤ density a b)
+    (hw : w < δ * Real.log (v/c) + tailGain a v s δ) :
+    ∀ᶠ n : ℕ in atTop, ∀ z : ℕ → ℕ, (n:ℝ) * w < (lost n (band n c 1) z : ℝ)
+
+theorem combined_holes {a b c v s δ r : ℝ} (ha : 0 < a) (hb : b ≤ 1)
+    (hc : 0 < c) (hcv : c < v) (hv : v = a/(1+a)) (hvs : v < s) (hs : s < 1)
+    (hδ : 0 < δ) (hδ1 : δ ≤ 1) (h : δ ≤ density a b)
+    (hr : r < 1 + (δ * Real.log (v/c) + tailGain a v s δ) + Real.log c) :
+    ∀ᶠ n : ℕ in atTop, ∀ z : ℕ → ℕ,
+      (n:ℝ) * r < ((missing n (band n c 1) z).card : ℝ)
+
+theorem tail_positive {a v s δ : ℝ} (ha : 0 < a) (hv : 0 < v)
+    (hvs : v < s) (hs : s < 1) (hδ : δ < 1) (he : s = a/(1+a-δ)) :
+    0 < tailGain a v s δ
+
+noncomputable def improvedCut (a δ : ℝ) : ℝ :=
+  let v := a/(1+a)
+  let s := a/(1+a-δ)
+  Real.exp ((-1 - δ * Real.log v - tailGain a v s δ)/(1-δ))
+
+theorem improved {a b δ : ℝ} (ha : 1/(Real.exp 1 - 1) ≤ a) (hab : a < b)
+    (hb : b ≤ 1) (hδ : 0 < δ) (h : δ ≤ density a b) :
+    limsup epsilonFunction atTop ≤ improvedCut a δ ∧
+      improvedCut a δ < Real.exp (-1 - δ * Real.log ((a/(1+a))/Real.exp (-1))) ∧
+      Real.exp (-1 - δ * Real.log ((a/(1+a))/Real.exp (-1))) ≤ Real.exp (-1)
+
+theorem strict {a b δ : ℝ} (ha : 1/(Real.exp 1 - 1) ≤ a) (hab : a < b)
+    (hb : b ≤ 1) (hδ : 0 < δ) (h : δ ≤ density a b) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem shifted {a b δ : ℝ} (ha : 0 < a) (hab : a < b) (hb : b ≤ 1)
+    (hδ : 0 < δ) (h : δ ≤ density a b) (hshift : (1-δ)/(Real.exp 1 - 1) < a) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem trim (a t b : ℝ) (m : ℕ) (z : ℕ → ℕ) :
+    (sites a b m z).card ≤ nominal m (band m a t) + (sites t b m z).card
+
+theorem blocks {a b t d : ℝ} {M m w : ℕ} (hw : w*m ≤ M)
+    (hs : band m t b ⊆ band M a b)
+    (h : ∀ y, d*m ≤ ((sites t b m y).card : ℝ)) (z : ℕ → ℕ) :
+    (w:ℝ) * (d*m) ≤ ((sites a b M z).card : ℝ)
+
+theorem powers_iff {a b δ : ℝ} {B : ℕ} (hB : 1 < B)
+    (ha : 0 < a) (hab : a < b) (hb : b ≤ 1) :
+    δ ≤ density a b ↔ ∀ d : ℝ, d < δ → ∀ᶠ j : ℕ in atTop, ∀ z : ℕ → ℕ,
+      d * ((B^j:ℕ) : ℝ) ≤ ((sites a b (B^j) z).card : ℝ)
+
+theorem cubes_iff : Seventh.Cubes ↔ 1/7 ≤ density (2/3) 1
+
+theorem cut_10504 : improvedCut (3/4) (10504/100000) < 9/25
+
+theorem cut_eighth : improvedCut (3/4) (1/8) < 35798/100000
+
+theorem cut_seventh : improvedCut (2/3) (1/7) < 359986/1000000
+
+theorem below36 (h : 10504/100000 ≤ density (3/4) (99/100)) :
+    limsup epsilonFunction atTop < (9:ℝ)/25
+
+theorem limit_of_eighth (h : Local.OneEighth) :
+    limsup epsilonFunction atTop < (35798:ℝ)/100000
+
+theorem limit_of_cubes (h : Seventh.Cubes) :
+    limsup epsilonFunction atTop < (359986:ℝ)/1000000

@@ -1,12 +1,12 @@
 # Auditoría de Lean · Erdős 688
 
-**2537 teoremas públicos en 522 módulos** con `leanprover/lean4:v4.36.0`.
+**2580 teoremas públicos en 531 módulos** con `leanprover/lean4:v4.36.0`.
 
 El script [auditar.py](auditar.py) recompila cada fuente con los avisos tratados como errores y pide a Lean la lista de axiomas de cada teorema público. Rechaza dependencias distintas de `propext`, `Classical.choice` y `Quot.sound`. Cada módulo incluye el SHA-256 de la fuente comprobada.
 
 Este informe comprueba las declaraciones escritas. Las implicaciones condicionales conservan sus hipótesis. Las conjeturas que solo se han definido como proposiciones no se cuentan entre los teoremas.
 
-La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemático está en [RONDA_30.md](RONDA_30.md).
+La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemático está en [RONDA_31.md](RONDA_31.md).
 
 ## [APMass.lean](APMass.lean)
 
@@ -4796,6 +4796,112 @@ La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemát
 | Declaración | Axiomas |
 |---|---|
 | [`Erdos688.Rows.row_cost`](RowCost.lean#L24) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [RowFraction.lean](RowFraction.lean)
+
+`d5768c053f28afaf5c854318f354918aaf8992559b310890ff25129370d9304d`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.RowFraction.combined_loss`](RowFraction.lean#L18) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.combined_holes`](RowFraction.lean#L40) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.tail_positive`](RowFraction.lean#L51) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.improved`](RowFraction.lean#L90) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.strict`](RowFraction.lean#L121) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.shifted`](RowFraction.lean#L129) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [RowFractionBands.lean](RowFractionBands.lean)
+
+`9109cdd5893aa03419186717f94dd08df71e117c33f649578edea7334e8f5b7b`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.RowFraction.attained`](RowFractionBands.lean#L35) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.minimum_le`](RowFractionBands.lean#L39) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.fraction_bounds`](RowFractionBands.lean#L43) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.le_density_of_uniform`](RowFractionBands.lean#L51) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.le_density_iff`](RowFractionBands.lean#L63) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [RowFractionCut.lean](RowFractionCut.lean)
+
+`52e9fc0f6b188f7010703026faddb2fcd6fb19b595f7064b4b1f9c6fc7a8a8e1`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.RowFraction.holes_of_margin`](RowFractionCut.lean#L16) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.holes`](RowFractionCut.lean#L41) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.exclude_of_holes`](RowFractionCut.lean#L51) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.exclude`](RowFractionCut.lean#L61) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.limit_of_exclusion`](RowFractionCut.lean#L71) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.limit_of_liminf`](RowFractionCut.lean#L86) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.limit`](RowFractionCut.lean#L96) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.critical`](RowFractionCut.lean#L102) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.below_baseline_of_liminf`](RowFractionCut.lean#L110) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.below_baseline`](RowFractionCut.lean#L119) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [RowFractionLoss.lean](RowFractionLoss.lean)
+
+`33767f9a45b339de66648e231fd148b1f5fb091c1dd085994cc2426f912f67d1`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.RowFraction.finite_charged`](RowFractionLoss.lean#L19) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.tendsto_lower`](RowFractionLoss.lean#L52) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.charged_lower`](RowFractionLoss.lean#L62) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.loss`](RowFractionLoss.lean#L83) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [RowFractionNumbers.lean](RowFractionNumbers.lean)
+
+`87198a7eb589309eadf797ee847c934885f114f8aaf65e6c8ed48b5d922ca681`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.RowFraction.cut_10504`](RowFractionNumbers.lean#L45) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.cut_eighth`](RowFractionNumbers.lean#L60) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.cut_seventh`](RowFractionNumbers.lean#L77) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.below36`](RowFractionNumbers.lean#L100) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.limit_of_eighth`](RowFractionNumbers.lean#L104) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.limit_of_cubes`](RowFractionNumbers.lean#L118) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [RowFractionPowers.lean](RowFractionPowers.lean)
+
+`58fde8c4d0f5d080cd45408847150b509e5cd8f05716b735a17d83b460d3c552`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.RowFraction.trim`](RowFractionPowers.lean#L16) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.blocks`](RowFractionPowers.lean#L42) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.powers_iff`](RowFractionPowers.lean#L98) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.cubes_iff`](RowFractionPowers.lean#L175) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [RowFractionProfile.lean](RowFractionProfile.lean)
+
+`157746684343672c9bc0a26ef6d574f526e2e3e76450ad77fd2e1ffd425cca40`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.RowFraction.product_bound`](RowFractionProfile.lean#L41) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.completed`](RowFractionProfile.lean#L72) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.density_le`](RowFractionProfile.lean#L107) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [RowFractionRows.lean](RowFractionRows.lean)
+
+`a3b1070d5a593833e0fb9e5e757ace7728e744ee077624fdd358d313ee14caaa`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.RowFraction.sum_charged`](RowFractionRows.lean#L25) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.length_bounds`](RowFractionRows.lean#L55) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.scale`](RowFractionRows.lean#L70) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.RowFraction.transfer`](RowFractionRows.lean#L93) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [RowFractionTail.lean](RowFractionTail.lean)
+
+`38fbc01cea65dfe159f04ec35445e68098e28269af8b4236500555fcd89b786e`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.RowFraction.tail_charged`](RowFractionTail.lean#L83) | `Classical.choice`, `Quot.sound`, `propext` |
 
 ## [RowMass.lean](RowMass.lean)
 

@@ -156,3 +156,9 @@ La [ronda 20](../RONDA_20.md) parte de la anterior entrega local del 688. La cab
 * [Ronda 30](../RONDA_30.md). Con [B-341](packets/septima_lean/alcance.md) se comprueba la implicación desde la hipótesis de los cubos hasta seis huecos por millón al corte $35999/100000$. La hipótesis de ocupación mínima de una séptima parte permanece abierta. [Verificación de 522 módulos](lean/522-serial.log) y auditoría de 2.537 teoremas, con revisión separada de los tipos.
 * Favorables, en los alcances indicados, las lecturas sobre [elección de la mejor etiqueta](packets/pares_activos/alcance.md) y [variación en las filas](packets/variacion_filas/alcance.md). En [B-349](packets/muestras_forzadas/alcance.md) se excluye la estimación (18) general. La desigualdad puntual falló en $x=77$ y la consecuencia necesaria se recuperó con un perfil fijo.
 * Se conserva el objetivo de ganar una constante en el exponente. La [ficha de estado](../docs/STATE.md) separa las pruebas escritas revisadas de los ensayos y de las verificaciones en Lean. Las preguntas originales siguen abiertas.
+
+## 28 de diciembre de 2026 · Ronda 31
+
+* La [exclusión de la dimensión tres](packets/anclas_rigidas/alcance.md) queda revisada. El encargo B-358 estudia si pueden coexistir suficientes certificados de dimensión dos para los mismos pasos primos.
+* La [reducción general](packets/umbral_general_lean/informe.md) tiene 43 teoremas nuevos compilados. Se han separado tipos y premisas para [la lectura independiente](statement_checks/lectura31/tipos.txt). Las tres cotas numéricas conservan hipótesis abiertas.
+* El [divisor fijo de los polinomios](packets/denominadores_intervalos/informe.md) y el coste de interpolar la paridad ofrecen formulaciones del mínimo de la unión auxiliar. Pendiente de revisión. [Estado de la ronda](../RONDA_31.md).

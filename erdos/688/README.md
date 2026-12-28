@@ -1,14 +1,18 @@
 # Erdős 688 · Plan de investigación
 
-[**Ronda 30**](RONDA_30.md) · [Ronda 29](RONDA_29.md) · [Ronda 28](RONDA_28.md) · [Ronda 27](RONDA_27.md) · [Ronda 26](RONDA_26.md) · [Ronda 25](RONDA_25.md) · [Ronda 24](RONDA_24.md) · [Ronda 23](RONDA_23.md) · [Ronda 22](RONDA_22.md) · [Ronda 21](RONDA_21.md) · [Ronda 20](RONDA_20.md) · [Ronda 19](RONDA_19.md) · [Ronda 18](RONDA_18.md) · [Ronda 17](RONDA_17.md) · [Decimosexta ronda](RONDA_16.md) · [Decimoquinta ronda](RONDA_15.md) · [Decimocuarta ronda](RONDA_14.md) · [Decimotercera ronda](RONDA_13.md) · [Duodécima ronda](RONDA_12.md) · [Undécima ronda](RONDA_11.md) · [Décima ronda](RONDA_10.md) · [Novena ronda](RONDA_09.md) · [Octava ronda](RONDA_08.md) · [Séptima ronda](RONDA_07.md) · [Sexta ronda](RONDA_06.md) · [Quinta ronda](RONDA_05.md) · [Cuarta ronda](RONDA_04.md) · [Tercera ronda](RONDA_03.md) · [Segunda ronda](RONDA_02.md) · [Primera ronda](RONDA_01.md) · [Auditoría de Lean](AUDITORIA.md) · [Plan LeanMarathon](LEANMARATHON.md) · [Cuaderno](Erdos688.ipynb)
+[**Ronda 31**](RONDA_31.md) · [Ronda 30](RONDA_30.md) · [Ronda 29](RONDA_29.md) · [Ronda 28](RONDA_28.md) · [Ronda 27](RONDA_27.md) · [Ronda 26](RONDA_26.md) · [Ronda 25](RONDA_25.md) · [Ronda 24](RONDA_24.md) · [Ronda 23](RONDA_23.md) · [Ronda 22](RONDA_22.md) · [Ronda 21](RONDA_21.md) · [Ronda 20](RONDA_20.md) · [Ronda 19](RONDA_19.md) · [Ronda 18](RONDA_18.md) · [Ronda 17](RONDA_17.md) · [Decimosexta ronda](RONDA_16.md) · [Decimoquinta ronda](RONDA_15.md) · [Decimocuarta ronda](RONDA_14.md) · [Decimotercera ronda](RONDA_13.md) · [Duodécima ronda](RONDA_12.md) · [Undécima ronda](RONDA_11.md) · [Décima ronda](RONDA_10.md) · [Novena ronda](RONDA_09.md) · [Octava ronda](RONDA_08.md) · [Séptima ronda](RONDA_07.md) · [Sexta ronda](RONDA_06.md) · [Quinta ronda](RONDA_05.md) · [Cuarta ronda](RONDA_04.md) · [Tercera ronda](RONDA_03.md) · [Segunda ronda](RONDA_02.md) · [Primera ronda](RONDA_01.md) · [Auditoría de Lean](AUDITORIA.md) · [Plan LeanMarathon](LEANMARATHON.md) · [Cuaderno](Erdos688.ipynb)
 
 **Estado a 28 de diciembre de 2026.** Las dos preguntas siguen abiertas. La mejor cota general verificada en este proyecto es $\limsup\varepsilon_n\le 1/e$. La demostramos localmente en [Baseline.lean](Baseline.lean). La mejora a $0.36$ sigue siendo un objetivo intermedio.
 
-[Estado matemático](docs/STATE.md) · [Cuestión pendiente](docs/research/bottleneck-brief.md) · [Investigaciones y revisiones](research/journal.md) · [Comprobación de 522 módulos](research/lean/522-serial.log)
+[Estado matemático](docs/STATE.md) · [Cuestión pendiente](docs/research/bottleneck-brief.md) · [Investigaciones y revisiones](research/journal.md) · [Comprobación de 522 módulos de la ronda 30](research/lean/522-serial.log)
 
 Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el trabajo, elaboró argumentos y desarrolló comprobaciones con otros agentes de IA. Las revisiones independientes son lecturas internas por agentes distintos de los autores. Una prueba verificada por Lean se identifica por el módulo y su enunciado. Los informes escritos pueden tener un alcance distinto.
 
 ## Qué leer primero
+
+La [ronda 31](RONDA_31.md) se centra en obtener una mejora estricta en $1/e$. La [exclusión de la dimensión tres](research/packets/anclas_rigidas/alcance.md) deja una configuración geométrica por estudiar en las franjas próximas al corte. [La formalización de la reducción](RowFraction.lean) permite fijar, entre otras, la franja $(M^{7/12},M^{59/100}]$ y buscar cualquier densidad positiva uniforme para la unión auxiliar. La premisa sigue abierta.
+
+### Otras reducciones
 
 1. [La reducción a una séptima parte](research/packets/umbral_filas/informe.md) cuenta cada visita posterior a la primera y completa aleatoriamente algunos primos en un intervalo auxiliar. Si para $N=2^j$ toda elección de una clase por primo $N^2<q\le N^3$ ocupa al menos $(1/7-o(1))N^3$ puntos de $[1,N^3]$, entonces $\limsup\varepsilon_n\le0.35999$. Falta probar la hipótesis. [Alcance de la revisión](research/packets/umbral_filas/alcance.md).
 2. [Cruces en dos tramos](research/packets/reciprocidad_cruces/informe.md) estudia qué tendría que ocurrir en dos partes separadas del intervalo si la pérdida de cobertura tendiese a cero. [Alcance](research/packets/reciprocidad_cruces/alcance.md).
@@ -19,7 +23,7 @@ Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el traba
 En el repositorio de GitHub, entra en `erdos/688/`. Los siguientes controles rápidos usan Python 3.11 o posterior con su biblioteca estándar.
 
 ~~~sh
-for caso in umbral_filas reciprocidad_cruces traslado_unico
+for caso in anclas_rigidas umbral_general_lean denominadores_intervalos umbral_filas reciprocidad_cruces traslado_unico
 do
   python3 "research/packets/$caso/verificar.py" || exit 1
   codigo=0
