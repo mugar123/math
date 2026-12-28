@@ -1,0 +1,19 @@
+Twisted derivatives, all binary signs modulo affine signs on F2^4
+  (rank on D, comparisons, equalities) [(0, 264192, 6583), (2, 143360, 1224), (4, 4096, 24)]
+  symmetric binary forms and linear twists 16384
+F4: 48 graph expansions, 12288 crossed corrections, 0 odd twists
+  maps with varying partner 12/16, max partners 3
+F4: 105 centered row tests after averaging translations
+F9: 648 graph expansions, 4251528 crossed corrections, 243 odd twists
+  maps with varying partner 72/81, max partners 4
+F9: 4590 centered row tests after averaging translations
+F16 field growth (squaring steps, final field size) and counts [((0, 2), 1), ((0, 4), 3), ((0, 16), 16362), ((1, 16), 18)]
+  x^4 self-partner (defect rank, number of slopes) [(0, 3), (4, 12)]
+F4 large coefficients: 32768 sign-board and translated graph pairs
+F8 Frobenius graph: best scalar hits 2/8, additive hits 8/8
+Conditional projections: labels tested 24576 premature identities failing 122
+  premature pointwise inequalities failing 256 max squared norm ratio 1621/768
+Subprobabilities: conditional masses 1/2, 15/32, 33/64, 31/64
+  pair mass 1987/8192 weighted mass 63/128 both occupied 1335/32768 distinct rows 51/2048
+  12 type/row levels: both marginals, Haar extensions and truncation checks passed
+All finite tests passed. No inference to an asymptotic claim by enumeration.

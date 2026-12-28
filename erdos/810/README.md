@@ -224,6 +224,12 @@ In a proper rainbow table with $n$ rows and $O(n)$ colours, choose $m$ columns o
 
 The [twenty-fifth review](review/energy.md) checks both arguments, with corrections concerning transposition and repeated tuples. The [quotient tests](team/810/orquestador/verifica_energia_cocientes.out), [sampling tests](team/810/orquestador/verifica_energia_hamming.out) and [independent tests](outputs/energy-review.txt) use finite examples. These notes have no Lean verification.
 
+## Conditional return in fixed characteristic
+
+The [affine proposition](notes/affine-limits.md) deals with arbitrary selections on distinct affine graphs over extensions of a fixed prime field, under a spectral hypothesis on the simultaneous swaps and a hypothesis on the slopes. It gives a positive proportion of ordered pairs with two occupied crosses. A phase indexed by a linear map can be paired with a different phase for each slope. The [rank estimates](notes/affine-rank.md) separate those phases from the ones that can be predicted on the graph of the map. The [probability argument](notes/conditional-return.md) uses maximal inequalities to preserve positivity at marks while changing the projection.
+
+The [twenty-sixth review](review/conditional.md) checks the three notes, with a clarification about the normalization of pairs. The [author's checks](outputs/affine-limits.txt) and [independent checks](outputs/conditional-review.txt) include finite examples in which truncating the projections too soon fails. These notes have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -257,6 +263,8 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the projective and affine identities independently | `python3 -B review/projective-swaps-check.py` | Python 3 with assertions enabled |
 | Check the modes, ranks and recolourings independently | `python3 -B review/modes-check.py` | Python 3 with assertions enabled |
 | Check the finite and metric returns independently | `python3 -B review/returns-check.py` | Python 3 with assertions enabled |
+| Check additive ranks and finite projections | `python3 -B experiments/affine_limits.py` | Python 3.10+ with assertions enabled |
+| Check conditional return independently | `python3 -B review/conditional-check.py` | Python 3.10+ with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

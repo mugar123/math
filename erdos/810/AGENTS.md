@@ -140,3 +140,8 @@ El [vigésimo cuarto dictamen](review/returns.md) de `/root/review_returns` acep
 
 El [vigésimo quinto informe](review/energy.md) de `/root/review_energy` acepta las cotas del orquestador para sumas de dos columnas sobre un cuerpo cualquiera, con las precisiones sobre la traspuesta y la cuenta sin repeticiones. El orquestador examina si la información sobre la pareja de columnas se puede relacionar con sus colores. Construcción continúa con las cajas. Se encarga a `/root/review_conditional` el examen independiente de la selección de frecuencias según la pendiente, propuesta por el investigador principal.
 
+
+## Proyección condicional y reflexiones
+
+El [vigésimo sexto dictamen](review/conditional.md) de `/root/review_conditional` acepta las tres notas del principal sobre rangos, proyecciones y frecuencias afines en característica fija. Se especificó qué medida se recupera en cada extremo de una pareja ponderada. Se asigna a `/root/review_rotations` una revisión independiente del argumento sobre rotaciones y recuentos en reflexiones. El principal trabaja además en una reducción directa para listas de rectas sobre cuerpos finitos arbitrarios. Las dos tareas tienen alcances distintos.
+
