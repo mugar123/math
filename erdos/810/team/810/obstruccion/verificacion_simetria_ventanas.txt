@@ -1,0 +1,3 @@
+semilla=810281019
+d=2 l=3 n=32 intentos=1 colores=12 tests=12288 octaedros=786432 producto_max=32
+d=3 l=6 n=512 intentos=140 colores=224 tests=458752 octaedros=691489734656 producto_max=384

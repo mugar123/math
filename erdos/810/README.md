@@ -302,6 +302,12 @@ The [logarithmic potential](notes/color-potential.md) tracks how often each colo
 
 The [thirty-fourth review](review/potential.md) checks the argument and [small examples](outputs/potential-review.txt). The proof of the round lemma needs both hypotheses on the initial partition. The [revised article](paper/two-potentials.pdf) and the [formal proof](lean/README.md) give the bound for arbitrary colourings, including those with adjacent edges of the same colour. The [thirty-fifth review](review/two-potentials.md) compares the paper with the Lean statements and includes an independent finite checker. The leading coefficient $1/4$ is unchanged.
 
+## Approximate rank in small families of columns
+
+In a proper rainbow table with $n$ rows and at most $Cn$ colours, consider any $s$ columns each containing at least $\delta n$ entries. The [window estimate](team/810/obstruccion/energia_ventanas.md) shows that the rank of an approximation to their occupancy matrix over any field, with $o(ns)$ errors, must be $\omega(\log s)$ as $s$ grows. It also bounds the number of ordered quadruples of these columns whose binary sum has Hamming weight at most $\eta n$ by $O_{\delta,C}((\eta+1/s)^c s^3)$ for some $c>0$ and all sufficiently small $\eta$.
+
+A [symmetric example](team/810/obstruccion/simetria_ventanas.md) has asymptotically one quarter of $n^2$ edges and few conflicting pairs in every colour class. It violates the exact condition. Even after changing $o(n^2)$ adjacencies, no recolouring of this example with $O(n)$ colours can meet the condition. The [thirty-sixth review](review/windows.md) records the corrections and [independent finite tests](outputs/windows-review.txt). Finding the required low-rank families of columns in arbitrary dense graphs remains open.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -350,6 +356,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the argument for ternary words independently | `python3 -B review/ternary-check.py` | Python 3.10+ with assertions enabled |
 | Compare the explicit thresholds | `python3 -B experiments/color_potential.py` | Python 3 with assertions enabled |
 | Check the two-potential inequality independently | `python3 -B review/potential-check.py` | Python 3.10+ with assertions enabled |
+| Check the window estimates independently | `python3 -B review/windows-check.py` | Python 3.10+ with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the revised article | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

@@ -1,0 +1,3 @@
+semilla=810281026
+productos_comprobados 17107
+pares_cociente 99136

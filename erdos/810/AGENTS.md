@@ -1,8 +1,32 @@
 # Equipo de investigación de problemas de Erdős
 
-Este archivo rige el proyecto bajo este directorio. Se busca una demostración o refutación original del enunciado completo de un problema abierto de Paul Erdős. El usuario ha pedido que un agente orquestador analice el problema y lo divida en subproblemas para los investigadores. Si cambia el problema, actualizar el reparto y conservar el historial.
+Este archivo rige el proyecto bajo este directorio. El único objetivo matemático es una demostración o refutación original del problema 810 completo.
 
-## Enunciado que guía el reparto
+## Acuerdo vigente desde el 28 de diciembre de 2026 a las 10.41 UTC
+
+Por petición del usuario trabajamos en un **swarm de cuatro pares, sin orquestación centralizada**. Este acuerdo sustituye las instrucciones de reparto anteriores. Los nombres de los procesos y carpetas conservan parte de la nomenclatura histórica. No dan a un investigador autoridad sobre otro.
+
+| Par | Línea actual | Estado propio |
+|---|---|---|
+| `/root` | Densidad en cualquier grafo, restricciones por escalas y amplificación | `team/810/swarm/densidad.md` |
+| `/root/orquestador` | Transporte de los cruces en la matriz simétrica | `team/810/swarm/transporte.md` |
+| `/root/orquestador/obstruccion` | Rangos, correlaciones y restricciones locales | `team/810/swarm/obstruccion.md` |
+| `/root/construccion` | Construcciones exactas y su extensión a todos los órdenes | `team/810/swarm/construccion.md` |
+
+* Los archivos de estado son de trabajo local. Se publican las notas y pruebas revisadas. Cada par elige y revisa sus líneas de trabajo. Lee los estados de los demás, comparte directamente las dependencias, resultados y contraejemplos con los afectados y registra en su archivo la vía actual, el obstáculo y la próxima comprobación. La investigación continúa sin esperar instrucciones de un coordinador.
+* Las pruebas y programas se conservan en archivos propios. Se cita la versión utilizada al depender del trabajo de otro par. Al detectar un error, avisar al autor y a quienes usan el resultado. Mantener `RESEARCH.md` como índice de los hallazgos y decisiones verificables. Las operaciones de Git y el contacto con el usuario pasan por la sesión que tiene autorización de publicación.
+* La revisión adversarial sigue siendo independiente. Ante una prueba candidata, liberar una plaza para que alguien ajeno a la prueba la lea sin el diálogo ni el veredicto del equipo. Conservar objeciones, contraejemplos, versiones y comprobación de las correcciones.
+* **Congelar todos los archivos de `paper/` en la versión publicada [dfe9300](https://github.com/mugar123/math/commit/dfe930044882b283d7b3af097ee60f4decdc165b)**. Actualizar el artículo en inglés únicamente cuando esté cerrado el enunciado completo, incluida la revisión adversarial y la verificación de la solución en Lean. Las notas y los experimentos revisados pueden publicarse por separado, con indicación precisa de su alcance.
+
+## Registro y verificación vigentes
+
+Distinguir con claridad la evidencia numérica de las pruebas, las estimaciones previas de las nuevas y los lemas restringidos de una resolución general. Registrar intentos fallidos y siguientes pasos. Conservar todas las referencias y los comandos que permiten reproducir los experimentos. No difundir resultados candidatos como teoremas. Las comprobaciones de prioridad y el arbitraje se mantienen.
+
+## Historial del equipo
+
+Las entradas siguientes documentan acuerdos anteriores y resultados ya revisados. El reparto centralizado dejó de aplicarse el 28 de diciembre a las 10.41 UTC.
+
+## Enunciado del problema
 
 El [problema 810](https://erdosproblemaday.com/problem/810) pregunta si existe ε positivo, independiente de n, tal que para todo n suficientemente grande haya un grafo simple de n vértices con al menos ε n² aristas, coloreadas con a lo sumo n colores, en el que cada ciclo de longitud cuatro tenga cuatro colores distintos. Se incluyen ciclos con cuerdas. La coloración propia y la bipartición son hipótesis adicionales que hay que justificar si se usan para la refutación. Para negar la pregunta basta una sucesión no acotada de órdenes con densidad máxima tendiendo a cero. La existencia en una sucesión arbitrariamente espaciada de órdenes no basta para una respuesta afirmativa.
 

@@ -1,0 +1,8 @@
+products F2 tables=80 matrices_per_table=64 words=102400
+products F3 tables=80 matrices_per_table=729 words=1166400
+cover X=9 R=37 Q=4 S=248 maximal_spans=4 classes=32 sum_inputs=256
+linearity Boolean_functions=256 weighted_pairs=65536
+conditional_rank p=2,3,5 supports_and_spans=1536 deletion=1/3
+symmetry d=2 ell=3 n=32 distinct_index_words=0 octahedra=786432 quadruples_per_fibre=512
+deletion n=32 erased_edges=28 remaining_octahedra=279936
+symmetry d=3 ell=7 n=1024 distinct_index_words=168 octahedra=22127671508992 quadruples_per_fibre=2097152

@@ -73,6 +73,8 @@ python3 -B review/ternary-check.py > outputs/scratch/ternary-review.txt
 diff -u outputs/ternary-review.txt outputs/scratch/ternary-review.txt
 python3 -B review/potential-check.py > outputs/scratch/potential-review.txt
 diff -u outputs/potential-review.txt outputs/scratch/potential-review.txt
+python3 -B review/windows-check.py > outputs/scratch/windows-review.txt
+diff -u outputs/windows-review.txt outputs/scratch/windows-review.txt
 for testname in energia_cocientes dispersion_colores lecturas entropia_triangular energia_hamming entropia_vecino bosque lateral dispersion intercambios prismas siete siete_completas rango_huecos retorno
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
@@ -83,7 +85,7 @@ do
     python3 -B "team/810/construccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/construccion/verifica_$testname.txt" "outputs/scratch/$testname.txt"
 done
-for testname in acoplamiento_huecos cubos_de_fila defecto_hereditario desfase entropia_giros giros_completos giros_equilibrados giros_escasos mosaicos potencias_giros marcadas orientaciones_acotadas picos_singulares rango_por_productos tetraedros_orientados
+for testname in energia_ventanas simetria_ventanas acoplamiento_huecos cubos_de_fila defecto_hereditario desfase entropia_giros giros_completos giros_equilibrados giros_escasos mosaicos potencias_giros marcadas orientaciones_acotadas picos_singulares rango_por_productos tetraedros_orientados
 do
     python3 -B "team/810/obstruccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/obstruccion/verificacion_$testname.txt" "outputs/scratch/$testname.txt"
