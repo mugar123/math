@@ -1,7 +1,7 @@
 {
-  "state_version": 160,
+  "state_version": 162,
   "priority_revision": 15,
-  "catalogue_revision": 334,
+  "catalogue_revision": 337,
   "priority_log": [
     {
       "revision": 1,
@@ -5704,7 +5704,7 @@
         "research/packets/filas_compartidas/verificar.py",
         "research/packets/sumas_en_fila/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-362",
@@ -5735,49 +5735,119 @@
         "research/packets/variacion_filas/verificar.py"
       ],
       "status": "completed"
+    },
+    {
+      "id": "B-363",
+      "author": "divisor_fijo_lean",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Formalización en Lean de la identidad exacta (2) de B-357 y del criterio de franja (4B). Se permite formular la hipótesis con suma de valuaciones en lugar de logaritmo del producto y probar la comparación cuantitativa.",
+      "question": "¿Se puede convertir la positividad de la fracción de B-356 en una condición necesaria y suficiente sobre el divisor fijo de un polinomio con raíces en el intervalo, en Lean y con la deducción explícita de una mejora de 1/e?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Definir la parte positiva del máximo común divisor de todos los valores enteros de un producto de diferencias. Demostrar v_p=min_r número de raíces en ese resto si p²>M, por elección de un levantamiento sin raíces. Minimizar el coste de completar una clase por primo. Pasar de la mínima suma a un presupuesto de valuaciones en complementos de conjuntos pequeños y aplicar RowFraction.strict.",
+      "falsification": "No usar v_p(0) como infinito en Lean ni tratar la cota p²>M como suficiente para cada clase de raíces si el redondeo permite p raíces en ella. Cubrir la banda vacía y los extremos de [1,M]. No sustituir el divisor fijo por una evaluación común que podría no alcanzar los mínimos a la vez.",
+      "stop": "Verificar en Lean la equivalencia, su alcance exacto y el enlace con una mejora estricta en el exponente con la hipótesis abierta indicada. Usar solo los axiomas estándar. Si un paso se blinda mediante una condición, explicitar qué parte sigue pendiente.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/denominadores_intervalos/alcance.md": "e3fa75d267b3f9a342da2abfdfc9e673795562f1f22e77e8bf60e30270d9e91d",
+        "research/packets/denominadores_intervalos/informe.md": "c83717b55378949d32e950fcdc3dd10bb53f79add72902515574e20a52208d3c",
+        "research/reviews/lectura_divisor357/informe.md": "dc7763317ac2315d9b2dc0229a5017baf77cca747afdedff7439783e5f1924d4",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02",
+        "RowFraction.lean": "d5768c053f28afaf5c854318f354918aaf8992559b310890ff25129370d9304d",
+        "RowFractionBands.lean": "9109cdd5893aa03419186717f94dd08df71e117c33f649578edea7334e8f5b7b",
+        "BandLimit.lean": "7d2f39e4ac4f54baca65244894dd1adf42fb5f8616b5029b6d3f5aa7b3969557",
+        "RowFractionPowers.lean": "58fde8c4d0f5d080cd45408847150b509e5cd8f05716b735a17d83b460d3c552",
+        "RealBridge.lean": "61cd6b4934c42a2d6a4464ef6186a432e8ce52fd1655e48dc180771f2c486bcc"
+      },
+      "existing_checks": [
+        "research/packets/denominadores_intervalos/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-364",
+      "author": "menores_centrales",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Conjuntos alternantes A de densidad decreciente en [1,M] y primos M^(7/12)<p≤M^.59. Para negar una franja rica B-360 produce A conteniendo una clase completa por primo. Los menores positivos H_j de (47) tienen simetría por complementos.",
+      "question": "¿Puede controlarse simultáneamente la parte de los numeradores de H_{j-1}/H_j debida a las clases completas sin separar la clase mayor de las demás, o aislarse esa parte de la que procede de cancelaciones en los menores?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Comprobar independientemente las tres afirmaciones del anexo A del dictamen de B-360. Intentar el último párrafo del dictamen con T=⌈M^(9/50)⌉ y tratar las cancelaciones para los primeros T cocientes, mediante un mínimo común múltiplo o saturación de los menores, completando los nodos alternantes si conviene. Atacar el término proporcional a M log M, incluso con una franja de primos más estrecha de exponentes fijos.",
+      "falsification": "La cota real superior de los cocientes no controla la altura racional. Un empate en M=11 y las dilataciones de conjuntos densos pueden dar potencias espurias. La pertenencia de un primo a la franja no garantiza una clase completa a menos que se asuma la negación del margen.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/paridad_simultanea/alcance.md": "68631e3ab6f5757aefd9a2dc01d3f57e9643560df117b00a976e1005e234544e",
+        "research/packets/paridad_simultanea/informe.md": "06af799b0aabce68fc5f9f3e9f3fae0247fc5162441263e4bd74b07f3aeafa77",
+        "research/reviews/lectura_paridad360/informe.md": "bdbd82ef55be509b7d8498311e2f1c64224d2e7599ea2cfc09c50f90a247ddc4",
+        "research/packets/denominadores_intervalos/alcance.md": "e3fa75d267b3f9a342da2abfdfc9e673795562f1f22e77e8bf60e30270d9e91d",
+        "research/packets/denominadores_intervalos/informe.md": "c83717b55378949d32e950fcdc3dd10bb53f79add72902515574e20a52208d3c",
+        "research/packets/union_escalas/alcance.md": "e5b2446dd6d41dbff2722825c63565f435c0a1570c078221c6379202fd5287c5"
+      },
+      "existing_checks": [
+        "research/packets/paridad_simultanea/verificar.py",
+        "research/packets/denominadores_intervalos/verificar.py",
+        "research/packets/union_escalas/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
     {
-      "id": "B-361",
-      "role": "producer",
-      "key": "0444bf1f5724c3db21065e721627422d13b4c6b214bb031ade71dbc40a69325e",
-      "worker": "choques_comunes",
-      "assigned": "2026-12-28T05:39:09+00:00",
-      "base": "4e4b6322c2d10c889f771d61fee323a5f7ea79fe",
-      "head": "4e4b6322c2d10c889f771d61fee323a5f7ea79fe",
-      "versions": {
-        "state_version": 159,
-        "priority_revision": 15,
-        "catalogue_revision": 329
-      }
-    },
-    {
-      "id": "B-358",
+      "id": "B-362",
       "role": "reviewer",
-      "key": "807685452fb93dda92b750e30b9d9938b9dd71bf248ed91889bdbd4c7f938d3d",
-      "worker": "lectura_bases358",
-      "assigned": "2026-12-28T06:22:43+00:00",
-      "base": "753785aaec7848cc1877db7348f4f7b48feaa01e",
-      "head": "753785aaec7848cc1877db7348f4f7b48feaa01e",
-      "versions": {
-        "state_version": 159,
-        "priority_revision": 15,
-        "catalogue_revision": 332
-      }
-    },
-    {
-      "id": "B-360",
-      "role": "reviewer",
-      "key": "c173cfcec5dfdeeca9a669fbdb4dc512a6fcdfbe20f388161baddc30237177ad",
-      "worker": "lectura_paridad360",
-      "assigned": "2026-12-28T06:26:56+00:00",
-      "base": "5fe054b9d90fb0d49d70aa100112a09bf21474f1",
-      "head": "5fe054b9d90fb0d49d70aa100112a09bf21474f1",
+      "key": "7968832a825400f17dfd6300dddcc4b3fd958af9bec345e455f7b396d73e49b5",
+      "worker": "lectura_rango362",
+      "assigned": "2026-12-28T06:36:30+00:00",
+      "base": "c950ec73eeb31328b65da00ac9ab0775cff8f31b",
+      "head": "c950ec73eeb31328b65da00ac9ab0775cff8f31b",
       "versions": {
         "state_version": 160,
         "priority_revision": 15,
-        "catalogue_revision": 333
+        "catalogue_revision": 334
+      }
+    },
+    {
+      "id": "B-363",
+      "role": "producer",
+      "key": "b7aaffd3f63ee5356a2eb7f3041e03464909d0d68576856a594eaec31a54d28a",
+      "worker": "divisor_fijo_lean",
+      "assigned": "2026-12-28T06:39:09+00:00",
+      "base": "042912d72e70f2079ce95eede1d599288ab55081",
+      "head": "042912d72e70f2079ce95eede1d599288ab55081",
+      "versions": {
+        "state_version": 160,
+        "priority_revision": 15,
+        "catalogue_revision": 336
+      }
+    },
+    {
+      "id": "B-361",
+      "role": "reviewer",
+      "key": "0444bf1f5724c3db21065e721627422d13b4c6b214bb031ade71dbc40a69325e",
+      "worker": "lectura_choques361",
+      "assigned": "2026-12-28T06:44:11+00:00",
+      "base": "04835e783230080aad9d59889fdfec56dc8c31e2",
+      "head": "04835e783230080aad9d59889fdfec56dc8c31e2",
+      "versions": {
+        "state_version": 160,
+        "priority_revision": 15,
+        "catalogue_revision": 336
+      }
+    },
+    {
+      "id": "B-364",
+      "role": "producer",
+      "key": "b30f1413f7b5f7dcb52f8d758bdec84df673fcec55f771180e3ac6068ab955c0",
+      "worker": "menores_centrales",
+      "assigned": "2026-12-28T06:54:53+00:00",
+      "base": "bac8440a9a049df43f97f18f3af19cbf43539f4c",
+      "head": "bac8440a9a049df43f97f18f3af19cbf43539f4c",
+      "versions": {
+        "state_version": 162,
+        "priority_revision": 15,
+        "catalogue_revision": 337
       }
     }
   ],
@@ -14108,6 +14178,69 @@
         "research/packets/rango_sin_segmentos/verificar.py": "8cb7580c0d49869e6f879335a0db9f62a1ee7790cdc1c0ca7b1763242e75af13"
       },
       "next": "Revisión independiente de B-362 §§1–8. Revisar la retirada adicional, listas cortas, momentos, sexta potencia, muestra simultánea sin logaritmo, propagación con dos vértices por sitio y divisibilidad de cada prefijo aun si un representante es dependiente. La conclusión (3) fija el grafo, (4) fija la agrupación en sitios. No se conoce ninguna cota positiva de la unión."
+    },
+    {
+      "id": "B-361",
+      "role": "producer",
+      "key": "0444bf1f5724c3db21065e721627422d13b4c6b214bb031ade71dbc40a69325e",
+      "worker": "choques_comunes",
+      "assigned": "2026-12-28T05:39:09+00:00",
+      "base": "4e4b6322c2d10c889f771d61fee323a5f7ea79fe",
+      "head": "4e4b6322c2d10c889f771d61fee323a5f7ea79fe",
+      "versions": {
+        "state_version": 159,
+        "priority_revision": 15,
+        "catalogue_revision": 329
+      },
+      "finished": "2026-12-28T06:37:13+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/choques_comunes/informe.md": "5f0c2049e45008e52a8e320c9da9c121d4daf38c6eac59435c38b50234914269",
+        "research/packets/choques_comunes/verificar.py": "8c5b1520e3be1264bbe3a77f321fd2ea73ee2eb5f79d30ea433d53ddc1099c5f"
+      },
+      "next": "Revisión independiente de B-361 y reconstrucción del anexo A del dictamen de B-355. Examinar los cupos y cortes, las podas simultáneas con orígenes distintos, el control cuantitativo de los choques, la construcción de alta multiplicidad y la reducción a una energía de Fourier en §6.3. Sigue abierta la divergencia que se necesita excluir."
+    },
+    {
+      "id": "B-358",
+      "role": "reviewer",
+      "key": "807685452fb93dda92b750e30b9d9938b9dd71bf248ed91889bdbd4c7f938d3d",
+      "worker": "lectura_bases358",
+      "assigned": "2026-12-28T06:22:43+00:00",
+      "base": "753785aaec7848cc1877db7348f4f7b48feaa01e",
+      "head": "753785aaec7848cc1877db7348f4f7b48feaa01e",
+      "versions": {
+        "state_version": 159,
+        "priority_revision": 15,
+        "catalogue_revision": 332
+      },
+      "finished": "2026-12-28T06:44:52+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_bases358/informe.md": "74ea56e62689a4e5aa3078178b88320825c1b3fd2dc1edbfbad838a0a022fff4",
+        "research/reviews/lectura_bases358/control.py": "61f1fe1fa58ab34cd6f6d76383ff808c6971e6567c7ac992e0b11076e3efea5e"
+      },
+      "next": "Favorable a los §§1–10 y controles de B-358 en sus dominios. Distinguir la demanda sin pesos de la exigencia simultánea sobre las mismas etiquetas. Distinguir (24) con poca masa del tope agregado de §10. La reducción adicional (R) se considera propuesta aparte."
+    },
+    {
+      "id": "B-360",
+      "role": "reviewer",
+      "key": "c173cfcec5dfdeeca9a669fbdb4dc512a6fcdfbe20f388161baddc30237177ad",
+      "worker": "lectura_paridad360",
+      "assigned": "2026-12-28T06:26:56+00:00",
+      "base": "5fe054b9d90fb0d49d70aa100112a09bf21474f1",
+      "head": "5fe054b9d90fb0d49d70aa100112a09bf21474f1",
+      "versions": {
+        "state_version": 160,
+        "priority_revision": 15,
+        "catalogue_revision": 333
+      },
+      "finished": "2026-12-28T06:53:46+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_paridad360/informe.md": "bdbd82ef55be509b7d8498311e2f1c64224d2e7599ea2cfc09c50f90a247ddc4",
+        "research/reviews/lectura_paridad360/control.py": "90a4bb0f2e7a0cd7af80048500d61ac9d35a6c7c624e745934a578738d83d170"
+      },
+      "next": "Favorable a los §§1–9, (1)–(51) y controles de B-360 dentro de sus dominios. Separar (50) para una clase dominante del caso de empate. Las fórmulas (R1)–(R3) del anexo A requieren revisión aparte."
     }
   ]
 }
