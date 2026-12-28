@@ -33,9 +33,9 @@ Para cualquier mejora de primer orden hay otra vía. En una hipotética sucesió
 
 [B-344](research/packets/ternas_bidireccionales/alcance.md) obtiene aproximaciones simultáneas de dos recuentos de visitas sin recibir la lista de ternas. Trabaja con primos entre $M^{0{,}583}$ y $M^{0{,}590}$. Si la densidad de la unión local es a lo sumo $10^{-5}$, se pueden predecir muchos de los residuos a partir de pocos datos. La demostración del margen de (33) utiliza condiciones sobre las ofertas de residuos.
 
-### Advertencia sobre una propuesta en revisión
+### Corrección del argumento sobre muestras
 
-El paso puntual de [B-349 §6.1, fórmula (18)](research/packets/muestras_forzadas/informe.md#61-el-contraste-con-clases-reales) es incorrecto. Con $d=2$, $b'=1$, $c=0$ el integrando de $J_D$ vale $-1/2$, inferior a $-(db'-c)/8=-1/4$. La fuente se conserva para terminar la revisión. No se adopta (18) ni se deducen conclusiones de ese paso. Esta observación por sí sola no refuta una desigualdad de medias. La prueba formal de la sección siguiente no depende de esta propuesta.
+El paso puntual de [B-349 §6.1, fórmula (18)](research/packets/muestras_forzadas/informe.md#61-el-contraste-con-clases-reales) es incorrecto. Con $d=2$, $b'=1$, $c=0$ el integrando de $J_D$ vale $-1/2$, inferior a $-(db'-c)/8=-1/4$. Se conserva la fuente y se excluye (18) general. La [revisión independiente de B-349](research/packets/muestras_forzadas/alcance.md) recupera (17) usando solo el perfil de clases cero. Esta observación por sí sola no refuta una desigualdad de medias. La prueba formal de la sección siguiente no depende de esta propuesta.
 
 ## 3. Verificación
 

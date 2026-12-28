@@ -1,7 +1,7 @@
 {
-  "state_version": 148,
+  "state_version": 151,
   "priority_revision": 15,
-  "catalogue_revision": 316,
+  "catalogue_revision": 317,
   "priority_log": [
     {
       "revision": 1,
@@ -5427,49 +5427,118 @@
         "research/packets/pares_activos/verificar.py"
       ],
       "status": "completed"
+    },
+    {
+      "id": "B-352",
+      "author": "sumas_en_fila",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Unión U de clases libres en un intervalo de tamaño M. Franjas fijas de primos con exponentes entre 1/(e-1) y 2/3 y sumas de dos visitas de clases de primos distintos. Efecto de una tercera familia sobre estas sumas.",
+      "question": "¿Tras fijar dos de los primos y hasta el primer sitio, la reponderación por los aciertos en la suma se detecta en el otro primo? ¿Se obtiene una minoración de la unión o un impedimento para localizar una visita en la suma?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Desarrollar las clases en las frecuencias del intervalo, medir cuánto se superponen los dos conjuntos de frecuencias principales y aplicar Cauchy solo después de fijar las dos etiquetas. Buscar el régimen de máscaras libres en una de las entradas y comprobar si hay una prueba de bajo coste que detecte la ocupación.",
+      "falsification": "Un primo repetido rompe la separación. Una suma de dos clases tiene muy pocos sitios relativos. Comprobar si se puede dar a la prueba el tercer primo o una elección posterior de candidatos. Exigir límites uniformes y distinguir el peso de los aciertos de su soporte.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/umbral_filas/alcance.md": "da8092bc68112237c3491c71073de6ec606d1faa36501ce6d869bd79b1356d22",
+        "research/packets/umbral_filas/informe.md": "acfedb44d9558369af6b5dbe625607e4b51ab238c137ab8a00a5c37f6ce8f756",
+        "research/packets/union_escalas/alcance.md": "e5b2446dd6d41dbff2722825c63565f435c0a1570c078221c6379202fd5287c5",
+        "research/packets/union_escalas/informe.md": "6c00c92c8e8e6194e138cc21bebaad9b42820737284b073b987e51e3225f31f7",
+        "research/packets/sumas_conjuntas/informe.md": "067c35ed4e3d7d55c5d03f193e5a938e27da17b0592a1a1de63125828eaf1f5e",
+        "research/packets/filas_desiguales/alcance.md": "fc87374da07649457208c4112c795929147a73bf70a08757de699cc79f001897"
+      },
+      "existing_checks": [
+        "research/packets/umbral_filas/verificar.py",
+        "research/packets/union_escalas/verificar.py",
+        "research/packets/sumas_conjuntas/verificar.py",
+        "research/packets/filas_desiguales/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-353",
+      "author": "anclas_rigidas",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Grupos de filas de dimensión tres en B-337 §§9–10 bajo la hipótesis de unión escasa en 1/(e-1)<a<b<3/5. Abscisas enteras, etiquetas primas y pendientes racionales distintas.",
+      "question": "¿Pueden excluirse todos los grupos de dimensión tres que aportarían masa fija en (32) o al menos los que tienen muchos visitantes en cada terna de anclas? Medir la repercusión para la alternativa de dimensión dos y para una ganancia fija.",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Atacar §10.2 de B-337. Para una terna de anclas los visitantes corresponden a puntos de una cuádrica en tres progresiones y las tres abscisas son además congruentes módulo su propio primo, mayor que √M. Ensayar rangos con cuaternas de sitios separados, determinantes de bajo grado o restricciones de divisibilidad para la cuádrica.",
+      "falsification": "La mera cota por divisores de (31) es insuficiente. Los grupos de dimensión dos y las ternas concurrentes son pruebas de fallo. Evitar contar como distintos los sitios que tienen más de un visitante. Verificar el margen tras sumar con los pesos exactos.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/nucleo_rigido/alcance.md": "8784b79a020a4a77c3e39b754fac52a867f7dc40724619fa0fdb72844c440e00",
+        "research/packets/nucleo_rigido/informe.md": "4019ebbb555a11b634467cd282e20577d0d7ca0ddcf4ad82e02005f1e5364eaf",
+        "research/reviews/lectura_rigidez337/informe.md": "bebea827d8971bbf8683b2814fce30651fe1199f8e45d799670566df9c1831e2",
+        "research/packets/rectas_digitos/alcance.md": "054fa4f83205e03abad8b33c840a9dd1244e34b433e8c77f9bb2ac4b238ed57d",
+        "research/packets/rectas_digitos/informe.md": "f8bdcf914cd10e5d1a5920fe86bc694f877cfd4ca13c4f1314c2e696f7c43067",
+        "research/packets/umbral_filas/alcance.md": "da8092bc68112237c3491c71073de6ec606d1faa36501ce6d869bd79b1356d22"
+      },
+      "existing_checks": [
+        "research/packets/nucleo_rigido/verificar.py",
+        "research/packets/rectas_digitos/verificar.py",
+        "research/packets/umbral_filas/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
     {
-      "id": "B-347",
+      "id": "B-350",
       "role": "reviewer",
-      "key": "f6cf7f270df67e7884c90d807afc710c1ae91d6231ea29d673aa5bf9f0de1737",
-      "worker": "lectura_activos347",
-      "assigned": "2026-12-28T03:07:01+00:00",
-      "base": "bffa809c67283fe9f5cd33ba00ae3b161a67105e",
-      "head": "bffa809c67283fe9f5cd33ba00ae3b161a67105e",
+      "key": "fde781a0261a64d5feb803f5b283c62a4a224a0f38c1ad9b31886c2ce11ac227",
+      "worker": "lectura_compartidas350",
+      "assigned": "2026-12-28T03:30:58+00:00",
+      "base": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
+      "head": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
       "versions": {
         "state_version": 148,
         "priority_revision": 15,
-        "catalogue_revision": 312
+        "catalogue_revision": 316
       }
     },
     {
-      "id": "B-349",
+      "id": "B-351",
       "role": "reviewer",
-      "key": "8fb3548ba5d0e8387c78004a8edf82fc8d2624af05e9332ec55e7420a1725c4d",
-      "worker": "lectura_forzadas349",
-      "assigned": "2026-12-28T03:10:08+00:00",
-      "base": "0dd9b4908dba2dd89a449843608f7bb0f11bb881",
-      "head": "0dd9b4908dba2dd89a449843608f7bb0f11bb881",
+      "key": "89b50ad7b815cbb4ce442d66809803864080164bb92784c43971ccf68fd9c9fb",
+      "worker": "lectura_sumas351",
+      "assigned": "2026-12-28T03:30:58+00:00",
+      "base": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
+      "head": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
       "versions": {
         "state_version": 148,
         "priority_revision": 15,
-        "catalogue_revision": 313
+        "catalogue_revision": 316
       }
     },
     {
-      "id": "B-348",
-      "role": "reviewer",
-      "key": "4131b33253562f7c7b2c0a0613aaf31f974a90a00cbe0a95f84116363a08917d",
-      "worker": "lectura_variacion348",
-      "assigned": "2026-12-28T03:13:44+00:00",
-      "base": "67f492539a6f04773be9bb6894ee9ee46420d2e3",
-      "head": "67f492539a6f04773be9bb6894ee9ee46420d2e3",
+      "id": "B-352",
+      "role": "producer",
+      "key": "8280b20b1979ebcc3d58369533052bfb91cd9b758af26622422a1a94ebcb9c30",
+      "worker": "sumas_en_fila",
+      "assigned": "2026-12-28T03:33:31+00:00",
+      "base": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
+      "head": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
       "versions": {
-        "state_version": 148,
+        "state_version": 150,
         "priority_revision": 15,
-        "catalogue_revision": 314
+        "catalogue_revision": 317
+      }
+    },
+    {
+      "id": "B-353",
+      "role": "producer",
+      "key": "48101cf201513e89c1de83391325c3bc517ccdc14cced2f2e1b5434bd32316ce",
+      "worker": "anclas_rigidas",
+      "assigned": "2026-12-28T03:33:31+00:00",
+      "base": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
+      "head": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
+      "versions": {
+        "state_version": 150,
+        "priority_revision": 15,
+        "catalogue_revision": 317
       }
     }
   ],
@@ -13328,6 +13397,69 @@
         "research/packets/sumas_conjuntas/verificar.py": "2aa7b686ee699470a291d0529f953113345dc20c3cd90d0863e75b720a05854a"
       },
       "next": "Revisión independiente de B-351, en particular uniformidad del recorte de (3), colas con y sin permutaciones de (8)–(11), las tres marginales de (14), cambio simultáneo de franja de (20) a (23) y cuantificadores de la lista de (24). Queda sin construir el detector con ventaja de §6.3."
+    },
+    {
+      "id": "B-347",
+      "role": "reviewer",
+      "key": "f6cf7f270df67e7884c90d807afc710c1ae91d6231ea29d673aa5bf9f0de1737",
+      "worker": "lectura_activos347",
+      "assigned": "2026-12-28T03:07:01+00:00",
+      "base": "bffa809c67283fe9f5cd33ba00ae3b161a67105e",
+      "head": "bffa809c67283fe9f5cd33ba00ae3b161a67105e",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 312
+      },
+      "finished": "2026-12-28T03:31:52+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_activos347/informe.md": "2d2b13339705716254676344ec89a026d6d81c367f41377a434be44910d055e4",
+        "research/reviews/lectura_activos347/control.py": "46d0ba5f452e0c6cc9d3e3f874ab35d58d34cbc97d6f74cd887fbc2efc67ad28"
+      },
+      "next": "Favorable a los §§1–11, (1)–(30). Un módulo mayor y coprimo sirve en §5.2 para una sola etiqueta. En (30) la elección final de la larga no permite una masa fija si w tiende a cero. Apéndices A y B del lector separados."
+    },
+    {
+      "id": "B-348",
+      "role": "reviewer",
+      "key": "4131b33253562f7c7b2c0a0613aaf31f974a90a00cbe0a95f84116363a08917d",
+      "worker": "lectura_variacion348",
+      "assigned": "2026-12-28T03:13:44+00:00",
+      "base": "67f492539a6f04773be9bb6894ee9ee46420d2e3",
+      "head": "67f492539a6f04773be9bb6894ee9ee46420d2e3",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 314
+      },
+      "finished": "2026-12-28T03:31:57+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_variacion348/informe.md": "692e1eb5140a57ba9ab28c9cbf56fdad926f37c7052b3755e3f6532d8d7631f2",
+        "research/reviews/lectura_variacion348/control.py": "325098ea571e39ebc950a5e125c5c8a93392cc903913a311cd16ece9322a7192"
+      },
+      "next": "Favorable a §§1–8 con las precisiones del lector sobre el peso de (2), los dos totales de la fila y el filtro fijado en §6.3. El límite inferior positivo en (7e) y la cota superior necesaria en (32) continúan abiertos."
+    },
+    {
+      "id": "B-349",
+      "role": "reviewer",
+      "key": "8fb3548ba5d0e8387c78004a8edf82fc8d2624af05e9332ec55e7420a1725c4d",
+      "worker": "lectura_forzadas349",
+      "assigned": "2026-12-28T03:10:08+00:00",
+      "base": "0dd9b4908dba2dd89a449843608f7bb0f11bb881",
+      "head": "0dd9b4908dba2dd89a449843608f7bb0f11bb881",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 313
+      },
+      "finished": "2026-12-28T03:33:57+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_forzadas349/informe.md": "754185b89a9965d81b6ce4bb13c7956e359a19cfb5efa6b6601012989e310eac",
+        "research/reviews/lectura_forzadas349/control.py": "9fff6e5f7b3f0c00b75103d9cf7f305f564080ba0f6402ce4a7f0da60eec43ec"
+      },
+      "next": "Favorable tras retirar (18) universal. La cuenta para d=2,b'=1,c=0 falla. Se conservan (17) para el perfil cero y las consecuencias mediante la corrección del revisor. El anexo abstracto no excluye (18) para las progresiones originales. Falta la garantía para los productos dispersos."
     }
   ]
 }
