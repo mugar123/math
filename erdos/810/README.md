@@ -79,6 +79,14 @@ The [new bound for this model](notes/tournament-gap.md) is $r\le N-cN/\log N$ fo
 
 The proof tracks the part of the singular spectrum that grows with $N$. It must account for at least half the dimensions. If $r/N\to1$, the projected dimension count for two rounds then forces almost every round to have no repeated choices. This lets us apply the [entropy estimate for swap lists](notes/swap-lists.md). The [eighth review](review/gap.md) records the correction of a term in the spectral proof and the [independent finite checks](outputs/gap-review.txt). The proof is specific to opposite signs and a uniform marginal list. It has not been formalised in Lean.
 
+## Random rows with a product structure
+
+Take $r$ rows, each acting on words of length $k$ over a fixed alphabet of size $q$. Draw a permutation independently for each row and coordinate from a fixed distribution. Write $P_i$ for the resulting action in row $i$. Once all the permutations have been revealed, choose a set $D_i$ of words in each row. The [permutation formulation](notes/commutators.md) asks for $P_jD_i$ and $P_iD_j$ to be disjoint for all distinct $i,j$.
+
+If $k$ and $r/k$ both tend to infinity, then with probability tending to one **every** such choice has average density tending to zero. In fact, a [sampling estimate](notes/product-sampling.md) gives a positive proportion of crossings for every fixed positive density. It uses a [Gaussian argument](notes/gaussian-crossings.md) that applies whenever the squared mass of the high degree terms of the neighbour averages decays exponentially in the degree. We do not know how to obtain this decay in general. The rows in the original problem can be chosen freely.
+
+A [separate certificate](notes/marked-theta.md) shows that the Lovász theta bound on the graph of marked permutations is exactly $q^{2k}$ for $q\ge4$. Thus even adding entrywise nonnegativity to this relaxation gives only the bound from the clique partition. The [ninth review](review/product.md) covers the three notes and records a clarification of the Hilbert space norm. The [finite checks](outputs/product-review.txt) include exact calculations on the full matrices for $q=4,5$. These notes have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -96,9 +104,13 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the box norms and defect examples independently | `python3 -B review/box-check.py` | Python 3 with assertions enabled |
 | Check tournament cycles and induced matchings independently | `python3 -B review/cycles-check.py` | Python 3 with assertions enabled |
 | Check the uniform tournament bound independently | `python3 -B review/gap-check.py` | Python 3 with assertions enabled |
+| Check product crossings and the theta certificates independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/product-check.py` | Python 3 and NumPy |
+| Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
 The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.
+
+The [numerical theta search](outputs/permutation-theta.txt) suggested the certificate. The proof does not depend on its output or the accuracy of the solver. This exploratory search falls outside the ninth review.
 
 ## Research materials
 

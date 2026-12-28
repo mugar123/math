@@ -1,0 +1,6 @@
+Scalar identities and inequalities verified for 4 <= q <= 10000.
+q=4  entries=96  edges=23  row_sum=16
+q=5  entries=600  edges=119  row_sum=25
+q=6  entries=4320  edges=719  row_sum=36
+q=7  entries=35280  edges=5039  row_sum=49
+q=8  entries=322560  edges=40319  row_sum=64

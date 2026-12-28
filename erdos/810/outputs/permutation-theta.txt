@@ -1,0 +1,11 @@
+q= 2  multiplier=  2.000000000   bound=    2.00000000   Solved   variables=2
+q= 3  multiplier=  1.500000000   bound=    6.00000000   Solved   variables=4
+q= 4  multiplier=  1.000000000   bound=   16.00000000   Solved   variables=7
+q= 5  multiplier=  1.000000000   bound=   25.00000000   Solved   variables=12
+q= 6  multiplier=  1.000000000   bound=   36.00000000   Solved   variables=19
+q= 7  multiplier=  1.000000000   bound=   49.00000000   Solved   variables=30
+q= 8  multiplier=  1.000000000   bound=   64.00000000   Solved   variables=45
+q= 9  multiplier=  1.000000000   bound=   81.00000000   Solved   variables=67
+q=10  multiplier=  1.000000000   bound=  100.00000000   Solved   variables=97
+q=11  multiplier=  1.000000000   bound=  121.00000000   Solved   variables=139
+q=12  multiplier=  1.000000000   bound=  144.00000000   Solved   variables=195

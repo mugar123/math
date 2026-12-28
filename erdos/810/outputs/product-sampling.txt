@@ -1,0 +1,17 @@
+q=2  types=2  centered norm=1.000000
+q=3  types=6  centered norm=0.500000
+q=4  types=24  centered norm=0.333333
+q=5  types=120  centered norm=0.250000
+k=3 q=3 r=24 seed=810031  active=323/648  crossings=3997/15552 (including diagonal)
+  degree=0  components=1  max norm=1.000000
+  degree=1  components=3  max norm=0.730048
+  degree=2  components=3  max norm=0.553223
+  degree=3  components=1  max norm=0.462515
+k=2 q=6 r=20 seed=810032  active=338/720  crossings=3358/14400 (including diagonal)
+  degree=0  components=1  max norm=1.000000
+  degree=1  components=2  max norm=0.539088
+  degree=2  components=1  max norm=0.481344
+k=2 q=7 r=24 seed=810033  active=578/1176  crossings=7170/28224 (including diagonal)
+  degree=0  components=1  max norm=1.000000
+  degree=1  components=2  max norm=0.484504
+  degree=2  components=1  max norm=0.429842

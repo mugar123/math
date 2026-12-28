@@ -65,3 +65,8 @@ El subagente independiente `/root/review_cycles` examinó las estimaciones del e
 ## Cota sin alternativa espectral para torneos uniformes
 
 El [octavo dictamen](review/gap.md) acepta [la nueva cota](notes/tournament-gap.md) tras aclarar que J es simétrica. La matriz de signos de la prueba es H. Quedan separadas la versión inicial de la nota y la que se publica. El orquestador retoma la coordinación de ambas ramas. El agente principal estudia el peso no uniforme de las etiquetas y los cruces en los que no aparece ninguna flecha. La tarea continúa siendo el 810 completo.
+
+## Permutaciones en productos y entropía de los vecinos
+
+El subagente independiente `/root/review_product` revisó la prueba gaussiana, el muestreo y el certificado para la función theta. El [noveno informe](review/product.md) acepta los tres resultados tras la aclaración de la norma hilbertiana. El subagente `/root/review_entropy` recibe aparte las notas del orquestador sobre la entropía, las listas y el bosque de máscaras. Las ramas de construcción y de obstrucción continúan. El agente principal busca una obstrucción para permutaciones elegidas arbitrariamente. Distinguir las conclusiones sobre modelos aleatorios de las afirmaciones universales del enunciado.
+

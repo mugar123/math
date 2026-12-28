@@ -1,0 +1,4 @@
+prefix q=4 k=4: 5 indices, 4 type words, seed=810428, cubature nodes=4096, prefix omissions affecting mixed moment (cutoffs 0..4)=[80, 80, 0, 0, 0]
+sampling q=6 k=2: 9 orbit products, 25 spaces, 1600 blocks, tolerance=1e-10, off-diagonal crossings=240/2304
+theta q=4: 9216 entries, 2208 ordered edges, scale=540, annihilating roots=[0, 54, 162, 216, 540, 810, 2430, 8640]
+theta q=5: 360000 entries, 71400 ordered edges, scale=12672, annihilating roots=[0, 8576, 9216, 9600, 12672, 16896, 45056, 316800]
