@@ -1,7 +1,7 @@
 {
   "state_version": 143,
   "priority_revision": 15,
-  "catalogue_revision": 299,
+  "catalogue_revision": 300,
   "priority_log": [
     {
       "revision": 1,
@@ -5256,7 +5256,7 @@
         "research/packets/traslado_unico/verificar.py",
         "research/packets/emparejadas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     }
   ],
   "claims": [
@@ -5300,20 +5300,6 @@
         "state_version": 142,
         "priority_revision": 15,
         "catalogue_revision": 297
-      }
-    },
-    {
-      "id": "B-345",
-      "role": "producer",
-      "key": "6e9eed1923ca751e084aeea47b645c1faa716b7155fb7ba42261c61d1032bdb7",
-      "worker": "semilla_global",
-      "assigned": "2026-12-28T01:06:22+00:00",
-      "base": "f14731945618b7ac3cba26a429912a9a19a28a02",
-      "head": "f14731945618b7ac3cba26a429912a9a19a28a02",
-      "versions": {
-        "state_version": 142,
-        "priority_revision": 15,
-        "catalogue_revision": 298
       }
     }
   ],
@@ -12857,6 +12843,27 @@
         "research/reviews/lectura_cubo341/control.py": "6d3f4e2c0a654d55c1d59ed455cc98c42085ba29d3012b6756a4d813b39878dd"
       },
       "next": "Favorable a los 18 enunciados, las 22 premisas cotejadas y la demostración condicional en el corte 0,35999. Cubes permanece abierto. La prueba independiente detecta contar como activa la propia fila."
+    },
+    {
+      "id": "B-345",
+      "role": "producer",
+      "key": "6e9eed1923ca751e084aeea47b645c1faa716b7155fb7ba42261c61d1032bdb7",
+      "worker": "semilla_global",
+      "assigned": "2026-12-28T01:06:22+00:00",
+      "base": "f14731945618b7ac3cba26a429912a9a19a28a02",
+      "head": "f14731945618b7ac3cba26a429912a9a19a28a02",
+      "versions": {
+        "state_version": 142,
+        "priority_revision": 15,
+        "catalogue_revision": 298
+      },
+      "finished": "2026-12-28T01:25:07+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/semilla_global/informe.md": "38e0da39773461a4211e630dbd5eca7643c7b69d8d22198a8076680c8f072d02",
+        "research/packets/semilla_global/verificar.py": "c3da34bf5cd25568d76f33c07ba622de6e6d8c1dabc8c04bdbdaff632478713b"
+      },
+      "next": "Revisión independiente de (1)–(17), en especial el truncamiento del segundo momento, las dependencias entre parejas y el presupuesto de listas. Falta excluir las salidas de pérdida pequeña."
     }
   ]
 }
