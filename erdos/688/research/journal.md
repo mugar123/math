@@ -171,3 +171,7 @@ La [ronda 20](../RONDA_20.md) parte de la anterior entrega local del 688. La cab
 * 28-12-2026, 07:16 UTC. Las revisiones de [B-358](packets/bases_comprimidas/alcance.md), [B-360](packets/paridad_simultanea/alcance.md) y [B-362](packets/rango_sin_segmentos/alcance.md) han pasado en sus dominios. La [auditoría completa](../AUDITORIA.md) coincide byte a byte con la obtenida al añadir los nueve módulos. Se ejecutaron las 165 celdas de código del [cuaderno](../Erdos688.ipynb). Las tres metas numéricas siguen sujetas a condiciones locales.
 
 * 28-12-2026, 07:31 UTC. [Cierre de la ronda 31](../RONDA_31.md). La [revisión de B-361](packets/choques_comunes/alcance.md) cubre los patrones comunes indicados. El núcleo reprodujo 531 módulos y la auditoría examinó 2.580 teoremas. La ejecución completa de `verificar.sh` pasó en el árbol de trabajo con los 266 controles de cálculo y 157 de revisión, incluidas las cinco incorporaciones de lectores de esta ronda. Los módulos de Lean no cambiaron durante esa ejecución. Se mantienen pendientes las cinco reservas para la ronda siguiente.
+
+## Ronda 32
+
+* 28-12-2026, 07:35 UTC. En [B-363](packets/divisor_fijo_lean/informe.md) las implicaciones sobre el divisor fijo y el corte de un tamaño ya se reproducen por separado en Lean. La comprobación de la biblioteca entera y la lectura independiente se registran aparte. El criterio uniforme para un tamaño de conjunto continúa pendiente.

@@ -1,0 +1,286 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+Overlap.lean · Erdos688 · testPrime hits total
+PrimeBridge.lean · Erdos688.PrimeBridge · Admissible primes
+Bands.lean · Erdos688.Bands · band
+LocalProblem.lean · Erdos688.Local · mods covered
+SeventhTail.lean · Erdos688.Seventh · wt kernel
+RowFractionBands.lean · Erdos688.RowFraction · sites Uniform minimum fraction density
+RowFractionTail.lean · Erdos688.RowFraction · tailGain
+RowFraction.lean · Erdos688.RowFraction · improvedCut
+FixedDivisor.lean · Erdos688.Fixed · value at_neg_one divisor divisor_dvd dvd_divisor divisor_ne_zero divisor_spec fiber least least_le least_attained least_pow_dvd least_le_order
+FixedLift.lean · Erdos688.Fixed · count_bound lift_missing pair_order value_order order_eq
+FixedCost.lean · Erdos688.Fixed · order_zero_of_miss orderSum cost minimum_le_cost orderSum_sites cost_sites minimum_isLeast minimum_eq
+FixedLog.lean · Erdos688.Fixed · part part_pos log_part log_bounds part_subsites part_sites log_lower
+FixedCriterion.lean · Erdos688.Fixed · Budget budget_of_uniform uniform_of_budget le_density_of_budget density_iff positive_iff strict_of_budget shifted_of_budget below36_of_budget
+FixedFactorial.lean · Erdos688.Fixed · dvd_difference divisor_dvd_card_factorial
+FixedHead.lean · Erdos688.Fixed · divisor_dvd_factorial head_upper log_divisor total_card_upper total_upper
+FixedTotal.lean · Erdos688.Fixed · Total budget_of_total density_of_total strict_of_total strict_of_total_classical below36_of_total
+FixedSlice.lean · Erdos688.Fixed · Slice witness_of_small uniform_of_slice density_of_slice strict_of_slice below36_of_slice
+
+def IsPrime (p : Nat) : Prop :=
+  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+def testPrime (p : Nat) : Bool :=
+  2 ≤ p && (List.range' 2 (p-2)).all (fun j => p % j != 0)
+
+def hits (ps : List Nat) (a : Nat → Nat) (m : Nat) : List Nat :=
+  ps.filter (fun p => a p % p == m % p)
+
+def total (ps : List Nat) (a : Nat → Nat) (m : Nat) :=
+  (hits ps a m).length
+
+def Admissible (n p : Nat) : Prop :=
+  IsPrime p ∧ n ^ 9 < p ^ 25 ∧ p ≤ n
+
+def primes (n : Nat) : List Nat :=
+  (List.range (n + 1)).filter (fun p => testPrime p && decide (n ^ 9 < p ^ 25))
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def mods (L p : ℕ) := (Finset.Ioc p L).filter Nat.Prime
+
+def covered (L p : ℕ) (b : ℕ → ℕ) :=
+  (Finset.Icc 1 L).filter fun i => ∃ q ∈ mods L p, b q % q = i % q
+
+noncomputable def wt (p : ℕ) := Real.log p / (p:ℝ)
+
+noncomputable def kernel (L : ℝ) (p : ℕ) := wt p / (L - Real.log p)
+
+noncomputable def sites (a b : ℝ) (M : ℕ) (z : ℕ → ℕ) : Finset ℕ := by
+  classical
+  exact (Icc 1 M).filter fun i => ∃ q ∈ band M a b, z q % q = i % q
+
+def Uniform (a b δ : ℝ) : Prop :=
+  ∀ᶠ M : ℕ in atTop, ∀ z : ℕ → ℕ, δ * M ≤ ((sites a b M z).card : ℝ)
+
+noncomputable def minimum (a b : ℝ) (M : ℕ) : ℕ :=
+  sInf (Set.range fun z => (sites a b M z).card)
+
+noncomputable def fraction (a b : ℝ) (M : ℕ) : ℝ :=
+  (minimum a b M : ℝ) / M
+
+noncomputable def density (a b : ℝ) : ℝ :=
+  liminf (fraction a b) atTop
+
+noncomputable def tailGain (a v s δ : ℝ) : ℝ :=
+  Real.log (s/v) - (1-δ)/a * Real.log ((1-v)/(1-s))
+
+noncomputable def improvedCut (a δ : ℝ) : ℝ :=
+  let v := a/(1+a)
+  let s := a/(1+a-δ)
+  Real.exp ((-1 - δ * Real.log v - tailGain a v s δ)/(1-δ))
+
+def value (T : Finset ℕ) (z : ℤ) : ℕ :=
+  (∏ x ∈ T, (z - (x : ℤ))).natAbs
+
+theorem at_neg_one (T : Finset ℕ) : value T (-1) ≠ 0
+
+noncomputable def divisor (T : Finset ℕ) : ℕ := by
+  classical
+  exact ((value T (-1)).divisors.filter fun d => ∀ z : ℤ, d ∣ value T z).lcm id
+
+theorem divisor_dvd (T : Finset ℕ) (z : ℤ) : divisor T ∣ value T z
+
+theorem dvd_divisor {d : ℕ} {T : Finset ℕ} (h : ∀ z : ℤ, d ∣ value T z) :
+    d ∣ divisor T
+
+theorem divisor_ne_zero (T : Finset ℕ) : divisor T ≠ 0
+
+theorem divisor_spec (T : Finset ℕ) (d : ℕ) :
+    d ∣ divisor T ↔ ∀ z : ℤ, (d : ℤ) ∣ ∏ x ∈ T, (z - (x : ℤ))
+
+def fiber (T : Finset ℕ) (p c : ℕ) : Finset ℕ :=
+  T.filter fun x => x % p = c % p
+
+noncomputable def least (T : Finset ℕ) (p : ℕ) : ℕ :=
+  sInf (Set.range fun c => (fiber T p c).card)
+
+theorem least_le (T : Finset ℕ) (p c : ℕ) :
+    least T p ≤ (fiber T p c).card
+
+theorem least_attained (T : Finset ℕ) (p : ℕ) :
+    ∃ c, (fiber T p c).card = least T p
+
+theorem least_pow_dvd (T : Finset ℕ) {p : ℕ} (hp : 0 < p) :
+    p ^ least T p ∣ divisor T
+
+theorem least_le_order (T : Finset ℕ) {p : ℕ} (hp : p.Prime) :
+    least T p ≤ (divisor T).factorization p
+
+theorem count_bound (T : Finset ℕ) (p : ℕ) : p * least T p ≤ T.card
+
+theorem lift_missing (T : Finset ℕ) {p : ℕ} (ht : T.card < p ^ 2) :
+    ∃ z : ℕ, z < p ^ 2 ∧ z ∉ T ∧ (fiber T p z).card = least T p
+
+theorem pair_order {p x z : ℕ} (hp : p.Prime) (hx : x < p ^ 2) (hz : z < p ^ 2)
+    (hne : z ≠ x) :
+    (Int.natAbs ((z : ℤ) - x)).factorization p = if x % p = z % p then 1 else 0
+
+theorem value_order {T : Finset ℕ} {p z : ℕ} (hp : p.Prime)
+    (ht : ∀ x ∈ T, x < p ^ 2) (hz : z < p ^ 2) (hmiss : z ∉ T) :
+    (value T z).factorization p = (fiber T p z).card
+
+theorem order_eq {T : Finset ℕ} {M p : ℕ} (hp : p.Prime) (hM : M < p ^ 2)
+    (ht : T ⊆ Icc 1 M) :
+    (divisor T).factorization p = least T p
+
+theorem order_zero_of_miss {T : Finset ℕ} {p c : ℕ} (hp : p.Prime)
+    (h : ∀ x ∈ T, x % p ≠ c % p) : (divisor T).factorization p = 0
+
+noncomputable def orderSum (a b : ℝ) (M : ℕ) (T : Finset ℕ) : ℕ :=
+  ∑ p ∈ band M a b, (divisor T).factorization p
+
+noncomputable def cost (a b : ℝ) (M : ℕ) (S : Finset ℕ) : ℕ :=
+  S.card + orderSum a b M (Icc 1 M \ S)
+
+theorem minimum_le_cost (a b : ℝ) (M : ℕ) (S : Finset ℕ) :
+    minimum a b M ≤ cost a b M S
+
+theorem orderSum_sites (a b : ℝ) (M : ℕ) (z : ℕ → ℕ) :
+    orderSum a b M (Icc 1 M \ sites a b M z) = 0
+
+theorem cost_sites (a b : ℝ) (M : ℕ) (z : ℕ → ℕ) :
+    cost a b M (sites a b M z) = (sites a b M z).card
+
+theorem minimum_isLeast (a b : ℝ) (M : ℕ) :
+    IsLeast {k : ℕ | ∃ S : Finset ℕ, S ⊆ Icc 1 M ∧ cost a b M S = k}
+      (minimum a b M)
+
+theorem minimum_eq (a b : ℝ) (M : ℕ) :
+    minimum a b M = sInf {k : ℕ | ∃ S : Finset ℕ, S ⊆ Icc 1 M ∧ cost a b M S = k}
+
+noncomputable def part (a b : ℝ) (M : ℕ) (T : Finset ℕ) : ℕ :=
+  ∏ p ∈ band M a b, p ^ (divisor T).factorization p
+
+theorem part_pos (a b : ℝ) (M : ℕ) (T : Finset ℕ) : 0 < part a b M T
+
+theorem log_part (a b : ℝ) (M : ℕ) (T : Finset ℕ) :
+    Real.log (part a b M T) =
+      ∑ p ∈ band M a b, ((divisor T).factorization p : ℝ) * Real.log (p : ℝ)
+
+theorem log_bounds (a b : ℝ) {M : ℕ} (hm : 0 < M) (T : Finset ℕ) :
+    (orderSum a b M T : ℝ) * (a * Real.log M) ≤ Real.log (part a b M T) ∧
+    Real.log (part a b M T) ≤ (orderSum a b M T : ℝ) * (b * Real.log M)
+
+theorem part_subsites {a b : ℝ} {M : ℕ} {z : ℕ → ℕ} {T : Finset ℕ}
+    (ht : T ⊆ Icc 1 M \ sites a b M z) : part a b M T = 1
+
+theorem part_sites (a b : ℝ) (M : ℕ) (z : ℕ → ℕ) :
+    part a b M (Icc 1 M \ sites a b M z) = 1
+
+theorem log_lower {a b δ ε : ℝ} {M : ℕ} (hm : 0 < M) (ha : 0 ≤ a)
+    (hu : ∀ z, δ * M ≤ ((sites a b M z).card : ℝ))
+    {S : Finset ℕ} (hs : (S.card : ℝ) ≤ ε * M) :
+    (a * (δ - ε)) * M * Real.log M ≤ Real.log (part a b M (Icc 1 M \ S))
+
+def Budget (a b ε η : ℝ) : Prop :=
+  ∀ᶠ M : ℕ in atTop, ∀ S : Finset ℕ, S ⊆ Icc 1 M → (S.card : ℝ) ≤ ε * M →
+    η * M * Real.log M ≤ Real.log (part a b M (Icc 1 M \ S))
+
+theorem budget_of_uniform {a b δ ε : ℝ} (ha : 0 ≤ a) (h : Uniform a b δ) :
+    Budget a b ε (a * (δ - ε))
+
+theorem uniform_of_budget {a b ε η : ℝ} (hη : 0 < η) (h : Budget a b ε η) :
+    Uniform a b ε
+
+theorem le_density_of_budget {a b ε η : ℝ} (hη : 0 < η) (h : Budget a b ε η) :
+    ε ≤ density a b
+
+theorem density_iff {a b δ : ℝ} (ha : 0 < a) :
+    δ ≤ density a b ↔ ∀ ε : ℝ, ε < δ → ∃ η : ℝ, 0 < η ∧ Budget a b ε η
+
+theorem positive_iff {a b : ℝ} (ha : 0 < a) :
+    0 < density a b ↔ ∃ ε η : ℝ, 0 < ε ∧ 0 < η ∧ Budget a b ε η
+
+theorem strict_of_budget {a b ε η : ℝ} (ha : 1 / (Real.exp 1 - 1) ≤ a)
+    (hab : a < b) (hb : b ≤ 1) (hε : 0 < ε) (hη : 0 < η) (h : Budget a b ε η) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem shifted_of_budget {a b ε η : ℝ} (ha : 0 < a)
+    (hab : a < b) (hb : b ≤ 1) (hε : 0 < ε) (hη : 0 < η) (h : Budget a b ε η)
+    (hshift : (1 - ε) / (Real.exp 1 - 1) < a) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem below36_of_budget {η : ℝ} (hη : 0 < η)
+    (h : Budget (3/4) (99/100) (10504/100000) η) :
+    limsup epsilonFunction atTop < (9:ℝ)/25
+
+theorem dvd_difference {d : ℤ} {f : ℤ → ℤ} (h : ∀ z, d ∣ f z) (n : ℕ) (z : ℤ) :
+    d ∣ (fwdDiff (1 : ℤ))^[n] f z
+
+theorem divisor_dvd_card_factorial (T : Finset ℕ) :
+    divisor T ∣ T.card.factorial
+
+theorem divisor_dvd_factorial {M : ℕ} {T : Finset ℕ} (ht : T ⊆ Icc 1 M) :
+    divisor T ∣ M.factorial
+
+theorem head_upper (T : Finset ℕ) {X : ℝ} (hx : 1 ≤ X) :
+    (∑ p ∈ (⌊X⌋₊).primesLE, ((divisor T).factorization p : ℝ) * Real.log p) ≤
+      T.card * (Real.log X + Real.log 4 + 2)
+
+theorem log_divisor (T : Finset ℕ) :
+    Real.log (divisor T) =
+      ∑ p ∈ (divisor T).primeFactors, ((divisor T).factorization p : ℝ) * Real.log p
+
+theorem total_card_upper {a : ℝ} (ha : 0 ≤ a) {M : ℕ} (hm : 1 ≤ M)
+    {T : Finset ℕ} (ht : T ⊆ Icc 1 M) :
+    Real.log (divisor T) ≤ T.card * (a * Real.log M + Real.log 4 + 2)
+      + Real.log (part a 1 M T)
+
+theorem total_upper {a : ℝ} (ha : 0 ≤ a) {M : ℕ} (hm : 1 ≤ M)
+    {T : Finset ℕ} (ht : T ⊆ Icc 1 M) :
+    Real.log (divisor T) ≤ M * (a * Real.log M + Real.log 4 + 2)
+      + Real.log (part a 1 M T)
+
+def Total (ε γ : ℝ) : Prop :=
+  ∀ᶠ M : ℕ in atTop, ∀ S : Finset ℕ, S ⊆ Icc 1 M → (S.card : ℝ) ≤ ε * M →
+    γ * M * Real.log M ≤ Real.log (divisor (Icc 1 M \ S))
+
+theorem budget_of_total {ε γ a η : ℝ} (ha : 0 ≤ a) (hgap : a + η < γ)
+    (ht : Total ε γ) : Budget a 1 ε η
+
+theorem density_of_total {ε γ a : ℝ} (ha : 0 ≤ a) (hγ : a < γ) (ht : Total ε γ) :
+    ε ≤ density a 1
+
+theorem strict_of_total {ε γ : ℝ} (hε : 0 < ε) (hγ : 0 < γ)
+    (hgap : (1 - ε) / (Real.exp 1 - 1) < γ) (ht : Total ε γ) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem strict_of_total_classical {ε γ : ℝ} (hε : 0 < ε)
+    (hγ : 1 / (Real.exp 1 - 1) ≤ γ) (ht : Total ε γ) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem below36_of_total {γ : ℝ} (hγ : 3/4 < γ) (ht : Total (10504/100000) γ) :
+    limsup epsilonFunction atTop < (9:ℝ)/25
+
+def Slice (t γ : ℝ) : Prop :=
+  ∀ᶠ M : ℕ in atTop, ∀ T : Finset ℕ, T ⊆ Icc 1 M → T.card = ⌊t*M⌋₊ →
+    γ * M * Real.log M ≤ Real.log (divisor T)
+
+theorem witness_of_small {a t : ℝ} (ha : 0 ≤ a) (ht : 0 ≤ t) {M : ℕ} (hm : 1 ≤ M)
+    {z : ℕ → ℕ} (h : ((sites a 1 M z).card : ℝ) < (1-t) * M) :
+    ∃ T : Finset ℕ, T ⊆ Icc 1 M ∧ T.card = ⌊t*M⌋₊ ∧
+      Real.log (divisor T) ≤ t * M * (a * Real.log M + Real.log 4 + 2)
+
+theorem uniform_of_slice {a t γ : ℝ} (ha : 0 ≤ a) (ht : 0 ≤ t)
+    (hgap : a * t < γ) (h : Slice t γ) : Uniform a 1 (1-t)
+
+theorem density_of_slice {a t γ : ℝ} (ha : 0 ≤ a) (ht : 0 ≤ t)
+    (hgap : a * t < γ) (h : Slice t γ) : 1-t ≤ density a 1
+
+theorem strict_of_slice {t γ : ℝ} (ht : 0 < t) (ht1 : t < 1)
+    (hgap : t^2 / (Real.exp 1 - 1) < γ) (h : Slice t γ) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem below36_of_slice {γ : ℝ} (hγ : 4/7 < γ) (h : Slice (6/7) γ) :
+    limsup epsilonFunction atTop < 359986/1000000

@@ -213,3 +213,7 @@ La [auditoría completa](AUDITORIA.md) recompiló los 522 módulos con avisos tr
 ## Ronda 31 · Cualquier proporción positiva en una franja admisible
 
 Los [nueve módulos](research/lean/9-fraccion.log) nuevos separan la fracción mínima sobre clases arbitrarias, su traslado a la pérdida de la familia efectiva y las instancias numéricas. La [selección de enunciados](research/statement_checks/lectura31/tipos.txt) se obtiene con el [extractor](research/statement_checks/lectura31/extraer.py). Se han comprobado por separado en el núcleo e incorporado a la [auditoría](AUDITORIA.md). La [lectura previa](research/statement_checks/lectura31/lectura.md) y el [dictamen](research/reviews/lectura_fraccion356/informe.md) son favorables. La [reproducción en serie](research/lean/531-serial.log) ha pasado para los 531 módulos y 1.225 declaraciones seleccionadas. La auditoría completa ha comprobado los 2.580 teoremas públicos.
+
+## Ronda 32 · El divisor fijo y el tamaño de las raíces
+
+Las [51 declaraciones nuevas](research/lean/9-divisor.log) de B-363 comprueban la fórmula exacta del mínimo, la equivalencia del criterio sobre una franja y dos condiciones suficientes sobre el divisor completo. El [informe](research/packets/divisor_fijo_lean/informe.md) separa las cotas uniformes pendientes de las implicaciones verificadas. En la lectura previa se usan los [tipos](research/statement_checks/lectura32/tipos.txt) y las [premisas](research/statement_checks/lectura32/premisas.txt).

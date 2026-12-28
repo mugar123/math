@@ -1,0 +1,69 @@
+875435c4377f071d435082710caa69b4133e1cc29a88b312feb918cc4e7f417d  FixedCost.lean
+'Erdos688.Fixed.order_zero_of_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.minimum_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.orderSum_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.cost_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.minimum_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.minimum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedCost
+a46d5da4956b144c0a62381b9676ecabc7e03ab46f5c44f9a1cb29165b2f7043  FixedCriterion.lean
+'Erdos688.Fixed.budget_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.uniform_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.le_density_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.density_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.strict_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.shifted_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.below36_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedCriterion
+9b213b3873dc4092eb4b6245f811b08617fa7df35c3f75611cecac0723bbc701  FixedDivisor.lean
+'Erdos688.Fixed.at_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.divisor_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.dvd_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.divisor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.divisor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.least_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.least_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.least_pow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.least_le_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedDivisor
+4c13582f3eadc5f3caa71b4125331cf0bc5effdf86eb175d48bfeb3c4d3fa2bc  FixedFactorial.lean
+'Erdos688.Fixed.dvd_difference' depends on axioms: [propext, Quot.sound]
+'Erdos688.Fixed.divisor_dvd_card_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedFactorial
+2030bd9a1e01c50507dd48d649611856f5788efd8b770aaf686208264202dc72  FixedHead.lean
+'Erdos688.Fixed.total_card_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.divisor_dvd_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.head_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.log_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.total_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedHead
+6ae0d46885fe6da54121288da4513fd2eb45e18dcb1fccde7c687f3dce238e0e  FixedLift.lean
+'Erdos688.Fixed.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.lift_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.pair_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.value_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedLift
+9fd234caf8dd47361da656017c03a93b2acb1c9932db49a243843d2f5397e6c4  FixedLog.lean
+'Erdos688.Fixed.part_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.log_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.part_subsites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.part_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedLog
+ee6074a736e4ce0d4a34bfbf1760faa26c0eca90ff4e143e4891bdf656e5df4d  FixedSlice.lean
+'Erdos688.Fixed.witness_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.uniform_of_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.density_of_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.strict_of_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.below36_of_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedSlice
+5b0bd49940916c677682cb571236595942f1156e144b7e4c45fbf5e2c5ea6fcf  FixedTotal.lean
+'Erdos688.Fixed.budget_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.density_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.strict_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.strict_of_total_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Fixed.below36_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedTotal

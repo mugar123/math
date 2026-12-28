@@ -1,0 +1,57 @@
+Espacios de nombres de las definiciones y declaraciones
+Bands.lean · Erdos688.Bands · mem_band
+PrimeMassFactorial.lean · Erdos688.PrimeMass · valuation_bounds power_remainder_le
+PrimeMass.lean · Erdos688.PrimeMass · mertens_bounds
+RowFractionBands.lean · Erdos688.RowFraction · attained minimum_le fraction_bounds le_density_of_uniform le_density_iff
+RowFraction.lean · Erdos688.RowFraction · improved strict shifted
+RowFractionNumbers.lean · Erdos688.RowFraction · cut_10504 cut_seventh below36
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem valuation_bounds (n : ℕ) {p : ℕ} (hp : p.Prime) :
+    (n : ℝ) / p ≤ (n.factorial.factorization p : ℝ) + 1 ∧
+    (n.factorial.factorization p : ℝ) ≤ (n : ℝ) / (p - 1 : ℝ)
+
+theorem power_remainder_le {n : ℕ} (hn : 1 ≤ n) :
+    ∑ p ∈ n.primesLE, Real.log p / ((p : ℝ) * (p - 1 : ℝ)) ≤ 2
+
+theorem mertens_bounds {X : ℝ} (hX : 1 ≤ X) :
+    -3 ≤ (∑ p ∈ (Icc 1 ⌊X⌋₊).filter Nat.Prime, Real.log p / (p : ℝ)) - Real.log X ∧
+    (∑ p ∈ (Icc 1 ⌊X⌋₊).filter Nat.Prime, Real.log p / (p : ℝ)) - Real.log X ≤ Real.log 4
+
+theorem attained (a b : ℝ) (M : ℕ) :
+    ∃ z, (sites a b M z).card = minimum a b M
+
+theorem minimum_le (a b : ℝ) (M : ℕ) (z : ℕ → ℕ) :
+    minimum a b M ≤ (sites a b M z).card
+
+theorem fraction_bounds (a b : ℝ) (M : ℕ) :
+    0 ≤ fraction a b M ∧ fraction a b M ≤ 1
+
+theorem le_density_of_uniform {a b δ : ℝ} (h : Uniform a b δ) :
+    δ ≤ density a b
+
+theorem le_density_iff {a b δ : ℝ} :
+    δ ≤ density a b ↔ ∀ d : ℝ, d < δ → Uniform a b d
+
+theorem improved {a b δ : ℝ} (ha : 1/(Real.exp 1 - 1) ≤ a) (hab : a < b)
+    (hb : b ≤ 1) (hδ : 0 < δ) (h : δ ≤ density a b) :
+    limsup epsilonFunction atTop ≤ improvedCut a δ ∧
+      improvedCut a δ < Real.exp (-1 - δ * Real.log ((a/(1+a))/Real.exp (-1))) ∧
+      Real.exp (-1 - δ * Real.log ((a/(1+a))/Real.exp (-1))) ≤ Real.exp (-1)
+
+theorem strict {a b δ : ℝ} (ha : 1/(Real.exp 1 - 1) ≤ a) (hab : a < b)
+    (hb : b ≤ 1) (hδ : 0 < δ) (h : δ ≤ density a b) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem shifted {a b δ : ℝ} (ha : 0 < a) (hab : a < b) (hb : b ≤ 1)
+    (hδ : 0 < δ) (h : δ ≤ density a b) (hshift : (1-δ)/(Real.exp 1 - 1) < a) :
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem cut_10504 : improvedCut (3/4) (10504/100000) < 9/25
+
+theorem cut_seventh : improvedCut (2/3) (1/7) < 359986/1000000
+
+theorem below36 (h : 10504/100000 ≤ density (3/4) (99/100)) :
+    limsup epsilonFunction atTop < (9:ℝ)/25

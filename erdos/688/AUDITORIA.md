@@ -1,12 +1,12 @@
 # Auditoría de Lean · Erdős 688
 
-**2580 teoremas públicos en 531 módulos** con `leanprover/lean4:v4.36.0`.
+**2631 teoremas públicos en 540 módulos** con `leanprover/lean4:v4.36.0`.
 
 El script [auditar.py](auditar.py) recompila cada fuente con los avisos tratados como errores y pide a Lean la lista de axiomas de cada teorema público. Rechaza dependencias distintas de `propext`, `Classical.choice` y `Quot.sound`. Cada módulo incluye el SHA-256 de la fuente comprobada.
 
 Este informe comprueba las declaraciones escritas. Las implicaciones condicionales conservan sus hipótesis. Las conjeturas que solo se han definido como proposiciones no se cuentan entre los teoremas.
 
-La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemático está en [RONDA_31.md](RONDA_31.md).
+La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemático está en [RONDA_32.md](RONDA_32.md).
 
 ## [APMass.lean](APMass.lean)
 
@@ -1720,6 +1720,50 @@ La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemát
 | [`Erdos688.Local.sum_blocks`](FixedBlocks.lean#L63) | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Erdos688.Local.union_blocks`](FixedBlocks.lean#L70) | `Classical.choice`, `Quot.sound`, `propext` |
 
+## [FixedCost.lean](FixedCost.lean)
+
+`875435c4377f071d435082710caa69b4133e1cc29a88b312feb918cc4e7f417d`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Fixed.order_zero_of_miss`](FixedCost.lean#L17) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.minimum_le_cost`](FixedCost.lean#L43) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.orderSum_sites`](FixedCost.lean#L63) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.cost_sites`](FixedCost.lean#L73) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.minimum_isLeast`](FixedCost.lean#L79) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.minimum_eq`](FixedCost.lean#L88) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [FixedCriterion.lean](FixedCriterion.lean)
+
+`a46d5da4956b144c0a62381b9676ecabc7e03ab46f5c44f9a1cb29165b2f7043`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Fixed.budget_of_uniform`](FixedCriterion.lean#L21) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.uniform_of_budget`](FixedCriterion.lean#L27) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.le_density_of_budget`](FixedCriterion.lean#L36) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.density_iff`](FixedCriterion.lean#L41) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.positive_iff`](FixedCriterion.lean#L55) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.strict_of_budget`](FixedCriterion.lean#L65) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.shifted_of_budget`](FixedCriterion.lean#L70) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.below36_of_budget`](FixedCriterion.lean#L76) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [FixedDivisor.lean](FixedDivisor.lean)
+
+`9b213b3873dc4092eb4b6245f811b08617fa7df35c3f75611cecac0723bbc701`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Fixed.at_neg_one`](FixedDivisor.lean#L25) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.divisor_dvd`](FixedDivisor.lean#L35) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.dvd_divisor`](FixedDivisor.lean#L40) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.divisor_ne_zero`](FixedDivisor.lean#L47) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.divisor_spec`](FixedDivisor.lean#L53) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.least_le`](FixedDivisor.lean#L68) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.least_attained`](FixedDivisor.lean#L72) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.least_pow_dvd`](FixedDivisor.lean#L78) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.least_le_order`](FixedDivisor.lean#L101) | `Classical.choice`, `Quot.sound`, `propext` |
+
 ## [FixedExample.lean](FixedExample.lean)
 
 `093f8d9d3a1ff14d191bf098c4e79620cc965d0740cc27ccdfb4773a01977617`
@@ -1728,6 +1772,52 @@ La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemát
 |---|---|
 | [`Erdos688.Local.example_positions`](FixedExample.lean#L19) | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Erdos688.Local.example_small`](FixedExample.lean#L23) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [FixedFactorial.lean](FixedFactorial.lean)
+
+`4c13582f3eadc5f3caa71b4125331cf0bc5effdf86eb175d48bfeb3c4d3fa2bc`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Fixed.dvd_difference`](FixedFactorial.lean#L16) | `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.divisor_dvd_card_factorial`](FixedFactorial.lean#L25) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [FixedHead.lean](FixedHead.lean)
+
+`2030bd9a1e01c50507dd48d649611856f5788efd8b770aaf686208264202dc72`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Fixed.divisor_dvd_factorial`](FixedHead.lean#L15) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.head_upper`](FixedHead.lean#L20) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.log_divisor`](FixedHead.lean#L44) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.total_card_upper`](FixedHead.lean#L56) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.total_upper`](FixedHead.lean#L85) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [FixedLift.lean](FixedLift.lean)
+
+`6ae0d46885fe6da54121288da4513fd2eb45e18dcb1fccde7c687f3dce238e0e`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Fixed.count_bound`](FixedLift.lean#L14) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.lift_missing`](FixedLift.lean#L26) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.pair_order`](FixedLift.lean#L58) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.value_order`](FixedLift.lean#L76) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.order_eq`](FixedLift.lean#L90) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [FixedLog.lean](FixedLog.lean)
+
+`9fd234caf8dd47361da656017c03a93b2acb1c9932db49a243843d2f5397e6c4`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Fixed.part_pos`](FixedLog.lean#L18) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.log_part`](FixedLog.lean#L21) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.log_bounds`](FixedLog.lean#L29) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.part_subsites`](FixedLog.lean#L42) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.part_sites`](FixedLog.lean#L53) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.log_lower`](FixedLog.lean#L59) | `Classical.choice`, `Quot.sound`, `propext` |
 
 ## [FixedLower.lean](FixedLower.lean)
 
@@ -1750,6 +1840,30 @@ La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemát
 | [`Erdos688.Local.eventually_scale_subset`](FixedScale.lean#L24) | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Erdos688.Local.eventually_scale_real`](FixedScale.lean#L52) | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Erdos688.Local.eventually_scale_lower`](FixedScale.lean#L97) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [FixedSlice.lean](FixedSlice.lean)
+
+`ee6074a736e4ce0d4a34bfbf1760faa26c0eca90ff4e143e4891bdf656e5df4d`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Fixed.witness_of_small`](FixedSlice.lean#L22) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.uniform_of_slice`](FixedSlice.lean#L44) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.density_of_slice`](FixedSlice.lean#L58) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.strict_of_slice`](FixedSlice.lean#L64) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.below36_of_slice`](FixedSlice.lean#L85) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [FixedTotal.lean](FixedTotal.lean)
+
+`5b0bd49940916c677682cb571236595942f1156e144b7e4c45fbf5e2c5ea6fcf`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Fixed.budget_of_total`](FixedTotal.lean#L22) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.density_of_total`](FixedTotal.lean#L34) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.strict_of_total`](FixedTotal.lean#L41) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.strict_of_total_classical`](FixedTotal.lean#L55) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Fixed.below36_of_total`](FixedTotal.lean#L63) | `Classical.choice`, `Quot.sound`, `propext` |
 
 ## [FixedUnion.lean](FixedUnion.lean)
 

@@ -1,7 +1,7 @@
 {
   "state_version": 164,
   "priority_revision": 15,
-  "catalogue_revision": 340,
+  "catalogue_revision": 341,
   "priority_log": [
     {
       "revision": 1,
@@ -5763,7 +5763,7 @@
         "research/packets/denominadores_intervalos/verificar.py",
         "research/packets/umbral_general_lean/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-364",
@@ -5878,20 +5878,6 @@
     }
   ],
   "claims": [
-    {
-      "id": "B-363",
-      "role": "producer",
-      "key": "b7aaffd3f63ee5356a2eb7f3041e03464909d0d68576856a594eaec31a54d28a",
-      "worker": "divisor_fijo_lean",
-      "assigned": "2026-12-28T06:39:09+00:00",
-      "base": "042912d72e70f2079ce95eede1d599288ab55081",
-      "head": "042912d72e70f2079ce95eede1d599288ab55081",
-      "versions": {
-        "state_version": 160,
-        "priority_revision": 15,
-        "catalogue_revision": 336
-      }
-    },
     {
       "id": "B-364",
       "role": "producer",
@@ -14381,6 +14367,36 @@
         "research/reviews/lectura_choques361/control.py": "e52fa4cefc628ce137fcc42d1694b02c645d60e94bdac4ef9794c9559794558f"
       },
       "next": "Favorable a los §§1–8 y ecuaciones de B-361 dentro de sus dominios y al uso A.1–A.3 de la lectura de B-355. En (15) respetar la lista común para todo el grupo. La descomposición por signo propuesta por el lector queda para revisión independiente."
+    },
+    {
+      "id": "B-363",
+      "role": "producer",
+      "key": "b7aaffd3f63ee5356a2eb7f3041e03464909d0d68576856a594eaec31a54d28a",
+      "worker": "divisor_fijo_lean",
+      "assigned": "2026-12-28T06:39:09+00:00",
+      "base": "042912d72e70f2079ce95eede1d599288ab55081",
+      "head": "042912d72e70f2079ce95eede1d599288ab55081",
+      "versions": {
+        "state_version": 160,
+        "priority_revision": 15,
+        "catalogue_revision": 336
+      },
+      "finished": "2026-12-28T07:33:39+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/divisor_fijo_lean/informe.md": "726488274811cda7afe55390aefaf71f46a2a411b5bcf25970046d60e2877ffb",
+        "research/packets/divisor_fijo_lean/verificar.py": "06fb57031cda0a09b065622a5d60034c229b224f2bc13f19aa987e2d034abd55",
+        "FixedDivisor.lean": "9b213b3873dc4092eb4b6245f811b08617fa7df35c3f75611cecac0723bbc701",
+        "FixedLift.lean": "6ae0d46885fe6da54121288da4513fd2eb45e18dcb1fccde7c687f3dce238e0e",
+        "FixedCost.lean": "875435c4377f071d435082710caa69b4133e1cc29a88b312feb918cc4e7f417d",
+        "FixedLog.lean": "9fd234caf8dd47361da656017c03a93b2acb1c9932db49a243843d2f5397e6c4",
+        "FixedCriterion.lean": "a46d5da4956b144c0a62381b9676ecabc7e03ab46f5c44f9a1cb29165b2f7043",
+        "FixedFactorial.lean": "4c13582f3eadc5f3caa71b4125331cf0bc5effdf86eb175d48bfeb3c4d3fa2bc",
+        "FixedHead.lean": "2030bd9a1e01c50507dd48d649611856f5788efd8b770aaf686208264202dc72",
+        "FixedTotal.lean": "5b0bd49940916c677682cb571236595942f1156e144b7e4c45fbf5e2c5ea6fcf",
+        "FixedSlice.lean": "ee6074a736e4ce0d4a34bfbf1760faa26c0eca90ff4e143e4891bdf656e5df4d"
+      },
+      "next": "Revisión independiente de 9 módulos, 51 declaraciones y §§1–7 de B-363. Leer tipos y premisas antes de conocer el informe. Comprobar valuaciones nulas, clases libres, primos pequeños, extremos de bandas, transferencia al supremo y el umbral t²/(e−1) para cardinal exacto. No se prueba la cota uniforme de Slice."
     }
   ]
 }
