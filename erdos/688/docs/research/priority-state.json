@@ -1,7 +1,7 @@
 {
-  "state_version": 166,
+  "state_version": 168,
   "priority_revision": 15,
-  "catalogue_revision": 350,
+  "catalogue_revision": 351,
   "priority_log": [
     {
       "revision": 1,
@@ -5934,6 +5934,35 @@
         "research/packets/umbral_general_lean/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-370",
+      "author": "optimo_anidado",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Para S(a)=1−F_{a,1}, K(a)=exp(−γ) S(a)/a y K_*=lim_{a↓0}K(a), los paquetes B-366 y B-368 identifican el límite para soportes de menor coste y para las tuplas simultáneas. Disminuir a hasta b<a y escoger las nuevas clases uniformemente conserva en media la fracción b/a+o(1). Cuando a tiende a cero esto es casi óptimo.",
+      "question": "¿Qué rigidez extra impone la casi optimalidad de todas las extensiones aleatorias de los sitios libres para b/a fijo y para composiciones de muchas extensiones? ¿Permite acotar K_* por debajo de 1.16125 o excluir los intervalos provenientes de F_{0.582,1}=0?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Analizar los defectos si se elige adaptativamente la clase menos poblada en vez de sortearla. Buscar la ganancia con acciones correlacionadas en varias franjas, o con dilataciones que favorecen familias de sitios. Alternativa: combinar el promedio de B-368 con cotas punto a punto sobre restricciones de las mismas progresiones por un divisor d. Probar, si es posible, un teorema cuantitativo de estabilidad o una obstrucción con congruencias reales que lo delimite.",
+      "falsification": "La existencia de clases sobrerrepresentadas no fuerza por sí sola un resto pobre en proporción fija frente a la media. Separar las escalas a→0 y M→∞, y el supremo en sucesiones distintas. No usar como premisa que las tuplas admisibles aisladas tengan coeficiente uno. Las igualdades de momentos en un sitio de B-366 no bastan. Se necesita alguna restricción nueva o una refutación con clases verdaderas.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/cocientes_simultaneos/informe.md": "99c4d2b209f6000e6b7974cb5d32ed64882d04234b594903712254c1585df2d0",
+        "research/reviews/lectura_cocientes368/informe.md": "a1e386f278ca845237a1c317fe8a79e6974448d9206cdaad8695e84e1fb36052",
+        "research/packets/cola_logaritmica/alcance.md": "d5aee19452b6f84ab06650268ccf6cb45cbb627d293ffb17931a139c47db7d9a",
+        "research/packets/cola_logaritmica/informe.md": "77cfa1636031b49c120a0b6b36430dc046ab986db8b065874f670939823527fc",
+        "research/packets/primos_cofactores/alcance.md": "8b1004efa1e5018c8d96f5d26928978358e20dc3f75e95ef5d95bf520177a8e3",
+        "research/packets/primos_cofactores/informe.md": "a14b16fe087b9d08ee23eed6d2212e370516eadd24ff7bc9ae6c007f865c4af7",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02"
+      },
+      "existing_checks": [
+        "research/packets/cocientes_simultaneos/verificar.py",
+        "research/packets/cola_logaritmica/verificar.py",
+        "research/packets/primos_cofactores/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
@@ -5952,34 +5981,6 @@
       }
     },
     {
-      "id": "B-366",
-      "role": "reviewer",
-      "key": "a2c4e073d6219553af4150eea6de523119013de733a535e3856769f5fd621b4c",
-      "worker": "lectura_coste366",
-      "assigned": "2026-12-28T08:15:00+00:00",
-      "base": "3b66c143cfb2fb90f07b13f2d4bfadf7cc9a8291",
-      "head": "3b66c143cfb2fb90f07b13f2d4bfadf7cc9a8291",
-      "versions": {
-        "state_version": 164,
-        "priority_revision": 15,
-        "catalogue_revision": 347
-      }
-    },
-    {
-      "id": "B-368",
-      "role": "reviewer",
-      "key": "bb2f8befd430c2ae5ccbe6f80519c882335adb6b601c4e210af3bb1e5363131f",
-      "worker": "lectura_cocientes368",
-      "assigned": "2026-12-28T08:24:16+00:00",
-      "base": "c29dc1d6ac333611dc13920d9e6b4b01f064f4f7",
-      "head": "c29dc1d6ac333611dc13920d9e6b4b01f064f4f7",
-      "versions": {
-        "state_version": 164,
-        "priority_revision": 15,
-        "catalogue_revision": 350
-      }
-    },
-    {
       "id": "B-364",
       "role": "reviewer",
       "key": "b30f1413f7b5f7dcb52f8d758bdec84df673fcec55f771180e3ac6068ab955c0",
@@ -5991,6 +5992,34 @@
         "state_version": 165,
         "priority_revision": 15,
         "catalogue_revision": 350
+      }
+    },
+    {
+      "id": "B-365",
+      "role": "reviewer",
+      "key": "3aea636a3b3fee9693a50051bccc3b17d77521d770e5faf4811d3a1e264c0117",
+      "worker": "lectura_segmentos365",
+      "assigned": "2026-12-28T08:38:20+00:00",
+      "base": "4501007e680d27c6d070815bc4676b4b7b1e6bb6",
+      "head": "4501007e680d27c6d070815bc4676b4b7b1e6bb6",
+      "versions": {
+        "state_version": 166,
+        "priority_revision": 15,
+        "catalogue_revision": 350
+      }
+    },
+    {
+      "id": "B-370",
+      "role": "producer",
+      "key": "1d9dca9ce7fcdec42123f452ecea0b992767e76865090f91b553825266664933",
+      "worker": "optimo_anidado",
+      "assigned": "2026-12-28T08:41:24+00:00",
+      "base": "2339e7583fbf7c134aa348e2aeb7ae4d54a813ea",
+      "head": "2339e7583fbf7c134aa348e2aeb7ae4d54a813ea",
+      "versions": {
+        "state_version": 167,
+        "priority_revision": 15,
+        "catalogue_revision": 351
       }
     }
   ],
@@ -14615,6 +14644,48 @@
         "research/statement_checks/lectura32/lectura.md": "53ccee24d3bf45dfbce44eb228a45d917820d30e09233c7b420ce8cab17255ac"
       },
       "next": "Favorable a los tipos, pruebas y enunciados de B-363. Comprobada por separado la corrección del ensayo de S vacío en §6 con M=4, donde la inversión daría 4 en lugar de 3. No se demuestra la hipótesis uniforme sobre el divisor fijo."
+    },
+    {
+      "id": "B-366",
+      "role": "reviewer",
+      "key": "a2c4e073d6219553af4150eea6de523119013de733a535e3856769f5fd621b4c",
+      "worker": "lectura_coste366",
+      "assigned": "2026-12-28T08:15:00+00:00",
+      "base": "3b66c143cfb2fb90f07b13f2d4bfadf7cc9a8291",
+      "head": "3b66c143cfb2fb90f07b13f2d4bfadf7cc9a8291",
+      "versions": {
+        "state_version": 164,
+        "priority_revision": 15,
+        "catalogue_revision": 347
+      },
+      "finished": "2026-12-28T08:38:50+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_coste366/informe.md": "7735e3eccd2daaa77bebcd3f9dfa5ba81e1a6b5bbac06cdf592e10e2c71493e2",
+        "research/reviews/lectura_coste366/control.py": "1c0bdf40ad32c3697dfedd343fa910456bbc8d870c64fcca7735672430e6290c"
+      },
+      "next": "Favorable como prueba escrita en §§1–11, incluida la identidad del límite con la constante de las franjas. Vigilar el orden de las filas y el extremo prefijado en (32). La construcción con aritmética genuina impide aplicar el primer criterio para t≤9/40. Falta acotar la constante límite."
+    },
+    {
+      "id": "B-368",
+      "role": "reviewer",
+      "key": "bb2f8befd430c2ae5ccbe6f80519c882335adb6b601c4e210af3bb1e5363131f",
+      "worker": "lectura_cocientes368",
+      "assigned": "2026-12-28T08:24:16+00:00",
+      "base": "c29dc1d6ac333611dc13920d9e6b4b01f064f4f7",
+      "head": "c29dc1d6ac333611dc13920d9e6b4b01f064f4f7",
+      "versions": {
+        "state_version": 164,
+        "priority_revision": 15,
+        "catalogue_revision": 350
+      },
+      "finished": "2026-12-28T08:41:01+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_cocientes368/informe.md": "a1e386f278ca845237a1c317fe8a79e6974448d9206cdaad8695e84e1fb36052",
+        "research/reviews/lectura_cocientes368/control.py": "d5bcb28ef7eb6ccba3c7ccb84e365464e9492624536a340acf253c4dd2a6c0f1"
+      },
+      "next": "Favorable como prueba escrita en §§1–9, (1)–(20), incluidas las versiones ampliadas y la identificación con K_*. Corolarios de Granville bajo sus propias hipótesis. No se obtiene una cota superior para la concentración simultánea."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 166 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 168 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -41,6 +41,8 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Formalizado con hipótesis | [B-341](../research/packets/septima_lean/alcance.md) deduce de `Cubes` más de seis huecos por millón al corte $0{,}35999$ y $\limsup\varepsilon_n\le0{,}35999$. Falta probar `Cubes`. |
 | Formalizado con hipótesis | [B-356](../research/packets/umbral_general_lean/alcance.md) parte de $0<\delta\le F_{a,b}$. Si $a>(1-\delta)/(e-1)$ deduce una mejora estricta en $1/e$. La premisa en las franjas pertinentes sigue abierta. |
 | Formalizado con hipótesis | [B-363](../research/packets/divisor_fijo_lean/alcance.md) prueba la identidad exacta mediante el divisor fijo y reduce la mejora a una minoración uniforme para un solo cardinal $\lfloor tM\rfloor$. |
+| Revisión matemática escrita | [B-368](../research/packets/cocientes_simultaneos/alcance.md) fuerza densidades altas para muchos cocientes de un mismo intervalo si se alcanza $1/e$. |
+| Revisión matemática escrita | [B-366](../research/packets/cola_logaritmica/alcance.md) identifica el límite para conjuntos pequeños y descarta el primer criterio del divisor fijo para $0<t\le9/40$ mediante clases genuinas. |
 | Revisión matemática escrita | [B-367](../research/packets/primos_cofactores/alcance.md) deduce de $\limsup\varepsilon_n=1/e$ diámetros anómalos de tuplas admisibles y prueba las implicaciones de los cortes $0.35998$ y $0.35895$. |
 | Revisión matemática escrita | [B-361](../research/packets/choques_comunes/alcance.md) restringe las diferencias de índices que admiten muchas coincidencias. Permite distintos orígenes y exige una lista de diferencias por grupo. |
 | Revisión matemática escrita | [B-362](../research/packets/rango_sin_segmentos/alcance.md) determina cada residuo tras una muestra común con hasta seis consultas. Requiere conocer las parejas elegidas. Con los grupos por sitio da una cota de rango. |
@@ -527,3 +529,7 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v165.** [B-367](../research/packets/primos_cofactores/alcance.md) obliga, si se alcanza $1/e$, a tener $C>1.16125$ en el problema 1204 y a que se cumpla (16) para cuatro densidades. Da el criterio de $0.43058\,t^2$ para $0<t\le0.18$. Las premisas para mejorar la cota siguen abiertas. [Dictamen](../research/reviews/lectura_tuplas367/informe.md).
 
 * **v166.** [B-363](../research/packets/divisor_fijo_lean/alcance.md) formaliza la fórmula del mínimo con el divisor fijo, la divisibilidad por el factorial en la dirección $N(T)\mid |T|!$ y ambos criterios de cardinal exacto. La hipótesis de crecimiento uniforme sigue abierta. [Dictamen](../research/reviews/lectura_fijo363/informe.md).
+
+* **v167.** [B-366](../research/packets/cola_logaritmica/alcance.md) prueba (20a), los ejemplos para $t\le9/40$, las dos construcciones enteras y la identificación (36). Falta acotar $C_*$ y usar la aritmética simultánea de las progresiones. [Dictamen](../research/reviews/lectura_coste366/informe.md).
+
+* **v168.** [B-368](../research/packets/cocientes_simultaneos/alcance.md) prueba (1)–(20), incluido el límite de los dos coeficientes simultáneos y la separación condicional del §7.2. No se conoce una cota superior suficiente para estos coeficientes. [Dictamen](../research/reviews/lectura_cocientes368/informe.md).
