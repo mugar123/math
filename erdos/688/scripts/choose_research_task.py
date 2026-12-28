@@ -1,4 +1,4 @@
-"""The single local controller reserves distinct scopes and records scoped handoffs."""
+"""Peers reserve disjoint tasks and record handoffs against the shared catalogue."""
 import argparse
 import fcntl
 import json

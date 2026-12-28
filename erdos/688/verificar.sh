@@ -130,11 +130,11 @@ python3 -B research/statement_checks/lectura28b/anexo.py
 resultado_anexo=0
 python3 -B research/statement_checks/lectura28b/anexo.py --self-test || resultado_anexo=$?
 test "$resultado_anexo" -eq 10
-sha256sum --check research/reviews/opus_mertens/dictamen.sha256
-sha256sum --check research/reviews/opus_abel/dictamen.sha256
-sha256sum --check research/reviews/opus_paso/dictamen.sha256
+python3 -B tools/verificar_historial.py research/reviews/opus_mertens/dictamen.sha256
+python3 -B tools/verificar_historial.py research/reviews/opus_abel/dictamen.sha256
+python3 -B tools/verificar_historial.py research/reviews/opus_paso/dictamen.sha256
 sha256sum --check research/statement_checks/lectura26/reservas.sha256
 sha256sum --check research/statement_checks/lectura26/cierre.sha256
-sha256sum --check research/reviews/energia_espectral/dictamen.sha256
-sha256sum --check research/reviews/energia_espectral/pruebas.sha256
+python3 -B tools/verificar_historial.py research/reviews/energia_espectral/dictamen.sha256
+python3 -B tools/verificar_historial.py research/reviews/energia_espectral/pruebas.sha256
 python3 -B tools/check_public.py --full

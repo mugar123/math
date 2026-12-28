@@ -1,3 +1,3 @@
 @AGENTS.md
 
-Sigue el mismo procedimiento que los demás agentes del #688. Un encargo explícito delimita tu única contribución y su ruta de salida.
+Sigue el [procedimiento entre pares](docs/research/agent-procedure.md) del #688. Elige tu contribución en diálogo con los demás y registra su alcance antes de investigar.

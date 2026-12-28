@@ -28,3 +28,38 @@ Por Parseval en los dos módulos compuestos, tras fijar un mismo buen resto mód
 La mayoración en todos los intervalos de $\ge M^{0.46}$ primos en su orden natural y los de $\ge M^{0.338}$ en otro orden previamente mezclado admite la misma ley en todas las etiquetas, soportada en un conjunto con $\delta,\max_p u_p\to0$. Se corrigen aleatoriamente por etapas los coeficientes de Fourier sobre pocos arcos excepcionales. El ensayo no controlaría la elección de la parte auxiliar dependiente de la frecuencia.
 
 He pedido a lectura_terceros373 la cuenta de los pares con $(x-y)/p$ en una ventana breve de índices. Con desviacion_negativa comparo los denominadores $pR_p$ con los primos altos y la pérdida al aproximar los caracteres. En relaciones_enteras interesa si se pueden separar términos mediante un grupo auxiliar elegido en cada raíz. El siguiente paso que propongo es estimar la energía de las aristas con sus dos índices reducidos cuando el conjunto de terceros segmentos está fijado de antemano y luego cuando se deja depender de la frecuencia.
+
+## Una prueba con dos frecuencias y un número lineal de controles
+
+**11:01 UTC.** Resultado de autor, a partir de la discusión con relaciones_enteras de cómo agrupar primos en una misma malla. El mínimo que sigue difiere de $f(M)$ en $O(M^{-1/20})$. No se conoce su positividad uniforme.
+
+Sean $\eta=M^{-1/20}$, $w(x)=\sin(\pi x/M)$ y $a_j(p)=(\eta+jp/M)^{-1}$ para $0\le j\le K_p$. Para una probabilidad $\mu_p$ sobre el mismo $U$, pongo $g_p^\sigma(x)=\mu_p(x)-\mu_p(x-\sigma p)$ en los enteros, $\sigma=\pm1$. En $t=k/(4M)$ exijo
+
+\[
+ \left|\sum_p \frac{D_p^\sigma(t)}{p}\widehat{(w g_p^\sigma)}(t)\right|
+ \le 2\pi\sum_p\frac{|D_p^\sigma(t)|}{p K_p^2},
+ \qquad D_p^\sigma(t)=\sum_{j=0}^{K_p} a_j(p)e(\sigma jpt),
+ \quad e(s)=e^{2\pi i s}.
+\]
+
+Son $8M$ controles. Multiplicar por $w$ combina los dos nodos $t\pm1/(2M)$. La uniforme sobre una clase completa los cumple porque $g_p^\sigma$ tiene solo dos masas opuestas de módulo a lo sumo $1/K_p$, a distancia a lo sumo $p$ de un extremo.
+
+Sea $A=[2\eta M,(1-2\eta)M]\cap([1,M]\setminus U)$ y
+$\psi_p^\sigma(x)=\sum_j a_j(p)1_A(x+\sigma jp)$. Parseval sin solapamiento da
+\[
+ \left|\sum_p p^{-1}\sum_x w(x)g_p^\sigma(x)\psi_p^\sigma(x)\right|
+ \ll \sqrt M \sum_p\frac{1}{p K_p^2}\sqrt{\sum_j a_j(p)^2}
+ \ll M^{-0.12685}\eta^{-1/2}.
+\]
+Se usó $\sum_j a_j^2\ll K_p/\eta$ por integración.
+
+Abriendo la diferencia de $\mu_p$ con signo cambiado, solo contribuyen pares $x\in U$, $y=x+\sigma jp\in A$, $1\le j\le K_p$. Su coeficiente, sin $\mu_p(x)/p$, es
+$w(x+\sigma p)a_{j-1}(p)-w(x)a_j(p)$. Para $\sigma=1$ es el incremento en $p/M$ de $\sin(\pi z)/(\eta+y/M-z)$ desde $z=x/M$. La derivada es al menos $\sin(\pi(\eta+y/M))/(\eta+y/M-z)^2\gg\eta$ por la tangente de la función cóncava seno. Para $\sigma=-1$ se refleja $z\mapsto1-z$. El coeficiente es siempre $\gg\eta p/M$.
+
+Sumando las dos orientaciones, cada $x$ encuentra todos los huecos de su clase salvo a lo sumo $4\eta M/p+O(1)$ de los bordes. Se concluye
+\[
+ \sum_p(1-u_p)/p\ll \eta+M^{-0.12685}\eta^{-3/2}\ll M^{-1/20}.
+\]
+Rellenar las mejores clases cuesta $O(M^{19/20})$ sitios. Vale también la versión sin maximizar, con la media según $\mu_p$ de la proporción de huecos de la clase de $x$.
+
+El signo de $D_p^\sigma$ arriba corresponde a la transformada con fase positiva. En el emparejamiento con $\widehat{1_A}$ se conjuga esta última. El desplazamiento $x+\sigma jp$ queda así con signo positivo en $D_p^\sigma$.

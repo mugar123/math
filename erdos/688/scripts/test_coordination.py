@@ -28,6 +28,27 @@ class TestCoordination(unittest.TestCase):
         self.assertEqual({p["id"] for p in picks}, {"0", "1", "2"})
         self.assertRaises(ValueError, choose, self.data, 4, [])
 
+    def test_two_peers_refresh_then_review_independently(self):
+        # Both saw the same catalogue. A later reservation has to see the first one.
+        first = copy.deepcopy(self.snap)
+        reserve(self.data, choose(self.data, 1, ["0:producer"]), ["alba"], first)
+        second = copy.deepcopy(snapshot(self.data))
+        self.assertRaises(ValueError, fresh, second, first)
+        self.assertRaises(ValueError, choose, self.data, 1, ["0:producer"])
+        reserve(self.data, choose(self.data, 1, ["1:producer"]), ["blanca"], second)
+        self.assertEqual(len(self.data["claims"]), 2)
+        finish(self.data, "0:producer", "alba", "completed", ["AGENTS.md"], "Revisar el primer caso")
+        finish(self.data, "1:producer", "blanca", "completed", ["AGENTS.md"], "Revisar el segundo caso")
+        for task, reviewer in [("0", "blanca"), ("1", "alba")]:
+            review = choose(self.data, 1, [task + ":reviewer"])
+            reserve(self.data, review, [reviewer], snapshot(self.data))
+            self.assertTrue(validate(self.data))
+        with self.assertRaises(ValueError):
+            finish(self.data, "0:reviewer", "alba", "completed", ["AGENTS.md"], "No corresponde")
+        self.assertEqual({(c["id"], c["worker"]) for c in self.data["claims"]},
+                         {("0", "blanca"), ("1", "alba")})
+        self.assertEqual(self.data["state_version"], 1)
+
     def test_new_method_not_new_question(self):
         self.cards[1].update(question=self.cards[0]["question"].upper(), method="B")
         self.assertEqual(key(self.cards[0]), key(self.cards[1]))

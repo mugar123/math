@@ -2,11 +2,11 @@
 
 Adoptamos las dos etapas y los cuatro roles de [LeanMarathon](https://github.com/YuanheZ/LeanMarathon) en un flujo local de Lake. El proyecto de referencia organiza la formalización de una prueba escrita. Aquí todavía se investiga la prueba, así que las propuestas heurísticas se mantienen fuera de los resultados demostrados.
 
-Las etapas siguientes documentan la formalización. Para asignar investigación nueva se usa el [procedimiento vigente](docs/research/agent-procedure.md) y el [estado matemático](docs/STATE.md). Una hipótesis abierta sigue abierta aunque se verifique una implicación que la utiliza.
+Las etapas siguientes documentan la formalización. Para elegir investigación nueva se consultan las [hojas de los pares](research/pares/README.md), el [procedimiento vigente](docs/research/agent-procedure.md) y el [estado matemático](docs/STATE.md). Una hipótesis abierta sigue abierta aunque se verifique una implicación que la utiliza.
 
 ## Etapa 1 · Revisar el objetivo
 
-El **orquestador** mantiene este plan y asigna una sola tarea por trabajador. El **Blueprinter** escribe las proposiciones en Blueprint.lean. El **Target-Reviewer** revisa el enunciado de forma independiente contra [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/688.lean). El **Refiner** corrige las objeciones sin debilitar el objetivo. La primera revisión de fidelidad fue favorable.
+El equipo mantiene este plan en común. Cada participante escoge una tarea libre, declara sus dependencias y se coordina directamente con quien deba revisarla. El **Blueprinter** escribe las proposiciones en Blueprint.lean. El **Target-Reviewer** revisa el enunciado de forma independiente contra [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/688.lean). El **Refiner** corrige las objeciones sin debilitar el objetivo. La primera revisión de fidelidad fue favorable.
 
 Para cada entero positivo k, la condición n < p^k corresponde a n^(1/k) < p. Para n ≥ 2 basta considerar estos exponentes, pues para todo c > 0 existe k con 0 < 1/k < c y la familia admisible decrece con el exponente. La ausencia de cobertura en 1/k da una cota superior para el supremo, aun cuando el valor frontera no se alcance. RealBridge.lean verifica este puente con Mathlib. El corte 9/25 del hito de solapamiento es independiente de la familia 1/k.
 
@@ -21,7 +21,7 @@ Para cada entero positivo k, la condición n < p^k corresponde a n^(1/k) < p. Pa
 
 ## Etapa 2 · Resolver y revisar por dependencias
 
-Una vez revisado el objetivo, el orquestador selecciona los nodos cuyos prerrequisitos estén disponibles. Cada **Worker** recibe un enunciado y un archivo. Devuelve una prueba compilable o un bloqueo concreto. El **Refiner** divide los bloqueos en lemas y devuelve cualquier cambio de enunciado a la primera etapa. La revisión independiente y la compilación preceden a la integración por el orquestador.
+Una vez revisado el objetivo, cada **Worker** elige un nodo cuyos prerrequisitos estén disponibles y anuncia su enunciado y archivo. Devuelve una prueba compilable o un bloqueo concreto. El **Refiner** divide los bloqueos en lemas y devuelve cualquier cambio de enunciado a la primera etapa. La revisión independiente y la compilación preceden a la integración acordada entre pares.
 
 | ID | Entrega | Depende de | Estado |
 |---|---|---|---|
@@ -126,7 +126,7 @@ La [undécima ronda](RONDA_11.md) incorpora las desigualdades condicionales de l
 
 ## Control local
 
-Ejecutar `bash verificar.sh` en la carpeta del proyecto. La comprobación compila los módulos y revisa sus declaraciones de axiomas. El orquestador registra el resultado junto con la revisión de fidelidad. La ejecución local no requiere Colab, Slurm ni una sesión de Claude.
+Ejecutar `bash verificar.sh` en la carpeta del proyecto. La comprobación compila los módulos y revisa sus declaraciones de axiomas. El par que ejecuta los controles registra el resultado junto con la revisión de fidelidad. La ejecución local no requiere Colab, Slurm ni una sesión de Claude.
 
 ## Ronda 19 · Revisión de la condición de abundancia de cruces
 
@@ -220,4 +220,4 @@ Las [51 declaraciones nuevas](research/lean/9-divisor.log) de B-363 comprueban l
 
 La [lectura previa](research/statement_checks/lectura32/lectura.md) y el [dictamen independiente](research/reviews/lectura_fijo363/informe.md) son favorables. El [manifiesto](research/statement_checks/lectura32/revision.sha256) fija las 166 fuentes locales del cierre de importaciones y doce archivos de apoyo. La objeción al control auxiliar de §6 quedó resuelta sin modificar las declaraciones.
 
-La [reproducción conjunta](research/lean/540-serial.log) pasó para los 540 módulos y 1.276 declaraciones seleccionadas. La auditoría completa de todas las declaraciones se verifica además por separado.
+La [reproducción conjunta](research/lean/540-serial.log) pasó para los 540 módulos y 1.276 declaraciones seleccionadas. La auditoría desde la fuente recompiló los 540 módulos y comprobó los axiomas de los 2.631 teoremas públicos.

@@ -10,6 +10,8 @@ Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el traba
 
 ## Qué leer primero
 
+La [ronda 33](RONDA_33.md) describe qué observación bastaría para descartar el caso límite. Si se alcanzara $1/e$, en ciertos intervalos largos todos los primos hasta $M^{3/20}$ pasarían simultáneamente la prueba del apartado inicial. No sabemos forzar un fallo en cada intervalo.
+
 La [ronda 32](RONDA_32.md) estudia el divisor común de los valores de un polinomio con raíces enteras distintas. Para bajar de $1/e$ basta una [cota inferior para todos los conjuntos de un solo tamaño](FixedSlice.lean). La cota es una hipótesis abierta. Además, la [conexión con el problema 1204](research/packets/primos_cofactores/alcance.md) implica que alcanzar $1/e$ exigiría tuplas admisibles de diámetro inferior a $0.8612\,k\log k$ para infinitos $k$.
 
 La [ronda 31](RONDA_31.md) se centra en obtener una mejora estricta en $1/e$. La [exclusión de la dimensión tres](research/packets/anclas_rigidas/alcance.md) deja una configuración geométrica por estudiar en las franjas próximas al corte. [La formalización de la reducción](RowFraction.lean) permite fijar, entre otras, la franja $(M^{7/12},M^{59/100}]$ y buscar cualquier densidad positiva uniforme para la unión auxiliar. La premisa sigue abierta.
@@ -128,7 +130,7 @@ Para el modelo de centro medio hasta un sexto, la [revisión de la cuenta de cad
 
 [Estado y objetivos](docs/STATE.md) · [Procedimiento](autoresearch.md) · [Registro de encargos](docs/research/priority-state.json) · [Mapa de lemas](research/maps/688_map.md) · [Diario](research/journal.md) · [Antecedentes](research/prior_work/688.md)
 
-El orquestador conserva la evidencia, asigna las revisiones y publica el siguiente paso en esta carpeta. No se necesita un servidor ni la aprobación manual de cada entrega. El [archivo de las primeras rondas](research/historial/entregas.json) conserva las notas anteriores a la migración. El recuento de tareas carece de una interpretación como porcentaje de solución del problema.
+Cada investigador mantiene [su hoja de trabajo](research/pares/README.md), comparte las objeciones directamente con los demás y elige una pregunta o una revisión independiente. El manuscrito queda reservado para cuando estén cerradas las dos preguntas de Erdős. No se necesita un servidor ni la aprobación manual de cada entrega. El [archivo de las primeras rondas](research/historial/entregas.json) conserva las notas anteriores a la migración. El recuento de tareas carece de una interpretación como porcentaje de solución del problema.
 
 | Tarea | Estado matemático |
 |---|---|
@@ -190,7 +192,7 @@ $$E_4/n \ge \log^2(25/18)-4(\log(25/9)-1)+o(1)
 
 ## 4. Equipos y controles de formalización
 
-Un orquestador conserva el enunciado, las hipótesis, el grafo de dependencias y las decisiones de integración. En esta sesión caben tres trabajadores simultáneos además del orquestador. Las etiquetas designan funciones y pueden rotar entre rondas.
+Los cuatro participantes trabajan entre pares. El enunciado, las hipótesis, el grafo de dependencias y los dictámenes son comunes. La integración técnica se acuerda en cada entrega y puede cambiar de manos. Las tablas siguientes registran la distribución histórica de funciones en las primeras rondas.
 
 | Ronda | Agente | Entrega concreta | Criterio de revisión |
 |---|---|---|---|
@@ -213,9 +215,9 @@ Un orquestador conserva el enunciado, las hipótesis, el grafo de dependencias y
 
 En paralelo lógico, la traducción por el teorema chino del resto da otra vía. Para $M=\prod_{p\in P_c(n)}p$ existe $b$ con $b\equiv-a_p\bmod p$. La cobertura equivale a que los $n$ enteros $b+1,\ldots,b+n$ tengan cada uno algún factor común con $M$. Esto permite estudiar huecos entre enteros coprimos con ese producto. Las [técnicas de cobertura para grandes huecos primos](https://arxiv.org/abs/1412.5029) son una referencia para buscar construcciones. Hay que justificar expresamente cualquier uso de primos pequeños, que aquí están prohibidos.
 
-**Regla de integración.** Cada entrega registra el enunciado exacto, su estado (conjetura, cálculo, prueba escrita, verificado en Lean o refutado), las dependencias, el archivo reproducible y la revisión independiente. El orquestador comprueba que las piezas encajan, recompila y revisa los axiomas. Una cota condicional conserva sus hipótesis en el tablero. Cada agente trabaja en su módulo y solo el orquestador actualiza la versión conjunta y regenera el cuaderno.
+**Regla de integración.** Cada entrega registra el enunciado exacto, su estado (conjetura, cálculo, prueba escrita, verificado en Lean o refutado), las dependencias, el archivo reproducible y la revisión independiente. Quien integra la entrega comprueba que las piezas encajan, recompila y revisa los axiomas. Una cota condicional conserva sus hipótesis en el estado compartido. Se coordina una sola escritura de la versión conjunta y del cuaderno para evitar que dos entregas se sobrescriban.
 
-**Fundamento de la metodología.** [LeanMarathon](https://arxiv.org/abs/2606.05400) separa revisión de enunciados y resolución de lemas, con un orquestador y un plan compartido en Lean. Sus pruebas parten de resultados matemáticos ya obtenidos. [Aristotle](https://arxiv.org/abs/2510.01346) realimenta la descomposición informal con los resultados del verificador. [Huang y Yang](https://arxiv.org/abs/2507.15855) estudian ciclos de revisión y corrección. [Chung, Du y Wesley](https://arxiv.org/abs/2608.23691) documentan la exploración de construcciones mediante múltiples agentes. La combinación aquí propuesta es una decisión de diseño para este problema abierto.
+**Fundamento de la metodología.** [LeanMarathon](https://arxiv.org/abs/2606.05400) separa revisión de enunciados y resolución de lemas, con un plan compartido en Lean. En este proyecto los participantes asumen esas funciones de forma rotativa. Sus pruebas parten de resultados matemáticos ya obtenidos. [Aristotle](https://arxiv.org/abs/2510.01346) realimenta la descomposición informal con los resultados del verificador. [Huang y Yang](https://arxiv.org/abs/2507.15855) estudian ciclos de revisión y corrección. [Chung, Du y Wesley](https://arxiv.org/abs/2608.23691) documentan la exploración de construcciones mediante múltiples agentes. La combinación aquí propuesta es una decisión de diseño para este problema abierto.
 
 ## 5. Ejecución y límites
 
