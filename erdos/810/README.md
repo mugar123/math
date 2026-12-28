@@ -73,6 +73,12 @@ In the [orientation formulation](notes/orientations.md), suppose every vertex ch
 
 The [seventh review](review/cycles.md) covers these two results and a [separate experiment with induced matchings](notes/probe-matchings.md). It documents a correction to the reported numerical tolerances. The original problem permits pairs with neither arc, and allows a larger number of labels relative to $r$. These notes have no Lean verification.
 
+### A gap even when labels can repeat
+
+The [new bound for this model](notes/tournament-gap.md) is $r\le N-cN/\log N$ for an absolute $c>0$ and all sufficiently large $N$. In particular the number of labels must eventually be strictly larger than the number of vertices. The [example with six vertices and four labels](outputs/tournament6.json) shows why the size qualification matters.
+
+The proof tracks the part of the singular spectrum that grows with $N$. It must account for at least half the dimensions. If $r/N\to1$, the projected dimension count for two rounds then forces almost every round to have no repeated choices. This lets us apply the [entropy estimate for swap lists](notes/swap-lists.md). The [eighth review](review/gap.md) records the correction of a term in the spectral proof and the [independent finite checks](outputs/gap-review.txt). The proof is specific to opposite signs and a uniform marginal list. It has not been formalised in Lean.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -89,6 +95,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the swap lists and palette estimates independently | `python3 -B review/swap-lists-check.py` | Python 3 with assertions enabled |
 | Check the box norms and defect examples independently | `python3 -B review/box-check.py` | Python 3 with assertions enabled |
 | Check tournament cycles and induced matchings independently | `python3 -B review/cycles-check.py` | Python 3 with assertions enabled |
+| Check the uniform tournament bound independently | `python3 -B review/gap-check.py` | Python 3 with assertions enabled |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
 The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.

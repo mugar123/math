@@ -1,0 +1,13 @@
+rational form tests 12000 boundary tests 11989
+cycle 4 all off-diagonal entries forced 1 exceptional 0
+cycle 6 all off-diagonal entries forced 3 exceptional 0
+cycle 8 all off-diagonal entries forced 4 exceptional 16
+cycle 10 all off-diagonal entries forced 5 exceptional 140
+cycle 12 all off-diagonal entries forced 9 exceptional 1176
+cycle 14 all off-diagonal entries forced 7 exceptional 10843
+cycle 16 all off-diagonal entries forced 16 exceptional 109952
+witness-3 spectral tests 24 absolute errors < 1e-8
+witness-4 spectral tests 24 absolute errors < 1e-8
+witness-5 spectral tests 24 absolute errors < 1e-8
+witness-6 spectral tests 24 absolute errors < 1e-8
+all-3 spectral tests 96 absolute errors < 1e-8

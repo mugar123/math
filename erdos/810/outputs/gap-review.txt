@@ -1,0 +1,21 @@
+polynomial identities 4 grid sizes 81 81 27 27
+cycle 4 before crossing test 1 admissible 1 covered ordered orbits 3
+cycle 6 before crossing test 3 admissible 3 covered ordered orbits 5
+cycle 8 before crossing test 20 admissible 4 covered ordered orbits 7
+cycle 10 before crossing test 145 admissible 5 covered ordered orbits 9
+cycle 12 before crossing test 1185 admissible 9 covered ordered orbits 11
+cycle 14 before crossing test 10850 admissible 7 covered ordered orbits 13
+cycle 16 before crossing test 109968 admissible 16 covered ordered orbits 15
+cycle 18 before crossing test 1222830 admissible 9 covered ordered orbits 17
+cycle 20 before crossing test 14805345 admissible 25 covered ordered orbits 19
+cycle 22 before crossing test 193909925 admissible 11 covered ordered orbits 21
+cycle 24 before crossing test 2731968564 admissible 36 covered ordered orbits 23
+trace tests on components paths 36 cycles 18
+r,N (3, 4) ranks (0,N,2N) (1, 3, 0) cuts 12 nonzero commutators 0
+r,N (3, 8) ranks (0,N,2N) (5, 3, 0) cuts 24 nonzero commutators 0
+r,N (4, 4) ranks (0,N,2N) (1, 2, 1) cuts 12 nonzero commutators 6
+r,N (4, 8) ranks (0,N,2N) (5, 2, 1) cuts 24 nonzero commutators 0
+r,N (5, 4) ranks (0,N,2N) (2, 1, 2) cuts 12 nonzero commutators 8
+r,N (5, 8) ranks (0,N,2N) (5, 1, 2) cuts 24 nonzero commutators 8
+r,N (6, 4) ranks (0,N,2N) (3, 0, 3) cuts 12 nonzero commutators 8
+r,N (6, 8) ranks (0,N,2N) (5, 0, 3) cuts 24 nonzero commutators 8

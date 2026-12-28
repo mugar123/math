@@ -62,3 +62,6 @@ El [sexto informe](review/box.md) de `/root/review_box` acepta la versión corre
 ## Elecciones repetidas en torneos
 
 El subagente independiente `/root/review_cycles` examinó las estimaciones del espectro y de los ciclos de elecciones repetidas, la construcción de emparejamientos de muestras y el contraejemplo a dos etiquetados. Su [informe](review/cycles.md) acepta esos resultados parciales tras precisar los controles numéricos. El investigador principal intenta eliminar la alternativa de muchos valores singulares acotados. El subagente independiente `/root/review_gap` recibe un candidato nuevo sin heredar el diálogo. El orquestador mantiene las dos ramas de investigación y deja plaza para estos arbitrajes. La ley de orientaciones más general admite pares con dos ceros. No trasladar ningún resultado sobre torneos a ese caso sin demostrarlo.
+## Cota sin alternativa espectral para torneos uniformes
+
+El [octavo dictamen](review/gap.md) acepta [la nueva cota](notes/tournament-gap.md) tras aclarar que J es simétrica. La matriz de signos de la prueba es H. Quedan separadas la versión inicial de la nota y la que se publica. El orquestador retoma la coordinación de ambas ramas. El agente principal estudia el peso no uniforme de las etiquetas y los cruces en los que no aparece ninguna flecha. La tarea continúa siendo el 810 completo.

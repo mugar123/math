@@ -17,6 +17,8 @@ OPENBLAS_NUM_THREADS=1 python3 -B team/810/orquestador/verifica_descomposicion.p
 diff -u team/810/orquestador/verifica_descomposicion.out outputs/scratch/descomposicion.out
 python3 -B review/cycles-check.py > outputs/scratch/cycles-review.txt
 diff -u outputs/cycles-review.txt outputs/scratch/cycles-review.txt
+python3 -B review/gap-check.py > outputs/scratch/gap-review.txt
+diff -u outputs/gap-review.txt outputs/scratch/gap-review.txt
 python3 -B team/810/construccion/verifica_inversiones.py > outputs/scratch/inversiones.txt
 diff -u team/810/construccion/verifica_inversiones.txt outputs/scratch/inversiones.txt
 for testname in defecto_hereditario desfase orientaciones_acotadas picos_singulares rango_por_productos
@@ -24,7 +26,7 @@ do
     python3 -B "team/810/obstruccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/obstruccion/verificacion_$testname.txt" "outputs/scratch/$testname.txt"
 done
-for program in block_iteration commutators dual_neighbours metric_lifts orientations pivots probe_matchings swap_entropy swap_lists tensor_rank tournament_cycles tournament_spectrum unbalanced_octahedra
+for program in block_iteration commutators dual_neighbours metric_lifts orientations pivots probe_matchings swap_entropy swap_lists tensor_rank tournament_cycles tournament_gap tournament_spectrum unbalanced_octahedra
 do
     log="${program//_/-}.txt"
     python3 -B "experiments/$program.py" > "outputs/scratch/$log"
