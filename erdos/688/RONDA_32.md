@@ -41,6 +41,16 @@ La [prueba de autor de B-367](research/packets/primos_cofactores/informe.md) est
 
 No se conoce cuál de esas hipótesis es cierta. El [apartado 7](research/packets/primos_cofactores/informe.md#7-una-cota-más-fuerte-para-tamaños-pequeños) propone además que basta una cota $0.43058\,t^2$ para el límite inferior del mínimo de $\log N(T)/(M\log M)$ cuando $|T|=\lfloor tM\rfloor$, para un solo $0<t\le0.18$, a fin de mejorar estrictamente $1/e$. La cota sigue abierta. El [verificador](research/packets/primos_cofactores/verificar.py) utiliza fracciones exactas para los márgenes de los tres cortes.
 
+## Un mismo intervalo para muchos cocientes
+
+La [propuesta de B-368](research/packets/cocientes_simultaneos/informe.md) pide más que una tupla muy densa. Para un solo traslado $z$ de $[1,M]$, agrupamos los enteros $z+x$ según su parte $d$ formada por factores primos hasta $M$, incluidas las potencias. Los cocientes $(z+x)/d$ de cada grupo forman una tupla admisible.
+
+Si se alcanzara $1/e$ en el límite superior, se necesitarían intervalos arbitrariamente largos con más de $1.16125 M/(d\log M)$ términos en cada grupo para casi todos los $d\le M^{3/20}$ a la vez. El [apartado 1](research/packets/cocientes_simultaneos/informe.md#1-por-qué-importa-que-el-intervalo-sea-el-mismo) precisa los promedios. El caso $d=1$ aislado podría verse afectado por los ceros excepcionales de Siegel. El [apartado 7](research/packets/cocientes_simultaneos/informe.md#7-un-caso-en-que-el-primer-recuento-y-la-media-se-separan) construye, bajo la hipótesis usada por Granville, ejemplos en que el primer grupo alcanza coeficiente 2 y la media armónica de los coeficientes tiende a cero. No se ha descartado que otros intervalos cumplan todas las exigencias a la vez. Prueba escrita de autor pendiente de revisión.
+
+## Los denominadores de los menores
+
+[B-364](research/packets/menores_centrales/informe.md) propone separar los factores estructurales de las cancelaciones en los menores de [B-360](research/packets/paridad_simultanea/alcance.md). La afirmación para los primeros $\lceil M^{9/50}\rceil$ cocientes permite ampliar una vez el conjunto de nodos antes de examinar todos los primos de la franja. Queda por acotar el tamaño del máximo común divisor de sus numeradores. La lectura independiente está pendiente.
+
 ## Comprobaciones
 
 Los [nueve módulos](research/lean/9-divisor.log) de B-363 compilaron con los avisos tratados como errores en la prueba individual. El núcleo reprodujo cada módulo y se consultaron los axiomas de las 51 declaraciones nuevas. El [índice de 540 módulos](AUDITORIA.md) incorpora estas comprobaciones a la auditoría anterior. Están pendientes la reproducción conjunta, la auditoría completa y el dictamen independiente. Los [tipos](research/statement_checks/lectura32/tipos.txt) y [premisas](research/statement_checks/lectura32/premisas.txt) se entregan al lector antes del argumento del autor.

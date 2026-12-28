@@ -1,7 +1,7 @@
 {
   "state_version": 164,
   "priority_revision": 15,
-  "catalogue_revision": 342,
+  "catalogue_revision": 345,
   "priority_log": [
     {
       "revision": 1,
@@ -5790,7 +5790,7 @@
         "research/packets/denominadores_intervalos/verificar.py",
         "research/packets/union_escalas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-365",
@@ -5875,23 +5875,37 @@
         "research/packets/franjadiv/verificar.py"
       ],
       "status": "completed"
+    },
+    {
+      "id": "B-368",
+      "author": "cocientes_simultaneos",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Para cada centro entero z y d≥1, R_z(d) cuenta x∈[1,M] con d exactamente la parte de |x+z| formada por primos hasta M. Cada cociente (x+z)/d es coprimo con los primos hasta M. Una sola tupla admisible grande puede deberse al fenómeno excepcional del corolario 3 de Granville.",
+      "question": "¿Si limsup ε_n=1/e deben ser anormalmente grandes, en un solo intervalo de enteros, los recuentos R_z(d) para casi todo d de múltiples escalas y para cada d fijo? ¿Se conserva el criterio de 0,36 si se acota solo la abundancia simultánea y siguen permitidas tuplas aisladas de coeficiente 2?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Con la criba con centro común de B-367, probar concentración cuadrática en d de la densidad de factores pequeños exactos. Separar las frecuencias de denominador acotado y aplicar la gran criba en las demás. Probar uniformidad para densidad libre u<1 mediante selección de una subprogresión. Explorar si la obstrucción simultánea se puede excluir en el ejemplo clásico de Granville.",
+      "falsification": "La media superior del tamaño de una sola tupla, o de muchos cocientes con algunos excepcionales, no da una cota por cociente. Distinguir la elección de z antes de observar d. Controlar el condicionamiento por las potencias de d, el extremo de la franja, la distribución de los sitios libres y los errores tras dilatar. Exigir una conclusión que distinga las tuplas excepcionales de la familia de cocientes.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/primos_cofactores/informe.md": "a14b16fe087b9d08ee23eed6d2212e370516eadd24ff7bc9ae6c007f865c4af7",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02",
+        "research/packets/umbral_general_lean/informe.md": "b1c4d1a5b3f5a513b3428a7fafaa1efe5154c32e717b6b1a4260cf0732367e30",
+        "research/packets/denominadores_intervalos/alcance.md": "e3fa75d267b3f9a342da2abfdfc9e673795562f1f22e77e8bf60e30270d9e91d",
+        "research/packets/franjadiv/alcance.md": "b850b273c4ef4a5660e9fb3ec1c3a84aaa5e41f9ea84c30dd060e357681665a4",
+        "research/packets/centrodil/alcance.md": "cd5241dbdf949786748446d0f9f5890e1e2daefe23c92003c1b5b81f61d693a8"
+      },
+      "existing_checks": [
+        "research/packets/primos_cofactores/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py",
+        "research/packets/denominadores_intervalos/verificar.py",
+        "research/packets/franjadiv/verificar.py"
+      ],
+      "status": "completed"
     }
   ],
   "claims": [
-    {
-      "id": "B-364",
-      "role": "producer",
-      "key": "b30f1413f7b5f7dcb52f8d758bdec84df673fcec55f771180e3ac6068ab955c0",
-      "worker": "menores_centrales",
-      "assigned": "2026-12-28T06:54:53+00:00",
-      "base": "bac8440a9a049df43f97f18f3af19cbf43539f4c",
-      "head": "bac8440a9a049df43f97f18f3af19cbf43539f4c",
-      "versions": {
-        "state_version": 162,
-        "priority_revision": 15,
-        "catalogue_revision": 337
-      }
-    },
     {
       "id": "B-366",
       "role": "producer",
@@ -5918,6 +5932,20 @@
         "state_version": 163,
         "priority_revision": 15,
         "catalogue_revision": 340
+      }
+    },
+    {
+      "id": "B-363",
+      "role": "reviewer",
+      "key": "b7aaffd3f63ee5356a2eb7f3041e03464909d0d68576856a594eaec31a54d28a",
+      "worker": "lectura_fijo363",
+      "assigned": "2026-12-28T07:53:44+00:00",
+      "base": "24dacd6219c011b92f2abe2c123434f6e93cbb29",
+      "head": "24dacd6219c011b92f2abe2c123434f6e93cbb29",
+      "versions": {
+        "state_version": 164,
+        "priority_revision": 15,
+        "catalogue_revision": 343
       }
     }
   ],
@@ -14404,6 +14432,48 @@
         "research/packets/primos_cofactores/verificar.py": "5cca51f99643bf671ea6cdd9cc921e58b40226c54b337b5449adc3e2fd06bb11"
       },
       "next": "Revisión independiente de §§1–8 y controles. Examinar (3) para clases impuestas, el perfil (8) y la integración (10) con C≤1,009. Contrastar también las dos medias del §6, extremos, truncación de las valuaciones y tamaño exacto de (13), intervalos completos de (16). Separar los resultados sobre el problema 1204 de una mejora incondicional en el 688."
+    },
+    {
+      "id": "B-364",
+      "role": "producer",
+      "key": "b30f1413f7b5f7dcb52f8d758bdec84df673fcec55f771180e3ac6068ab955c0",
+      "worker": "menores_centrales",
+      "assigned": "2026-12-28T06:54:53+00:00",
+      "base": "bac8440a9a049df43f97f18f3af19cbf43539f4c",
+      "head": "bac8440a9a049df43f97f18f3af19cbf43539f4c",
+      "versions": {
+        "state_version": 162,
+        "priority_revision": 15,
+        "catalogue_revision": 337
+      },
+      "finished": "2026-12-28T07:54:17+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/menores_centrales/informe.md": "d793c8cc9f86ded614a244ae19262b0110ed8ad5e2ac6748b7304198c5a3c96c",
+        "research/packets/menores_centrales/verificar.py": "f7acf7563677858670d154b8ccd220b91a99e2c9d075bf9fb8504dc009e17b07"
+      },
+      "next": "Revisión independiente de §§1–8 desde las premisas de B-360, incluida la lectura del anexo A. Contrastar las operaciones de Smith locales, la ampliación aleatoria común para los primeros T, las cotas de los polinomios de retirada y el caso de obstrucción real. Distinguir (2) de la cota superior uniforme de (23), todavía abierta."
+    },
+    {
+      "id": "B-368",
+      "role": "producer",
+      "key": "bb2f8befd430c2ae5ccbe6f80519c882335adb6b601c4e210af3bb1e5363131f",
+      "worker": "cocientes_simultaneos",
+      "assigned": "2026-12-28T07:52:21+00:00",
+      "base": "e41dc2a9e30c117f12242dc2d39a81b95dd5f677",
+      "head": "e41dc2a9e30c117f12242dc2d39a81b95dd5f677",
+      "versions": {
+        "state_version": 164,
+        "priority_revision": 15,
+        "catalogue_revision": 343
+      },
+      "finished": "2026-12-28T08:04:42+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/cocientes_simultaneos/informe.md": "99c4d2b209f6000e6b7974cb5d32ed64882d04234b594903712254c1585df2d0",
+        "research/packets/cocientes_simultaneos/verificar.py": "12dad0d3bd88af78b4c35d1add838ca8332b6ee5547fbb190d697fca823ea140"
+      },
+      "next": "Revisión independiente de §§1–9 y (1)–(20). Comprobar la selección al aumentar la densidad, inclusión y exclusión con Fourier uniforme, gran criba en los módulos compuestos, varianza condicional al levantar, extensión a cocientes largos, distinción frente a Granville y límite de las dos constantes. Contrastar la dependencia de B-367 sin usarlo como premisa aceptada si continúa pendiente."
     }
   ]
 }

@@ -177,3 +177,5 @@ La [ronda 20](../RONDA_20.md) parte de la anterior entrega local del 688. La cab
 * 28-12-2026, 07:35 UTC. En [B-363](packets/divisor_fijo_lean/informe.md) las implicaciones sobre el divisor fijo y el corte de un tamaño ya se reproducen por separado en Lean. La comprobación de la biblioteca entera y la lectura independiente se registran aparte. El criterio uniforme para un tamaño de conjunto continúa pendiente.
 
 * 28-12-2026, 07:42 UTC. [B-367](packets/primos_cofactores/informe.md) vincula las uniones en filas con el problema del diámetro de las tuplas admisibles. Las franjas integradas del §5 y el coste de los tamaños pequeños del §7 quedan a la espera de dictamen. Están registrados los cálculos racionales y los seis ensayos adversarios.
+
+* 28-12-2026, 08:04 UTC. [B-364](packets/menores_centrales/informe.md) estudia el prefijo de cocientes de menores tras una ampliación común. [B-368](packets/cocientes_simultaneos/informe.md) exige abundancia en muchos cocientes vinculados al mismo intervalo y comprueba la separación en una familia asociada a ceros excepcionales hipotéticos. Ambos informes son pruebas de autor pendientes de revisión.
