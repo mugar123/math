@@ -1,7 +1,7 @@
 {
   "state_version": 164,
   "priority_revision": 15,
-  "catalogue_revision": 341,
+  "catalogue_revision": 342,
   "priority_log": [
     {
       "revision": 1,
@@ -5874,7 +5874,7 @@
         "research/packets/centrodil/verificar.py",
         "research/packets/franjadiv/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     }
   ],
   "claims": [
@@ -5904,20 +5904,6 @@
         "state_version": 162,
         "priority_revision": 15,
         "catalogue_revision": 339
-      }
-    },
-    {
-      "id": "B-367",
-      "role": "producer",
-      "key": "9cf0ce89780f2c32a54b229066b318c2aa29c8dd83c075cc9a4e306615f9a201",
-      "worker": "primos_cofactores",
-      "assigned": "2026-12-28T07:15:20+00:00",
-      "base": "1202929baae09df4e0271b56c0cf31effd9b67b6",
-      "head": "1202929baae09df4e0271b56c0cf31effd9b67b6",
-      "versions": {
-        "state_version": 163,
-        "priority_revision": 15,
-        "catalogue_revision": 340
       }
     },
     {
@@ -14397,6 +14383,27 @@
         "FixedSlice.lean": "ee6074a736e4ce0d4a34bfbf1760faa26c0eca90ff4e143e4891bdf656e5df4d"
       },
       "next": "Revisión independiente de 9 módulos, 51 declaraciones y §§1–7 de B-363. Leer tipos y premisas antes de conocer el informe. Comprobar valuaciones nulas, clases libres, primos pequeños, extremos de bandas, transferencia al supremo y el umbral t²/(e−1) para cardinal exacto. No se prueba la cota uniforme de Slice."
+    },
+    {
+      "id": "B-367",
+      "role": "producer",
+      "key": "9cf0ce89780f2c32a54b229066b318c2aa29c8dd83c075cc9a4e306615f9a201",
+      "worker": "primos_cofactores",
+      "assigned": "2026-12-28T07:15:20+00:00",
+      "base": "1202929baae09df4e0271b56c0cf31effd9b67b6",
+      "head": "1202929baae09df4e0271b56c0cf31effd9b67b6",
+      "versions": {
+        "state_version": 163,
+        "priority_revision": 15,
+        "catalogue_revision": 340
+      },
+      "finished": "2026-12-28T07:41:54+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/primos_cofactores/informe.md": "a14b16fe087b9d08ee23eed6d2212e370516eadd24ff7bc9ae6c007f865c4af7",
+        "research/packets/primos_cofactores/verificar.py": "5cca51f99643bf671ea6cdd9cc921e58b40226c54b337b5449adc3e2fd06bb11"
+      },
+      "next": "Revisión independiente de §§1–8 y controles. Examinar (3) para clases impuestas, el perfil (8) y la integración (10) con C≤1,009. Contrastar también las dos medias del §6, extremos, truncación de las valuaciones y tamaño exacto de (13), intervalos completos de (16). Separar los resultados sobre el problema 1204 de una mejora incondicional en el 688."
     }
   ]
 }

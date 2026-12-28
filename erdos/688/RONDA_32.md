@@ -27,6 +27,20 @@ $$
 $$
 El [argumento](FixedCost.lean) usa que cada evaluación tiene al menos tantos factores $p$ como raíces en la clase menos ocupada y que una clase sin raíces deja el exponente en cero. Funciona incluso si $p^2\le M$. Por otro lado, [las diferencias finitas](FixedFactorial.lean) dan $N(T)\mid |T|!$. Si los sitios libres para los primos mayores que $M^a$ permiten elegir $T$ del tamaño requerido, [los primos pequeños](FixedHead.lean) aportan como máximo $(at+o(1))M\log M$. Se elige $t/(e-1)<a<\gamma/t$ con $a<1$ y se aplica la [transferencia de B-356](research/packets/umbral_general_lean/alcance.md).
 
+## Relación con el problema 1204
+
+Un conjunto de enteros es admisible si omite al menos una clase de restos módulo cada primo. Escribamos $B^*(M)$ para el máximo cardinal de un conjunto admisible en $[1,M]$ y $C=\limsup B^*(M)\log M/M$. Si $A(k)$ es el diámetro mínimo de una tupla admisible de $k$ enteros, se tiene $\liminf A(k)/(k\log k)=1/C$. La pregunta sobre el diámetro del [problema 1204](https://www.erdosproblems.com/1204) equivale a $C=1$.
+
+La [prueba de autor de B-367](research/packets/primos_cofactores/informe.md) está pendiente de revisión independiente. Usa la selección de enteros con un primo grande y cofactor liso de [Ke Yu](https://doi.org/10.5281/zenodo.25472547), añadiendo una traslación común para trabajar con clases ya elegidas. Propone las siguientes implicaciones.
+
+| Hipótesis | Consecuencia |
+|---|---|
+| $\limsup\varepsilon_n=1/e$ | $C>1.16125$ y $\liminf A(k)/(k\log k)<0.8612$ |
+| $C\le1.009$ | $\limsup\varepsilon_n\le0.35998$ |
+| $C=1$ | $\limsup\varepsilon_n\le0.35895$ |
+
+No se conoce cuál de esas hipótesis es cierta. El [apartado 7](research/packets/primos_cofactores/informe.md#7-una-cota-más-fuerte-para-tamaños-pequeños) propone además que basta una cota $0.43058\,t^2$ para el límite inferior del mínimo de $\log N(T)/(M\log M)$ cuando $|T|=\lfloor tM\rfloor$, para un solo $0<t\le0.18$, a fin de mejorar estrictamente $1/e$. La cota sigue abierta. El [verificador](research/packets/primos_cofactores/verificar.py) utiliza fracciones exactas para los márgenes de los tres cortes.
+
 ## Comprobaciones
 
 Los [nueve módulos](research/lean/9-divisor.log) de B-363 compilaron con los avisos tratados como errores en la prueba individual. El núcleo reprodujo cada módulo y se consultaron los axiomas de las 51 declaraciones nuevas. El [índice de 540 módulos](AUDITORIA.md) incorpora estas comprobaciones a la auditoría anterior. Están pendientes la reproducción conjunta, la auditoría completa y el dictamen independiente. Los [tipos](research/statement_checks/lectura32/tipos.txt) y [premisas](research/statement_checks/lectura32/premisas.txt) se entregan al lector antes del argumento del autor.
