@@ -68,3 +68,21 @@ Cada participante defendió una opción y recibió objeciones de los demás ante
 El diseño combinado conserva la propuesta de dos visitas, las dos escalas y la elección de una sola clase por primo. Se revisó además contra [B-303](../../research/packets/arcos_cuadraticos/alcance.md), que permite concentración en un modelo abstracto, y [B-378, informe de autor](../../research/packets/encuentros_forzados/informe.md), que advierte de recuentos geométricos sin grados que pueden ser automáticos. B-378 usa otras franjas. No se toma como premisa.
 
 **Riesgo principal.** El centrado del [ensayo](ensayo.md) puede ser otra forma de escribir el mismo total. La repetición de una pareja impide reutilizar la misma tercera etiqueta en la visita siguiente. Todavía faltaría impedir que otras etiquetas distintas la sustituyan casi siempre. El consenso de los cuatro es dar una sola oportunidad a esa comparación y exigir un ahorro uniforme. No hay una estimación defendible de la probabilidad de éxito.
+
+## 5. Cómo decidiríamos el siguiente objetivo más allá de la constante
+
+El primer ensayo solo pone a prueba una propiedad del caso casi sin pérdida. A un corte menor puede haber cobertura con pérdida proporcional a $n$. El paso de $1/e$ a $0{,}36$ necesitaría **estabilidad cuantitativa**, es decir, una versión de las desigualdades que siga dando información cuando la pérdida ya es positiva. Si el mecanismo propuesto solo funciona bajo $W=o(n)$, su alcance terminaría en la mejora estricta.
+
+Para tratar las dos preguntas originales ya tenemos una cantidad común en [B-119, §§1 y 5](../../research/packets/reparar/informe.md) y su [revisión independiente](../../research/packets/reparar/alcance.md). Es $H_n(y)$, el mínimo de huecos en $[1,n]$ al fijar una clase por primo $y<p\le n$. El registro de cada posible ampliación debería traducir el ahorro en una cota sobre este mínimo, con los valores de $y$ y los errores que admite.
+
+* **Respuesta afirmativa a II.** Habría que demostrar $H_n(n^a)/(n/\log n)\to\infty$ para **todo** $0<a<1$ fijo. La [ronda 17](../../RONDA_17.md) permite centrarse en la sucesión de longitudes $2^j$. Haría falta una razón nueva para que la pérdida siga superando la capacidad sobrante al añadir franjas más bajas. Aún no la tenemos.
+* **Respuesta negativa a II.** Si al tratar de refutar la estimación aparecieran clases reales que concentrasen los cruces, comprobaríamos qué queda sin cubrir **en todo el intervalo**. Para un solo $a>0$ fijo en $(0,1)$, una construcción que dejase a lo sumo $C n/\log n$ huecos, con $C$ fijo en una sucesión ilimitada de tamaños, bastaría tras la reparación de B-119. Una tabla abstracta, la concentración en tres franjas o una sola longitud no son esa construcción.
+* **Orden de magnitud pedido en I.** La misma nota obtiene por escrito $\varepsilon_n\sim D_n$ para
+$$
+ D_n=\sup_{2\le y\le\sqrt n}\frac{\log y}{\log n}
+ r\left(\frac{H_n(y)\log n}{n}\right),\qquad
+ \frac1{r(t)}-1+\log r(t)=t,\quad 0<r(t)\le1 .
+$$
+El supremo todavía contiene el óptimo desconocido. Una vía hacia I requeriría acotarlo por una función explícita de $n$ y construir ejemplos del mismo orden. La primera escala de comparación sería la [cota inferior clásica](bibliografia.md), del orden de $\log_3 n/\log_2 n$ con logaritmos iterados. No tenemos una cota superior correspondiente ni suponemos que ese orden sea el verdadero.
+
+Estos tres criterios son para evaluar los resultados futuros. No se propone abrir tres campañas paralelas ni iniciar ninguna sin la decisión sobre el primer ensayo.

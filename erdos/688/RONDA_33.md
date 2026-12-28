@@ -47,7 +47,7 @@ $$
  \limsup_n\varepsilon_n
  \le\exp\left(-1-\frac{\log(375/368)}{1021}\right)<0.367873.
 $$
-La [conclusión formal](TupleGap.lean) también se obtiene de una hipótesis sobre el diámetro de las tuplas. **Ninguna de las dos hipótesis está probada.** Los diez módulos han compilado y sus [45 declaraciones](research/lean/10-tuplas.log) pasaron la comprobación individual. La [lectura independiente](research/reviews/lectura_tuplas369/informe.md) ha confirmado el [alcance condicional](research/packets/tuplas_lean/alcance.md). Continúa la ejecución conjunta de 550 módulos.
+La [conclusión formal](TupleGap.lean) también se obtiene de una hipótesis sobre el diámetro de las tuplas. **Ninguna de las dos hipótesis está probada.** Los diez módulos han compilado y sus [45 declaraciones](research/lean/10-tuplas.log) pasaron la comprobación individual. La [lectura independiente](research/reviews/lectura_tuplas369/informe.md) ha confirmado el [alcance condicional](research/packets/tuplas_lean/alcance.md). La [reproducción conjunta](research/lean/550-serial.log) pasó en los 550 módulos y en los controles de axiomas de 1.321 declaraciones seleccionadas. La auditoría completa desde las fuentes sigue pendiente.
 
 [B-377](research/packets/entropia_maximo/alcance.md) estudia cómo recuperar una clase casi entera por primo de una colección de controles sobre sumas de Fourier. La prueba de autor con dos frecuencias por control no descarta que todos los soportes reunidos ocupen pocos puntos. La [lectura independiente](research/reviews/lectura_entropia377/informe.md) confirma el control en media del §8. Sigue pendiente demostrar que la unión ocupa una fracción positiva.
 

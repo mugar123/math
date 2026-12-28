@@ -4,7 +4,7 @@
 
 **Estado a 28 de diciembre de 2026.** Las dos preguntas siguen abiertas. La mejor cota general verificada en este proyecto es $\limsup\varepsilon_n\le 1/e$. La demostramos localmente en [Baseline.lean](Baseline.lean). La mejora a $0.36$ sigue siendo un objetivo intermedio.
 
-[Estado matemático](docs/STATE.md) · [Cuestión pendiente](docs/research/bottleneck-brief.md) · [Investigaciones y revisiones](research/journal.md) · [Comprobación de 540 módulos de la ronda 32](research/lean/540-serial.log)
+[Estado matemático](docs/STATE.md) · [Cuestión pendiente](docs/research/bottleneck-brief.md) · [Investigaciones y revisiones](research/journal.md) · [Comprobación de 550 módulos de la ronda 33](research/lean/550-serial.log)
 
 Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el trabajo, elaboró argumentos y desarrolló comprobaciones con otros agentes de IA. Las revisiones independientes son lecturas internas por agentes distintos de los autores. Una prueba verificada por Lean se identifica por el módulo y su enunciado. Los informes escritos pueden tener un alcance distinto.
 

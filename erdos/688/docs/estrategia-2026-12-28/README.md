@@ -27,7 +27,7 @@ Solo nos interesan las elecciones que ya desperdician poco en las dos primeras f
 
 ## Qué autorizaría un visto bueno
 
-El primer ensayo se limita a los primos de la tercera franja entre $n^{0.4975}$ y $2n^{0.4975}$. Buscamos que una fracción fija de esas visitas falle, con errores menores que la escala $n/\log n$. El [apartado 5 del ensayo](ensayo.md) indica qué daría una respuesta favorable y cómo se intentaría extenderla. El éxito en ese bloque aislado no cambia la cota.
+El primer ensayo se limita a los primos de la tercera franja entre $n^{0.4975}$ y $2n^{0.4975}$. Buscamos que una fracción fija de esas visitas falle, con errores menores que la escala $n/\log n$. El [apartado 5 del ensayo](ensayo.md) indica qué daría una respuesta favorable y cómo se intentaría extenderla. El [apartado 5 de la comparación](objetivos.md) recoge los criterios para volver a las dos preguntas de Erdős. El éxito en ese bloque aislado no cambia la cota.
 
 Una sesión de hasta **dos horas de trabajo agregado** entre los cuatro participantes, aproximadamente 30 minutos de reloj si trabajan en paralelo. Es un presupuesto de evaluación. No es una previsión de resolución.
 
