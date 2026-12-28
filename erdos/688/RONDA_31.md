@@ -32,13 +32,15 @@ Al añadir otras filas, [el teorema general](RowFraction.lean) admite incluso $a
 
 La última fila refuerza el corte de [la ronda 30](RONDA_30.md) bajo la misma hipótesis. Es una franja diferente de la estudiada en B-353.
 
-Los nueve módulos han pasado una [comprobación focalizada](research/lean/9-fraccion.log) con reproducción del núcleo y lista de axiomas de los 43 teoremas nuevos. La [auditoría](AUDITORIA.md) agrega esas declaraciones a las de la ronda 30. El [dictamen independiente](research/reviews/lectura_fraccion356/informe.md) confirma el [alcance](research/packets/umbral_general_lean/alcance.md) tras una [lectura previa](research/statement_checks/lectura31/lectura.md) de los tipos y premisas. Continúa la reproducción completa.
+Los nueve módulos han pasado una [comprobación focalizada](research/lean/9-fraccion.log) con reproducción del núcleo y lista de axiomas de los 43 teoremas nuevos. La [auditoría](AUDITORIA.md) agrega esas declaraciones a las de la ronda 30. El [dictamen independiente](research/reviews/lectura_fraccion356/informe.md) confirma el [alcance](research/packets/umbral_general_lean/alcance.md) tras una [lectura previa](research/statement_checks/lectura31/lectura.md) de los tipos y premisas. La [reproducción en serie](research/lean/531-serial.log) pasó en los 531 módulos y la auditoría de las 1.225 declaraciones seleccionadas. La correspondencia con los enunciados matemáticos se examina aparte. Está en curso una ejecución completa de [verificar.sh](verificar.sh).
 
 ## Qué se conserva al dividir las progresiones
 
 El argumento escrito de [B-359](research/packets/arcos_incidencias/informe.md), pendiente de revisión independiente, compara longitudes diferentes. En la franja de exponentes $(0.582,0.5821]$ reparte las clases en segmentos de tamaños parecidos y representa los seleccionados por rectas enteras. Si la unión tuviera densidad tendente a cero, seguirían quedando muchos encuentros en posiciones distintas, incluso al exigir factores primos distintos en todos los encuentros de cada etiqueta. La prueba usa la desigualdad de Burgess para controlar las repeticiones.
 
 Si se fijan las direcciones y **qué segmentos se encuentran**, los términos de las rectas se determinarían con una cantidad de datos que, dividida por el número de etiquetas, tiende a cero. La elección de esos encuentros sigue siendo libre. Aún no se ha excluido su existencia.
+
+Los recuentos de [B-353](research/packets/anclas_rigidas/alcance.md) también se han puesto a prueba con [familias de clases de primos](research/packets/bases_comprimidas/informe.md) en las que las configuraciones ocupan muy pocas de las posiciones disponibles. Esa construcción de autor requiere revisión. Tener muchas configuraciones y concentrar casi todas las marcas de las mismas progresiones son exigencias distintas.
 
 ## Otras líneas
 

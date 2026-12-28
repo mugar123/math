@@ -1,7 +1,7 @@
 {
   "state_version": 159,
   "priority_revision": 15,
-  "catalogue_revision": 330,
+  "catalogue_revision": 332,
   "priority_log": [
     {
       "revision": 1,
@@ -5623,7 +5623,7 @@
         "research/packets/nucleo_rigido/verificar.py",
         "research/packets/rectas_digitos/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-359",
@@ -5705,23 +5705,39 @@
         "research/packets/sumas_en_fila/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-362",
+      "author": "rango_sin_segmentos",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Datos homogéneos de B-359 y realizaciones en los enteros del intervalo. Se conocen el conjunto de primos de las etiquetas y las parejas que se cruzan. No se presupone la elección de segmentos ni la posición de cada cruce.",
+      "question": "¿Se puede obtener una restricción de rango o de recuperación con tamaño comparable a (22) o (23) de B-359 cuando se omiten los índices de los segmentos? ¿Qué aportan las incidencias de tres o más etiquetas si se conserva la coincidencia entre aristas?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Comparar los vectores enteros de posiciones de encuentro en todas las realizaciones de una misma lista de parejas. Calcular el precio de los primos de cada etiqueta en menores no nulos, localizar si la cota de Hadamard no basta y aprovechar los sitios de grado alto antes de pasar al arco. Buscar una vía hasta primer orden.",
+      "falsification": "Para dos etiquetas cada coordenada es una solución de dos congruencias, pero puede haber muchas posiciones posibles variando las clases. El coste de un determinante incluye la raíz del rango. Si se fijan tríos o se imponen los mismos grupos de aristas en todas las realizaciones, no se puede atribuir esa información a una lista de parejas.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/arcos_incidencias/informe.md": "9f9d13f9b5b21eea4dd42da558d72de15afa34a5b217c54f0a641da728d82661",
+        "research/packets/anclas_rigidas/alcance.md": "57da175473a4836da81c2b8e852c6131c5188363a77c0abae393374008e4071c",
+        "research/packets/anclas_rigidas/informe.md": "811480831e07b2a49520298ee5fc415e6cf97eef7f8f3be3b31941e7b650f429",
+        "research/packets/semilla_global/alcance.md": "82c8a3e062574b107c7984039f26b81e519fb13e005bb925f1f0b720bb2a9a93",
+        "research/packets/semilla_global/informe.md": "38e0da39773461a4211e630dbd5eca7643c7b69d8d22198a8076680c8f072d02",
+        "research/packets/rectas_digitos/alcance.md": "054fa4f83205e03abad8b33c840a9dd1244e34b433e8c77f9bb2ac4b238ed57d",
+        "research/packets/variacion_filas/alcance.md": "ca07649b501e9ed2cb50e08291b0ecfc15a7e185af62baf880a7fb630848414b"
+      },
+      "existing_checks": [
+        "research/packets/arcos_incidencias/verificar.py",
+        "research/packets/anclas_rigidas/verificar.py",
+        "research/packets/semilla_global/verificar.py",
+        "research/packets/rectas_digitos/verificar.py",
+        "research/packets/variacion_filas/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
-    {
-      "id": "B-358",
-      "role": "producer",
-      "key": "807685452fb93dda92b750e30b9d9938b9dd71bf248ed91889bdbd4c7f938d3d",
-      "worker": "bases_comprimidas",
-      "assigned": "2026-12-28T04:51:48+00:00",
-      "base": "c037ced9abb754b4e2d99ea25e410a8ff5ee1b2c",
-      "head": "c037ced9abb754b4e2d99ea25e410a8ff5ee1b2c",
-      "versions": {
-        "state_version": 155,
-        "priority_revision": 15,
-        "catalogue_revision": 325
-      }
-    },
     {
       "id": "B-360",
       "role": "producer",
@@ -5748,6 +5764,34 @@
         "state_version": 159,
         "priority_revision": 15,
         "catalogue_revision": 329
+      }
+    },
+    {
+      "id": "B-359",
+      "role": "reviewer",
+      "key": "aa34f4f82adcbab138034c181b5758f5ce0fc0a8086b87ecb4368b1abdf8ea14",
+      "worker": "lectura_arcos359",
+      "assigned": "2026-12-28T05:58:02+00:00",
+      "base": "f9965884231f6586a285da5412932bec038512a1",
+      "head": "f9965884231f6586a285da5412932bec038512a1",
+      "versions": {
+        "state_version": 159,
+        "priority_revision": 15,
+        "catalogue_revision": 330
+      }
+    },
+    {
+      "id": "B-362",
+      "role": "producer",
+      "key": "7968832a825400f17dfd6300dddcc4b3fd958af9bec345e455f7b396d73e49b5",
+      "worker": "rango_sin_segmentos",
+      "assigned": "2026-12-28T06:06:36+00:00",
+      "base": "f077fc182d26686845facc5930cc191d1173c414",
+      "head": "f077fc182d26686845facc5930cc191d1173c414",
+      "versions": {
+        "state_version": 159,
+        "priority_revision": 15,
+        "catalogue_revision": 332
       }
     }
   ],
@@ -13994,6 +14038,27 @@
         "research/packets/arcos_incidencias/verificar.py": "5ae17858078f3b4e34ce5af89112b155f033f0ce19b9a87cc5d58068500477a7"
       },
       "next": "Revisar de manera independiente B-359 §§1–8 y (1)–(23). En particular la tercera activación en (10) con t fijado, el uso de Burgess y de (15), la separación de §6.2 y el determinante de rango de §7.2 con varias apariciones de un mismo primo. La información de los pares de segmentos se fija en (22) y (23). Sigue abierta la cota superior para la primera suma de (5)."
+    },
+    {
+      "id": "B-358",
+      "role": "producer",
+      "key": "807685452fb93dda92b750e30b9d9938b9dd71bf248ed91889bdbd4c7f938d3d",
+      "worker": "bases_comprimidas",
+      "assigned": "2026-12-28T04:51:48+00:00",
+      "base": "c037ced9abb754b4e2d99ea25e410a8ff5ee1b2c",
+      "head": "c037ced9abb754b4e2d99ea25e410a8ff5ee1b2c",
+      "versions": {
+        "state_version": 155,
+        "priority_revision": 15,
+        "catalogue_revision": 325
+      },
+      "finished": "2026-12-28T05:58:40+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/bases_comprimidas/informe.md": "b5af26344dd56b149e7d3adcdcc4c642882dddf7739f2022541b067483e2cbe6",
+        "research/packets/bases_comprimidas/verificar.py": "b59c6d6721f37c254aec0f85454993ebd49a6f54d8ec956ebfe24b196a690bb4"
+      },
+      "next": "Revisión independiente de B-358 §§1–10 y controles. Examinar los patrones de cinco, la extracción simultánea para hasta tres progresiones y (15d), exactitud de la compresión, disjunción en las mismas parejas, construcciones para la demanda sin pesos y con peso en conjuntos pequeños. El ejemplo utiliza casi ninguna de las marcas disponibles. Pendiente el tope agregado de §10."
     }
   ]
 }
