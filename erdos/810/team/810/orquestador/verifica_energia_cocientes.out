@@ -1,0 +1,2 @@
+p=2 k=3 seed=810280023 {'arcs': 576, 'proper_nonzero_quotients': 294, 'quadruples': 17152, 'quotient_steps': 666, 'sets': 255}
+p=3 k=2 seed=810280032 {'arcs': 555, 'proper_nonzero_quotients': 456, 'quadruples': 43776, 'quotient_steps': 1405, 'sets': 511}

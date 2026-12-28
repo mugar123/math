@@ -53,7 +53,9 @@ python3 -B review/modes-check.py > outputs/scratch/modes-review.txt
 diff -u outputs/modes-review.txt outputs/scratch/modes-review.txt
 python3 -B review/returns-check.py > outputs/scratch/returns-review.txt
 diff -u outputs/returns-review.txt outputs/scratch/returns-review.txt
-for testname in entropia_vecino bosque lateral dispersion intercambios prismas siete siete_completas rango_huecos retorno
+python3 -B review/energy-check.py > outputs/scratch/energy-review.txt
+diff -u outputs/energy-review.txt outputs/scratch/energy-review.txt
+for testname in energia_cocientes energia_hamming entropia_vecino bosque lateral dispersion intercambios prismas siete siete_completas rango_huecos retorno
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
     diff -u "team/810/orquestador/verifica_$testname.out" "outputs/scratch/$testname.out"

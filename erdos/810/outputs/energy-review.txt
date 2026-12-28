@@ -1,0 +1,14 @@
+F5 control at L=2: unsigned_codegree=4 signed_codegree=0
+F2 splits: sets=255 thresholds=1024 strict_sum_bound=0 unequal_opposite_classes=0
+F5 splits: sets=511 thresholds=4096 strict_sum_bound=3496 unequal_opposite_classes=915
+F5 splits: sets=255 thresholds=1664 strict_sum_bound=1120 unequal_opposite_classes=394
+F2 flags: rank_drops=38879 active=33804 active_with_repetitions=31948 arcs=242374
+F5 flags: rank_drops=46123 active=21620 active_with_repetitions=20180 arcs=36540
+F3 repeated labels: extremal matching tests=34317
+1x4 palette<=4: boards=1 samples=1 repeated_masks=1
+4x1 palette<=4: boards=15 samples=225 repeated_masks=0
+2x4 palette<=4: boards=388 samples=1164 repeated_masks=1164
+3x3 palette<=3: boards=981 samples=6867 repeated_masks=4395
+4x2 palette<=3: boards=448 samples=6720 repeated_masks=1068
+n<=32: hypergeometric_laws=11440 radii=560
+All checks passed.

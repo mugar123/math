@@ -218,6 +218,12 @@ For two marks of the same colour compare each crossed cell with the mark in its 
 
 Applied to phases, this separates two tasks. The phases must detect the crossing correlations left over after averaging, and their distances must agree on enough marks. No such family has been found for arbitrary tables. The [twenty-fourth review](review/returns.md) checks both arguments, including the uniformity of the mass in the phase application. The [author's checks](team/810/orquestador/verifica_retorno.out) and [independent checks](outputs/returns-review.txt) use finite examples. These notes have no Lean verification.
 
+## Sums of column masks
+
+In a proper rainbow table with $n$ rows and $O(n)$ colours, choose $m$ columns of density at least a fixed $\delta>0$. Write $v_y$ for the column of the occupancy matrix, over any field. There are $O(m^2\log^2(2m))$ ordered quadruples of indices with $v_i+v_j=v_k+v_l$. The [quotient estimate](team/810/orquestador/energia_por_cocientes.md) uses the bound on the number of these vectors in any affine subspace. A [sampling argument](team/810/orquestador/energia_hamming.md) also controls equalities on a random set of rows. These necessary conditions leave positive density open.
+
+The [twenty-fifth review](review/energy.md) checks both arguments, with corrections concerning transposition and repeated tuples. The [quotient tests](team/810/orquestador/verifica_energia_cocientes.out), [sampling tests](team/810/orquestador/verifica_energia_hamming.out) and [independent tests](outputs/energy-review.txt) use finite examples. These notes have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -251,6 +257,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the projective and affine identities independently | `python3 -B review/projective-swaps-check.py` | Python 3 with assertions enabled |
 | Check the modes, ranks and recolourings independently | `python3 -B review/modes-check.py` | Python 3 with assertions enabled |
 | Check the finite and metric returns independently | `python3 -B review/returns-check.py` | Python 3 with assertions enabled |
+| Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 

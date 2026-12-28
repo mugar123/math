@@ -135,3 +135,8 @@ El [vigésimo tercer informe](review/modes.md) de `/root/review_modes` acepta la
 ## Criterios de retorno y extensiones de cuerpos
 
 El [vigésimo cuarto dictamen](review/returns.md) de `/root/review_returns` acepta los criterios de retorno finito y métrico del orquestador, con cuatro precisiones, y la aplicación a las fases. Se investiga cómo construir esas fases sobre cuerpos de extensión y qué obstrucciones surgen en el caso general. El orquestador y sus ramas siguen encargados de la vía general. El principal trabaja en las frecuencias afines, las rotaciones de la norma y los tests bilineales. Se conserva la separación entre las pruebas de estas ramas y el control independiente de las hipótesis.
+
+## Energía aditiva y control según la pendiente
+
+El [vigésimo quinto informe](review/energy.md) de `/root/review_energy` acepta las cotas del orquestador para sumas de dos columnas sobre un cuerpo cualquiera, con las precisiones sobre la traspuesta y la cuenta sin repeticiones. El orquestador examina si la información sobre la pareja de columnas se puede relacionar con sus colores. Construcción continúa con las cajas. Se encarga a `/root/review_conditional` el examen independiente de la selección de frecuencias según la pendiente, propuesta por el investigador principal.
+
