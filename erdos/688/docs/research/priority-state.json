@@ -1,7 +1,7 @@
 {
   "state_version": 179,
   "priority_revision": 16,
-  "catalogue_revision": 372,
+  "catalogue_revision": 374,
   "priority_log": [
     {
       "revision": 1,
@@ -6256,6 +6256,36 @@
       "existing_checks": [
         "research/packets/contactos_consecutivos/comprobar.py",
         "research/packets/contactos_consecutivos/d/verificar_lean.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "B-381",
+      "author": "compatibilidad_listas",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Potencias n=5^j grandes con clases enteras libres en P=(.368,.369], T=(.490,.493] en exponentes y S=(n^.4975,2n^.4975]. Listas de B-380 y refinamientos construidos sin consultar las clases de T y S, cuantificadores de (L) de B-379.",
+      "question": "¿La compatibilidad de las listas permite descartar elecciones simultáneas con W de P y T de orden o(n) y D_T divergente en la ley de visitas P,S, incluso con crecimientos lentos y clases omitidas?",
+      "effect": "Descartar esas sucesiones probaría (L) y una mejora estricta en 1/e. Distinguir la compatibilidad con W de la compatibilidad adicional con la concentración en los sitios de S.",
+      "first": "Examinar en paralelo la masa de testigos omitidos, el mínimo sobre opciones compatibles, la rigidez de las clases y una identidad de exceso que cobra todas las listas a la vez.",
+      "falsification": "Probar si las propias listas garantizan la pérdida pequeña para toda selección. Examinar los errores en escala n/log n, los primos omitidos y la sustitución de los testigos tras cambiar una clase.",
+      "stop": "Tercera sesión solicitada de 30 minutos. No iniciar otra al cierre. Pedir una restricción de compatibilidad real, una prueba de (L) o una obstrucción precisa al método.",
+      "sources": {
+        "research/packets/visitas_aritmeticas/informe.md": "7ba638374405b3c9e9e63a38c1f0d23b8cf7b250bdb32b4c285ca57b2528cbce",
+        "research/packets/visitas_aritmeticas/listas.md": "2e716c44bf1c83c4341f0a538a12cb2762492b1f6632890ccf00937da328c102",
+        "research/packets/visitas_aritmeticas/c/revision_listas.md": "921645d37607949274bafc96737d32143ea25fc9deff559611f3a0af48f63eec",
+        "research/packets/visitas_aritmeticas/a/informe.md": "0a40d3546612df4c29885b6c5efa56892d01707fe07d71e4050850e18bebb98c",
+        "research/packets/visitas_aritmeticas/b/informe.md": "876d5d2cbb2c396fe0711dd8b9dde7759a5d9013f56e509657b167568886e948",
+        "research/packets/visitas_aritmeticas/c/informe.md": "643588d4dd9b0a0dc1cd07def356f0bd3fab0724c51f929570ffd15bde138326",
+        "research/packets/visitas_aritmeticas/d/informe.md": "5396d000161cacdecb478e8b66199fd26e203e88a24b5c488fe12d0de6aeb104",
+        "research/packets/contactos_consecutivos/d/informe.md": "e1e412fb6357d9a83583c7448d4a6bb4153613a64af1f76cab9c9acee82764af",
+        "research/packets/choque_entre_bandas/informe.md": "76d422178e34b0c84fe03f46f1ede73e64c11367b5b966dea977df199db12a59",
+        "concentracion/ronda3/listas.md": "b53fdea97fa359106aa8902bc38bf9e8fd1be74f6d5ab407fbe4154790dcd3f2",
+        "OverlapSync.lean": "c8262c0ec2773d8fd12481985f78515b6e98302a25e8684a3ce9864a7ea3d321"
+      },
+      "existing_checks": [
+        "research/packets/visitas_aritmeticas/comprobar.py",
+        "research/packets/visitas_aritmeticas/d/verificar_lean.py"
       ],
       "status": "completed"
     }
@@ -15464,6 +15494,48 @@
         "research/packets/visitas_aritmeticas/listas.md": "2e716c44bf1c83c4341f0a538a12cb2762492b1f6632890ccf00937da328c102"
       },
       "next": "Segunda sesión cerrada con cuatro dictámenes y revisión de la síntesis. Las listas de residuos son necesarias en una hipotética excepción a (L). Queda sin probar su incompatibilidad, incluido el caso de crecimientos lentos. No se inicia otra sesión."
+    },
+    {
+      "id": "B-381",
+      "role": "producer",
+      "key": "a11d95493159f5c4fa1e9601b9a57d52161399bab38f3d32bddd91a6fd97e8e0",
+      "worker": "compatibilidad_listas",
+      "assigned": "2026-12-28T14:30:01+00:00",
+      "base": "3bdbec98af20b0abcf6d40931b56036faac105fc",
+      "head": "3bdbec98af20b0abcf6d40931b56036faac105fc",
+      "versions": {
+        "state_version": 179,
+        "priority_revision": 16,
+        "catalogue_revision": 373
+      },
+      "finished": "2026-12-28T14:50:54+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/compatibilidad_listas/a/control.py": "d5d0e79d2f29d0e497caeaf0fcd71d2cc8b4e83952c7f20017e6c6bc1850153b",
+        "research/packets/compatibilidad_listas/a/informe.md": "de00aa4ec74abc6d1904ea5445243babc051cb6a6c41bc83e1d303434d40e84b",
+        "research/packets/compatibilidad_listas/a/revision_d.md": "247930acd9ed3fc1ac6747978a062d3551ef47c6873a7c06148735f472e94819",
+        "research/packets/compatibilidad_listas/archivos.sha256": "b143da253d9e84065e357bae0f5fe0d5951ed5029e02ce50e513f043be4bebd4",
+        "research/packets/compatibilidad_listas/b/control.py": "8ac8c69589521d64ff765e5d2a8ae7190af6db99157e4ff92a7529f79c248853",
+        "research/packets/compatibilidad_listas/b/control_c.py": "096c37ed9ed0ca06570172e76e89193cb75360d858b3b1fb2afcb5af7fc22d48",
+        "research/packets/compatibilidad_listas/b/informe.md": "8605efbffdb78a5b0958e40cf4d93091449b4f457b5d2e06d1d4bb5e86701c62",
+        "research/packets/compatibilidad_listas/b/revision_c.md": "fd1371e696ada702ad11ab6e40c76b47ca27691366f34af08b2b20a124985455",
+        "research/packets/compatibilidad_listas/c/control.py": "28d494c229ec857da9c1068afd5019b3c75637e6454fb8308fb8b1bf823c131e",
+        "research/packets/compatibilidad_listas/c/control_b.py": "d99d655902bcd0565ffbbe781770ac85b6e1852f1c5b2319af98aaa434585e3f",
+        "research/packets/compatibilidad_listas/c/informe.md": "ac2a907d00df3570a7c9ed37bdeaa1e9c365bcf60e70a95c407a389a58454c7d",
+        "research/packets/compatibilidad_listas/c/revision_b.md": "ee6ba7080bf4dba492bbc255f2728f7b4702b1365a3d369029fd97206a3eb1cd",
+        "research/packets/compatibilidad_listas/comprobar.py": "e2cbd76743c4de60e1156f0b9d719eed2c43b96223b7d9320c903239e944146e",
+        "research/packets/compatibilidad_listas/controles.log": "ad1ca148b3580ed838856f0dd85ae29b98551342abc4254de5662759e491edb8",
+        "research/packets/compatibilidad_listas/d/control.py": "b5a5c504aaf6b408f75707208f707ac34d0f7bd921ed4a288b1e153010b3fd46",
+        "research/packets/compatibilidad_listas/d/control_a.py": "96c05284fb06dfe333e3091bb15549337896c05697d788b971bbc6c19616d75e",
+        "research/packets/compatibilidad_listas/d/informe.md": "4dcfe768246441a54f4000223e2f6042ffacd06d40a796d2b69a48164ee84106",
+        "research/packets/compatibilidad_listas/d/lean.log": "467c26166cd93e7555c0ad1fc261eb3083547657729bbb525dc33a47de98ad2d",
+        "research/packets/compatibilidad_listas/d/lean.md": "e0b60d4be0020f92f10b1bb84ecba68f3269c874b3c5a8c5d0103ee29cfb0997",
+        "research/packets/compatibilidad_listas/d/modelo.md": "7cabb0b5bca3937d21c8b9af5d5b9b362bbca93ef1d547541132c983acaca879",
+        "research/packets/compatibilidad_listas/d/revision_a.md": "0fe08a2e21a7be5b8767acf3dabd0923be79ef70b147c12bf6d07169f634475d",
+        "research/packets/compatibilidad_listas/d/verificar_lean.py": "d9124a04fc355168678cb439b391d91deb4e8826e9e117aacb290dccf7dd3bbe",
+        "research/packets/compatibilidad_listas/informe.md": "c91e68a908e1175d27d78a755a96b0e26a80829500ef634ea4a55d6454e6180f"
+      },
+      "next": "Tercera sesión cerrada con cuatro dictámenes. El criterio intermedio (D4) exige una cota positiva que sigue abierta. No se puede deducir del tamaño de las listas y las parejas elegidas. Conservar para un argumento que use las progresiones enteras. No se inicia otra sesión."
     }
   ]
 }

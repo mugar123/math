@@ -8,6 +8,7 @@ Cada participante elige su próxima pregunta, consulta el trabajo activo y escri
 
 | Participante | Hoja compartida |
 |---|---|
+| Los cuatro pares · Tercera sesión | [Compatibilidad de las listas](compatibilidad_listas.md) |
 | Los cuatro pares · Segunda sesión | [Visitas sin marca](visitas_aritmeticas.md) |
 | Los cuatro pares · Primera sesión | [Contactos consecutivos](contactos_consecutivos.md) |
 | Relaciones enteras | [Progresiones y polinomios](relaciones_enteras.md) |

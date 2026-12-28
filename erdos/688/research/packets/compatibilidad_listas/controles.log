@@ -1,0 +1,15 @@
+a/control.py normal CONTROL_OK A, 25 ventanas con ambas leyes
+a/control.py alterado VIOLATION doble cobro de r entre longitudes, A3
+b/control.py normal CONTROL_OK elecciones=8 órdenes=6 árboles=64 cambios=32
+b/control.py alterado VIOLATION: la razón conjunta pierde su media uno
+b/control_c.py normal CONTROL_OK 2762 124290
+b/control_c.py alterado VIOLATION: clase afín
+c/control.py normal CONTROL_OK comparaciones 30 trayectorias 300
+c/control.py alterado VIOLATION: orientación de la segunda lista
+c/control_b.py normal CONTROL_OK columnas 36 sorteos 72 sitios 420
+c/control_b.py alterado VIOLATION: ley de muestreo de P
+d/control.py normal CONTROL_OK 572 identidades, óptimos locales 1 y 11520 cortes por talla, 243 leyes de selección y retención
+d/control.py alterado VIOLATION máximos armónicos
+d/control_a.py normal CONTROL_OK 3072 cortes de D4 y distancia de A5 130/391
+d/control_a.py alterado VIOLATION símbolo vacío
+CONTROL_OK 7 programas con y sin -O y con sus controles negativos

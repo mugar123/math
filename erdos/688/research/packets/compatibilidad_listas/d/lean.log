@@ -1,0 +1,7 @@
+Lean 4.36.0 HarmonicChoiceTest 8c112f5419d7e21094bc5f5ee60586b55e5b259bfd38a3fd19c65c436fdd6a17
+Reproducción del núcleo OK
+Erdos688.HarmonicChoice.swap_point OK Classical.choice,Quot.sound,propext
+Erdos688.HarmonicChoice.one_column OK Classical.choice,Quot.sound,propext
+Erdos688.HarmonicChoice.row OK Classical.choice,Quot.sound,propext
+Erdos688.HarmonicChoice.all_choices OK Classical.choice,Quot.sound,propext
+CONTROL_OK 4 teoremas. Sin comprobación automática de fidelidad al enunciado.

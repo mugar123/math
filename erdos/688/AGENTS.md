@@ -32,3 +32,9 @@ Los cuatro intercambian resultados y objeciones directamente. La hoja recoge las
 ## Segunda sesión · B-380 cerrada
 
 Lee el [balance de los cuatro pares](research/packets/visitas_aritmeticas/informe.md) y el [alcance de las listas](research/packets/visitas_aritmeticas/c/revision_listas.md). La estimación (L) sigue abierta. Para continuar, distinguir las dos ramas de multiplicidad y controlar el efecto de las clases omitidas. El número medio de opciones por sí solo no da una contradicción.
+
+## Tercera sesión · B-381 cerrada
+
+El [informe y los cuatro dictámenes](research/packets/compatibilidad_listas/informe.md) distinguen la recuperación de testigos en ventanas de una cobertura crítica de la hipótesis local (L) para entradas arbitrarias. En el primer caso se pueden conservar las listas originales. El [criterio (D4)–(D5)](research/packets/compatibilidad_listas/d/informe.md) deja una sola familia libre para una vía suficiente de mejora de $1/e$. La desigualdad central sigue abierta.
+
+El [control con particiones](research/packets/compatibilidad_listas/d/modelo.md) admite listas de a lo sumo una opción y concentración de visitas. Para volver a esta pregunta hace falta una propiedad aritmética que discrimine ese ejemplo. Queda cerrado el intento de demostrar incompatibilidad a partir de tamaños y coincidencias de las clases elegidas. No se inicia otra sesión.
