@@ -1,7 +1,7 @@
 {
-  "state_version": 153,
+  "state_version": 154,
   "priority_revision": 15,
-  "catalogue_revision": 319,
+  "catalogue_revision": 322,
   "priority_log": [
     {
       "revision": 1,
@@ -5481,7 +5481,7 @@
         "research/packets/rectas_digitos/verificar.py",
         "research/packets/umbral_filas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-354",
@@ -5508,7 +5508,7 @@
         "research/packets/pares_activos/verificar.py",
         "research/packets/filas_desiguales/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-355",
@@ -5537,51 +5537,45 @@
         "research/packets/sumas_en_fila/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-356",
+      "author": "umbral_general_lean",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Formalización en Lean de la suficiencia de una densidad arbitraria δ>0 en una franja fija de primos de una fila, incluso por encima de 1/(e-1).",
+      "question": "¿Una sola cota positiva uniforme en toda elección de una clase por primo de (M^a,M^b], con 1/(e-1)<a<b<1, garantiza una cota general estrictamente menor que 1/e? ¿Se obtiene explícitamente exp(-1-δ log(v/u)) con 1/e≤u<v≤a/(1+a)?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Generalizar la restricción de FixedUnion a una franja real y cobrar las filas con p en (n^u,n^v] en lost n (band n c 1), conservando el corte variable c>9/25. Usar BandLimit, Local.transfer y las clases mayores que p. Obtener la versión estricta o la cuantitativa con márgenes arbitrarios.",
+      "falsification": "No cobrar dos veces un punto que tiene varias filas menores y una mayor. La desigualdad a probar usa la pérdida del corte real, no se puede sustituir por la pérdida de primes n si c>9/25. Verificar los extremos estrictos, la positividad de las longitudes y el caso del supremo sin cobertura.",
+      "stop": "Verificar en Lean la implicación y su efecto en el exponente, con axiomas estándar y sin demostrar la hipótesis abierta por suposición implícita. Si falla, identificar el primer paso no justificado y conservar la parte válida.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/umbral_filas/alcance.md": "da8092bc68112237c3491c71073de6ec606d1faa36501ce6d869bd79b1356d22",
+        "research/packets/umbral_filas/informe.md": "acfedb44d9558369af6b5dbe625607e4b51ab238c137ab8a00a5c37f6ce8f756",
+        "research/packets/rectas_digitos/alcance.md": "054fa4f83205e03abad8b33c840a9dd1244e34b433e8c77f9bb2ac4b238ed57d",
+        "research/packets/rectas_digitos/informe.md": "f8bdcf914cd10e5d1a5920fe86bc694f877cfd4ca13c4f1314c2e696f7c43067",
+        "research/packets/sumas_en_fila/alcance.md": "80a5d1761ece68eb8061172799f39971e9e2ad3fe66c576a75fa92455c53e2fd",
+        "LocalProblem.lean": "612098870b66a114b4510252a80c57903c25767c740cf4267e4495179fa7c50a",
+        "LocalRow.lean": "592bde5857e86f26d9c28ce41404f5f6e160a6fe4b455377138950e0793863af",
+        "LocalReduction.lean": "9e2c571e345e20b738fdc6bb9db33b67ad8cfde8e1de4beee91d579da6d3a3bd",
+        "FixedUnion.lean": "7e4d82f348964412d850c84c6d84d2e9f969b32eabd4513a083beeccef504c95",
+        "BandLoss.lean": "2c8b583fa26212cb1434a818ecd0cd2644ec65fe27a56e1592c3e3e441ab4980",
+        "BandLimit.lean": "7d2f39e4ac4f54baca65244894dd1adf42fb5f8616b5029b6d3f5aa7b3969557",
+        "OverlapLimit.lean": "0b456f8e93712470fda65e7701186c30358b29a881336141a8a9acf6ae46fd50",
+        "FirstRound.lean": "1780c41255883ed13239aae09c11e1f800e4d39d365b2a5159fa7a64d6b669a8",
+        "SeventhLoss.lean": "508fb50ae8b4fff07c34b2ad16e550aadc8293258ab7f511a61b27f8f913f329",
+        "SeventhResult.lean": "57d7482c223a85dcf6f4916086c51753e385007fc0250ce2ef576a8ce547446b"
+      },
+      "existing_checks": [
+        "research/packets/umbral_filas/verificar.py",
+        "research/packets/rectas_digitos/verificar.py",
+        "research/packets/sumas_en_fila/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
-    {
-      "id": "B-353",
-      "role": "producer",
-      "key": "48101cf201513e89c1de83391325c3bc517ccdc14cced2f2e1b5434bd32316ce",
-      "worker": "anclas_rigidas",
-      "assigned": "2026-12-28T03:33:31+00:00",
-      "base": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
-      "head": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
-      "versions": {
-        "state_version": 150,
-        "priority_revision": 15,
-        "catalogue_revision": 317
-      }
-    },
-    {
-      "id": "B-352",
-      "role": "reviewer",
-      "key": "8280b20b1979ebcc3d58369533052bfb91cd9b758af26622422a1a94ebcb9c30",
-      "worker": "lectura_fila352",
-      "assigned": "2026-12-28T03:54:39+00:00",
-      "base": "a8bc35c6cbdccd4f2b72e95b75341c414e5337a0",
-      "head": "a8bc35c6cbdccd4f2b72e95b75341c414e5337a0",
-      "versions": {
-        "state_version": 151,
-        "priority_revision": 15,
-        "catalogue_revision": 318
-      }
-    },
-    {
-      "id": "B-354",
-      "role": "producer",
-      "key": "72e95883b58618c93e00e3e59c21182c2cf831eac8f2616a50bc46e15253722d",
-      "worker": "etiqueta_de_suma",
-      "assigned": "2026-12-28T04:00:21+00:00",
-      "base": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
-      "head": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
-      "versions": {
-        "state_version": 153,
-        "priority_revision": 15,
-        "catalogue_revision": 319
-      }
-    },
     {
       "id": "B-355",
       "role": "producer",
@@ -5594,6 +5588,34 @@
         "state_version": 153,
         "priority_revision": 15,
         "catalogue_revision": 319
+      }
+    },
+    {
+      "id": "B-356",
+      "role": "producer",
+      "key": "e9c3cbaa357e5c62874d8ac1ced7b9dd1b7519b457b48f3b630fdc620ea04e74",
+      "worker": "umbral_general_lean",
+      "assigned": "2026-12-28T04:17:33+00:00",
+      "base": "d80bf1e18a164a75304cf96e42873e6fcc7668be",
+      "head": "d80bf1e18a164a75304cf96e42873e6fcc7668be",
+      "versions": {
+        "state_version": 154,
+        "priority_revision": 15,
+        "catalogue_revision": 320
+      }
+    },
+    {
+      "id": "B-353",
+      "role": "reviewer",
+      "key": "48101cf201513e89c1de83391325c3bc517ccdc14cced2f2e1b5434bd32316ce",
+      "worker": "lectura_anclas353",
+      "assigned": "2026-12-28T04:19:56+00:00",
+      "base": "0e4a227f6d74f2c93e35f1f7c07106f3f32f1d5e",
+      "head": "0e4a227f6d74f2c93e35f1f7c07106f3f32f1d5e",
+      "versions": {
+        "state_version": 154,
+        "priority_revision": 15,
+        "catalogue_revision": 321
       }
     }
   ],
@@ -13578,6 +13600,69 @@
         "research/reviews/lectura_compartidas350/control.py": "435c4a221130cbd84ef5ea661579ea7dabbe434e9ba95c948587eddda546871b"
       },
       "next": "Favorable a B-350 §§1–8 en los regímenes indicados. Falta acotar (30). El anexo propone controlar los cinco primos de cuatro sitios distintos y excluir las llegadas repetidas. Queda separado hasta su revisión."
+    },
+    {
+      "id": "B-352",
+      "role": "reviewer",
+      "key": "8280b20b1979ebcc3d58369533052bfb91cd9b758af26622422a1a94ebcb9c30",
+      "worker": "lectura_fila352",
+      "assigned": "2026-12-28T03:54:39+00:00",
+      "base": "a8bc35c6cbdccd4f2b72e95b75341c414e5337a0",
+      "head": "a8bc35c6cbdccd4f2b72e95b75341c414e5337a0",
+      "versions": {
+        "state_version": 151,
+        "priority_revision": 15,
+        "catalogue_revision": 318
+      },
+      "finished": "2026-12-28T04:15:54+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_fila352/informe.md": "e094e75c61e76cf100dcc394b291cb659df2918367ec7967066453d5fec1dd71",
+        "research/reviews/lectura_fila352/control.py": "3f3d6cb8a546929552c9555c952fb820b3cb93bafe403534ed6c86f66851c2e7"
+      },
+      "next": "Favorable como prueba escrita en los dominios de §§1–7 y (1)–(20). Se fija la familia C y los pesos de (17) no dependen de q. El rango corresponde a las probabilidades de aceptación. Las propuestas sobre grupos del anexo se contrastan por separado."
+    },
+    {
+      "id": "B-353",
+      "role": "producer",
+      "key": "48101cf201513e89c1de83391325c3bc517ccdc14cced2f2e1b5434bd32316ce",
+      "worker": "anclas_rigidas",
+      "assigned": "2026-12-28T03:33:31+00:00",
+      "base": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
+      "head": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
+      "versions": {
+        "state_version": 150,
+        "priority_revision": 15,
+        "catalogue_revision": 317
+      },
+      "finished": "2026-12-28T04:19:46+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/anclas_rigidas/informe.md": "811480831e07b2a49520298ee5fc415e6cf97eef7f8f3be3b31941e7b650f429",
+        "research/packets/anclas_rigidas/verificar.py": "08139c536fa6cb3610c954fff737bf29d40bd2b8b34aa610705f877e7ff9edf6"
+      },
+      "next": "Revisar de manera independiente los §§ y ecuaciones de B-353, sobre todo (9), (12), (15)–(17) y su relación con B-337. De confirmarse la eliminación de la dimensión tres quedaría excluir los componentes de dimensión dos o aprovechar su estructura aritmética."
+    },
+    {
+      "id": "B-354",
+      "role": "producer",
+      "key": "72e95883b58618c93e00e3e59c21182c2cf831eac8f2616a50bc46e15253722d",
+      "worker": "etiqueta_de_suma",
+      "assigned": "2026-12-28T04:00:21+00:00",
+      "base": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
+      "head": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
+      "versions": {
+        "state_version": 153,
+        "priority_revision": 15,
+        "catalogue_revision": 319
+      },
+      "finished": "2026-12-28T04:21:19+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/etiqueta_de_suma/informe.md": "baa1f2683317697eec2aa80a3dbc78c4f8753087ae290f2ffc144ec3d0adeedf",
+        "research/packets/etiqueta_de_suma/verificar.py": "4532ad2d1a4ed5f86dfa9bd4a05ad88d337d9a0ccbe80011a793c2255118e1b3"
+      },
+      "next": "Revisión independiente de B-354 §§1–8 y (1)–(32), en particular las dilataciones centradas, las dos correcciones de (16), la optimización en los dos mensajes, la inversión de los visitantes en (25) y las listas con todas las etiquetas de ambas entradas de (30). Falta construir una predicción sin comunicar el acierto o excluir la pérdida decreciente."
     }
   ]
 }

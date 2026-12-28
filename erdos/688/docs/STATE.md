@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 153 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 154 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -39,6 +39,7 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Cálculo entero y revisión matemática | [B-307](../research/packets/tabla_fija/alcance.md) da $L(n)=5$ en 239–598. La mezcla de 599 sobrevive a los precios para un prefijo de tres primos. |
 | Revisión matemática escrita | [B-324](../research/packets/descuento_general/alcance.md) da unión de densidad positiva para perfiles de fase real en bandas fijas de exponentes entre $1/2$ y $1$ bajo los supuestos de masa y coste. (2) requiere $a>1/(e-1)$ para mejorar la cota. |
 | Formalizado con hipótesis | [B-341](../research/packets/septima_lean/alcance.md) deduce de `Cubes` más de seis huecos por millón al corte $0{,}35999$ y $\limsup\varepsilon_n\le0{,}35999$. Falta probar `Cubes`. |
+| Revisión matemática escrita | [B-352](../research/packets/sumas_en_fila/alcance.md) controla el segundo momento tras una retirada por bloques en (16) y el rango necesario para detectar el peso en la suma de dos sitios con sus primos conocidos en (18). |
 | Revisión matemática escrita | [B-350](../research/packets/filas_compartidas/alcance.md) deduce (31) con el cupo compartido de (29) y una ventana descartada por progresión común. Sigue abierta una cota uniforme de (30). |
 | Revisión matemática escrita | [B-351](../research/packets/sumas_conjuntas/alcance.md) acota el rango necesario para detectar el peso de los cruces en la suma de dos sitios en (12), con o sin el primer primo. En (24) se reduce el desplazamiento antes de contar la diagonal. |
 | Revisión matemática escrita | [B-349](../research/packets/muestras_forzadas/alcance.md) separa la pérdida forzada en muestras concentradas de la comparación necesaria en (12). Se retira (18) universal y se sustituye la prueba de (17) por (R2). |
@@ -488,3 +489,5 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v152.** [B-351](../research/packets/sumas_conjuntas/alcance.md) prueba las barreras de rango (1), (2) y la transferencia (22) para las leyes recortadas. Falta un detector de coste admisible para (18). [Dictamen](../research/reviews/lectura_sumas351/informe.md).
 
 * **v153.** [B-350](../research/packets/filas_compartidas/alcance.md) prueba (31) para clases libres. La cuenta (30) de llegadas alejadas debe divergir si la unión media tiende a cero. La selección posterior de muestras breves exige (24). [Dictamen](../research/reviews/lectura_compartidas350/informe.md).
+
+* **v154.** [B-352](../research/packets/sumas_en_fila/alcance.md) demuestra (15)–(19) para las leyes indicadas, con ambos visitantes conocidos y pesos independientes del segundo en (17). Falta la aproximación de §6.3. [Dictamen](../research/reviews/lectura_fila352/informe.md).
