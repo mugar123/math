@@ -1,0 +1,7 @@
+60 paired tables, all six axis orders
+positive weighted mixed counts: 341 of 360
+degree 2 labels 4 octahedra 64
+degree 3 labels 9 octahedra 729
+degree 4 labels 16 octahedra 4096
+degree 5 labels 25 octahedra 15625
+degree 6 labels 36 octahedra 46656

@@ -40,6 +40,16 @@ The proof uses a [sampling argument](team/810/obstruccion/sanders.md), [short st
 
 This leaves the case of few octahedra open. The spectral estimate still allows an unbounded number of large singular values. It supplies neither the nested blocks nor the boundedness in probability used in the earlier result. These notes have no Lean verification.
 
+## What survives when we select a few labels?
+
+The [extension to unequal part sizes](notes/unbalanced-octahedra.md) lets us retain any growing number $s$ of colours, rows or columns, even when the sizes of the other two parts grow arbitrarily fast compared with $s$. If $d_x$ counts the entries incident with a retained label $x$, the octahedron count on the restriction is
+
+$$
+                             o\left(s^2\sum_x d_x^2\right).
+$$
+
+The note also proves a weighted version and a comparison with an arbitrary second partial Latin table. The [fourth review](review/unbalanced.md) checks the estimates and gives an example in which the largest singular value of the weighted operator remains one. This is a partial result with a separate Codex review. Lean covers only the first paper.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -52,6 +62,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Reproduce the checks for the additional notes | `bash experiments/reproduce-notes.sh` | Python 3 and NumPy |
 | Check the block identities independently | `python3 -B review/blocks-check.py` | Python 3 with assertions enabled |
 | Check the octahedron and trace counts independently | `python3 -B review/octahedra-check.py` | Python 3 with assertions enabled |
+| Check the unequal sizes and weights independently | `python3 -B review/unbalanced-check.py` | Python 3 with assertions enabled |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
 The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.

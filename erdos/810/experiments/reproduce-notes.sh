@@ -7,7 +7,9 @@ python3 -B review/blocks-check.py > outputs/scratch/blocks-review.txt
 diff -u outputs/blocks-review.txt outputs/scratch/blocks-review.txt
 python3 -B review/octahedra-check.py > outputs/scratch/octahedra-review.txt
 diff -u outputs/octahedra-review.txt outputs/scratch/octahedra-review.txt
-for program in block_iteration commutators dual_neighbours metric_lifts orientations pivots swap_entropy tensor_rank tournament_spectrum
+python3 -B review/unbalanced-check.py > outputs/scratch/unbalanced-review.txt
+diff -u outputs/unbalanced-review.txt outputs/scratch/unbalanced-review.txt
+for program in block_iteration commutators dual_neighbours metric_lifts orientations pivots swap_entropy tensor_rank tournament_spectrum unbalanced_octahedra
 do
     log="${program//_/-}.txt"
     python3 -B "experiments/$program.py" > "outputs/scratch/$log"

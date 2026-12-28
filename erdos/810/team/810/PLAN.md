@@ -118,3 +118,29 @@ En las notas de trabajo se conservan únicamente referencias relativas y resulta
 ## 19.17 UTC. Dos propuestas para el caso de muchos octaedros
 
 Obstrucción documentó la [reducción por dos proyecciones](obstruccion/proyecciones.md), y una [barrera a la predicción de mezcla exacta](obstruccion/desfase.md). En el régimen con muchos octaedros se compara la [estabilización por conjuntos de Sanders](obstruccion/sanders.md) con una [alternativa por cubiertas de conjugados](orquestador/conjugados.md). La segunda alternativa produce un grupo local con multiplicidad acotada o cubos arbitrariamente grandes de traslaciones. El paso final por Ramsey y Hales–Jewett para los cubos es del principal. Ambas propuestas siguen pendientes de revisión. La vía de pocos octaedros es necesaria para el problema completo. El orquestador deja plaza libre para revisión por encargo del principal.
+
+## 19.36 UTC. Retorno a la rama de pocos octaedros
+
+La [revisión independiente](../../review/octahedra.md) acepta [la cota o(n⁵) de octaedros ordinarios](../../notes/octahedra.md) en tablas admisibles, con la vía de [estabilización y cociente local](../../notes/metric-quotient.md). La prueba alternativa por [cubiertas de conjugados](orquestador/conjugados.md) no ha sido objeto de ese arbitraje. El paso métrico por [Ramsey](../../notes/metric-ramsey.md) evita el problema auxiliar de [cuatro palabras](orquestador/cuatro_letras.md).
+
+* Construcción ha formulado la [localización de patrones orientados](construccion/patrones_orientados.md). En cualquier subfamilia densa aparecen todos los torneos fijos con vértices de un mismo color y arcos dados por los cruces. Examina el alcance de esta condición frente a los [códigos de signos](construccion/codigos_signos.md) y otras acciones que invierten los cruces.
+* Obstrucción trabaja con los modos del operador de cruces y sus potencias que sobreviven a la cota de octaedros ordinarios. El número de modos singulares por encima de un umbral positivo es o(n) y todavía puede crecer.
+* Coordinación investiga coincidencias parciales de composiciones, su transporte entre clases de colores y si se estabilizan relaciones auxiliares sin hipótesis de grupo subyacente. El objetivo sigue siendo una respuesta completa al 810.
+
+## 28 de diciembre, 00.15 UTC. Reparto al reanudar la investigación
+
+La cota de octaedros reduce todo contraejemplo denso a una tabla en la que, para las biyecciones parciales de color p_i, las coincidencias de q_{ij}=p_i⁻¹ p_j cumplen ∑_{i,j,k,l} |{x:q_{ij}(x)=q_{kl}(x)}|²=o(n⁵). Se cuentan sólo aplicaciones definidas. La suma sin cuadrados sigue teniendo orden n⁴ por el recuento de rectángulos. La revisión de los resultados anteriores deja tres preguntas independientes.
+
+* Construcción busca si las orientaciones realizables mediante antiisomorfismos parciales, o mediante códigos de signos de dimensión creciente, pueden compatibilizar la dispersión de esas coincidencias con los torneos de todos los tamaños.
+* Obstrucción estudia cómo localizar las proyecciones en los subespacios de dimensión o(n) dados por las trazas y cuándo sus correlaciones pueden producir una contradicción. El [ejemplo de desfase](obstruccion/desfase.md) exige una conclusión más débil que la mezcla exacta.
+* Coordinación trabaja con la incidencia entre los gráficos de q_{ij} y las parejas de filas, incluidas las restricciones de disyunción de fuentes y destinos. Se examina si la dispersión de las composiciones fuerza independencia para patrones con varias etiquetas o si aparecen clases de coincidencias que se estabilizan tras restringir las filas.
+
+El principal investiga por separado la localización de máscaras, su transporte y la incertidumbre.
+
+## 00.29 UTC. Productos de máscaras y preparación de la revisión rectangular
+
+* Coordinación obtuvo una [cuenta de orientaciones de varios colores independientes](orquestador/patrones_conjuntos.md). Con Ω octaedros y D la suma de las cuartas potencias de las correlaciones entre filas de la máscara centrada, Ω D=o(n⁶) implica independencia asintótica en corte de los estados de cada pareja entre capas de colores muestreadas independientemente. Es suficiente para ello una norma de operador de la máscara centrada de orden O(√n). El [argumento rectangular](../../notes/unbalanced-octahedra.md) extiende la cuenta a familias de s letras con D₀=O(n²/s), al nivel de error o((s/n)³). No se controlan los dos sentidos del mismo color.
+* Construcción investiga una obstrucción en los bloques anidados con densidad límite 1/2 sin hipótesis espectral. La igualdad en las restricciones sobre lazos de los bloques les impondría ser uniones de emparejamientos inducidos. Resta examinar el paso a densidades menores.
+* Obstrucción estudia intercambios ponderados por la suma de las dos orientaciones. En su soporte, fuera de la diagonal, el signo de ocupación cambia exactamente. El reto es que completar esas matrices a operadores positivos añade peso en la diagonal.
+
+Se mantienen activas las dos líneas mientras coordinación deja plaza para la revisión independiente por encargo del principal.
