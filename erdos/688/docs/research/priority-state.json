@@ -1,7 +1,7 @@
 {
-  "state_version": 174,
+  "state_version": 176,
   "priority_revision": 16,
-  "catalogue_revision": 365,
+  "catalogue_revision": 366,
   "priority_log": [
     {
       "revision": 1,
@@ -6145,7 +6145,7 @@
         "research/packets/rango_sin_segmentos/verificar.py",
         "research/packets/segmentos_propios/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-377",
@@ -6178,48 +6178,6 @@
   ],
   "claims": [
     {
-      "id": "B-376",
-      "role": "producer",
-      "key": "fe58c81d6292f31218ee5ede83ed85c070c799b62c89f9678507bc456aacc526",
-      "worker": "relaciones_enteras",
-      "assigned": "2026-12-28T10:00:12+00:00",
-      "base": "4834047a9d6127af106e449a28f04b40070a92d3",
-      "head": "4834047a9d6127af106e449a28f04b40070a92d3",
-      "versions": {
-        "state_version": 170,
-        "priority_revision": 16,
-        "catalogue_revision": 361
-      }
-    },
-    {
-      "id": "B-371",
-      "role": "reviewer",
-      "key": "b450dc657901aef1fe2861488cba397f518636d969614f94c271cceb5c2ddc68",
-      "worker": "lectura_filas371",
-      "assigned": "2026-12-28T11:03:41+00:00",
-      "base": "04bf2f3f1dc64de85db489f0fb910f41ef12e0c8",
-      "head": "04bf2f3f1dc64de85db489f0fb910f41ef12e0c8",
-      "versions": {
-        "state_version": 173,
-        "priority_revision": 16,
-        "catalogue_revision": 362
-      }
-    },
-    {
-      "id": "B-369",
-      "role": "reviewer",
-      "key": "b71e9c58ee9510f515f9bab8ee8e94ba06e28af5ff05e48b343ae3b8844f117d",
-      "worker": "lectura_tuplas369",
-      "assigned": "2026-12-28T11:07:01+00:00",
-      "base": "be20a66ab66ea16c50349e5035fbf3e2af875b8a",
-      "head": "be20a66ab66ea16c50349e5035fbf3e2af875b8a",
-      "versions": {
-        "state_version": 173,
-        "priority_revision": 16,
-        "catalogue_revision": 364
-      }
-    },
-    {
       "id": "B-375",
       "role": "reviewer",
       "key": "ff00ec319adfc98e0f0912321532cd33024e9bcd43e8a9c4f6830ae965dd668f",
@@ -6231,6 +6189,20 @@
         "state_version": 174,
         "priority_revision": 16,
         "catalogue_revision": 365
+      }
+    },
+    {
+      "id": "B-376",
+      "role": "reviewer",
+      "key": "fe58c81d6292f31218ee5ede83ed85c070c799b62c89f9678507bc456aacc526",
+      "worker": "lectura_relaciones376",
+      "assigned": "2026-12-28T11:26:02+00:00",
+      "base": "7dd9f454f634d92a0a9a74c0ea823d5971147ecf",
+      "head": "7dd9f454f634d92a0a9a74c0ea823d5971147ecf",
+      "versions": {
+        "state_version": 175,
+        "priority_revision": 16,
+        "catalogue_revision": 366
       }
     }
   ],
@@ -15201,6 +15173,70 @@
         "research/packets/entropia_maximo/verificar.py": "155c253163f262e2b355d85d760ada3c60820b55eb5c9c16e8860cb0a0bc935c"
       },
       "next": "Contrastar las dos proyecciones y las construcciones de los §§3–7. En §§8–9 rehacer la prueba de los dos nodos, el control del seno cerca del borde, la ortogonalidad de los núcleos de Fejér y el número de frecuencias. Delimitar la relación con el soporte disperso y la positividad de la unión."
+    },
+    {
+      "id": "B-376",
+      "role": "producer",
+      "key": "fe58c81d6292f31218ee5ede83ed85c070c799b62c89f9678507bc456aacc526",
+      "worker": "relaciones_enteras",
+      "assigned": "2026-12-28T10:00:12+00:00",
+      "base": "4834047a9d6127af106e449a28f04b40070a92d3",
+      "head": "4834047a9d6127af106e449a28f04b40070a92d3",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 16,
+        "catalogue_revision": 361
+      },
+      "finished": "2026-12-28T11:24:18+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/relaciones_enteras/informe.md": "d0ffced16b13ddc9125dcd689a366e8ab496f23fb8ce333f9f7dafc6a50acf65",
+        "research/packets/relaciones_enteras/verificar.py": "702b79442f80533c220dc5b0eba5563fc610e00e19e18df26f6fe28de8d9b9fe"
+      },
+      "next": "Revisar el paso a órdenes prefijados y al agregado de las frecuencias bajas, los exponentes para ventanas largas y la relación de altura uno por cubos. Intentar extenderla al orden cero en la misma construcción o contrastar si el número de relaciones independientes basta para excluir una unión escasa."
+    },
+    {
+      "id": "B-371",
+      "role": "reviewer",
+      "key": "b450dc657901aef1fe2861488cba397f518636d969614f94c271cceb5c2ddc68",
+      "worker": "lectura_filas371",
+      "assigned": "2026-12-28T11:03:41+00:00",
+      "base": "04bf2f3f1dc64de85db489f0fb910f41ef12e0c8",
+      "head": "04bf2f3f1dc64de85db489f0fb910f41ef12e0c8",
+      "versions": {
+        "state_version": 173,
+        "priority_revision": 16,
+        "catalogue_revision": 362
+      },
+      "finished": "2026-12-28T11:24:31+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_filas371/informe.md": "b657829abfc75e9e9611d26419614f5401891b674f16b60de6cad0111bef1293",
+        "research/reviews/lectura_filas371/control.py": "472a7cfdb623f5c93363f98453f8950a0535a1c0bae1da28e1225dc576c402aa"
+      },
+      "next": "Favorable como prueba escrita en sus dominios de los §§1–6 y de la implicación desde (30). Mantener las dos hipótesis de B-362, la poda para los arcos y el filtro de todos los divisores en (13a). El ejemplo de §6 no alcanza masa positiva. Buscar una prueba de (30) o un ejemplo de masa fija."
+    },
+    {
+      "id": "B-369",
+      "role": "reviewer",
+      "key": "b71e9c58ee9510f515f9bab8ee8e94ba06e28af5ff05e48b343ae3b8844f117d",
+      "worker": "lectura_tuplas369",
+      "assigned": "2026-12-28T11:07:01+00:00",
+      "base": "be20a66ab66ea16c50349e5035fbf3e2af875b8a",
+      "head": "be20a66ab66ea16c50349e5035fbf3e2af875b8a",
+      "versions": {
+        "state_version": 173,
+        "priority_revision": 16,
+        "catalogue_revision": 364
+      },
+      "finished": "2026-12-28T11:24:56+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_tuplas369/informe.md": "ebbd41f283c4ef2bacadd931fbebf67bd57824700aa17dc09fd2d940b07374ba",
+        "research/reviews/lectura_tuplas369/control.py": "93ab9267884a201b0f394c6166d12725737d3ab328d2f0d40587177dcf2bc27f",
+        "research/statement_checks/lectura33/lectura.md": "51b5f9639b82c382e6c0f0e4586551aa85a0ed8433f33913d42b0aaf2c198709"
+      },
+      "next": "Favorable a los §§1–6, a las fórmulas (1)–(6), a las catorce definiciones y a los 45 teoremas de los diez módulos, con las hipótesis indicadas. El anexo A sobre tuplas disjuntas queda separado. Las dos premisas de diámetro y densidad siguen abiertas."
     }
   ]
 }

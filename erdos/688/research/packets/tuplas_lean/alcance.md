@@ -1,0 +1,9 @@
+# B-369 · Criba y transferencia desde las tuplas admisibles
+
+Se aceptan como prueba formal los §§1–6 y las fórmulas (1)–(6) del [informe de autor](informe.md) en la versión f42def9488f87769415f5e55c13e406fb634dd91 con el alcance del [dictamen independiente](../../reviews/lectura_tuplas369/informe.md). El lector reconstruyó las hipótesis en una [primera fase ciega](../../statement_checks/lectura33/lectura.md). Se verificaron los [tipos y las premisas](../../statement_checks/lectura33/extraer.py), el [control de autor](verificar.py), el [contraste del lector](../../reviews/lectura_tuplas369/control.py) y el [registro individual de núcleo y axiomas](../../lean/10-tuplas.log) de las 45 declaraciones de los diez módulos nuevos. El [manifiesto](../../statement_checks/lectura33/revision.sha256) fija las fuentes.
+
+* La criba de [TupleShift](../../../TupleShift.lean) y [TupleTransfer](../../../TupleTransfer.lean) extrae de un conjunto $R$ de $[1,M]$ un subconjunto de al menos $1.021|R|/\log M$ términos que omite una clase por cada primo hasta $M^{3/5}$ cuando $M$ es suficientemente grande.
+* Si se supone que cada conjunto admisible en $[1,M]$ tiene a lo sumo $1.02M/\log M$ términos para todo $M$ suficientemente grande, se obtiene una ocupación de al menos $1/1021$ en la franja de exponentes $(3/5,1]$. [TupleGap](../../../TupleGap.lean) concluye $\limsup_n\varepsilon_n\le \exp(-1-\log(375/368)/1021)<0.367873<1/e$.
+* Basta también suponer que, para todo $k$ suficientemente grande, los conjuntos admisibles de $k$ puntos tienen diámetro al menos $0.99k\log k$. El paso está en [TupleDiameter](../../../TupleDiameter.lean). La convención de diámetro usa la diferencia de los extremos del intervalo.
+
+Las dos hipótesis de tuplas siguen abiertas. El anexo A del lector sobre tuplas disjuntas con omisiones compartidas queda separado de este dictamen. No se ha verificado una mejora incondicional del #688.

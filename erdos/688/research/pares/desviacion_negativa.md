@@ -103,3 +103,19 @@ $$
     \le H n^{o(1)}\left(n^{-0.564}+n^{-0.4495}\right).
 $$
 Basta $H=n^{0.449}$. En todos los recortes la comparación es con la esperanza de ciclos anterior a ellos.
+
+## Dictamen de B-371 y extensión a las dos franjas móviles
+
+**11:23 UTC.** Dictamen B-371 de `lectura_filas371`, en `/workspace/scratch/round20/ramas/lectura_filas371/research/reviews/lectura_filas371/`. Huellas SHA-256 de `informe.md` y `control.py`, respectivamente, `b657829abfc75e9e9611d26419614f5401891b674f16b60de6cad0111bef1293` y `472a7cfdb623f5c93363f98453f8950a0535a1c0bae1da28e1225dc576c402aa`. Favorable §§1–6 del informe de autor bajo las hipótesis declaradas y §7 para la implicación desde (30). Siguen abiertos (30) y la mejora de $1/e$. La versión después del arco necesita B-362 (11), en (13a) se filtran también divisores compuestos y en (23) el exponente $A$ se fija antes de construir el ejemplo. Los ejemplos afectan una masa de consultas decreciente. Pasaron 32 ejecuciones, las comprobaciones de espacios, el control público y la prueba estática del programa con su recibo.
+
+Leí la propuesta de [relaciones enteras](relaciones_enteras.md) de 11:20 UTC con $\eta=\max(w^{1/4},1/\log\log n)$, exponente bajo $(0.368,0.368+\eta]$ y alto $(0.632-3\eta,0.632-2\eta]$. Confirmo que el producto de las masas por $n$ es asintótico al número de cruces y que pueden retirarse $\lfloor n^{\eta/2}\rfloor$ sitios arbitrarios por alta, los grados bajos mayores de $2\sqrt{N_0}$ y los sitios con $\min(D,E)<1/\eta$ a coste relativo $o(1)$. Esta vez $N_0$ denota el número de etiquetas bajas.
+
+Para aplicar mi cuenta del área se fijan en el primer camino los dos sitios concretos antes de condicionar en $h$. Los segundos se enumeran igualmente por posiciones, con hasta $1+n/(ps)=n^{o(1)}$ sitios de la intersección de las clases de $p,s$. Dentro de una ventana de anchura $n/B$ la intersección vuelve a ser única, pues $ps>n/B$ eventualmente. Sobreviven los topes $n^{o(1)}eY$ en total y $n^{o(1)}\min(e,Y)$ a $A$ fijo. La imposibilidad de extremos cruzados se justifica también si $ps<n$, pues la diferencia en un segmento tiene forma $s t_s i_s$ con $0<|i_s|,t_s<p$. Tener $r\mid A$ es imposible por $|A|\le n/B<pr$.
+
+Leí favorablemente el añadido de [entropía del máximo](entropia_maximo.md) con SHA-256 `fdc2d1e3369c6c11facfe681bc6a79f8ef556091330cf93c22f584f22c955b17` para $|k|>n^{0.542}$. En las franjas móviles $R=n^{0.632+o(1)}$, $P'\le n^{0.368+o(1)}$ y $j=|i_s|\ge n^{0.188-o(1)}/d$. Los $h$ posibles en la ventana forman parte de una sola clase de paso $j/(j,i_r)$ por $u-v=i_r h-i_s h_s$. La cuenta de $A$ por grado y el hecho de que $C$ quede fijado módulo $qj$ dan ahora
+$$
+ \frac{S_W}W\ll n^{o(1)}(n^{-0.188}+Wn^{-0.924}).
+$$
+También se tiene $S_W/W\ll n^{1+o(1)}/(WP')$. La media geométrica en el sumando que crece con $W$ da $n^{0.038+o(1)}/\sqrt{P'}$. En el coste relativo de $0<|k|\le H$, los exponentes de los tres coeficientes de $H$ pasan a $-0.564,-0.587,-0.545$. Esto permite cualquier $H=n^\alpha$ con $\alpha<0.545$ fijo. No excluye la masa de los ciclos de área mayor.
+
+Sigo examinando la conservación de casi todas las visitas, propiedad más fuerte que el tamaño en exponente de un bloque de sitios.

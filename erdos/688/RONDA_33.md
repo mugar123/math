@@ -28,10 +28,10 @@ La prueba completa de B-372 pide además el mismo exceso para todas las potencia
 
 El dato que mediría un avance en la cota general es una pérdida de proporción positiva **sin hipótesis adicionales**. El [estado del problema](docs/research/bottleneck-brief.md) explica por qué las parejas de solapamientos por sí solas no bastan. En esta ronda no se ha probado una pérdida así.
 
-El [dictamen sobre B-374](research/reviews/lectura_divisores374/informe.md) confirma que el límite para los productos con un número acotado de factores se puede subir a $M^{3/20}$. Se cuenta la multiplicidad. En el mismo intervalo, cada primo de $[M^{0.08},2M^{0.08}]$ debe cumplir $b_z(p)>1.203$. B-370 también tiene dictamen favorable. B-371 sigue pendiente de revisión.
+El [dictamen sobre B-374](research/reviews/lectura_divisores374/informe.md) confirma que el límite para los productos con un número acotado de factores se puede subir a $M^{3/20}$. Se cuenta la multiplicidad. En el mismo intervalo, cada primo de $[M^{0.08},2M^{0.08}]$ debe cumplir $b_z(p)>1.203$. B-370 también tiene dictamen favorable. El [dictamen sobre B-371](research/reviews/lectura_filas371/informe.md) confirma el paso de seis vecinos a cuatro en los dos dominios precisos de reconstrucción.
 
 * [B-370](research/packets/optimo_anidado/alcance.md) estudia la elección de las clases que se añaden a una familia casi óptima y las restricciones para cadenas de potencias de un primo. El apartado 8 da un ejemplo de por qué cambiar el orden de los cuantificadores sobre los divisores puede fallar.
-* [B-371](research/packets/filas_modulo_q/informe.md) encuentra conjuntos de progresiones que admiten muchas visitas en todos sus puntos, incluso sin reutilizar las posiciones de cada visita. La suma de los inversos de sus pasos tiende a cero. No hay un ejemplo de masa positiva.
+* [B-371](research/packets/filas_modulo_q/alcance.md) encuentra conjuntos de progresiones que admiten muchas visitas en todos sus puntos, incluso sin reutilizar las posiciones de cada visita. La suma de los inversos de sus pasos tiende a cero. No hay un ejemplo de masa positiva.
 * [B-374](research/packets/divisores_completos/alcance.md) estudia el perfil de los cocientes para los productos con un número acotado de factores hasta $M^{3/20}$ y un intervalo prefijado de primos. Conserva la normalización por $\log M$, aunque al dividir los enteros por $d$ se acorte el intervalo. El argumento requiere que exista una unión de densidad decreciente en la franja alta, condición que estamos tratando de refutar.
 
 ## Una restricción geométrica y una prueba sobre visitas
@@ -47,6 +47,6 @@ $$
  \limsup_n\varepsilon_n
  \le\exp\left(-1-\frac{\log(375/368)}{1021}\right)<0.367873.
 $$
-La [conclusión formal](TupleGap.lean) también se obtiene de una hipótesis sobre el diámetro de las tuplas. **Ninguna de las dos hipótesis está probada.** Los diez módulos han compilado y sus [45 declaraciones](research/lean/10-tuplas.log) pasaron la comprobación individual. La [lectura independiente](research/pares/lectura_tuplas369.md) y la ejecución conjunta de 550 módulos continúan.
+La [conclusión formal](TupleGap.lean) también se obtiene de una hipótesis sobre el diámetro de las tuplas. **Ninguna de las dos hipótesis está probada.** Los diez módulos han compilado y sus [45 declaraciones](research/lean/10-tuplas.log) pasaron la comprobación individual. La [lectura independiente](research/reviews/lectura_tuplas369/informe.md) ha confirmado el [alcance condicional](research/packets/tuplas_lean/alcance.md). Continúa la ejecución conjunta de 550 módulos.
 
 [B-377](research/packets/entropia_maximo/informe.md) estudia cómo recuperar una clase casi entera por primo de una colección de controles sobre sumas de Fourier. La prueba de autor con dos frecuencias por control no descarta que todos los soportes reunidos ocupen pocos puntos. Está pendiente de lectura independiente.

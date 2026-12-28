@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 174 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 176 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -41,6 +41,8 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Formalizado con hipótesis | [B-341](../research/packets/septima_lean/alcance.md) deduce de `Cubes` más de seis huecos por millón al corte $0{,}35999$ y $\limsup\varepsilon_n\le0{,}35999$. Falta probar `Cubes`. |
 | Formalizado con hipótesis | [B-356](../research/packets/umbral_general_lean/alcance.md) parte de $0<\delta\le F_{a,b}$. Si $a>(1-\delta)/(e-1)$ deduce una mejora estricta en $1/e$. La premisa en las franjas pertinentes sigue abierta. |
 | Formalizado con hipótesis | [B-363](../research/packets/divisor_fijo_lean/alcance.md) prueba la identidad exacta mediante el divisor fijo y reduce la mejora a una minoración uniforme para un solo cardinal $\lfloor tM\rfloor$. |
+| Formalizado con hipótesis | [B-369](../research/packets/tuplas_lean/alcance.md) obtiene $E<0.367873$ bajo una de dos hipótesis de densidad o diámetro de tuplas admisibles. |
+| Revisión matemática escrita | [B-371](../research/packets/filas_modulo_q/alcance.md) reduce a cuatro los vecinos en cada uno de los dos dominios de B-362 y contrasta el coste de todas las proyecciones. |
 | Revisión matemática escrita | [B-373](../research/packets/terceros_segmentos/alcance.md) excluye el tercer segmento en cada arista seleccionada con dos pasos primarios y tres sitios distintos, bajo la hipótesis escasa de B-365. |
 | Revisión matemática escrita | [B-374](../research/packets/divisores_completos/alcance.md) extiende la condición de un mismo intervalo a todos los $d\le M^{3/20}$ con un número acotado de factores y prescribe el perfil de una subfamilia. |
 | Revisión matemática escrita | [B-372](../research/packets/cocientes_sin_excepciones/alcance.md) reúne los mínimos de los cocientes para todos los primos en un mismo intervalo y conserva las condiciones de media. |
@@ -551,3 +553,7 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v173.** [B-374](../research/packets/divisores_completos/alcance.md) obtiene el perfil (2). Si se alcanzara $1/e$, cada $J$ fijo exigiría intervalos con $b_z(d)>1.16125$ para todo $d\le M^{3/20}$ de $\Omega(d)\le J$ y $b_z(p)>1.203$ en la banda del §1. [Dictamen](../research/reviews/lectura_divisores374/informe.md).
 
 * **v174.** [B-373](../research/packets/terceros_segmentos/alcance.md) valida los teoremas 1–3, el lema 4, la proposición 5 y (20)–(23). En §5.3 se toma $E=2$. La exclusión de los terceros segmentos deja abierta la unión escasa. El anexo del revisor queda separado. [Dictamen](../research/reviews/lectura_terceros373/informe.md).
+
+* **v175.** [B-371](../research/packets/filas_modulo_q/alcance.md) valida los §§1–6 con el filtro de todos los divisores en (13a). Los ejemplos (23) y (29) tienen masa de consultas decreciente. De §7 se acepta la implicación desde (30), que sigue abierta. [Dictamen](../research/reviews/lectura_filas371/informe.md).
+
+* **v176.** [B-369](../research/packets/tuplas_lean/alcance.md) formaliza la criba para las tuplas y la transferencia desde el diámetro $0.99k\log k$ o el tamaño $1.02M/\log M$. No se prueba ninguna de las dos hipótesis. [Dictamen](../research/reviews/lectura_tuplas369/informe.md).

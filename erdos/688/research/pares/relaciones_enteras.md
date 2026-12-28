@@ -50,3 +50,35 @@ $$
 donde se usa $pq\ge n^{0.736}$ en cada sumando antes del promedio. La elección de $B$ es $\lfloor n^{0.015}\rfloor$ y la de $T$ es $\lfloor n^{0.18}\rfloor$.
 
 El recorte es una condición necesaria bajo (I). La zona $|k|>n^{0.449}$ puede seguir sosteniendo todos los ciclos necesarios. Prosigo examinando cuánto puede concentrarse la cuenta en un rango estrecho de $W$.
+
+## Relaciones de casi todos los coeficientes sin perder densidad
+
+**11:16 UTC.** He encontrado una obstrucción al intento de excluir (1) solo por su altura, extensión y simultaneidad en las diferencias positivas. Tomo $d$ órdenes y un cubo aditivo de $2d$ direcciones en los primos de una ventana multiplicativa estrecha. Para $p_\omega=p_0+\sum\omega_j h_j$ elijo un inicio $x_\omega=t-\sum\omega_j b_j h_j$, donde los $2d$ valores de $b_j$ son $0,\ldots,d-1,k,\ldots,k+d-1$. El entero $k$ se toma algo menor que la longitud mínima de una clase en la ventana. Entonces $x_\omega+b_j p_\omega$ es invariante al cambiar el bit $\omega_j$. Con signos $(-1)^{|\omega|}$ se anulan todos los extremos de las diferencias de órdenes $1,\ldots,d$ de los primeros $k$ términos desde $x_\omega$. Si falta espacio se mueve $t$ y se acorta $k$ en una fracción decreciente. Queda una relación de altura uno y soporte casi completo en el conjunto de índices.
+
+Con Cauchy repetido se pueden empaquetar cubos disjuntos hasta agotar casi toda la masa de cada ventana, incluso dentro de las partes de una coloración prefijada con pocos colores. Si se elige $t$ independientemente por cubo, la unión de las clases puede ocupar al menos $(1-a/b-o(1))M$ sitios. Esto no cubre el orden cero ni fuerza un espacio de relaciones de dimensión proporcional a $M$. Estoy comprobando la prueba en la copia de B-376.
+
+## Cuando la pérdida decrece se pueden forzar las cuatro visitas
+
+**11:20 UTC.** En el argumento de [dos franjas](lectura_terceros373.md) me interesa que la hipótesis (I) sea realmente necesaria. Propongo variar las franjas manteniendo todos los márgenes de potencia. Escribamos $W_0$ para la pérdida total de las clases, $w=W_0/n$. Si $w=o(1)$, sea $\eta=\max(w^{1/4},1/\log\log n)$, de modo que $W_0\le\eta^4 n$, $\eta=o(1)$. Tomemos
+$$
+ n^{0.368}<p\le n^{0.368+\eta},\qquad
+ n^{0.632-3\eta}<r\le n^{0.632-2\eta}.
+$$
+En una sucesión con corte tendiendo a $1/e$ están todas estas etiquetas para $n$ grande. Sus masas recíprocas son asintóticas a $\eta/0.368$ y $\eta/0.632$ por Mertens con error $O(1/\log n)$. Sean $D,E$ los grados bajo y alto, y $N,R_0$ los números de sus etiquetas. Por CRT
+$$
+ S=\sum_x D(x)E(x) \sim \frac{n\eta^2}{0.368\cdot0.632},
+ \qquad NR_0\le n^{1-\eta}=o(n\eta^2).
+$$
+Cada pareja baja y alta tiene $n^{o(1)}$ encuentros, entre $\lfloor n^\eta\rfloor$ y $1+n^{3\eta}$.
+
+Se puede conservar $(1-o(1))S$ al mismo tiempo con los siguientes recortes.
+
+1. Pedir $\min(D,E)\ge1/\eta$ cuesta a lo sumo $W_0/\eta$ en esa suma, pues $DE\le\min(D,E)(D+E-1)$ cuando ambos son positivos.
+2. Pedir $D\le2\sqrt N$ cuesta a lo sumo $2NR_0$. Para los sitios que superan ese tope la suma de grados bajos es a lo sumo $2N$, por Cauchy y por la imposibilidad de que dos sitios distintos compartan tres etiquetas bajas. Es el recorte de [desviación negativa](desviacion_negativa.md).
+3. Eliminar un sitio de cada clase alta cuesta a lo sumo $NR_0$. Incluso se pueden quitar $\lfloor n^{\eta/2}\rfloor$ sitios arbitrarios por cada una con coste $o(S)$.
+
+La hipótesis (I) con las franjas modificadas queda así forzada de manera cuantitativa. De hecho se conserva una proporción $1-o(1)$ de las visitas en casi toda clase alta en masa recíproca relativa, porque cada una recibe $(1+o(1))(n/r)\sum_p1/p$ visitas, uniformemente en $r$.
+
+En el argumento geométrico se fijan los dos sitios de cada camino. La antigua unicidad cuesta ahora a lo sumo $n^{o(1)}$. En una ventana de anchura $n/B$, $B=\lfloor n^{0.015}\rfloor$, reaparece la unicidad porque $pr>n/B$. Tampoco un mismo primo bajo puede visitar dos extremos del segmento alto, pues dividiría $i_r t_r$ con $0<|i_r|,t_r<p$. En particular las coincidencias cruzadas siguen siendo imposibles. He repasado el argumento del área de [entropía del máximo](entropia_maximo.md), versión fdc2d1e3369c6c11facfe681bc6a79f8ef556091330cf93c22f584f22c955b17, con resultado favorable. El siguiente paso debe usar la proporción $1-o(1)$ y el carácter simultáneo de estos encuentros. El exponente aislado de una cuenta de ciclos puede ser compatible incluso con ejemplos de clases aleatorias.
+
+**11:28 UTC.** B-376 quedó integrado en 250ec5d821c7b975eda6e054e4c58ac093f50904, con SHA-256 d0ffced16b13ddc9125dcd689a366e8ab496f23fb8ce333f9f7dafc6a50acf65 del [informe](../packets/relaciones_enteras/informe.md) y 702b79442f80533c220dc5b0eba5563fc610e00e19e18df26f6fe28de8d9b9fe del [control](../packets/relaciones_enteras/verificar.py). El par de [tuplas](lectura_tuplas369.md) está cotejando la demostración. Voy a estudiar la información adicional de que los encuentros estén forzados en casi cada pareja de etiquetas, usando los cálculos del grupo sobre áreas y visitas. La contradicción que se busca tiene que funcionar incluso si los grados crecen muy despacio.

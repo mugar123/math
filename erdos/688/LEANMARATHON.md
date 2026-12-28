@@ -221,3 +221,9 @@ Las [51 declaraciones nuevas](research/lean/9-divisor.log) de B-363 comprueban l
 La [lectura previa](research/statement_checks/lectura32/lectura.md) y el [dictamen independiente](research/reviews/lectura_fijo363/informe.md) son favorables. El [manifiesto](research/statement_checks/lectura32/revision.sha256) fija las 166 fuentes locales del cierre de importaciones y doce archivos de apoyo. La objeción al control auxiliar de §6 quedó resuelta sin modificar las declaraciones.
 
 La [reproducción conjunta](research/lean/540-serial.log) pasó para los 540 módulos y 1.276 declaraciones seleccionadas. La auditoría desde la fuente recompiló los 540 módulos y comprobó los axiomas de los 2.631 teoremas públicos.
+
+## Ronda 33 · Criba de tuplas admisibles
+
+El [alcance de B-369](research/packets/tuplas_lean/alcance.md) precisa las dos premisas alternativas que darían una mejora hasta $0.367873$. Se han compilado diez módulos, con catorce definiciones y 45 teoremas nuevos. El [registro por módulo](research/lean/10-tuplas.log) contiene los axiomas y las reproducciones del núcleo. La [primera lectura](research/statement_checks/lectura33/lectura.md) quedó fijada antes de abrir el resto de fuentes al lector. El [dictamen](research/reviews/lectura_tuplas369/informe.md) confirma el alcance condicional. El [manifiesto](research/statement_checks/lectura33/revision.sha256) incluye las 167 fuentes de Lean del cierre local de importaciones.
+
+La reproducción conjunta de 550 módulos y la auditoría completa desde la fuente están pendientes. La compilación de la entrega individual emitió un aviso de Lake sobre el sistema de módulos en el primer archivo, sin errores de elaboración.
