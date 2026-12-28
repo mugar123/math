@@ -4,6 +4,8 @@ Create a directory per question with the issue number, source and exact statemen
 
 ## Erdős 688
 
+[First session on fractional weights and selection of entire progressions](erdos-688-estrategia-global/sesion1/README.md). The uniform estimate for the actual phases remains open.
+
 [Proposed strategy using entire residue classes and weights on uncovered positions](erdos-688-estrategia-global/README.md) · [Research issue 2](https://github.com/mugar123/math/issues/2). The local overlap approach is closed. The new uniform Fourier estimate remains open.
 
 [Two prime bands and the weighted sum over halves](erdos-688-dos-franjas/README.md) · [Research issue 2](https://github.com/mugar123/math/issues/2). The bound remains open. This campaign continues the [earlier investigations](../erdos/688/README.md).
