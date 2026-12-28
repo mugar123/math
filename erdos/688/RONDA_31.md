@@ -36,16 +36,26 @@ Los nueve módulos han pasado una [comprobación focalizada](research/lean/9-fra
 
 ## Qué se conserva al dividir las progresiones
 
-El argumento escrito de [B-359](research/packets/arcos_incidencias/informe.md), pendiente de revisión independiente, compara longitudes diferentes. En la franja de exponentes $(0.582,0.5821]$ reparte las clases en segmentos de tamaños parecidos y representa los seleccionados por rectas enteras. Si la unión tuviera densidad tendente a cero, seguirían quedando muchos encuentros en posiciones distintas, incluso al exigir factores primos distintos en todos los encuentros de cada etiqueta. La prueba usa la desigualdad de Burgess para controlar las repeticiones.
+El argumento escrito de [B-359](research/packets/arcos_incidencias/alcance.md) ha pasado [revisión independiente](research/reviews/lectura_arcos359/informe.md). Compara longitudes diferentes. En la franja de exponentes $(0.582,0.5821]$ reparte las clases en segmentos de tamaños parecidos y representa los seleccionados por rectas enteras. Si la unión tuviera densidad tendente a cero, se conservan muchos encuentros en posiciones distintas, incluso al exigir factores primos distintos en todos los encuentros de cada etiqueta. La prueba usa la desigualdad de Burgess para controlar las repeticiones.
 
-Si se fijan las direcciones y **qué segmentos se encuentran**, los términos de las rectas se determinarían con una cantidad de datos que, dividida por el número de etiquetas, tiende a cero. La elección de esos encuentros sigue siendo libre. Aún no se ha excluido su existencia.
+Si se fijan las direcciones y **qué segmentos se encuentran**, los términos de las rectas se determinan con una cantidad de datos que, dividida por el número de etiquetas, tiende a cero. La elección de esos encuentros sigue siendo libre. Aún no se ha excluido su existencia.
 
 Los recuentos de [B-353](research/packets/anclas_rigidas/alcance.md) también se han puesto a prueba con [familias de clases de primos](research/packets/bases_comprimidas/informe.md) en las que las configuraciones ocupan muy pocas de las posiciones disponibles. Esa construcción de autor requiere revisión. Tener muchas configuraciones y concentrar casi todas las marcas de las mismas progresiones son exigencias distintas.
+
+## Cuántos datos bastan para identificar las clases
+
+[B-362](research/packets/rango_sin_segmentos/informe.md), pendiente de revisión independiente, añade una retirada al elegir los encuentros. En su grafo se fija una lista de parejas de primos que deben cruzarse. No se dan los segmentos ni los enteros donde se cruzan. El informe distingue dos resultados.
+
+1. Una muestra común que contiene una proporción decreciente de las etiquetas determinaría todas las clases. Después de la muestra, cada primo se puede resolver con los cruces prescritos con **hasta seis** primos ya conocidos.
+2. En la selección anterior a dividir las progresiones, si se fija además qué etiquetas deben coincidir en un mismo sitio, las posiciones en las distintas realizaciones generan un espacio racional de dimensión $O(M^{0.1642}/L)$ con $L$ tendiendo a infinito.
+
+Ambas afirmaciones permiten que la lista de cruces dependa de la elección inicial de las clases. Sigue faltando excluir la existencia de una sola lista que produzca una unión demasiado pequeña. El [apartado 8](research/packets/rango_sin_segmentos/informe.md#8-qué-sigue-faltando) muestra con tres primos por qué es distinto conocer los pares que saber qué pares comparten sitio.
 
 ## Otras líneas
 
 - [B-350](research/packets/filas_compartidas/alcance.md) da una cuenta que tendría que divergir si las uniones fueran pequeñas en promedio. [B-355](research/packets/cuatro_posiciones/alcance.md) estudia las cuatro posiciones involucradas y los efectos del corte de densidad.
 - [B-351](research/packets/sumas_conjuntas/alcance.md) y [B-352](research/packets/sumas_en_fila/alcance.md) limitan qué información se puede extraer al sumar posiciones. [B-354](research/packets/etiqueta_de_suma/alcance.md) analiza el efecto de revelar parte de la etiqueta del resultado.
+- [B-360](research/packets/paridad_simultanea/informe.md) propone estudiar el denominador de una sola suma positiva cuando los nodos alternan de paridad. Su [apartado 8.6](research/packets/paridad_simultanea/informe.md#86-una-clase-completa-separada-de-las-demás-determina-muchos-cocientes) da otra condición en caso de que una clase completa destaque en tamaño. Está en revisión independiente.
 - [B-357](research/packets/denominadores_intervalos/alcance.md) estudia el máximo común divisor de los valores de un polinomio y cuánto cuesta interpolar la paridad. Permite preguntar por un solo denominador asociado a un conjunto de enteros. Sigue faltando acotar ese denominador en todos los conjuntos pequeños.
 
 La [revisión de B-357](research/reviews/lectura_divisor357/informe.md) confirma que basta con interpolar la paridad. Su segunda prueba de la fórmula de grado acotado usa menores enteros. El criterio global pide superar $1/(e-1)=0.581976\ldots$ y por ahora se garantiza $1/2$. La [revisión de B-355](research/reviews/lectura_cuatro355/informe.md) confirma el control de una parte de la cuenta de cuatro posiciones. El resto sigue abierto. Para la situación exacta de cada prueba véase el [estado matemático](docs/STATE.md).

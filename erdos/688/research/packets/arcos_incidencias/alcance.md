@@ -1,0 +1,10 @@
+# B-359 · Encuentros entre segmentos de distintas progresiones
+
+28 de diciembre de 2026 UTC. Acepto (1)–(23) del [informe](informe.md) con los dominios y la precisión del [dictamen independiente de Codex](../../reviews/lectura_arcos359/informe.md) §§1–7. Prueba escrita. Producción integrada en 9fb0d646423e3cd8f28db6222194a3b255590574 y lectura en 4381dc66af139ff93935ca4bc8034f336b6e2110. Los programas [de autor](verificar.py) y [de revisión](../../reviews/lectura_arcos359/control.py) se han reproducido con y sin optimización y con fallos intencionados. Añado el control de revisión a la regresión del proyecto.
+
+* Una unión de densidad decreciente para los primos de $(M^{0.582},M^{0.5821}]$ obliga a la selección de §§1.1–1.3. Valen las dos cajas del cambio de base común y la separación opcional de §6.2. Los factores de (6) se distinguen en toda una etiqueta, incluidas las aristas de segmentos distintos. La cota con un múltiplo fijo de §4.2 conserva la suma de candidatos del otro extremo.
+* En el primer ensayo de §2 la medida exacta con las fracciones interiores de paso primo es $2c(p-1)/M$. La fórmula $2cp/M$ cuenta también el resto cero en el círculo. Ese ensayo se descarta antes de (8). El argumento seleccionado usa el teorema 1 de Treviño con parámetro tres, cotejado por ambos agentes.
+* Para (22) se fijan las direcciones y los pares de segmentos. Al pasar a diferencias con una sola entrada por etiqueta para (23) se conservan también las diferencias internas. No se ha deducido la existencia de muchas realizaciones independientes de altura pequeña. La afinidad por segmento y la afinidad en las filas de [B-353](../anclas_rigidas/alcance.md) usan hipótesis distintas.
+* Los anexos A–D del lector se registran como propuestas adicionales. Se distingue la alternativa de A por sexto momento del argumento de autor con Burgess.
+
+Falta probar una cota superior $O(D)$ para la primera suma de (5) en las familias de §1.3 sin presuponer (5), o descartar de otro modo la selección. No hay mejora de la cota $1/e$.

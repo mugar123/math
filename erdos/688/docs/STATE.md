@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 159 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 160 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -40,6 +40,7 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Revisión matemática escrita | [B-324](../research/packets/descuento_general/alcance.md) da unión de densidad positiva para perfiles de fase real en bandas fijas de exponentes entre $1/2$ y $1$ bajo los supuestos de masa y coste. (2) requiere $a>1/(e-1)$ para mejorar la cota. |
 | Formalizado con hipótesis | [B-341](../research/packets/septima_lean/alcance.md) deduce de `Cubes` más de seis huecos por millón al corte $0{,}35999$ y $\limsup\varepsilon_n\le0{,}35999$. Falta probar `Cubes`. |
 | Formalizado con hipótesis | [B-356](../research/packets/umbral_general_lean/alcance.md) parte de $0<\delta\le F_{a,b}$. Si $a>(1-\delta)/(e-1)$ deduce una mejora estricta en $1/e$. La premisa en las franjas pertinentes sigue abierta. |
+| Revisión matemática escrita | [B-359](../research/packets/arcos_incidencias/alcance.md) conserva muchos encuentros de segmentos con factores primos distintos por etiqueta. Las cotas de rango (22) y (23) fijan qué segmentos se cruzan. |
 | Revisión matemática escrita | [B-355](../research/packets/cuatro_posiciones/alcance.md) conserva (6) con retiradas simultáneas y acota en §6 la contribución de familias de curvas. |
 | Revisión matemática escrita | [B-357](../research/packets/denominadores_intervalos/alcance.md) da (4) con la paridad o con el escalón. El control de (21) garantiza $\gamma\ge1/2$ en (24). |
 | Revisión matemática escrita | [B-354](../research/packets/etiqueta_de_suma/alcance.md) determina en (1) la mejor distinción con un mensaje del primo de la suma. Sin mensaje, (30) limita las propuestas hechas por separado. |
@@ -506,3 +507,5 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v158.** [B-357](../research/packets/denominadores_intervalos/alcance.md) determina el coste común de (12) y da las equivalencias de (4) con cada uno de los dos datos. El control global de (21) no alcanza el umbral de (24). [Dictamen](../research/reviews/lectura_divisor357/informe.md).
 
 * **v159.** [B-355](../research/packets/cuatro_posiciones/alcance.md) admite las podas simultáneas con el corte antes de podar y un solo cupo por consulta. El §6 limita la contribución de las curvas. Falta controlar el resto de la cuenta. [Dictamen](../research/reviews/lectura_cuatro355/informe.md).
+
+* **v160.** [B-359](../research/packets/arcos_incidencias/alcance.md) establece (1)–(23) con la precisión del §2 y la separación opcional de §6.2. Para (22) y (23) se fijan los pares de segmentos. Sigue abierta la cota superior en (5). [Dictamen](../research/reviews/lectura_arcos359/informe.md).

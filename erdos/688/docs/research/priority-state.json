@@ -1,7 +1,7 @@
 {
-  "state_version": 159,
+  "state_version": 160,
   "priority_revision": 15,
-  "catalogue_revision": 332,
+  "catalogue_revision": 334,
   "priority_log": [
     {
       "revision": 1,
@@ -5677,7 +5677,7 @@
         "research/packets/union_escalas/verificar.py",
         "research/packets/umbral_filas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-361",
@@ -5734,24 +5734,10 @@
         "research/packets/rectas_digitos/verificar.py",
         "research/packets/variacion_filas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     }
   ],
   "claims": [
-    {
-      "id": "B-360",
-      "role": "producer",
-      "key": "c173cfcec5dfdeeca9a669fbdb4dc512a6fcdfbe20f388161baddc30237177ad",
-      "worker": "paridad_simultanea",
-      "assigned": "2026-12-28T05:26:34+00:00",
-      "base": "e15991ce0cd5660c3496a5cf4bd4d34c1e326e7f",
-      "head": "e15991ce0cd5660c3496a5cf4bd4d34c1e326e7f",
-      "versions": {
-        "state_version": 158,
-        "priority_revision": 15,
-        "catalogue_revision": 328
-      }
-    },
     {
       "id": "B-361",
       "role": "producer",
@@ -5767,31 +5753,31 @@
       }
     },
     {
-      "id": "B-359",
+      "id": "B-358",
       "role": "reviewer",
-      "key": "aa34f4f82adcbab138034c181b5758f5ce0fc0a8086b87ecb4368b1abdf8ea14",
-      "worker": "lectura_arcos359",
-      "assigned": "2026-12-28T05:58:02+00:00",
-      "base": "f9965884231f6586a285da5412932bec038512a1",
-      "head": "f9965884231f6586a285da5412932bec038512a1",
-      "versions": {
-        "state_version": 159,
-        "priority_revision": 15,
-        "catalogue_revision": 330
-      }
-    },
-    {
-      "id": "B-362",
-      "role": "producer",
-      "key": "7968832a825400f17dfd6300dddcc4b3fd958af9bec345e455f7b396d73e49b5",
-      "worker": "rango_sin_segmentos",
-      "assigned": "2026-12-28T06:06:36+00:00",
-      "base": "f077fc182d26686845facc5930cc191d1173c414",
-      "head": "f077fc182d26686845facc5930cc191d1173c414",
+      "key": "807685452fb93dda92b750e30b9d9938b9dd71bf248ed91889bdbd4c7f938d3d",
+      "worker": "lectura_bases358",
+      "assigned": "2026-12-28T06:22:43+00:00",
+      "base": "753785aaec7848cc1877db7348f4f7b48feaa01e",
+      "head": "753785aaec7848cc1877db7348f4f7b48feaa01e",
       "versions": {
         "state_version": 159,
         "priority_revision": 15,
         "catalogue_revision": 332
+      }
+    },
+    {
+      "id": "B-360",
+      "role": "reviewer",
+      "key": "c173cfcec5dfdeeca9a669fbdb4dc512a6fcdfbe20f388161baddc30237177ad",
+      "worker": "lectura_paridad360",
+      "assigned": "2026-12-28T06:26:56+00:00",
+      "base": "5fe054b9d90fb0d49d70aa100112a09bf21474f1",
+      "head": "5fe054b9d90fb0d49d70aa100112a09bf21474f1",
+      "versions": {
+        "state_version": 160,
+        "priority_revision": 15,
+        "catalogue_revision": 333
       }
     }
   ],
@@ -14059,6 +14045,69 @@
         "research/packets/bases_comprimidas/verificar.py": "b59c6d6721f37c254aec0f85454993ebd49a6f54d8ec956ebfe24b196a690bb4"
       },
       "next": "Revisión independiente de B-358 §§1–10 y controles. Examinar los patrones de cinco, la extracción simultánea para hasta tres progresiones y (15d), exactitud de la compresión, disjunción en las mismas parejas, construcciones para la demanda sin pesos y con peso en conjuntos pequeños. El ejemplo utiliza casi ninguna de las marcas disponibles. Pendiente el tope agregado de §10."
+    },
+    {
+      "id": "B-359",
+      "role": "reviewer",
+      "key": "aa34f4f82adcbab138034c181b5758f5ce0fc0a8086b87ecb4368b1abdf8ea14",
+      "worker": "lectura_arcos359",
+      "assigned": "2026-12-28T05:58:02+00:00",
+      "base": "f9965884231f6586a285da5412932bec038512a1",
+      "head": "f9965884231f6586a285da5412932bec038512a1",
+      "versions": {
+        "state_version": 159,
+        "priority_revision": 15,
+        "catalogue_revision": 330
+      },
+      "finished": "2026-12-28T06:23:38+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_arcos359/informe.md": "d54cbd560f6cf041edd68bfa4aa7c2ec73024a0cc6815809f308dd664e768f22",
+        "research/reviews/lectura_arcos359/control.py": "2460373b67ab4644d525718fcd3d25a697095fec1731a4752b29951a432a4e56"
+      },
+      "next": "Dictamen favorable a (1)–(23) sobre las fuentes fijadas. Precisión en el intento inicial de §2. Los anexos A–D de la lectura se mantienen separados. En B-362 se investiga la recuperación sin identificar los segmentos. La cota O(D) del peso sigue pendiente."
+    },
+    {
+      "id": "B-360",
+      "role": "producer",
+      "key": "c173cfcec5dfdeeca9a669fbdb4dc512a6fcdfbe20f388161baddc30237177ad",
+      "worker": "paridad_simultanea",
+      "assigned": "2026-12-28T05:26:34+00:00",
+      "base": "e15991ce0cd5660c3496a5cf4bd4d34c1e326e7f",
+      "head": "e15991ce0cd5660c3496a5cf4bd4d34c1e326e7f",
+      "versions": {
+        "state_version": 158,
+        "priority_revision": 15,
+        "catalogue_revision": 328
+      },
+      "finished": "2026-12-28T06:26:28+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/paridad_simultanea/informe.md": "06af799b0aabce68fc5f9f3e9f3fae0247fc5162441263e4bd74b07f3aeafa77",
+        "research/packets/paridad_simultanea/verificar.py": "ba75ed30de1aab4527c79deb56d063bcc6a12ba1b5fee267fdd89569e29b4cc7"
+      },
+      "next": "Revisión independiente de B-360 §§1–9, el paso de índices al coste, matrices comunes, contraejemplos de truncación, las cotas simultáneas y las diferencias divididas de §8, en particular las modificaciones uniformes de §8.3, el paso a nodos de diferencias impares y las valuaciones (50) y (51). Sigue sin demostrarse el ahorro de orden M log M."
+    },
+    {
+      "id": "B-362",
+      "role": "producer",
+      "key": "7968832a825400f17dfd6300dddcc4b3fd958af9bec345e455f7b396d73e49b5",
+      "worker": "rango_sin_segmentos",
+      "assigned": "2026-12-28T06:06:36+00:00",
+      "base": "f077fc182d26686845facc5930cc191d1173c414",
+      "head": "f077fc182d26686845facc5930cc191d1173c414",
+      "versions": {
+        "state_version": 159,
+        "priority_revision": 15,
+        "catalogue_revision": 332
+      },
+      "finished": "2026-12-28T06:29:08+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/rango_sin_segmentos/informe.md": "533910a3a20dac2f15be1c577f38afd5025a629eb32008d99d65ebd6e0a876c3",
+        "research/packets/rango_sin_segmentos/verificar.py": "8cb7580c0d49869e6f879335a0db9f62a1ee7790cdc1c0ca7b1763242e75af13"
+      },
+      "next": "Revisión independiente de B-362 §§1–8. Revisar la retirada adicional, listas cortas, momentos, sexta potencia, muestra simultánea sin logaritmo, propagación con dos vértices por sitio y divisibilidad de cada prefijo aun si un representante es dependiente. La conclusión (3) fija el grafo, (4) fija la agrupación en sitios. No se conoce ninguna cota positiva de la unión."
     }
   ]
 }
