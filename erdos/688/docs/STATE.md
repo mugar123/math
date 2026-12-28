@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 170 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 173 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -41,6 +41,9 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Formalizado con hipótesis | [B-341](../research/packets/septima_lean/alcance.md) deduce de `Cubes` más de seis huecos por millón al corte $0{,}35999$ y $\limsup\varepsilon_n\le0{,}35999$. Falta probar `Cubes`. |
 | Formalizado con hipótesis | [B-356](../research/packets/umbral_general_lean/alcance.md) parte de $0<\delta\le F_{a,b}$. Si $a>(1-\delta)/(e-1)$ deduce una mejora estricta en $1/e$. La premisa en las franjas pertinentes sigue abierta. |
 | Formalizado con hipótesis | [B-363](../research/packets/divisor_fijo_lean/alcance.md) prueba la identidad exacta mediante el divisor fijo y reduce la mejora a una minoración uniforme para un solo cardinal $\lfloor tM\rfloor$. |
+| Revisión matemática escrita | [B-374](../research/packets/divisores_completos/alcance.md) extiende la condición de un mismo intervalo a todos los $d\le M^{3/20}$ con un número acotado de factores y prescribe el perfil de una subfamilia. |
+| Revisión matemática escrita | [B-372](../research/packets/cocientes_sin_excepciones/alcance.md) reúne los mínimos de los cocientes para todos los primos en un mismo intervalo y conserva las condiciones de media. |
+| Revisión matemática escrita | [B-370](../research/packets/optimo_anidado/alcance.md) añade cadenas de potencias en una misma traslación y distingue extensiones comunes de las dependientes del sitio. |
 | Revisión matemática escrita | [B-365](../research/packets/segmentos_propios/alcance.md) conserva una proporción de los encuentros a escalas propias y acota el rango por grupos con incidencias auxiliares. |
 | Revisión matemática escrita | [B-364](../research/packets/menores_centrales/alcance.md) separa las cancelaciones de los menores y prueba la estimación (2) para los primeros $\lceil M^{9/50}\rceil$ cocientes tras una ampliación común. |
 | Revisión matemática escrita | [B-368](../research/packets/cocientes_simultaneos/alcance.md) fuerza densidades altas para muchos cocientes de un mismo intervalo si se alcanza $1/e$. |
@@ -539,3 +542,9 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v169.** [B-364](../research/packets/menores_centrales/alcance.md) prueba (1)–(29) y confirma (R1)–(R3) del anexo A de la lectura de B-360. La cota uniforme de (23) sigue abierta. [Dictamen](../research/reviews/lectura_menores364/informe.md).
 
 * **v170.** [B-365](../research/packets/segmentos_propios/alcance.md) valida §§1.1–1.2 y el anexo A de la lectura de B-359. En §11.6 se usa $o(L_*M)$ y la poda adicional queda aparte. Falta excluir una unión escasa. [Dictamen](../research/reviews/lectura_segmentos365/informe.md).
+
+* **v171.** [B-370](../research/packets/optimo_anidado/alcance.md) prueba (1)–(51) con la corrección del argumento de (10) por encima de $1/6$. Se requieren las cadenas de (49) en caso de igualdad en $1/e$, sin excluir todavía su existencia. [Dictamen](../research/reviews/lectura_optimo370/informe.md).
+
+* **v172.** [B-372](../research/packets/cocientes_sin_excepciones/alcance.md) establece (15)–(17) y los criterios del §10. La igualdad en $1/e$ impondría $b_z(p)>1.16125$ simultáneamente para cada primo $p\le M^{3/20}$ a lo largo de una sucesión. No se excluye su existencia. [Dictamen](../research/reviews/lectura_todos372/informe.md).
+
+* **v173.** [B-374](../research/packets/divisores_completos/alcance.md) obtiene el perfil (2). Si se alcanzara $1/e$, cada $J$ fijo exigiría intervalos con $b_z(d)>1.16125$ para todo $d\le M^{3/20}$ de $\Omega(d)\le J$ y $b_z(p)>1.203$ en la banda del §1. [Dictamen](../research/reviews/lectura_divisores374/informe.md).

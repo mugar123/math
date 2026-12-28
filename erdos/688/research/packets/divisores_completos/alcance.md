@@ -1,0 +1,7 @@
+# B-374 · Productos hasta la misma potencia que los primos
+
+Se aceptan como prueba escrita los §§1–10 y (1)–(13) del [informe](informe.md), integrado en a1713a5566f6d7857ad9e61bcd74ca4f1aa3fec5, con los dominios del [dictamen independiente de Codex](../../reviews/lectura_divisores374/informe.md). Se reprodujeron los controles de [autor](verificar.py) y [lector](../../reviews/lectura_divisores374/control.py). El argumento no requiere admitir B-372 como premisa.
+
+* Si se alcanza $E=1/e$, para cada $J\ge1$ fijo hay intervalos $z+[1,M]$ arbitrariamente largos que cumplen **simultáneamente** $b_z(d)>1.16125$ para todo $d\le M^{3/20}$ con $\Omega(d)\le J$ y $b_z(p)>1.203$ para cada primo de $[M^{0.08},2M^{0.08}]$. Los factores se cuentan con multiplicidad. El exponente $3/20$ afecta al producto y no se reduce al aumentar $J$. Se normaliza siempre con $\log M$.
+* El perfil (2) requiere una sucesión de uniones de densidad decreciente para las clases en $(M^{0.582},M]$. Los primos prefijados de $\mathcal B$ y los adicionales de $\mathcal E$ intervienen en el argumento del perfil. El traslado puede cambiar con $\mathcal B$. El mínimo uniforme rige sin excluir a los divisores que tengan factores en $\mathcal E$.
+* El [§7.2 del dictamen](../../reviews/lectura_divisores374/informe.md#72-certificado-racional-independiente) obtiene por otra cuenta márgenes de $0.000013838$ y $0.000621726$ en las estimaciones del perfil. No son rebajas del exponente del problema. No se ha refutado la existencia de los intervalos descritos. La cota general sigue en $1/e$.

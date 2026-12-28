@@ -1,0 +1,8 @@
+# B-370 · Cadenas de cocientes y coste de una extensión
+
+Se aceptan como prueba escrita las fórmulas (1)–(51) del [informe](informe.md), integrado en b2fca7fa69bbb650106e342f8b3aedfef3e4fe1f, con la siguiente corrección de la prueba de (10). El factor $3r$ de la línea 161 queda justificado para $a\le1/6$. Para $1/6<a<1/4$ el segundo miembro ya supera uno y se aplica la cota trivial de la distancia de variación total. El [apartado 3 del dictamen independiente](../../reviews/lectura_optimo370/informe.md) detalla ambos casos. No se modifica la desigualdad. Se añaden los controles de [autor](verificar.py) y [lector](../../reviews/lectura_optimo370/control.py).
+
+* Los apartados 3–5 estiman la ganancia con una extensión común de las clases y separan ese problema del juego que depende de la información sobre cada sitio.
+* Los apartados 6–8 controlan listas ordenadas por divisibilidad y construyen una obstrucción con clases genuinas a imponer un máximo sobre todos los divisores después de fijar las clases altas.
+* Si la mínima proporción ocupada en la franja $(M^{0.582},M]$ tiene límite inferior cero, (35), (42) y (49) exigen una misma traslación con coeficientes superiores a $1.1612631$ para todos los productos hasta $M^{0.66}$ formados con cualquier conjunto fijo finito de primos y para todas las potencias $p^i\le M^{0.66}$ con $p\le M^{0.15675}$. Para $(\log M)\log\log M<p\le M^{0.15675}$ se llega hasta $p^i\le M$. Son condiciones necesarias en el caso de igualdad en $1/e$. La identidad (51) precisa cuándo añadir potencias no cambia el valor óptimo.
+* No se ha refutado la existencia de las traslaciones requeridas. La cota general sigue en $1/e$.

@@ -1,7 +1,7 @@
 {
-  "state_version": 170,
-  "priority_revision": 15,
-  "catalogue_revision": 359,
+  "state_version": 173,
+  "priority_revision": 16,
+  "catalogue_revision": 362,
   "priority_log": [
     {
       "revision": 1,
@@ -62,6 +62,10 @@
     {
       "revision": 15,
       "reason": "Petición del usuario de una vía más elegante hacia 0,36. Se detiene la ampliación de tablas. Solo se abren líneas que puedan dar una desigualdad de primer orden para clases arbitrarias, o revisiones de esas pruebas."
+    },
+    {
+      "revision": 16,
+      "reason": "Priorizar una pérdida incondicional de primer orden para el corte crítico. En los lotes siguientes se examinarán directamente las uniones o los solapamientos, sin ampliar tablas ni acumular más criterios condicionales de tuplas admisibles."
     }
   ],
   "cards": [
@@ -6054,7 +6058,7 @@
         "research/packets/anclas_rigidas/verificar.py",
         "research/packets/umbral_general_lean/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-374",
@@ -6084,6 +6088,92 @@
         "research/packets/umbral_general_lean/verificar.py"
       ],
       "status": "completed"
+    },
+    {
+      "id": "B-375",
+      "author": "desviacion_negativa",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Para clases arbitrarias en P=(n^0.368,n^0.369] y Q=(n^0.633,n^0.634] estudiar qué fracción de las clases q puede evitar el conjunto cubierto por P. Se pueden variar ambas franjas manteniendo exponentes por encima de 1/e. Contexto de B-291. Se admite suponer pérdida total tendente a cero para buscar contradicción.",
+      "question": "¿Se puede demostrar incondicionalmente una pérdida de proporción positiva mediante la parte negativa de las desviaciones de la frecuencia de visitas sobre las progresiones altas? Objetivo directo E<1/e, se admite otro par de franjas o una vía directa distinta.",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Atacar la cancelación con signos. Examinar los momentos impares o las desigualdades polinómicas de una sola cola como alternativa al cuarto momento absoluto. Probar a usar el tamaño de las componentes no nulas y el paso por los primos altos. Es lícito cambiar radicalmente de enfoque si ofrece una prueba directa. No hay que dedicar el ensayo a reforzar una lista de condiciones necesarias.",
+      "falsification": "Distinguir p que visita y punto cubierto, descontar filas con muchos p en un mismo sitio y exigir uniformidad frente a todas las elecciones de las clases. Los residuos comunes dan falsaciones de momentos absolutos. Para una mejora general basta excluir una sucesión de pérdida decreciente. Evitar la tabla finita y las reducciones a otros problemas abiertos.",
+      "stop": "Demostrar una ganancia fija incondicional. Si se agota el enfoque tras investigar alternativas, documentar con rigor el fallo de la estimación y solo consecuencias sustantivas ya demostradas, distinguiendo lo que queda pendiente.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/pendiente_alta/informe.md": "530b1f144e2071182d9af805f6574c36135a2a492ca57e2779add1dd7f8fcdd8",
+        "research/packets/rectas_altas/informe.md": "dff492e3b4f02d6d8c24541c4175d200f35cfed3e834b2485460f49cb17c12eb",
+        "research/packets/choque_entre_bandas/alcance.md": "5a172873b0d3a2c77c879d2857e23fdc808b3b1a85cf3c555c2f4c9b9b5a333d",
+        "research/packets/ondas_exactas/alcance.md": "8b9006a5be1f0138b1df9e48b6120adf4cae45d3d93b02fe21b98fd4d819298a",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02"
+      },
+      "existing_checks": [
+        "research/packets/pendiente_alta/verificar.py",
+        "research/packets/rectas_altas/verificar.py",
+        "research/packets/choque_entre_bandas/verificar.py",
+        "research/packets/ondas_exactas/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-376",
+      "author": "relaciones_enteras",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Supongamos que una unión U de una clase por primo de (M^0.582,M^0.5821] en el intervalo [1,M] tiene densidad decreciente. Los polinomios X^a_p (1-X^p)^r_p A_p(X^p) tienen sus coeficientes en U si r_p+grado A_p es menor que la longitud de la progresión. El lema de Siegel da relaciones enteras muy cortas entre ellos.",
+      "question": "¿Las valuaciones de los coeficientes y las cancelaciones necesarias en distintas frecuencias pueden descartar estas relaciones cuando sus alturas son pequeñas? ¿Dan una minoración incondicional de primer orden para la unión?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Combinar las escalas de longitudes y el coste de los coeficientes, eligiendo los pesos y las evaluaciones de forma que no se pueda anular el término de mayor tamaño. Usar simultáneamente información de varias filas. La meta es incondicional. Se admite cambiar la elección de funciones o argumento si es insuficiente.",
+      "falsification": "Si hay una sola igualdad entre dos valores de las progresiones se puede crear una relación de monomios. Para pesos que se concentran en una sola zona, contrastar relaciones con pivotes situados en otras partes. Vigilar la diferencia entre coeficientes grandes y existencia de un sistema entero de rango máximo. No confundir escasez en una banda diádica con escasez conjunta.",
+      "stop": "Demostrar una ganancia fija incondicional. Si se agota el enfoque tras investigar alternativas, documentar con rigor el fallo de la estimación y solo consecuencias sustantivas ya demostradas, distinguiendo lo que queda pendiente.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02",
+        "research/packets/denominadores_intervalos/alcance.md": "e3fa75d267b3f9a342da2abfdfc9e673795562f1f22e77e8bf60e30270d9e91d",
+        "research/packets/menores_centrales/alcance.md": "7560e0e2af1048da7ee87e0ee050c8a28c463fd9f5851f536ee0b212df429b17",
+        "research/packets/paridad_simultanea/alcance.md": "68631e3ab6f5757aefd9a2dc01d3f57e9643560df117b00a976e1005e234544e",
+        "research/packets/rango_sin_segmentos/alcance.md": "76a8c49d69912f32fd5ddc974f94a6840ded26e56294f9216cae4aa8c84d9c4f",
+        "research/packets/segmentos_propios/alcance.md": "bb9665c5c5a24d4cc8b68da5da4d96a9e9acf47a53a1f8b0f77fe1bd7aeb2ae5"
+      },
+      "existing_checks": [
+        "research/packets/umbral_general_lean/verificar.py",
+        "research/packets/denominadores_intervalos/verificar.py",
+        "research/packets/menores_centrales/verificar.py",
+        "research/packets/paridad_simultanea/verificar.py",
+        "research/packets/rango_sin_segmentos/verificar.py",
+        "research/packets/segmentos_propios/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-377",
+      "author": "entropia_maximo",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "En [1,M] sea U de densidad δ y u_p la mayor densidad relativa de U en una progresión de paso p del intervalo. Para M^0.582<p≤M^0.5821 si todo u_p=1 la unión de una progresión por primo cabe en U. Se pueden variar los exponentes por encima de 1/(e−1).",
+      "question": "¿Puede una desigualdad de entropía controlar la suma sobre p de (u_p/p) log^+(u_p/δ) por una constante absoluta? Basta también que esa suma sea o(log(1/δ)) cuando δ tiende a cero. Intentar un límite incondicional para excluir la unión de densidad nula.",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Investigar un análogo de gran criba para las clases con ganancia logarítmica alta, usando los máximos frente a las fluctuaciones pequeñas. Se puede seleccionar, recortar, usar energía multiescala o cambiar el argumento con el objetivo de obtener directamente F_{a,b}>0. Un primer caso interesante sería uniformidad incluso por bandas diádicas tras normalización adecuada.",
+      "falsification": "La divergencia completa de la proyección por p para la uniforme sobre U no tiene por qué sumar O(1/δ), ya por las fluctuaciones pequeñas de U aleatorio. Tampoco basta sustituir la estimación buscada por una hipótesis equivalente. Contrastar con concentración en estructuras aritméticas y respetar los extremos.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02",
+        "research/packets/union_escalas/alcance.md": "e5b2446dd6d41dbff2722825c63565f435c0a1570c078221c6379202fd5287c5",
+        "research/packets/entropia_p/alcance.md": "c8715ad9bc84e0d36d9acdab26a1c45351654ecddee5afe92f5172f63292ea1f",
+        "research/packets/paso_primo/alcance.md": "da386f25389da7c3f7fc3ddfe90a75771486a1389d9d516f5d667b468f8874af",
+        "research/packets/espectro_farey/alcance.md": "d3d23c24f6b47c04d9f27c1900d39cb386002404f91c4ca70c4b940c583ca57d"
+      },
+      "existing_checks": [
+        "research/packets/umbral_general_lean/verificar.py",
+        "research/packets/union_escalas/verificar.py",
+        "research/packets/entropia_p/verificar.py",
+        "research/packets/paso_primo/verificar.py",
+        "research/packets/espectro_farey/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
@@ -6102,45 +6192,59 @@
       }
     },
     {
-      "id": "B-373",
+      "id": "B-375",
       "role": "producer",
+      "key": "ff00ec319adfc98e0f0912321532cd33024e9bcd43e8a9c4f6830ae965dd668f",
+      "worker": "desviacion_negativa",
+      "assigned": "2026-12-28T10:00:12+00:00",
+      "base": "4834047a9d6127af106e449a28f04b40070a92d3",
+      "head": "4834047a9d6127af106e449a28f04b40070a92d3",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 16,
+        "catalogue_revision": 361
+      }
+    },
+    {
+      "id": "B-376",
+      "role": "producer",
+      "key": "fe58c81d6292f31218ee5ede83ed85c070c799b62c89f9678507bc456aacc526",
+      "worker": "relaciones_enteras",
+      "assigned": "2026-12-28T10:00:12+00:00",
+      "base": "4834047a9d6127af106e449a28f04b40070a92d3",
+      "head": "4834047a9d6127af106e449a28f04b40070a92d3",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 16,
+        "catalogue_revision": 361
+      }
+    },
+    {
+      "id": "B-377",
+      "role": "producer",
+      "key": "b71912d71fc95f8e7535277ae7575d9782bd0ca51483204c69f23c70acb10726",
+      "worker": "entropia_maximo",
+      "assigned": "2026-12-28T10:11:03+00:00",
+      "base": "7544d8ae1dba75a019936b1a55fa75cf6eecad40",
+      "head": "7544d8ae1dba75a019936b1a55fa75cf6eecad40",
+      "versions": {
+        "state_version": 171,
+        "priority_revision": 16,
+        "catalogue_revision": 362
+      }
+    },
+    {
+      "id": "B-373",
+      "role": "reviewer",
       "key": "c588539096af0e520cc3dc24bd9abc6497c004dc2ae88ecd0a84a3e2488ee2c0",
-      "worker": "terceros_segmentos",
-      "assigned": "2026-12-28T09:05:45+00:00",
-      "base": "5c0167db11da6a3246f19b319959dc950a832c21",
-      "head": "5c0167db11da6a3246f19b319959dc950a832c21",
+      "worker": "lectura_terceros373",
+      "assigned": "2026-12-28T10:20:02+00:00",
+      "base": "49d7c00bfeebbca7f9e1fda4ffef592101bb34a5",
+      "head": "49d7c00bfeebbca7f9e1fda4ffef592101bb34a5",
       "versions": {
-        "state_version": 170,
-        "priority_revision": 15,
-        "catalogue_revision": 354
-      }
-    },
-    {
-      "id": "B-372",
-      "role": "reviewer",
-      "key": "b6de64c19e5f56bab44924cb9fac3c482fdf4bf348da1a4aa09d8b7bee4802b4",
-      "worker": "lectura_todos372",
-      "assigned": "2026-12-28T09:41:06+00:00",
-      "base": "b392f174c92cc755aa28d773cf6b69276e5d7e43",
-      "head": "b392f174c92cc755aa28d773cf6b69276e5d7e43",
-      "versions": {
-        "state_version": 170,
-        "priority_revision": 15,
-        "catalogue_revision": 356
-      }
-    },
-    {
-      "id": "B-370",
-      "role": "reviewer",
-      "key": "1d9dca9ce7fcdec42123f452ecea0b992767e76865090f91b553825266664933",
-      "worker": "lectura_optimo370",
-      "assigned": "2026-12-28T09:43:47+00:00",
-      "base": "ca80f3501d232b93f783052dc219243aaa9edb52",
-      "head": "ca80f3501d232b93f783052dc219243aaa9edb52",
-      "versions": {
-        "state_version": 170,
-        "priority_revision": 15,
-        "catalogue_revision": 357
+        "state_version": 172,
+        "priority_revision": 16,
+        "catalogue_revision": 362
       }
     }
   ],
@@ -14933,6 +15037,90 @@
         "research/packets/divisores_completos/verificar.py": "f24170cf9118cdd9d535c9a73a35b6b5cf6aabe616c518e1d3bf904b7c1bf357"
       },
       "next": "Revisar B-374 §§1–10 incluyendo la estimación de progresiones, excepciones de conductores, tamaño variable del cofactor, densidad decreciente sin tasa, simultaneidad y los dos niveles numéricos."
+    },
+    {
+      "id": "B-373",
+      "role": "producer",
+      "key": "c588539096af0e520cc3dc24bd9abc6497c004dc2ae88ecd0a84a3e2488ee2c0",
+      "worker": "terceros_segmentos",
+      "assigned": "2026-12-28T09:05:45+00:00",
+      "base": "5c0167db11da6a3246f19b319959dc950a832c21",
+      "head": "5c0167db11da6a3246f19b319959dc950a832c21",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 15,
+        "catalogue_revision": 354
+      },
+      "finished": "2026-12-28T09:59:52+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/terceros_segmentos/informe.md": "57c2859c4101fe4e3e4e1279c6925d7e1a00897f28bf8ce3c120bf6d88b5264d",
+        "research/packets/terceros_segmentos/verificar.py": "ad46fc986ee55b46cc15615dd7c0dfe24f08a0beb80cd4960fccf5a2198c9a56"
+      },
+      "next": "Revisar B-373, en particular la supresión de terceros comunes, el control relativo de pérdidas, los visitantes para muchas parejas disjuntas y la exigencia de ciclos."
+    },
+    {
+      "id": "B-370",
+      "role": "reviewer",
+      "key": "1d9dca9ce7fcdec42123f452ecea0b992767e76865090f91b553825266664933",
+      "worker": "lectura_optimo370",
+      "assigned": "2026-12-28T09:43:47+00:00",
+      "base": "ca80f3501d232b93f783052dc219243aaa9edb52",
+      "head": "ca80f3501d232b93f783052dc219243aaa9edb52",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 15,
+        "catalogue_revision": 357
+      },
+      "finished": "2026-12-28T10:05:22+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_optimo370/informe.md": "a6b2ce464560df24a4f24499211ba6625631854dadefdec9b1f9f97b7256778f",
+        "research/reviews/lectura_optimo370/control.py": "13b976e2ad9aeade3ff4430250691aad9d2b3cc59b42b11bc9f76437df02db89"
+      },
+      "next": "Favorable como prueba escrita a (1)–(51) con la corrección del argumento de (10) del §3 del dictamen. No demuestra una mejora general de 1/e."
+    },
+    {
+      "id": "B-372",
+      "role": "reviewer",
+      "key": "b6de64c19e5f56bab44924cb9fac3c482fdf4bf348da1a4aa09d8b7bee4802b4",
+      "worker": "lectura_todos372",
+      "assigned": "2026-12-28T09:41:06+00:00",
+      "base": "b392f174c92cc755aa28d773cf6b69276e5d7e43",
+      "head": "b392f174c92cc755aa28d773cf6b69276e5d7e43",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 15,
+        "catalogue_revision": 356
+      },
+      "finished": "2026-12-28T10:11:41+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_todos372/informe.md": "f2a7bc25e9be857b7b9f0be72190c1b3e32d4cf35436bff4a0988293f9e42d0c",
+        "research/reviews/lectura_todos372/control.py": "12926f8b4e3f75c13141eb4dd41f93beccebaad892a54b82ef95575d65d1ba5b"
+      },
+      "next": "Favorable como prueba escrita en los dominios de los §§1–11, con controles de §12. No demuestra una mejora general de 1/e."
+    },
+    {
+      "id": "B-374",
+      "role": "reviewer",
+      "key": "09fbf46acb28a0637f25aacf54450ee5ee68897ab995c254906091e37dcb516d",
+      "worker": "lectura_divisores374",
+      "assigned": "2026-12-28T10:04:55+00:00",
+      "base": "740358332fa2ace269e9e1e510b9126ea64d8f9a",
+      "head": "740358332fa2ace269e9e1e510b9126ea64d8f9a",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 16,
+        "catalogue_revision": 361
+      },
+      "finished": "2026-12-28T10:20:32+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_divisores374/informe.md": "1fb976ab802bbd3a3f8571ab273e81a1443b1d8961bb51a7579478be729559e1",
+        "research/reviews/lectura_divisores374/control.py": "d34d9646452bd94c41bbeb0fcb203c13673683e7b525637aaf62ef264e37e87c"
+      },
+      "next": "Favorable como prueba escrita en los dominios de §§1–10 y (1)–(13). No se ha refutado la existencia de las traslaciones."
     }
   ]
 }
