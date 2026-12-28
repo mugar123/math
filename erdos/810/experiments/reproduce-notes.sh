@@ -27,6 +27,10 @@ python3 -B review/entropy-check.py > outputs/scratch/entropy-review.txt
 diff -u outputs/entropy-review.txt outputs/scratch/entropy-review.txt
 python3 -B review/marked-check.py > outputs/scratch/marked-review.txt
 diff -u outputs/marked-review.txt outputs/scratch/marked-review.txt
+OPENBLAS_NUM_THREADS=1 python3 -B review/bilinear-check.py > outputs/scratch/bilinear-review.txt
+diff -u outputs/bilinear-review.txt outputs/scratch/bilinear-review.txt
+OPENBLAS_NUM_THREADS=1 python3 -B review/defect-check.py > outputs/scratch/defect-review.txt
+diff -u outputs/defect-review.txt outputs/scratch/defect-review.txt
 for testname in entropia_vecino bosque
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
@@ -39,7 +43,7 @@ do
     python3 -B "team/810/obstruccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/obstruccion/verificacion_$testname.txt" "outputs/scratch/$testname.txt"
 done
-for program in block_iteration commutators dual_neighbours marked_theta metric_lifts orientations pivots probe_matchings swap_entropy swap_lists tensor_rank tournament_cycles tournament_gap tournament_spectrum unbalanced_octahedra
+for program in bilinear_crossings block_iteration commutators dual_neighbours marked_defect marked_theta metric_lifts orientations pivots probe_matchings swap_entropy swap_lists tensor_rank tournament_cycles tournament_gap tournament_spectrum unbalanced_octahedra
 do
     log="${program//_/-}.txt"
     python3 -B "experiments/$program.py" > "outputs/scratch/$log"

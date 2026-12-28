@@ -1,0 +1,18 @@
+all families q 1 by row count [(0, 1), (1, 1)]
+all families q 2 by row count [(0, 1), (1, 6), (2, 4)]
+all families q 3 by row count [(0, 1), (1, 42), (2, 216), (3, 432), (4, 432), (5, 216), (6, 42)]
+accounting [('charged letters', 84), ('families', 2754), ('large groups', 288), ('owner triples', 666)]
+Hall margins for all size choices at n=17 by subset size [12, 10, 10, 10, 12, 14, 16, 0]
+lift 153 marks 23409 rows 11907 three-piece splits 0
+lift 154 marks 23716 rows 12227 three-piece splits 0
+lift 155 marks 24025 rows 12303 three-piece splits 0
+lift 156 marks 24336 rows 12501 three-piece splits 0
+lift 157 marks 24649 rows 12699 three-piece splits 0
+lift 158 marks 24964 rows 12897 three-piece splits 0
+lift 159 marks 25281 rows 13095 three-piece splits 0
+lift 160 marks 25600 rows 13293 three-piece splits 0
+lift 161 marks 25921 rows 13491 three-piece splits 0
+lift 154 marks 23716 rows 13905 three-piece splits 81
+individual matchings 4455
+order 4 samples 65536 injections 192 joint cases 12582912 deleted pairs 260256 duplicate tests 168
+additional horizontal pairs 24649 injection/discard choices 2085

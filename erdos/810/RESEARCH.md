@@ -316,3 +316,28 @@ El subagente de obstrucción ha formulado una construcción explícita para la c
 
 La [construcción por árboles](team/810/obstruccion/marcadas.md) resuelve la cuestión de capacidad de la nota sobre theta. Para q≥4 la independencia del producto fuerte de k copias alcanza q elevado a 2k. El [undécimo informe](review/marked.md) incluye, para q=4, las 2112 familias de tamaño 16 en la [enumeración](outputs/marked-review.txt). Como mínimo usan diez permutaciones en ese orden. El ejemplo de la nota para q≥5 emplea q² permutaciones en una coordenada, una por marca. Así no se obtiene la condición lineal del 810. El informe no cubre las nuevas cotas de número de filas ni la aplicación de las formas alternantes.
 
+
+## 04.25 UTC. Traslaciones bilineales de dimensión de salida lineal
+
+Envié a revisión una prueba para [traslaciones binarias](notes/bilinear-crossings.md) con hipótesis distintas de las del muestreo. Permite cualquier conjunto A de al menos $2^{\alpha n}$ filas en un espacio de n bits, elegido de forma adversarial. El cruce lleva x a $x+B(i,j)$, con $B$ bilineal alternante a valores en un espacio de $O(n)$ bits. Si se evitan exactamente todos los cruces entre filas distintas, la conclusión propuesta es que la densidad media tiende a cero. La aplicación a permutaciones con conmutadores centrales cubre, por ejemplo, acciones arbitrarias letra por letra de simetrías de un cuadrado, con una cantidad de filas tan pequeña como una potencia fija positiva del tamaño de la lista de palabras.
+
+Hay tres argumentos distintos. Primero se pasa a una restricción de las filas y del espacio de salida, controlando el sesgo sobre subespacios, el coste en entropía y la masa de Fourier en formas de rango bajo. Para decaimiento exponencial de la norma del operador de fases se usa el espectro aditivo de [Ben-Sasson, Lovett y Zewi](https://arxiv.org/abs/1111.5884) y el [teorema polinómico de Freiman–Ruzsa](https://arxiv.org/abs/2311.05762). Segundo, el [lema de momentos](notes/alternating-moments.md) intenta clasificar las relaciones de suma cero con masa apreciable. Además de la cota de cuarta potencia se necesita la casi igualdad en una desigualdad de entropías. El paso delicado elimina la dependencia de los subespacios respecto de las variables compartidas. Tercero, el [argumento de límite](notes/alternating-limits.md) usa productos de Wick y una rotación gaussiana para impedir un átomo en cero. Las [comprobaciones finitas](outputs/bilinear-crossings.txt) no sustituyen ninguno de los tres argumentos.
+
+El caso sin restricción de salida incluiría un problema de diferencias simétricas de grafos con lazos. Esta advertencia invalidó una primera idea que apelaba directamente a una extensión polinómica de densidad de Hales–Jewett sin justificar su disponibilidad. El siguiente paso es localizar si el enunciado general permite obtener traslaciones bilineales, o si se puede dar una versión del argumento con permutaciones fuera de los grupos de clase dos.
+
+
+## 04.44 UTC. Dos revisiones y límites de la cobertura
+
+El [duodécimo dictamen](review/bilinear.md) acepta las tres notas sobre formas alternantes después de una aclaración bibliográfica y de precisar la elección de representantes soportados literalmente en una clase lateral en cada índice. Esto último importa porque una perturbación de norma cuadrática pequeña sin restricción de soporte puede alterar el cuarto momento. Se conservan las versiones previas en `review/versions`. Las [comprobaciones independientes](outputs/bilinear-review.txt) incluyen 56 configuraciones excepcionales de cinco planos en dimensión cuatro y 1 638 400 parejas de marcas en productos de simetrías del cuadrado.
+
+La [nota sobre el número de filas](notes/marked-defect.md) de la rama de revisión de marcas recibió un [dictamen propio](review/defect.md), sin objeciones pendientes. Si $R(q)$ es el mínimo número de permutaciones que saturan las $q^2$ parejas de letra e imagen, se obtiene
+$$
+     \left(\frac{191+\sqrt{118401}}{256}-o(1)\right)q
+                 \le R(q)\le q\exp(O(\sqrt{\log q})).
+$$
+Con a lo sumo $2q$ filas faltan al menos $5q^2/208-O(q)$ parejas. La construcción superior usa diferencias de puntos en una retícula y niveles de productos escalares, con nueve tipos que permiten extender las inyecciones a permutaciones. Un bloque disperso que añade $o(q)$ letras puede forzar un coste superlineal para rellenar todas las parejas si se mantienen juntas las marcas de cada fila. No se descarta la posibilidad de una transformación que pueda retirar o dividir esas marcas. Imponer la saturación no está justificado por la densidad sola.
+
+Se reprodujeron las [salidas del segundo control](outputs/defect-review.txt) y todos los ensayos del guion de notas, y se cotejaron las 14 y 13 huellas de los dos informes. Ninguna de estas dos revisiones constituye una formalización.
+
+Siguiente intento. Estudiar una estimación de norma para tensores de representaciones de un grupo simple no abeliano fijo frente a leyes que no se concentren en clases laterales. El argumento previsto pasa por conjuntos de crecimiento subexponencial, interpolación por palabras del grupo y una cuestión sobre subespacios binarios casi cerrados bajo intersecciones. Una cota sobre medias de representaciones por sí sola no equivale a una cota sobre el operador de cruces.
+

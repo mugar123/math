@@ -1,0 +1,11 @@
+restriction instances=84 nontrivial kernels=64 restricted Fourier energies=3036 strict improvements=78
+four-bit exterior square: ranks [(0, 1), (2, 35), (4, 28)] ordered direct splits per full rank form 20
+blocks  fourth moment  sixth moment  squared norm of star square
+1 1 1 0
+2 2 4 1
+4 5/2 17/2 3/2
+8 11/4 23/2 7/4
+16 23/8 211/16 15/8
+64 95/32 3721/256 63/32
+256 383/128 60961/4096 255/128
+square symmetries: pairs with domains=16384 disjoint=5184

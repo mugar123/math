@@ -105,6 +105,33 @@ The [marked permutation graph](notes/marked-theta.md) has vertices $(\sigma,x)$,
 
 The number of different permutations is essential. For $q\ge5$ every permutation in this construction has a single mark. For $q=4$ the construction gives at most $2^k$ marks per row in the power. The original problem would require a positive fraction of $q^{2k}$ marks using only $O(q^k)$ permutations. This auxiliary result has no Lean verification.
 
+## Arbitrary sets of rows for binary translations
+
+Take a set $A$ of at least $2^{\alpha n}$ different $n$-bit words, where $\alpha>0$ is fixed. Let $B$ be an alternating bilinear map from pairs of $n$-bit words to $k$-bit words, with $k\le Cn$. For each $i\in A$ choose a domain $D_i$ of $k$-bit words. The [bilinear estimate](notes/bilinear-crossings.md) states that
+
+$$
+D_i\cap(D_j+B(i,j))=\varnothing\quad(i\ne j)
+\quad\Longrightarrow\quad
+\frac{1}{|A|2^k}\sum_{i\in A}|D_i|\longrightarrow0.
+$$
+
+The proof restricts the sets of rows and output words until the low rank Fourier terms satisfy a [moment bound](notes/alternating-moments.md). A [limit argument](notes/alternating-limits.md) then uses a Gaussian rotation to show that the average of the translated indicators cannot approach zero on a fixed positive fraction of the output words.
+
+One application allows rows acting independently on each letter of a word by symmetries of a square. The list of rows can have arbitrary dependencies and repetitions. Its length need only grow as a fixed positive power of the number of words. More generally the result applies when the permutation group modulo its centre is elementary abelian of exponent at most two and both the state space and the quotient have size at most polynomial in the number of rows. These assumptions are absent in problem 810. The [twelfth review](review/bilinear.md) covers the three notes and [finite checks](outputs/bilinear-crossings.txt). These results have no Lean verification.
+
+## How many rows can carry every mark?
+
+On $q$ letters let $R(q)$ be the minimum number of permutations needed to mark every pair $(x,z)$ as $(x,P_i x)$ under the disjointness condition $P_iD_j\cap P_jD_i=\varnothing$ for $i\ne j$. The [counting argument and lattice construction](notes/marked-defect.md) give
+
+$$
+\left(\frac{191+\sqrt{118401}}{256}-o(1)\right)q
+ \le R(q)\le q\exp\big(O(\sqrt{\log q})\big).
+$$
+
+The coefficient on the left exceeds $2.09$. With at most $2q$ permutations one can mark at most $203q^2/208+O(q)$ pairs. The note also gives an example in which filling missing pairs while keeping the old marks together in their rows would require a superlinear number of rows. The [thirteenth review](review/defect.md) checks the proofs and provides [independent tests](outputs/defect-review.txt).
+
+For 810 it would suffice to cover a fixed positive fraction of the pairs using $O(q)$ rows for every sufficiently large $q$. The upper bound has an extra factor and the lower bound still permits linear growth. These results have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -125,6 +152,8 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check product crossings and the theta certificates independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/product-check.py` | Python 3 and NumPy |
 | Check the cube and information arguments independently | `python3 -B review/entropy-check.py` | Python 3 with assertions enabled |
 | Check the marked permutation constructions independently | `python3 -B review/marked-check.py` | Python 3 with assertions enabled |
+| Check the bilinear and moment calculations independently | `python3 -B review/bilinear-check.py` | Python 3 with assertions enabled |
+| Check the bounds on the number of rows independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/defect-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 

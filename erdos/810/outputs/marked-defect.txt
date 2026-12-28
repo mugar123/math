@@ -1,0 +1,10 @@
+counting tests [('families', 944), ('one', 3712), ('positive_bound', 1), ('three_or_more_others', 323), ('three_with_owner', 697), ('two_with_owner', 1665), ('two_without_owner', 808)]
+Hall subsets across all remainders at n=17 20655
+direct q k m 153 2 5 marks 23409 rows 14499 distinct 14499 largest domain 17
+direct q k m 154 3 3 marks 23716 rows 10395 distinct 10395 largest domain 18
+direct q k m 161 5 2 marks 25921 rows 10305 distinct 10305 largest domain 18
+split q k m 154 3 3 marks 23716 rows 11403 distinct 11403 largest domain 9
+cyclic tests n 3 candidates 24 selection checks 12288
+cyclic tests n 4 candidates 192 selection checks 0
+cyclic tests n 5 candidates 1520 selection checks 0
+cyclic tests n 6 candidates 13290 selection checks 0

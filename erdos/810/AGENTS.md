@@ -80,3 +80,10 @@ El [décimo dictamen](review/entropy.md) de `/root/review_entropy` acepta la ver
 
 El [undécimo informe](review/marked.md) de `/root/review_marked` acepta la [construcción por árboles](team/810/obstruccion/marcadas.md) del investigador de obstrucción. Las cotas cuantitativas adicionales que está investigando el revisor se guardan por separado y requieren su propio dictamen. Para las notas sobre formas alternantes se reserva una plaza de revisión independiente, sin comunicar al revisor una valoración previa del argumento.
 
+
+## Cruces bilineales y número de filas para saturar
+
+El [duodécimo informe](review/bilinear.md) de `/root/review_bilinear` acepta las tres notas del principal sobre formas alternantes tras precisar las referencias y la elección de representantes en las clases laterales. El [decimotercer dictamen](review/defect.md) de `/root/review_defect` acepta la [nota](notes/marked-defect.md) que escribió `/root/review_marked` sobre el número de filas necesario para cubrir todas las marcas. Las dos revisiones fueron independientes de los autores y sin historial. La verificación en Lean sigue cubriendo solo el primer artículo.
+
+El orquestador retoma el problema completo y la coordinación con las ramas de construcción y de obstrucción. El principal investiga la extensión de las estimaciones de cruces a permutaciones de alfabetos no conmutativos, la estructura de subgrupos aproximados en potencias de grupos finitos y la diferencia entre cobertura completa y densidad positiva. Eliminar las restricciones adicionales continúa siendo esencial.
+

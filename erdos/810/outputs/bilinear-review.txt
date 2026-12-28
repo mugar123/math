@@ -1,0 +1,18 @@
+exterior 4 rangos [(0, 1), (2, 35), (4, 28)] proyecciones 4288 espacios E 67 descomposiciones [(2, 2, 20)]
+relaciones de cinco planos 56 subespacios para (8) [(3, 840), (4, 56)]
+exterior 5 rangos [(0, 1), (2, 155), (4, 868)] proyecciones 382976 espacios E 374 descomposiciones [(2, 2, 20)]
+exterior 6 rangos [(0, 1), (2, 651), (4, 18228), (6, 13888)] proyecciones 22600 espacios E 2825 descomposiciones [(2, 2, 20), (2, 4, 336)]
+desplazamientos, leyes y bases 183680
+información de aristas y regla del pegado 1512
+submodularidad condicional 6144 pasos de pendientes 45
+fases, trazas 1834 pasos de espectro 7336 promedios sobre clases laterales 36680
+42 formas, términos del operador 172032 traslaciones de filas 68880 energías 16800 ganancias estrictas 7812
+semilla 8101228, autocorrelación 84 64 3036 78
+costes de la tercera operación 2721
+momentos de signos y norma de la componente de rango cuatro, 1 a 256
+productos de Wick, coeficientes dominantes [6, -1, 72, -29, 548, 508, 160, -408, -10884, -19360, 384, 0, -2736, -20088, 0, 5764]
+grupo 8 centro 2 órbitas del derivado [2, 2] pares de marcas 1024
+cuadrado, pares con dominios 16384 admisibles 5184
+grupo 64 centro 4 órbitas del derivado [2, 2, 4, 4, 4, 4] pares de marcas 1638400
+códigos de grafos, pares 1048576 diferencias prohibidas 15360
+salida original reproducida byte a byte
