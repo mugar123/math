@@ -4,6 +4,8 @@
 
 Sesión del 28 de diciembre de 2026, 17:44:19 a 18:14:19 UTC. La investigación continúa en `research` con cuatro participantes de Codex y revisión cruzada. La cota general verificada sigue en $`1/e`$.
 
+**Continuación del ensayo.** [Retornos de una clase en toda la fila](retornos/README.md) reúne las nuevas pruebas, los límites del modelo y el [cotejo de los certificados de Martini](retornos/contraste/README.md).
+
 ## Decisión de los cuatro participantes
 
 **Cerrar este ensayo.** No se demostró $`Q\le0.75V`$ ni se encontró un contraejemplo con una clase fija por primo. La referencia universal sigue siendo $`Q\le2V`$. La aportación principal es haber reducido lo que hace falta demostrar para mejorar $`1/e`$.
