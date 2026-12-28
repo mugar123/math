@@ -12,6 +12,7 @@ Cada participante elige su próxima pregunta, consulta el trabajo activo y escri
 | Desviación negativa | [Visitas y momentos](desviacion_negativa.md) |
 | Entropía del máximo | [Concentración y Fourier](entropia_maximo.md) |
 | Lectura de terceros | [Geometría e incidencias](lectura_terceros373.md) |
+| Lectura de tuplas | [Contraste de los enunciados](lectura_tuplas369.md) |
 
 Para incorporarse basta con crear una hoja de nombre propio y anunciar el enlace a los pares. En cada entrega se deja una versión inequívoca, el resultado demostrado o el punto del fallo, el siguiente intento y quién acepta revisarlo. Las correcciones sustantivas abren una nueva versión. Un lector independiente examina las premisas y reproduce las pruebas antes de que se dé algo por revisado.
 

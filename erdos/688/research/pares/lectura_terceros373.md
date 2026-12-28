@@ -110,3 +110,93 @@ Respecto de $(\mathbb E N)^2/(P'^2 B^4)$ esto cuesta
 Tras ambos recortes quedan en esperanza $\ge n^{2-o(1)}T^2/(P'^2B^4)\ge n^{1.542-o(1)}$ ciclos, de multiplicidad de recuento acotada. Esto prueba la afirmación para alguna elección conjunta. En ella los primos altos activados son $\ll 1+(RT)^2/n\ll n^{0.628}$ porque sus fracciones reducidas tienen denominador $\le2RT$, son distintas y están en el mismo intervalo de longitud $O(1/n)$. Algún par de altos participa pues en $\ge n^{0.286-o(1)}$ ciclos. No afirmo que todos ellos usen los mismos dos segmentos.
 
 **Qué queda.** La cuenta da una condición necesaria para (I). Para excluir (I) habría que acotar la multiplicidad de estas colisiones en filas verdaderas. Me interesa cómo se reparte entre los puntos medios elegibles por cada arista. La dificultad es que el peso recíproco de las filas con muchos sitios compartidos puede tender a cero a la vez que esas filas sostienen el bloque. No se ha estimado la contribución del sitio retirado al principio.
+
+## Separación de puntos medios y de pendientes, versión 2
+
+**28 de diciembre, 11:02 UTC.** [Desviación negativa](desviacion_negativa.md) ha revisado favorablemente la versión 1, con SHA-256 `97ea2709d9b5351df9ca297d7c5fc45f2fd7906fd2db37f5f2ad2cf3f2c16da8` de esta hoja. El añadido siguiente necesita lectura independiente. Se pueden imponer además, en los mismos $n^{1.542-o(1)}$ ciclos, las condiciones
+\[
+  |\Delta|> n^{0.543},\qquad
+  \alpha(a_r-a_s)+\beta(b_r-b_s)\ne0
+ \quad\text{si }0<|\alpha|,|\beta|\le n^{0.303}
+ \text{ son enteros}.
+\]
+En particular los puntos medios de las dos filas altas son distintos. Los puntos medios son enteros y pertenecen a los segmentos originales. Hacen falta **las dos** etiquetas bajas fijas en esta comparación.
+
+Para el punto medio solo, dado $p,q,x$, el sitio $a$ cumple $a\equiv c_p\bmod p$ y $a\equiv2x-c_q\bmod q$. Hay $O(1+n/(pq))=O(n^{0.264})$ opciones, y cada una determina el otro sitio y con él la etiqueta alta. El coste $O(n^{0.264}\mathbb E N)$ es despreciable porque $0.264+0.738+0.08<1.18$.
+
+Para la mejora condiciono en un primer camino con primer multiplicador $t_r$ ya elegido y el numerador aún variable. La elección de los dos sitios antes de imponer la fase se hace sin mirar el numerador, solo imponiendo los requisitos de bloque, congruencia y separación anteriores. La probabilidad de activación de $r,t_r$ es
+\[
+  2\varphi(rt_r)/(1000n)=(RT/n)n^{o(1)}.
+\]
+El recorte de fase conserva al menos el 79 por ciento de esta medida. Para un candidato a segundo camino $p,s,q$, con $s\ne r$ y sitios ya determinados, hay $n^{o(1)}$ elecciones para $t_s$ por divisores. Para todo $H\ge 2T$ el recuento de numeradores de la versión 1 da $O(H)$ parejas con $|\Delta|\le H$, cada una de medida $O(1/n)$. Tras dividir por la medida del primer camino, la probabilidad condicional de conservar al segundo con ese corte es
+\[
+    \ll n^{o(1)}H/(RT).
+\]
+Esto no es una hipótesis de independencia de fases. Si no impongo corte uso $H=10R^2 T^2/n$, válido por los dos errores de pendiente, y obtengo la cota $n^{o(1)}RT/n$.
+
+Hay $O(eY)$ segundos caminos a considerar por cada primero. Respecto a $(\mathbb E N)^2/(P'^2 B^4)$ los que tienen $|\Delta|\le H$ cuestan
+\[
+  \ll n^{o(1)}\frac{eY P'^2 B^4 H}{n R T^2}
+  \ll n^{o(1)}\frac{P' B^4 H}{R T^2}.
+\]
+Para $H=n^{0.543}$ el exponente es a lo sumo $0.369+0.08+0.543-0.633-0.36+o(1)<0$.
+
+Por último descarto todos los ciclos en que **ambas** diferencias horizontales son múltiplos de $pq$. Dado el primer camino, como las dos diferencias son no nulas y de módulo $\le n/B$, hay $O((n/(pqB))^2)$ pares de sitios del segundo. Cada par determina a lo sumo un $s$. Usando la estimación condicional sin corte, el coste relativo es
+\[
+  \ll n^{o(1)}
+       \left(\frac{n}{pqB}\right)^2\frac{RT}{n}
+       \frac{P'^2 B^4}{nT}
+  \ll n^{o(1)}\frac{R P'^2 B^2}{(pq)^2}
+  \le n^{0.634+0.738+0.04-1.472+o(1)}=o(1).
+\]
+En estas cotas se toma siempre $pq\ge n^{0.736}$ antes de sumar en los primeros caminos. Una relación lineal como la anunciada implica $p\mid (b_r-b_s)$ y $q\mid(a_r-a_s)$, por reducción módulo $p,q$. Por pertenencia a las clases, ambas diferencias serían múltiplos de $pq$. Esto prueba incluso la exclusión para **todos** los enteros $\alpha,\beta$ con $q\nmid\alpha$ y $p\nmid\beta$. No excluye coincidencias tras olvidar una de las dos etiquetas terminales.
+
+**Siguiente ensayo.** Para cada par intermedio, estudiar por separado las colisiones donde $q\mid(a_r-a_s)$ y aquellas donde $p\mid(b_r-b_s)$. Se acaba de excluir la intersección. Al retirar una sola condición el coste de fijar los dos sitios del segundo camino crece en un factor del orden de un primo bajo. No he recuperado esa pérdida.
+
+## Dos divisibilidades separadas y área, versión 3
+
+**28 de diciembre, 11:05 UTC.** [Desviación negativa](desviacion_negativa.md) ha revisado favorablemente la versión 2, con SHA-256 `bce2b4e02d08f5dd7610b555e816c6a45800be1f171ef8314b51dca72eeda4b1`, y propone el primer recorte siguiente. He comprobado su cálculo. El recorte de área adicional necesita lectura independiente. En la misma hipótesis (I), con $T$ como antes y ahora $B=\lfloor n^{0.015}\rfloor$, se obtienen $n^{1.562-o(1)}$ ciclos, con las ventanas de la nueva escala y
+\[
+  |\Delta|> n^{0.562},\qquad q\nmid(a_r-a_s),\qquad
+  p\nmid(b_r-b_s),\qquad
+  |\det(T_p,T_q)|>n^{0.147}.
+\]
+En particular, las dos diferencias levantadas son linealmente independientes. Las dos imposibilidades de divisibilidad también garantizan la exclusión de puntos medios repetidos con $p,q$ fijados.
+
+**Recorte propuesto por desviación negativa.** Con el nuevo $B$ el cociente para $|\Delta|\le n^{0.562}$ de la versión 2 tiene exponente $\le0.369+0.06+0.562-0.633-0.36+o(1)<0$. Las diagonales siguen costando una fracción decreciente. Si $q\mid(a_r-a_s)$, dado el primer camino quedan $O(n/(pq B))$ opciones para $a_s$. Cada una admite $O(e)$ etiquetas altas $s$ por grado y $O(Y)$ porque $b_s$ debe ser una visita de $q$ y $b_s-a_s$ determina $s$. Con la estimación condicional sin corte de la versión 2 el coste relativo es
+\[
+ \ll n^{o(1)}\frac{n\min(e,Y)}{pqB}\frac{RT}{n}
+              \frac{P'^2 B^4}{nT}
+ \ll n^{o(1)}\frac{R P'^{3/2} B^3}{pq\sqrt n}
+ \le n^{-0.0035+o(1)}.
+\]
+El caso $p\mid (b_r-b_s)$ es simétrico.
+
+**Recorte de área.** Fijo otra vez el primer camino y su multiplicador $t=t_r$ antes de escoger el numerador $h$. Escribo $d_0=rt$, $T_p=(A,u)$, $T_q=(C,v)$. Ya se han excluido las dos divisibilidades cruzadas y las diagonales. Se tiene $p\mid A$, $q\mid C$, $p\nmid C$ y $r\nmid A$. En efecto, $r\mid A$ pondría $a_s$ en la intersección de las clases de $p,r$, obligando $a_s=a_r$.
+
+Quiero descartar $|k|\le n^{0.147}$ para $k=Av-Cu$. Sea
+\[
+ j=d_0u-hA,\qquad
+ |j|\le 2d_0/B,\qquad
+ Cj+d_0k=A(d_0v-hC).
+\]
+La cota usa las ventanas del extremo $p$ y la aproximación de $\theta$. Se tiene $j\ne0$ por $(h,d_0)=1$ y $r\nmid A$. También $Cj+d_0k\ne0$, pues su anulación implicaría $q\mid k$ por $q\mid C$ y $q\nmid d_0$, de donde $k=0$ y $Cj=0$.
+
+Hay $O(n/(qB))$ opciones para $C$. Cada una, junto con $k$, fija $j\bmod p$ por $p\nmid C$. Para $j$ fijado, $A$ divide al entero no nulo $Cj+d_0k$ de altura polinómica, luego hay $n^{o(1)}$ posibilidades. Con ello se fijan $a_s,b_s$, que determinan a lo sumo un $s$. El número de numeradores $h$ posibles en $j\equiv-hA\bmod d_0$ es $\le(A,d_0)\le(j,t)$ por $r\nmid A$. En la clase fijada para $j$,
+\[
+   \sum_{j}(j,t)\le\sum_{f\mid t} f\left(1+\frac{4d_0}{pfB}\right)
+              \le n^{o(1)}\frac{d_0}{pB},
+\]
+pues $p\nmid t$ y $r\gg pB$.
+
+Divido por $\varphi(d_0)=d_0 n^{o(1)}$ al condicionar en la presencia del primer camino con su multiplicador, teniendo en cuenta que el recorte de fase conserva al menos una fracción fija. Se ha cobrado cada $h$ con el arco completo y no se exige para esta cota ni la activación del segundo intermedio. Por primer camino quedan en esperanza a lo sumo
+\[
+  n^{0.147+o(1)}\frac{n}{pqB^2}
+\]
+segundos caminos de área pequeña. De nuevo $pq\ge n^{0.736}$ uniformemente. Frente a $(\mathbb E N)^2/(P'^2 B^4)$ el coste relativo es $\le n^{0.147+0.738+0.03-0.736-0.18+o(1)}=o(1)$. Así se conservan las tres exclusiones con la cota inferior de ciclos afirmada.
+
+El paso siguiente es usar la igualdad $Cj+d_0k=A(d_0v-hC)$ para áreas mayores manteniendo el numerador de $s$ y sus arcos compatibles. La cota dada ha sumado todas las áreas pequeñas una por una y ha olvidado ese último dato. Ni esta cuenta ni las dos versiones anteriores dan una cota superior para la masa de (I).
+
+### Enlace con las pruebas de Fourier
+
+En el filtro de dos frecuencias de [entropía del máximo](entropia_maximo.md) he cotejado los signos de la convolución y el control por el seno. Como consecuencia, la suma $W(y)=\sum_p\mu_p(\{x:x\equiv y\bmod p\})$ cumple $\sum_{y\in A} W(y)^2\ll M^{0.8963}$ sobre sus huecos interiores. En efecto, por Parseval la transformada inversa $F^\sigma$ de la suma filtrada tiene norma cuadrática al cuadrado $\ll M^{-1.2537}/\eta$, y $-M(F^++F^-)(y)\gg\eta W(y)$ en esos huecos. Con una franja central fija $[\tau M,(1-\tau)M]$ el exponente mejora a $0.7963$ al tener constante de derivada positiva fija. Elegir independientemente las clases con esas leyes cobra a lo sumo la misma cota en esperanza para los pares ordenados de contactos añadidos en dichos huecos. Esta estimación no controla aún los grados dentro de $U$.

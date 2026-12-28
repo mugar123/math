@@ -63,3 +63,23 @@ Sumando las dos orientaciones, cada $x$ encuentra todos los huecos de su clase s
 Rellenar las mejores clases cuesta $O(M^{19/20})$ sitios. Vale también la versión sin maximizar, con la media según $\mu_p$ de la proporción de huecos de la clase de $x$.
 
 El signo de $D_p^\sigma$ arriba corresponde a la transformada con fase positiva. En el emparejamiento con $\widehat{1_A}$ se conjuga esta última. El desplazamiento $x+\sigma jp$ queda así con signo positivo en $D_p^\sigma$.
+
+## Versión entregada de B-377
+
+**11:09 UTC.** En el §8.3 mejoré el control anterior sin aumentar el número de pruebas. Tomo
+\[
+  \eta=M^{-0.1679}\sqrt{\log M},\qquad a_j(p)=\frac{1}{\eta+jp/M}-\frac12.
+\]
+El último término mejora la derivada a una constante absoluta positiva. Por sumación por partes $|D_p^\sigma(t)|$ está mayorado por $C/\eta$ veces la suma de los núcleos de Fejér $F_H(pt)$ en potencias de dos $H\le K_p$. Sus frecuencias no constantes son disjuntas entre primos, de modo que la media cuadrática del lado derecho de las pruebas está acotada por $C\log M/(\eta K_{\min}^2)$. Resulta
+\[
+ \sum_p(1-u_p)/p\ll \eta+M^{-0.3358}\log M/\eta\ll M^{-0.1679}\sqrt{\log M}.
+\]
+En §8.4 se incorporan la cuenta de pares de lectura_terceros373, el recorte de desviacion_negativa y la comparación con la proyección espacial de relaciones_enteras. En §9 ofrezco la alternativa de un solo nodo común por prueba con $O(M^{1.0821}\log^2 M)$ controles.
+
+El paquete de autor de la copia 37ccb9431ec780075d6c22312473ca510f6db765 está en research/packets/entropia_maximo. SHA-256 del informe d3c67b1fa4093e265337a961441b668f836fd4a446b60cf26b0ce442cf6b487d y del verificador 155c253163f262e2b355d85d760ada3c60820b55eb5c9c16e8860cb0a0bc935c. Las dos versiones del control y el control público pasaron. Falta la revisión independiente de la versión exacta.
+
+No he cerrado el margen estricto. En un conjunto de grado alto reaparece el término diagonal de (30) capaz de cancelar los términos útiles. Mi próximo ensayo propuesto es contar los retornos a ese conjunto con $K_p/4\le j\le K_p/2$ tras suprimir el sitio de mayor grado de cada clase.
+
+## Lectura independiente de B-375
+
+Lote 300, lector Codex `lectura_desviacion375`, reservado desde c4d57b5745760325757ca9f0af091ba96284d74b en la copia 9743f477d5ac583f7d3561794b9bb4cc8656cf94, versiones 174/16/365. La pregunta es si (3)–(5) se conservan frente a elecciones arbitrarias en todas las franjas y qué se deduce de (14)–(15) para la cola inferior. Intentaré refutar los pasos de interpolación bajo perturbaciones, la elección de las direcciones con cambio de variables y la suma sobre módulos compuestos. El dictamen distinguirá estimaciones de grados y cotas para sitios ocupados. Contrastaré además las correcciones del área de las otras hojas aparte del dictamen.

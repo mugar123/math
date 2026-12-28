@@ -1,12 +1,12 @@
 # Auditoría de Lean · Erdős 688
 
-**2631 teoremas públicos en 540 módulos** con `leanprover/lean4:v4.36.0`.
+**2676 teoremas públicos en 550 módulos** con `leanprover/lean4:v4.36.0`.
 
 El script [auditar.py](auditar.py) recompila cada fuente con los avisos tratados como errores y pide a Lean la lista de axiomas de cada teorema público. Rechaza dependencias distintas de `propext`, `Classical.choice` y `Quot.sound`. Cada módulo incluye el SHA-256 de la fuente comprobada.
 
 Este informe comprueba las declaraciones escritas. Las implicaciones condicionales conservan sus hipótesis. Las conjeturas que solo se han definido como proposiciones no se cuentan entre los teoremas.
 
-La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemático está en [RONDA_32.md](RONDA_32.md).
+La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemático está en [RONDA_33.md](RONDA_33.md).
 
 ## [APMass.lean](APMass.lean)
 
@@ -6071,6 +6071,121 @@ La ejecución completa se reproduce con `bash verificar.sh`. El resumen matemát
 | [`Erdos688.Local.dyadic_prime_sq`](TripleWindow.lean#L25) | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Erdos688.Local.dyadic_odd`](TripleWindow.lean#L39) | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Erdos688.Local.dyadic_unique`](TripleWindow.lean#L47) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [TupleBlocks.lean](TupleBlocks.lean)
+
+`54bccc06e8d6fc86790887329cc2b8a40a0a93e80bab775c1fe102cc7bafd1cd`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Tuple.mem_block`](TupleBlocks.lean#L21) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.mono_block`](TupleBlocks.lean#L27) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.divide_block`](TupleBlocks.lean#L33) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.split_block`](TupleBlocks.lean#L44) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.prime_allowed`](TupleBlocks.lean#L63) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.first_count`](TupleBlocks.lean#L71) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [TupleDiameter.lean](TupleDiameter.lean)
+
+`623cffe41ef8c6c22dd08f3f1a6d492ca84dd471c87a8a650ffa71fe9773f577`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Tuple.large_card`](TupleDiameter.lean#L17) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.upper_of_diameter`](TupleDiameter.lean#L42) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [TupleGap.lean](TupleGap.lean)
+
+`38db39440098a89b26518787feb722f4595e5e26f34cb38130227a7940d04090`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Tuple.limit_of_upper`](TupleGap.lean#L15) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.numeric`](TupleGap.lean#L23) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.strict_of_upper`](TupleGap.lean#L39) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.strict_of_diameter`](TupleGap.lean#L47) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.short_tuples`](TupleGap.lean#L53) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [TupleMoments.lean](TupleMoments.lean)
+
+`0c9326d904a7fa6a3afa3a87e6bb9744c5bc2ab896fdb42a727d5db3c99d5555`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Tuple.small_cut`](TupleMoments.lean#L14) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.mean_bounds`](TupleMoments.lean#L18) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.variance_bound`](TupleMoments.lean#L51) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.barrier_floor`](TupleMoments.lean#L71) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [TupleQuadratic.lean](TupleQuadratic.lean)
+
+`1bf2f7ab5aad0340cb2fbf6f32f6f2a8f6f52a4dd9fc588e53d1c8f629cdfe5a`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Tuple.score_identity`](TupleQuadratic.lean#L26) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.barrier_identity`](TupleQuadratic.lean#L34) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.barrier_empty`](TupleQuadratic.lean#L46) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.score_nonpos`](TupleQuadratic.lean#L51) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.barrier_nonpos`](TupleQuadratic.lean#L57) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.score_floor`](TupleQuadratic.lean#L69) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [TupleShift.lean](TupleShift.lean)
+
+`cebda21a455a35343fcea960c177a6a48933f388b14085db790333c3dd7a301e`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Tuple.mem_hits`](TupleShift.lean#L17) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.hits_total`](TupleShift.lean#L22) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.shift`](TupleShift.lean#L36) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.omits_middle`](TupleShift.lean#L47) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.sift`](TupleShift.lean#L63) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [TupleSieve.lean](TupleSieve.lean)
+
+`1bcd062842e23e8b487feaead6ac7cb5579a4a49d45be2ff921010067e3b3d5c`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Tuple.mem_small`](TupleSieve.lean#L31) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.omits_subset`](TupleSieve.lean#L35) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.retain_nonneg`](TupleSieve.lean#L40) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.keep_one`](TupleSieve.lean#L45) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.keep`](TupleSieve.lean#L65) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [TupleStep.lean](TupleStep.lean)
+
+`f7cb5345a3e0681b114f15b8e6c8ef5e9c866f91d81f485d561ef8dda6dcc92a`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Tuple.bound_large`](TupleStep.lean#L18) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.retain_step`](TupleStep.lean#L30) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.bound_step`](TupleStep.lean#L37) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.all_bound`](TupleStep.lean#L67) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.one_bound`](TupleStep.lean#L92) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [TupleTransfer.lean](TupleTransfer.lean)
+
+`984bce93964a327dc0323a5a2697246993fe0cac7d267ed18928985189470d70`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Tuple.omits_above`](TupleTransfer.lean#L14) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.omits_band`](TupleTransfer.lean#L22) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.transfer`](TupleTransfer.lean#L34) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.occupied`](TupleTransfer.lean#L56) | `Classical.choice`, `Quot.sound`, `propext` |
+
+## [TupleWindow.lean](TupleWindow.lean)
+
+`88d47da2fce95dc473fca5a1fff4826232121f913fc15b9498cc896874eafd3f`
+
+| Declaración | Axiomas |
+|---|---|
+| [`Erdos688.Tuple.window`](TupleWindow.lean#L16) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.log_barrier`](TupleWindow.lean#L53) | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Erdos688.Tuple.empty_bound`](TupleWindow.lean#L76) | `Classical.choice`, `Quot.sound`, `propext` |
 
 ## [UpperConflict.lean](UpperConflict.lean)
 

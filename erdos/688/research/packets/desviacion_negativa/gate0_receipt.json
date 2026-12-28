@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "28cb43c5c831a59994d286246a451e43eb8cd9b9332377996b57a299984546c4",
+  "status": "pass",
+  "stdout_bytes": 249,
+  "stdout_sha256": "97166ba2c4d2dd57c81910c3ad1e256bd7c28266b0cb48fe6a969afa6e3dd0c4",
+  "stdout_tail": "CONTROL_OK grupos (3714, 2240, 11, 75, 50, 225) filas (214914, 140415, 90, 6006) pesos (448, 448) aproximaci\u00f3n (5, 243, 2) anclas (352, 6083, 4719, 2157, 2157, 35840) listas (4, 240, 145, 37, 24, 568) frecuencias (330, 30, 62, 104976, 1014, 11744)\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.279
+}

@@ -1,6 +1,6 @@
 name = "erdos688"
 version = "0.1.0"
-defaultTargets = ["FixedSlice", "FixedTotal", "FixedHead", "FixedFactorial", "FixedCriterion", "FixedLog", "FixedCost", "FixedLift", "FixedDivisor", "RowFractionNumbers", "RowFractionPowers", "RowFraction", "RowFractionTail", "RowFractionProfile", "RowFractionCut", "RowFractionLoss", "RowFractionRows", "RowFractionBands", "SeventhResult", "SeventhLoss", "SeventhCubes", "SeventhBlocks", "SeventhProduct", "SeventhTail", "SeventhCompletion", "WideExact", "WideLast", "WideMiddle", "WideThirteen", "WidePrice", "TableExact", "TablePrices", "TableEleven", "TableSeven", "SevenExact", "SevenPrices", "SevenCovers", "PriceMore", "PriceBranch", "PriceLift", "PriceExact", "PriceBlocks", "PriceCover", "PriceWindow", "PriceLeaf", "PricePrime", "PriceOrder", "PriceCyclic", "PricePack", "CoverRecords", "CoverData", "CoverCut", "CoverMask", "ArcLine", "ArcModel", "ArcCounts", "ArcRigidity", "ArcParameters", "EdgeTrim", "SieveSlice", "CutEstimateScale", "PassRange", "MobileTrim", "SieveMass", "ShortSieve", "AbelPrime", "PrimeMass", "JumpPrice", "MixTransfer", "GapResult", "DualCut", "UpperWitnessNumbers", "HarmonyBarrier", "FirstTarget", "PriceTarget", "RecoverCriterion", "MenuTarget", "SieveConclusion", "AnchorCriterion", "AnchorTail", "AnchorTranslation", "ElevenSets", "TenSets", "CrossCut", "RowMass", "DilationNumber", "ScaleFrequency", "RecycleThreshold", "UpperGap", "WeightedLimit", "OutsideBalance", "ShiftLimit", "DenseResult", "ParityLimit", "TierResult", "ForecastChoice", "ProposalRounds", "SampleChain", "RampResult", "GridNeighbor", "CenterUniform", "CenterParity", "CriticalMiddle", "Exact71", "BandLoss", "TripleUnion", "LongUnion", "APModerate", "Baseline", "EnergyColor", "FixedExample", "FixedLower", "FixedUnion", "LocalReduction", "LocalThreshold", "MomentBarrier", "RedundancyBound", "SixCenters", "TripleBound", "concentracion.Aligned", "concentracion.TriangleCRT"]
+defaultTargets = ["TupleGap", "TupleDiameter", "TupleTransfer", "TupleShift", "TupleStep", "TupleWindow", "TupleBlocks", "TupleMoments", "TupleQuadratic", "TupleSieve", "FixedSlice", "FixedTotal", "FixedHead", "FixedFactorial", "FixedCriterion", "FixedLog", "FixedCost", "FixedLift", "FixedDivisor", "RowFractionNumbers", "RowFractionPowers", "RowFraction", "RowFractionTail", "RowFractionProfile", "RowFractionCut", "RowFractionLoss", "RowFractionRows", "RowFractionBands", "SeventhResult", "SeventhLoss", "SeventhCubes", "SeventhBlocks", "SeventhProduct", "SeventhTail", "SeventhCompletion", "WideExact", "WideLast", "WideMiddle", "WideThirteen", "WidePrice", "TableExact", "TablePrices", "TableEleven", "TableSeven", "SevenExact", "SevenPrices", "SevenCovers", "PriceMore", "PriceBranch", "PriceLift", "PriceExact", "PriceBlocks", "PriceCover", "PriceWindow", "PriceLeaf", "PricePrime", "PriceOrder", "PriceCyclic", "PricePack", "CoverRecords", "CoverData", "CoverCut", "CoverMask", "ArcLine", "ArcModel", "ArcCounts", "ArcRigidity", "ArcParameters", "EdgeTrim", "SieveSlice", "CutEstimateScale", "PassRange", "MobileTrim", "SieveMass", "ShortSieve", "AbelPrime", "PrimeMass", "JumpPrice", "MixTransfer", "GapResult", "DualCut", "UpperWitnessNumbers", "HarmonyBarrier", "FirstTarget", "PriceTarget", "RecoverCriterion", "MenuTarget", "SieveConclusion", "AnchorCriterion", "AnchorTail", "AnchorTranslation", "ElevenSets", "TenSets", "CrossCut", "RowMass", "DilationNumber", "ScaleFrequency", "RecycleThreshold", "UpperGap", "WeightedLimit", "OutsideBalance", "ShiftLimit", "DenseResult", "ParityLimit", "TierResult", "ForecastChoice", "ProposalRounds", "SampleChain", "RampResult", "GridNeighbor", "CenterUniform", "CenterParity", "CriticalMiddle", "Exact71", "BandLoss", "TripleUnion", "LongUnion", "APModerate", "Baseline", "EnergyColor", "FixedExample", "FixedLower", "FixedUnion", "LocalReduction", "LocalThreshold", "MomentBarrier", "RedundancyBound", "SixCenters", "TripleBound", "concentracion.Aligned", "concentracion.TriangleCRT"]
 
 [[lean_lib]]
 name = "Overlap"
@@ -1626,3 +1626,33 @@ name = "FixedTotal"
 
 [[lean_lib]]
 name = "FixedSlice"
+
+[[lean_lib]]
+name = "TupleSieve"
+
+[[lean_lib]]
+name = "TupleQuadratic"
+
+[[lean_lib]]
+name = "TupleMoments"
+
+[[lean_lib]]
+name = "TupleBlocks"
+
+[[lean_lib]]
+name = "TupleWindow"
+
+[[lean_lib]]
+name = "TupleStep"
+
+[[lean_lib]]
+name = "TupleShift"
+
+[[lean_lib]]
+name = "TupleTransfer"
+
+[[lean_lib]]
+name = "TupleDiameter"
+
+[[lean_lib]]
+name = "TupleGap"

@@ -1,0 +1,65 @@
+54bccc06e8d6fc86790887329cc2b8a40a0a93e80bab775c1fe102cc7bafd1cd  TupleBlocks.lean
+'Erdos688.Tuple.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.mono_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.divide_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.split_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.prime_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.first_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TupleBlocks
+623cffe41ef8c6c22dd08f3f1a6d492ca84dd471c87a8a650ffa71fe9773f577  TupleDiameter.lean
+'Erdos688.Tuple.large_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.upper_of_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TupleDiameter
+38db39440098a89b26518787feb722f4595e5e26f34cb38130227a7940d04090  TupleGap.lean
+'Erdos688.Tuple.limit_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.strict_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.strict_of_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.short_tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TupleGap
+0c9326d904a7fa6a3afa3a87e6bb9744c5bc2ab896fdb42a727d5db3c99d5555  TupleMoments.lean
+'Erdos688.Tuple.small_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.mean_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.barrier_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TupleMoments
+1bf2f7ab5aad0340cb2fbf6f32f6f2a8f6f52a4dd9fc588e53d1c8f629cdfe5a  TupleQuadratic.lean
+'Erdos688.Tuple.score_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.barrier_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.barrier_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.score_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.barrier_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.score_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TupleQuadratic
+cebda21a455a35343fcea960c177a6a48933f388b14085db790333c3dd7a301e  TupleShift.lean
+'Erdos688.Tuple.mem_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.hits_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.omits_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.sift' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TupleShift
+1bcd062842e23e8b487feaead6ac7cb5579a4a49d45be2ff921010067e3b3d5c  TupleSieve.lean
+'Erdos688.Tuple.mem_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.omits_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.retain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.keep_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TupleSieve
+f7cb5345a3e0681b114f15b8e6c8ef5e9c866f91d81f485d561ef8dda6dcc92a  TupleStep.lean
+'Erdos688.Tuple.bound_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.retain_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.bound_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.all_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TupleStep
+984bce93964a327dc0323a5a2697246993fe0cac7d267ed18928985189470d70  TupleTransfer.lean
+'Erdos688.Tuple.omits_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.omits_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TupleTransfer
+88d47da2fce95dc473fca5a1fff4826232121f913fc15b9498cc896874eafd3f  TupleWindow.lean
+'Erdos688.Tuple.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.log_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos688.Tuple.empty_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TupleWindow

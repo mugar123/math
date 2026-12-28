@@ -1,0 +1,290 @@
+Espacios de nombres de las definiciones y declaraciones
+Blueprint.lean · Erdos688.Blueprint · IsPrime
+RealBridge.lean · Erdos688 · Erdos688Prop epsilonFunction
+Overlap.lean · Erdos688 · testPrime hits total
+PrimeBridge.lean · Erdos688.PrimeBridge · Admissible primes
+Bands.lean · Erdos688.Bands · band
+LocalProblem.lean · Erdos688.Local · mods covered
+SeventhTail.lean · Erdos688.Seventh · wt kernel
+RowFractionBands.lean · Erdos688.RowFraction · sites Uniform minimum fraction density
+TupleSieve.lean · Erdos688.Tuple · Omits Admissible Upper small retain mem_small omits_subset retain_nonneg keep_one keep
+TupleQuadratic.lean · Erdos688.Tuple · mean variance score barrier score_identity barrier_identity barrier_empty score_nonpos barrier_nonpos score_floor
+TupleMoments.lean · Erdos688.Tuple · small_cut mean_bounds variance_bound barrier_floor
+TupleBlocks.lean · Erdos688.Tuple · Allowed block mem_block mono_block divide_block split_block prime_allowed first_count
+TupleWindow.lean · Erdos688.Tuple · window log_barrier empty_bound
+TupleStep.lean · Erdos688.Tuple · Bound bound_large retain_step bound_step all_bound one_bound
+TupleShift.lean · Erdos688.Tuple · hits mem_hits hits_total shift omits_middle sift
+TupleTransfer.lean · Erdos688.Tuple · omits_above omits_band transfer occupied
+TupleDiameter.lean · Erdos688.Tuple · DiameterFloor large_card upper_of_diameter
+TupleGap.lean · Erdos688.Tuple · limit_of_upper numeric strict_of_upper strict_of_diameter short_tuples
+
+def IsPrime (p : Nat) : Prop :=
+  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
+  ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
+    ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
+      a p ≡ m [MOD p]
+
+noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
+
+def testPrime (p : Nat) : Bool :=
+  2 ≤ p && (List.range' 2 (p-2)).all (fun j => p % j != 0)
+
+def hits (ps : List Nat) (a : Nat → Nat) (m : Nat) : List Nat :=
+  ps.filter (fun p => a p % p == m % p)
+
+def total (ps : List Nat) (a : Nat → Nat) (m : Nat) :=
+  (hits ps a m).length
+
+def Admissible (n p : Nat) : Prop :=
+  IsPrime p ∧ n ^ 9 < p ^ 25 ∧ p ≤ n
+
+def primes (n : Nat) : List Nat :=
+  (List.range (n + 1)).filter (fun p => testPrime p && decide (n ^ 9 < p ^ 25))
+
+noncomputable def band (n : ℕ) (u v : ℝ) : Finset ℕ :=
+  (Finset.Ioc ⌊(n : ℝ) ^ u⌋₊ ⌊(n : ℝ) ^ v⌋₊).filter Nat.Prime
+
+def mods (L p : ℕ) := (Finset.Ioc p L).filter Nat.Prime
+
+def covered (L p : ℕ) (b : ℕ → ℕ) :=
+  (Finset.Icc 1 L).filter fun i => ∃ q ∈ mods L p, b q % q = i % q
+
+noncomputable def wt (p : ℕ) := Real.log p / (p:ℝ)
+
+noncomputable def kernel (L : ℝ) (p : ℕ) := wt p / (L - Real.log p)
+
+noncomputable def sites (a b : ℝ) (M : ℕ) (z : ℕ → ℕ) : Finset ℕ := by
+  classical
+  exact (Icc 1 M).filter fun i => ∃ q ∈ band M a b, z q % q = i % q
+
+def Uniform (a b δ : ℝ) : Prop :=
+  ∀ᶠ M : ℕ in atTop, ∀ z : ℕ → ℕ, δ * M ≤ ((sites a b M z).card : ℝ)
+
+noncomputable def minimum (a b : ℝ) (M : ℕ) : ℕ :=
+  sInf (Set.range fun z => (sites a b M z).card)
+
+noncomputable def fraction (a b : ℝ) (M : ℕ) : ℝ :=
+  (minimum a b M : ℝ) / M
+
+noncomputable def density (a b : ℝ) : ℝ :=
+  liminf (fraction a b) atTop
+
+def Omits (A : Finset ℕ) (p : ℕ) : Prop :=
+  ∃ r : ℕ, r < p ∧ ∀ x ∈ A, x % p ≠ r
+
+def Admissible (A : Finset ℕ) : Prop :=
+  ∀ p : ℕ, p.Prime → Omits A p
+
+def Upper (C : ℝ) : Prop :=
+  ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ, A ⊆ Icc 1 M → Admissible A →
+    (A.card : ℝ) * Real.log M ≤ C * M
+
+noncomputable def small (M : ℕ) : Finset ℕ :=
+  (⌊(M:ℝ) ^ (1/25:ℝ)⌋₊).primesLE
+
+noncomputable def retain (S : Finset ℕ) : ℝ :=
+  ∏ p ∈ S, (1 - (p:ℝ)⁻¹)
+
+theorem mem_small {M p : ℕ} :
+    p ∈ small M ↔ (p:ℝ) ≤ (M:ℝ) ^ (1/25:ℝ) ∧ p.Prime
+
+theorem omits_subset {A B : Finset ℕ} {p : ℕ} (h : A ⊆ B) (hb : Omits B p) :
+    Omits A p
+
+theorem retain_nonneg (S : Finset ℕ) (hs : ∀ p ∈ S, p.Prime) :
+    0 ≤ retain S
+
+theorem keep_one (X : Finset ℕ) {p : ℕ} (hp : p.Prime) :
+    ∃ A : Finset ℕ, A ⊆ X ∧ Omits A p ∧
+        (1 - (p:ℝ)⁻¹) * X.card ≤ (A.card:ℝ)
+
+theorem keep (S X : Finset ℕ) (hs : ∀ p ∈ S, p.Prime) :
+    ∃ A : Finset ℕ, A ⊆ X ∧ (∀ p ∈ S, Omits A p) ∧
+        retain S * X.card ≤ (A.card:ℝ)
+
+noncomputable def mean (S : Finset ℕ) : ℝ :=
+  ∑ p ∈ S, Real.log p / ((p:ℝ)-1)
+
+noncomputable def variance (S : Finset ℕ) : ℝ :=
+  ∑ p ∈ S, p * (Real.log p / ((p:ℝ)-1))^2
+
+noncomputable def score (L X V : ℝ) : ℝ :=
+  L^2 + L*X - 11*((X-L/25)^2+V)
+
+noncomputable def barrier (M t : ℕ) (S : Finset ℕ) : ℝ :=
+  score (Real.log M) (Real.log t + mean S) (variance S)
+
+theorem score_identity (L X V y p : ℝ) (hp : 1 < p) :
+    p * score L (X + y/(p-1)) (V + p*(y/(p-1))^2) =
+      (p-1) * score L X V + score L (X+y+y/(p-1)) (V + p*(y/(p-1))^2)
+
+theorem barrier_identity (M : ℕ) {t p : ℕ} {S : Finset ℕ}
+    (ht : 0 < t) (hp : p.Prime) (h : p ∉ S) :
+    (p:ℝ) * barrier M t (insert p S) =
+      ((p:ℝ)-1) * barrier M t S + barrier M (t*p) (insert p S)
+
+theorem barrier_empty (M t : ℕ) :
+    barrier M t ∅ ≤ (Real.log M)^2 + Real.log M * Real.log t
+
+theorem score_nonpos {L X V : ℝ} (hl : 0 ≤ L) (hx : (2/5:ℝ)*L ≤ X)
+    (hv : 0 ≤ V) : score L X V ≤ 0
+
+theorem barrier_nonpos (M : ℕ) {S : Finset ℕ} {t : ℕ}
+    (hs : ∀ p ∈ S, p.Prime)
+    (ht : (2/5:ℝ) * Real.log M ≤ Real.log t) :
+    barrier M t S ≤ 0
+
+theorem score_floor {L X V : ℝ} (hl : 100000 ≤ L)
+    (hlo : L/25-3 ≤ X) (hhi : X ≤ L/25+5) (hv : V ≤ (L/25+1)*X) :
+    1021/1000 * L^2 ≤ 999/1000 * score L X V
+
+theorem small_cut {M : ℕ} (hm : 1 ≤ M) :
+    1 ≤ (M:ℝ) ^ (1/25:ℝ)
+
+theorem mean_bounds {M : ℕ} (hm : 1 ≤ M) :
+    Real.log M/25-3 ≤ mean (small M) ∧ mean (small M) ≤ Real.log M/25+5
+
+theorem variance_bound {M : ℕ} (hm : 1 ≤ M) :
+    variance (small M) ≤ (Real.log M/25+1) * mean (small M)
+
+theorem barrier_floor {M : ℕ} (hm : 1 ≤ M) (hl : 100000 ≤ Real.log M) :
+    1021/1000 * (Real.log M)^2 ≤ 999/1000 * barrier M 1 (small M)
+
+def Allowed (M : ℕ) (S : Finset ℕ) (k : ℕ) : Prop :=
+  ∀ p : ℕ, p.Prime → (p:ℝ) ≤ (M:ℝ) ^ (3/5:ℝ) → p ∣ k → p ∈ S
+
+noncomputable def block (M x t : ℕ) (S : Finset ℕ) : Finset ℕ := by
+  classical
+  exact (Icc 1 M).filter fun h => ∃ k : ℕ, x+M+h = t*k ∧ Allowed M S k
+
+theorem mem_block {M x t h : ℕ} {S : Finset ℕ} :
+    h ∈ block M x t S ↔
+      h ∈ Icc 1 M ∧ ∃ k : ℕ, x+M+h = t*k ∧ Allowed M S k
+
+theorem mono_block (M x t : ℕ) {S T : Finset ℕ} (h : S ⊆ T) :
+    block M x t S ⊆ block M x t T
+
+theorem divide_block (M x t : ℕ) (S : Finset ℕ) {p : ℕ} (hp : p.Prime) :
+    block M x (t*p) (insert p S) ⊆ block M x t (insert p S)
+
+theorem split_block {M x t p : ℕ} {S : Finset ℕ} (ht : 0 < t)
+    (hp : p ∈ small M) (hn : p ∉ S) (hm : 1 ≤ M) :
+    (block M x t S).card + (block M x (t*p) (insert p S)).card ≤
+      (block M x t (insert p S)).card
+
+theorem prime_allowed {M p : ℕ} (hp : p.Prime)
+    (h : (M:ℝ) ^ (3/5:ℝ) < (p:ℝ)) : Allowed M ∅ p
+
+theorem first_count {M x t : ℕ} {a b : ℝ} (ht : 0 < t)
+    (ha : a = ((x:ℝ)+M)/t) (hb : b = ((x:ℝ)+M+M)/t)
+    (hp : (M:ℝ) ^ (3/5:ℝ) ≤ a) :
+    (Nat.primeCounting ⌊b⌋₊:ℝ) - Nat.primeCounting ⌊a⌋₊ ≤ (block M x t ∅).card
+
+theorem window :
+    ∀ᶠ W : ℝ in atTop, ∀ a : ℝ, W ≤ a → a ≤ 2*W →
+      999/1000 * (W / Real.log W) ≤
+      (Nat.primeCounting ⌊a+W⌋₊:ℝ) - Nat.primeCounting ⌊a⌋₊
+
+theorem log_barrier {M x t : ℕ} (hm : 1 < M) (ht : 0 < t)
+    (hu : Real.log t < 2/5 * Real.log M)
+    (hc : 999/1000 * (((M:ℝ)/t) / Real.log ((M:ℝ)/t)) ≤ (block M x t ∅).card) :
+    999/1000 * M * barrier M t ∅ ≤
+      (t:ℝ) * (Real.log M)^3 * (block M x t ∅).card
+
+theorem empty_bound :
+    ∀ᶠ M : ℕ in atTop, ∀ x ≤ M, ∀ t : ℕ, 0 < t →
+      999/1000 * M * barrier M t ∅ ≤
+        (t:ℝ) * (Real.log M)^3 * (block M x t ∅).card
+
+def Bound (M x t : ℕ) (S : Finset ℕ) : Prop :=
+  999/1000 * M * barrier M t S ≤
+    (t:ℝ) * (Real.log M)^3 * retain S * (block M x t S).card
+
+theorem bound_large {M x t : ℕ} {S : Finset ℕ}
+    (hm : 1 ≤ M) (hs : S ⊆ small M) (ht : M ≤ t) : Bound M x t S
+
+theorem retain_step {S : Finset ℕ} {p : ℕ} (hp : p.Prime) (hn : p ∉ S) :
+    (p:ℝ) * retain (insert p S) = ((p:ℝ)-1) * retain S
+
+theorem bound_step {M x t p : ℕ} {S : Finset ℕ}
+    (hm : 1 ≤ M) (ht : 0 < t) (hn : p ∉ S)
+    (hs : insert p S ⊆ small M) (h1 : Bound M x t S)
+    (h2 : Bound M x (t*p) (insert p S)) : Bound M x t (insert p S)
+
+theorem all_bound :
+    ∀ᶠ M : ℕ in atTop, ∀ x ≤ M, ∀ S ⊆ small M, ∀ t : ℕ, 0 < t → Bound M x t S
+
+theorem one_bound :
+    ∀ᶠ M : ℕ in atTop, ∀ x ≤ M,
+      (1021/1000:ℝ) * M ≤ retain (small M) * Real.log M * (block M x 1 (small M)).card
+
+noncomputable def hits (M h : ℕ) (R : Finset ℕ) : Finset ℕ := by
+  classical
+  exact R.filter fun x => h ∈ block M x 1 (small M)
+
+theorem mem_hits {M h x : ℕ} {R : Finset ℕ} :
+    x ∈ hits M h R ↔ x ∈ R ∧ h ∈ block M x 1 (small M)
+
+theorem hits_total (M : ℕ) (R : Finset ℕ) :
+    (∑ h ∈ Icc 1 M, ((hits M h R).card:ℝ)) =
+    ∑ x ∈ R, ((block M x 1 (small M)).card:ℝ)
+
+theorem shift :
+    ∀ᶠ M : ℕ in atTop, ∀ R : Finset ℕ, R ⊆ Icc 1 M →
+      ∃ h ∈ Icc 1 M, (1021/1000:ℝ) * R.card ≤
+        retain (small M) * Real.log M * (hits M h R).card
+
+theorem omits_middle {M h p : ℕ} (R : Finset ℕ) (hp : p.Prime)
+    (hlo : p ∉ small M) (hhi : (p:ℝ) ≤ (M:ℝ) ^ (3/5:ℝ)) :
+    Omits (hits M h R) p
+
+theorem sift :
+    ∀ᶠ M : ℕ in atTop, ∀ R : Finset ℕ, R ⊆ Icc 1 M →
+      ∃ A : Finset ℕ, A ⊆ R ∧
+        (∀ p : ℕ, p.Prime → (p:ℝ) ≤ (M:ℝ) ^ (3/5:ℝ) → Omits A p) ∧
+        (1021/1000:ℝ)*R.card ≤ (A.card:ℝ) * Real.log M
+
+theorem omits_above {A : Finset ℕ} {p M : ℕ} (hA : A ⊆ Icc 1 M) (h : M < p) :
+    Omits A p
+
+theorem omits_band {A : Finset ℕ} {p M : ℕ} {z : ℕ → ℕ}
+    (hA : A ⊆ Icc 1 M \ sites (3/5) 1 M z)
+    (hp : p.Prime) (hl : (M:ℝ) ^ (3/5:ℝ) < (p:ℝ)) (hu : p ≤ M) :
+    Omits A p
+
+theorem transfer :
+    ∀ᶠ M : ℕ in atTop, ∀ z : ℕ → ℕ, ∃ A : Finset ℕ, A ⊆ Icc 1 M ∧ Admissible A ∧
+      (1021/1000:ℝ) * ((M:ℝ) - (sites (3/5) 1 M z).card) ≤
+        (A.card:ℝ) * Real.log M
+
+theorem occupied (h : Upper (102/100)) : Uniform (3/5) 1 (1/1021)
+
+def DiameterFloor (c : ℝ) : Prop :=
+  ∀ᶠ k : ℕ in atTop, ∀ A : Finset ℕ, A.card = k → Admissible A →
+    ∀ a b : ℕ, A ⊆ Icc a b → c*k*Real.log k ≤ (b:ℝ) - a
+
+theorem large_card (K : ℕ) :
+    ∀ᶠ M : ℕ in atTop, ∀ k : ℕ, (M:ℝ) < k * Real.log M →
+      K ≤ k ∧ 999/1000 * Real.log M ≤ Real.log k
+
+theorem upper_of_diameter (h : DiameterFloor (99/100)) : Upper (102/100)
+
+theorem limit_of_upper (h : Upper (102/100)) :
+    limsup epsilonFunction atTop ≤ Real.exp (-1 - 1/1021 * Real.log (375/368))
+
+theorem numeric :
+    Real.exp (-1 - 1/1021 * Real.log (375/368)) < 367873/1000000
+
+theorem strict_of_upper (h : Upper (102/100)) :
+    limsup epsilonFunction atTop < 367873/1000000 ∧
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem strict_of_diameter (h : DiameterFloor (99/100)) :
+    limsup epsilonFunction atTop < 367873/1000000 ∧
+    limsup epsilonFunction atTop < Real.exp (-1)
+
+theorem short_tuples (h : 367873/1000000 ≤ limsup epsilonFunction atTop) :
+    ∃ᶠ k : ℕ in atTop, ∃ A : Finset ℕ, A.card = k ∧ Admissible A ∧
+      ∃ a b : ℕ, A ⊆ Icc a b ∧ (b:ℝ) - a < 99/100*k*Real.log k

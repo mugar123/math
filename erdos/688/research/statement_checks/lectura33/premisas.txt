@@ -1,0 +1,27 @@
+Espacios de nombres de las definiciones y declaraciones
+Bands.lean · Erdos688.Bands · mem_band
+PrimeMassFactorial.lean · Erdos688.PrimeMass · power_remainder_le
+PrimeMass.lean · Erdos688.PrimeMass · mertens_explicit
+MassLower.lean · Erdos688.PrimeBridge · primeCounting_ratio_lower
+Capacity.lean · Erdos688.PrimeBridge · primeCounting_ratio_upper
+RowFractionCut.lean · Erdos688.RowFraction · limit
+
+theorem mem_band (n p : ℕ) (u v : ℝ) :
+    p ∈ band n u v ↔ ((n : ℝ) ^ u < (p : ℝ) ∧ (p : ℝ) ≤ (n : ℝ) ^ v) ∧ p.Prime
+
+theorem power_remainder_le {n : ℕ} (hn : 1 ≤ n) :
+    ∑ p ∈ n.primesLE, Real.log p / ((p : ℝ) * (p - 1 : ℝ)) ≤ 2
+
+theorem mertens_explicit {X : ℝ} (hX : 1 ≤ X) :
+    |(∑ p ∈ (Icc 1 ⌊X⌋₊).filter Nat.Prime, Real.log p / (p : ℝ)) - Real.log X| ≤ 3
+
+theorem primeCounting_ratio_lower {c : ℝ} (hc : c < 1) :
+    ∀ᶠ x : ℝ in atTop, c * (x / Real.log x) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ)
+
+theorem primeCounting_ratio_upper {c : ℝ} (hc : 1 < c) :
+    ∀ᶠ x : ℝ in atTop, (Nat.primeCounting ⌊x⌋₊ : ℝ) ≤ c * (x / Real.log x)
+
+theorem limit {a b u v δ : ℝ} (ha : 0 < a) (hb : b ≤ 1)
+    (hu : Real.exp (-1) ≤ u) (huv : u < v) (hv : v ≤ a/(1+a))
+    (hδ : 0 < δ) (h : Uniform a b δ) :
+    limsup epsilonFunction atTop ≤ Real.exp (-1 - δ * Real.log (v/u))

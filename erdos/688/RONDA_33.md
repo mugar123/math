@@ -33,3 +33,20 @@ El [dictamen sobre B-374](research/reviews/lectura_divisores374/informe.md) conf
 * [B-370](research/packets/optimo_anidado/alcance.md) estudia la elección de las clases que se añaden a una familia casi óptima y las restricciones para cadenas de potencias de un primo. El apartado 8 da un ejemplo de por qué cambiar el orden de los cuantificadores sobre los divisores puede fallar.
 * [B-371](research/packets/filas_modulo_q/informe.md) encuentra conjuntos de progresiones que admiten muchas visitas en todos sus puntos, incluso sin reutilizar las posiciones de cada visita. La suma de los inversos de sus pasos tiende a cero. No hay un ejemplo de masa positiva.
 * [B-374](research/packets/divisores_completos/alcance.md) estudia el perfil de los cocientes para los productos con un número acotado de factores hasta $M^{3/20}$ y un intervalo prefijado de primos. Conserva la normalización por $\log M$, aunque al dividir los enteros por $d$ se acorte el intervalo. El argumento requiere que exista una unión de densidad decreciente en la franja alta, condición que estamos tratando de refutar.
+
+## Una restricción geométrica y una prueba sobre visitas
+
+[B-373](research/packets/terceros_segmentos/alcance.md) ha pasado la [revisión independiente](research/reviews/lectura_terceros373/informe.md) con una precisión sobre el factor 2 en §5.3. Si la unión en la franja de B-365 ocupase una fracción decreciente, se podrían seleccionar muchas parejas de progresiones. En cada pareja se marcan los dos segmentos primarios que pasan por su encuentro. Ningún tercer segmento de las direcciones fijadas puede cortar a ambos dando tres encuentros distintos. Afinar esta cota superior ya no deja margen. Habría que demostrar que la abundancia de visitas obliga a formar alguno de esos triángulos o encontrar una contradicción en los ciclos de cuatro aristas.
+
+[B-375](research/packets/desviacion_negativa/informe.md) compara los momentos de las visitas con el número de sitios realmente visitados en una clase. La cota (5) retira el sitio de mayor grado antes de contar las visitas. El informe de autor requiere todavía una revisión independiente. El [registro de pares](research/pares/README.md) contiene los ensayos en curso.
+
+## Una implicación formal bajo una hipótesis de densidad
+
+[B-369](research/packets/tuplas_lean/informe.md) estudia una hipótesis suficiente menos precisa que el criterio del primer apartado, pero que se puede trasladar a Lean con una prueba cuadrática corta. Si para todo $M$ suficientemente grande, cada conjunto de $[1,M]$ que omite al menos una clase módulo cada primo tiene a lo sumo $1.02M/\log M$ elementos, entonces
+$$
+ \limsup_n\varepsilon_n
+ \le\exp\left(-1-\frac{\log(375/368)}{1021}\right)<0.367873.
+$$
+La [conclusión formal](TupleGap.lean) también se obtiene de una hipótesis sobre el diámetro de las tuplas. **Ninguna de las dos hipótesis está probada.** Los diez módulos han compilado y sus [45 declaraciones](research/lean/10-tuplas.log) pasaron la comprobación individual. La [lectura independiente](research/pares/lectura_tuplas369.md) y la ejecución conjunta de 550 módulos continúan.
+
+[B-377](research/packets/entropia_maximo/informe.md) estudia cómo recuperar una clase casi entera por primo de una colección de controles sobre sumas de Fourier. La prueba de autor con dos frecuencias por control no descarta que todos los soportes reunidos ocupen pocos puntos. Está pendiente de lectura independiente.

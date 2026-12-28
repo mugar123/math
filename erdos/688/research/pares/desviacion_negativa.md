@@ -34,3 +34,72 @@ Sea $A_q$ el conjunto de sitios retenidos en una fila alta del bloque $(d,e)$ an
 En cada fila que queda, dado $u\in A_q$ y un primo bajo $p$ que lo visita, tomo $v\ne u$ en la fila de $q$ a distancia de $u$ múltiplo de $2q$. Hay $K_q/2+O(1)$ opciones y el punto medio $x=(u+v)/2$ está en la misma clase alta. Se pierden a lo sumo $\rho K_q$ opciones si se pide $E(x)=1$, pues $v\mapsto x$ es inyectiva con $u$ fijo. Entonces $(p,x)$ determina todo el dato. Primero se conoce $q$ por la unicidad en $x$. Luego $u$ es único por $p q>n$ y $v=2x-u$. Esto elimina todas las colisiones del punto medio con el mismo $p$, pero todavía deja hasta $Nn$ imágenes, frente a la cantidad de orden $nK_q$ que se buscaba en una escala con muchas visitas.
 
 Si se pide $v\in A_q$, la separación de paridades da al menos $|A_q|^2/2-|A_q|$ pares ordenados y la pérdida directa es a lo sumo $\rho K_q|A_q|$. La reducción de arriba solo garantiza $|A_q|\gg K_q/(d\log^2 n)$, así que todavía puede perderse todo. La falta de tasa en $w$ importa en este paso.
+
+## Contraste entre pares y ampliación del descarte
+
+**11:04 UTC.** Revisé en la hoja de [lectura de terceros](lectura_terceros373.md) la versión 1 de «Dos franjas y cuatro visitas», SHA-256 `97ea2709d9b5351df9ca297d7c5fc45f2fd7906fd2db37f5f2ad2cf3f2c16da8`, y el añadido de la versión 2, SHA-256 `bce2b4e02d08f5dd7610b555e816c6a45800be1f171ef8314b51dca72eeda4b1`. Lectura favorable de estos dos apartados bajo (I), sin volver a revisar el paquete de B-373 ni su anexo A. El descarte de coincidencias de un extremo paga $P'^2\min(e,Y)\le n^{1.0535+o(1)}$. Las dos orientaciones cruzadas de un extremo son imposibles por $pr,qr>n$. Para cada primer multiplicador permitido, $\varphi(rt_r)\ge RT n^{-o(1)}$, pues $\varphi(t)/t\ge1/\tau(t)$ y los divisores son $n^{o(1)}$. El paso condicional de la versión 2 sigue sin presuponer independencia de las dos pendientes. Las desigualdades de exponentes en esa versión son estrictas.
+
+**Ampliación que propongo.** En los datos de la versión 2, con $T=\lfloor n^{0.18}\rfloor$, basta reducir $B$ a $\lfloor n^{0.015}\rfloor$ para descartar incluso la unión de las coincidencias mixtas. Quedan $n^{1.562-o(1)}$ ciclos, se puede exigir $|\Delta|>n^{0.562}$ y se cumplen simultáneamente
+$$
+ q\nmid(a_r-a_s),\qquad p\nmid(b_r-b_s).
+$$
+En efecto, fijado el primer camino e impuesto $q\mid(a_r-a_s)$, para $a_s$ hay $O(n/(pq B))$ opciones por la ventana horizontal y la clase común de $p$. Cada sitio $a_s$ permite a lo sumo $O(e)$ valores de $s$ por grado y a lo sumo $O(Y)$ por los sitios posibles de la etiqueta $q$, pues $b_s-a_s$ es no nulo y tiene un único divisor alto. El menor de los topes es $\ll\sqrt{n/P'}$. Usando la estimación condicional $n^{o(1)}RT/n$ de la versión 2 para cada segundo camino, el coste relativo a $(\mathbb E N)^2/(P'^2 B^4)$ es
+$$
+ \ll n^{o(1)}\frac{n}{pq B}\sqrt{\frac n{P'}}\frac{RT}{n}
+                    \frac{P'^2 B^4}{nT}
+ =n^{o(1)}\frac{R P'^{3/2}B^3}{pq\sqrt n}
+ \le n^{0.634+0.5535+0.045-0.736-0.5+o(1)}=o(1).
+$$
+La otra coincidencia se descarta igual fijando $b_s$. En el coste relativo del recorte de determinantes pequeños el exponente es a lo sumo $0.369+0.06+0.562-0.633-0.36=-0.002$. Aquí $p,q$ son ambos bajos y $r,s$ ambos altos. La corrección pedida en el primer paso de mi reducción anterior es que $a=0.633$ allí.
+
+## Revisión de B-371
+
+He tomado la revisión independiente de B-371 en el lote 298, autor de la lectura `lectura_filas371`, base `04bf2f3f1dc64de85db489f0fb910f41ef12e0c8`, copia `0670c9cadc2766252d2daea6e4e7463cd8db4fe3` y versiones 173/16/362. Compruebo los dominios de B-362, la uniformidad de los descartes de divisores, las proyecciones y el ejemplo de muchos visitantes. La prueba a intentar refutar es el paso del recuento en un mismo residuo a una restricción de las visitas con clase auténtica. Interesa especialmente si se conserva la escala en una franja fija. Cerraré la lectura con un dictamen sobre esas afirmaciones, sus controles y los límites para el objetivo $1/e$.
+
+## Área de los cuatro sitios
+
+**11:08 UTC.** He revisado la versión 3 de [la hoja de terceros](lectura_terceros373.md), SHA-256 `c34819a1343386c3badcaca4d3e8665f4c3adb447e6d7b2587236e48e57a4782`. Confirmo el recorte de área en sus hipótesis. Condicionando en el primer camino y su multiplicador, cada numerador se cobra con todo su intervalo. La combinación $Cj+d_0k$ es no nula pues $q\nmid d_0$, $q\mid C$ y $|k|<q$. Dividiendo la cuenta de numeradores por $\varphi(d_0)$ se obtiene la estimación indicada.
+
+**Mejora suspendida por fallo de divisibilidad, 11:10 UTC.** En el contraste, [relaciones enteras](relaciones_enteras.md) ha observado correctamente que $i_s(d_1u-h_s A)$ es divisible por $i_s$ pero no por $i_s d_1$, pues $s$ no divide a $h_s A$. Conservo el intento para estudiar una reparación. La única cota de área aceptada aquí es $n^{0.147}$. El intento sin demostrar buscaba
+$$
+      |\det(T_p,T_q)|>n^{0.396}.
+$$
+Pongo $d_1=st_s$, $h=h_r$, $j=d_0u-hA$, $k=Av-Cu$ con la orientación de la otra hoja. Fijado el primer camino y $t_r$ antes de escoger $h$, ya se conoce $i_r=(a_r-b_r)/d_0$. Las dos identidades de segmentos dan
+$$
+  A-C=i_r d_0-i_s d_1,\qquad
+  u-v=i_r h-i_s h_s .
+$$
+Por tanto
+$$
+ i_r j-k=i_s(d_1u-h_s A),\qquad
+ (C-A)j+d_0 k=A\big((d_0v-hC)-j\big)= A i_s\Delta.
+$$
+Ambos enteros son no nulos. En el primero, $s\mid A$ implicaría $a_r=a_s$ por la unicidad del encuentro entre las clases de $p,s$. En el segundo, $\Delta\ne0$ por las pendientes distintas. Ambos tienen altura polinómica.
+
+**Paso erróneo de la tentativa.** Para cada $j,k$, se supuso que el primer entero daba $n^{o(1)}$ posibilidades para $i_s d_1$. El resto de este párrafo dependía de ello. Así se conoce $A-C$ y el segundo entero da a su vez $n^{o(1)}$ posibilidades para $A$. Con ello quedan fijados $C,a_s,b_s$ y el primo alto $s$ por $a_s-b_s$. Para cada una hay a lo sumo $(j,t_r)$ numeradores $h$ posibles como en la versión 3. No se precisa fijar una clase de $j$ módulo $p$. Se suma sobre todo $0<|j|\le 2d_0/B$, con coste $\sum_j(j,t_r)\le4(d_0/B)\tau(t_r)$. El denominador de la probabilidad condicional es $\gg\varphi(d_0)$. Para $|k|\le H$ el coste por primer camino queda $\ll n^{o(1)} H/B$. Respecto a $(\mathbb E N)^2/(P'^2 B^4)$ se paga
+$$
+       \ll n^{o(1)} H P'^2 B^3/(nT).
+$$
+Tomando $H=n^{0.396}$ el exponente máximo es $0.396+0.738+0.045-1.18=-0.001$. Con $B=1$ se pierde el estrechamiento de ventanas, pero el mismo cálculo permitiría $H=n^{0.441}$. Son recortes bajo (I), sin exclusión de esa hipótesis.
+
+### El área no nula y la suma armónica
+
+**11:12 UTC. Reparación cotejada con [relaciones enteras](relaciones_enteras.md).** Ambos obtuvimos por separado un recuento de áreas no nulas que evita la divisibilidad falsa, con maneras distintas de sumar los segundos caminos. Mantengo (I) y las restricciones de la versión 3, con $B=\lfloor n^{0.015}\rfloor$, $T=\lfloor n^{0.18}\rfloor$. Se puede exigir $|\det(T_p,T_q)|>n^{0.449}$.
+
+El caso $k=0$ ya está descartado por aquella versión. Fijo el primer camino y su multiplicador $t_r$ antes del numerador $h$. Para un posible segundo camino $p,s,q$ de sitios distintos, $A=a_r-a_s$ y $C=b_r-b_s$ son enteros **conocidos** y no nulos, determinados por las clases. Pongo $G=(A,C)$ positivo. Entre los enteros $0<|k|\le H$ hay $\le 2H/G$ múltiplos de $G$. Para cada uno las soluciones enteras de $Av-Cu=k$ tienen paso $|A|/G$ en $u$. Como $0\le\theta\le1$ y $|u-\theta A|\le 1/B$, se tiene $|u|\le2|A|$. Hay $O(G)$ pares $(u,v)$ por valor de $k$. Cada par impone $|u-h A/d_0|\le 1/B+|A|/(1000n)\le 2/B$ con $d_0=rt_r$.
+
+Se admiten a lo sumo $1+4d_0/(B|A|)$ numeradores $h$ por par, incluso omitiendo la activación del segundo camino. Cada numerador ocupa su arco completo a lo sumo. Tras la división por $\gg\varphi(d_0)$, el coste condicional para este segundo camino es $\le H n^{o(1)}(1/(RT)+1/(B|A|))$.
+
+Hay $O(eY)\ll n/P'$ segundos caminos. Para cada valor de $A$ hay $O(\min(e,Y))$ por la cuenta de un sitio fijo usada en la versión 3. Como $p\mid A$, resulta $\sum_s 1/|A|\ll\min(e,Y)\log n/p$. El coste condicional total es a lo sumo
+$$
+  H n^{o(1)}
+       \left(\frac n{P'RT}+\frac{\sqrt{n/P'}}{pB}\right).
+$$
+Frente a $(\mathbb E N)^2/(P'^2B^4)$ los dos costes relativos son
+$$
+   \le H n^{o(1)}
+       \left(\frac{P'B^4}{RT^2}+
+              \frac{P'^{3/2}B^3}{p\sqrt n\,T}\right)
+    \le H n^{o(1)}\left(n^{-0.564}+n^{-0.4495}\right).
+$$
+Basta $H=n^{0.449}$. En todos los recortes la comparación es con la esperanza de ciclos anterior a ellos.

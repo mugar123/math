@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "155c253163f262e2b355d85d760ada3c60820b55eb5c9c16e8860cb0a0bc935c",
+  "status": "pass",
+  "stdout_bytes": 196,
+  "stdout_sha256": "95e28ea1c93486a054785a15cbd318cb37ffb0cc3664e7294e071e5341e8b338",
+  "stdout_tail": "CONTROL_OK exponentes=a=0.582,b=0.5821,g=0.336 maximos=511 proyecciones=2683 reemplazos=170 espectro=1404 sin_reposicion=15 correcciones=162 signo_huecos=5116 emparejamiento=410 interpolacion=234\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.222
+}
