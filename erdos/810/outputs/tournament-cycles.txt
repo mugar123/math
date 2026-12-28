@@ -1,0 +1,12 @@
+cycle length 4 total=1 exception=0 remaining=1 sharp=1
+cycle length 6 total=8 exception=4 remaining=4 sharp=3
+cycle length 8 total=47 exception=34 remaining=13 sharp=4
+cycle length 10 total=344 exception=293 remaining=51 sharp=5
+cycle length 12 total=2918 exception=2700 remaining=218 sharp=9
+cycle length 14 total=28216 exception=27200 remaining=1016 sharp=7
+cycle length 16 total=306111 exception=300974 remaining=5137 sharp=16
+witness-3 round pairs 16 B_t_and_B_s=13 R_t_and_B_s=6 cycles2=3 piece_tests=48
+witness-4 round pairs 16 B_t_and_B_s=7 R_t_and_B_s=7 cycles2=5 piece_tests=64
+witness-5 round pairs 16 B_t_and_B_s=4 R_t_and_B_s=8 cycles2=8 piece_tests=80
+witness-6 round pairs 16 B_t_and_B_s=4 R_t_and_B_s=12 cycles2=12 cycles6=12 piece_tests=96 required_crossing=12
+all-3 round pairs 256 B_t_and_B_s=800 R_t_and_B_s=0 piece_tests=768

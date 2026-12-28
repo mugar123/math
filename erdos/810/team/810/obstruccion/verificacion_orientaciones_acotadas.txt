@@ -1,0 +1,22 @@
+Semilla 81028195. Orden 7.
+Retención 1. 8 tableros.
+  incidencia       media B² 0.142857  media caja^8 2.2312132e-05
+  más permutación  media B² 0.198980  media caja^8 6.9725412e-07
+  más bit          media B² 0.202988  media caja^8 9.9607731e-08
+Retención 0.9. 8 tableros.
+  incidencia       media B² 0.125547  media caja^8 7.8690108e-06
+  más permutación  media B² 0.152332  media caja^8 7.7195992e-07
+  más bit          media B² 0.156888  media caja^8 1.494116e-07
+Retención 0.7. 8 tableros.
+  incidencia       media B² 0.092383  media caja^8 2.8637223e-06
+  más permutación  media B² 0.104592  media caja^8 1.494116e-07
+  más bit          media B² 0.105685  media caja^8 3.3202577e-08
+Retención 0.4. 8 tableros.
+  incidencia       media B² 0.043185  media caja^8 9.9607731e-08
+  más permutación  media B² 0.044096  media caja^8 0
+  más bit          media B² 0.044096  media caja^8 0
+Retención 0. 8 tableros.
+  incidencia       media B² 0.000000  media caja^8 0
+  más permutación  media B² 0.000000  media caja^8 0
+  más bit          media B² 0.000000  media caja^8 0
+Todas las identidades y desigualdades comprobadas con fracciones exactas.

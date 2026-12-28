@@ -1,0 +1,6 @@
+order 10 colours 4 input cells 40 derived size (4, 6) derived cells 12
+label 0 rows (0, 3) columns (5, 8) entries [5, 8, 7, 5]
+label 1 rows (2, 3) columns (5, 9) entries [0, 1, 2, 0]
+side 10 cells 40 sample (2, 3) states per shore 64800 induced matchings 6 edges per matching 20160
+side 10 cells 23 sample (3, 2) states per shore 64800 induced matchings 6 edges per matching 12984
+side 7 cells 21 sample (3, 3) states per shore 44100 induced matchings 9 edges per matching 7560

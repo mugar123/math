@@ -1,0 +1,19 @@
+length 4 all 1 admissible 1 sharp 1
+length 6 all 8 admissible 4 sharp 3
+length 8 all 47 admissible 13 sharp 4
+length 10 all 344 admissible 51 sharp 5
+length 12 all 2918 admissible 218 sharp 9
+length 14 all 28216 admissible 1016 sharp 7
+length 16 all 306111 admissible 5137 sharp 16
+length 18 all 3679688 admissible 27718 sharp 9
+witness-3 round pairs 16 spectrum 32 pieces 48 cycles 2/6 3 0 forced 0 triangles 0 BB/RB 13 6
+witness-4 round pairs 16 spectrum 32 pieces 64 cycles 2/6 5 0 forced 0 triangles 0 BB/RB 7 7
+witness-5 round pairs 16 spectrum 32 pieces 80 cycles 2/6 8 0 forced 0 triangles 0 BB/RB 4 8
+witness-6 round pairs 16 spectrum 32 pieces 96 cycles 2/6 12 12 forced 12 triangles 24 BB/RB 4 12
+tripled-6 round pairs 144 spectrum 96 pieces 864 cycles 2/6 108 108 forced 36 triangles 72 BB/RB 972 324
+all-3 round pairs 256 spectrum 128 pieces 768 cycles 2/6 0 0 forced 0 triangles 0 BB/RB 800 0
+derived 0 [5, 8, 7, 5]
+derived 1 [0, 1, 2, 0]
+probe 10 40 (2, 3) subset marks 10080 per slot 20160
+probe 10 23 (3, 2) subset marks 6492 per slot 12984
+probe 7 21 (3, 3) subset marks 1890 per slot 7560

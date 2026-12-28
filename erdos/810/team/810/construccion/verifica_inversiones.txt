@@ -1,0 +1,5 @@
+listas 8 8 coordenadas 5 fijas [1, 2, 5] [1, 3, 4]
+productos en pares 23296 lecturas tras prefijo 8205
+probabilidad del giro menor 1/2 q4 ['1/2', '15/32', '15/32', '15/32', '15/32']
+probabilidad del giro menor 1/16384 q4 ['1/2', '72057594037927935/144115188075855872', '17590575497215/144115188075855872', '17590575497215/144115188075855872', '72057594037927935/144115188075855872']
+detecciones con registro restringido 8

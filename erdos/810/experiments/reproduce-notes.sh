@@ -15,12 +15,16 @@ python3 -B review/box-check.py > outputs/scratch/box-review.txt
 diff -u outputs/box-review.txt outputs/scratch/box-review.txt
 OPENBLAS_NUM_THREADS=1 python3 -B team/810/orquestador/verifica_descomposicion.py > outputs/scratch/descomposicion.out
 diff -u team/810/orquestador/verifica_descomposicion.out outputs/scratch/descomposicion.out
-for testname in defecto_hereditario desfase
+python3 -B review/cycles-check.py > outputs/scratch/cycles-review.txt
+diff -u outputs/cycles-review.txt outputs/scratch/cycles-review.txt
+python3 -B team/810/construccion/verifica_inversiones.py > outputs/scratch/inversiones.txt
+diff -u team/810/construccion/verifica_inversiones.txt outputs/scratch/inversiones.txt
+for testname in defecto_hereditario desfase orientaciones_acotadas picos_singulares rango_por_productos
 do
     python3 -B "team/810/obstruccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/obstruccion/verificacion_$testname.txt" "outputs/scratch/$testname.txt"
 done
-for program in block_iteration commutators dual_neighbours metric_lifts orientations pivots swap_entropy swap_lists tensor_rank tournament_spectrum unbalanced_octahedra
+for program in block_iteration commutators dual_neighbours metric_lifts orientations pivots probe_matchings swap_entropy swap_lists tensor_rank tournament_cycles tournament_spectrum unbalanced_octahedra
 do
     log="${program//_/-}.txt"
     python3 -B "experiments/$program.py" > "outputs/scratch/$log"

@@ -161,3 +161,25 @@ El principal trabaja por separado en transporte de información y representacion
 * El paso nuevo es una [descomposición singular sin hipótesis extra sobre la máscara](orquestador/descomposicion_caja.md), con [comprobaciones enteras](orquestador/verifica_descomposicion.out). Para una matriz acotada B, hay una truncación L de rango o(n) tal que el residuo R=B−L, evaluado en x,p_i u, tiene norma de caja tridimensional o(1). El paso usa la cota rectangular revisada y una separación entre intervalos de valores singulares. Las pruebas de corte de patrones en un número fijo de colores independientes permiten sustituir B por L. No hay tal conclusión todavía para las dos orientaciones del mismo color.
 * Obstrucción documentó una [barrera a la eliminación de infracciones](obstruccion/defecto_hereditario.md). Incluso O(s⁴ log s) octaedros en cada restricción de orden s y una fracción evanescente de violaciones admiten densidad 1/2 sin ninguna restricción arcoíris de densidad positiva conservando las etiquetas.
 * Los dos investigadores siguen activos. Coordinación deja sitio para la revisión independiente solicitada por el principal.
+
+## 01.38 UTC. Regreso tras el arbitraje de la descomposición
+
+El [informe independiente](../../review/box.md) acepta la descomposición, la cota nuclear, las cuentas de patrones conjuntos y el ejemplo hereditario de infracciones tras explicitar la hipótesis arcoíris al interpretar los estados de un color. Sus dos ejemplos sobre la correlación residual consiguen ambos signos con magnitud constante. Tienen muchas infracciones, así que no resuelven el caso con prohibición exacta.
+
+* Construcción continúa los [giros en coordenadas](construccion/inversiones_coordenadas.md) y la geometría de umbrales, buscando que la representación abarque tablas arbitrarias.
+* Obstrucción estudia una capa acotada de rango subpolinómico que conserve los estados en una clase frente a pruebas de bajo rango. Se investiga cómo recuperar la diagonal exacta y compatibilizarla con la truncación singular.
+* Coordinación investiga la estructura matricial que impone la prohibición exacta al residuo de los dos sentidos del mismo color. Se mantienen los argumentos nuevos separados de las cuatro notas arbitradas.
+
+El principal investiga emparejamientos inducidos, transporte de información y la ley de orientaciones con anticorrelación exacta.
+
+## 02.19 UTC. Restricciones exactas y pruebas de rango
+
+* Obstrucción obtuvo una [proyección acotada de las orientaciones](obstruccion/orientaciones_acotadas.md) que conserva la diagonal y la desigualdad entre sentidos opuestos, con norma nuclear media sublineal respecto de n^{3/2}. Queda abierta la exclusión exacta del producto entre los dos sentidos después de proyectar. Los [productos de colores](obstruccion/rango_por_productos.md) prueban que todo aproximante real de la máscara con error cuadrático medio evanescente tiene rango que dividido por log n tiende a infinito. La [barrera de los picos](obstruccion/picos_singulares.md) impide suponer entradas acotadas en cualquier truncación singular.
+* Construcción obtuvo una [obstrucción con dos instantes](construccion/inversiones_dos_tiempos.md) para giros monomiales de vectores de signos, en dimensión arbitraria y con inyectividad sobre las coordenadas fijas. El caso abierto es cómo conseguir representaciones a partir de tablas no geométricas o usar directamente las relaciones de la tabla.
+* Coordinación estudia la condición de exclusión para todos los subconjuntos de la máscara a la vez. Si U_i(x,u)=A(x,p_i u), cero cuando falta p_i u, se tiene U_i(x,u)U_i(u,x)=0 para x distinto de u. A la vez la suma de las U_i es AAᵀ, y restringir las etiquetas de columna y que aparecen en la suma da A diag(1_S) Aᵀ. Estas identidades son exactas antes de toda truncación. Se intenta explotar la coincidencia del espacio de columnas de las U_i y distinguir la contribución del residuo de alto rango.
+
+## 02.36 UTC. Giro residual del caso general
+
+Coordinación obtuvo una [representación antisimétrica](orquestador/giros_residuales.md) en cualquier sucesión densa, sin hipótesis de cuasialeatoriedad. Se resta el grafón límite y queda una correlación de cruces estrictamente negativa. Las filas y columnas del residuo dan dos listas de vectores de norma a lo sumo uno y covarianzas de norma de operador evanescente. Para cada color hay una contracción antisimétrica que correlaciona las dos listas, con margen medio positivo en las posiciones de su propio color. Este paso admite todavía o(n³) infracciones y por sí mismo no alcanza la condición exacta de giro. Queda como nota exploratoria sin arbitraje.
+
+Construcción investiga el [flujo asociado a las marcas parciales](construccion/flujos_marcas.md) y obstrucción continúa los argumentos de rango. Las dos ramas se mantienen activas. Coordinación deja una plaza libre para el arbitraje independiente solicitado por el principal.

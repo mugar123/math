@@ -1,0 +1,4 @@
+Semilla 81028236. Orden 7.
+p = 1. 798 productos de colores, cálculo racional exacto.
+p = 2. 798 productos de colores, cálculo racional exacto.
+Cotas de error, masas, rangos y desigualdades diagonales comprobadas.

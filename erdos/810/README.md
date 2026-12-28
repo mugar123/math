@@ -67,6 +67,12 @@ Take two rows that both meet colour $i$. Cross their two edges by exchanging the
 
 The two opposite crosses for **one** colour remain a problem. The [sixth review](review/box.md) gives both signs of the possible error under the octahedron estimate alone. It records the scope correction to the [first draft](review/versions/descomposicion-caja-input.md). A [separate construction](team/810/obstruccion/defecto_hereditario.md) has density $1/2$, few octahedra in every restriction and only $o(n^3)$ pairs of same-colour edges with both crosses occupied. Yet any rainbow restriction that keeps the original colours retains only $o(n^2)$ edges. Thus one cannot resolve the question by deleting a small number of entries from every such approximate example. These results have a separate Codex review and no Lean verification.
 
+## A restriction on tournaments with a common distribution
+
+In the [orientation formulation](notes/orientations.md), suppose every vertex chooses a label uniformly from the same list of $N$ labels, each describing a set of out-neighbours. There is no independence condition. Suppose also that exactly one of the opposite arcs is present on every pair of distinct vertices. The [spectral bound](notes/tournament-spectrum.md) gives $r\le(1+o(1))N$ for the number $r$ of vertices. When $r/N\to1$, [the cycle estimate](notes/tournament-cycles.md) constrains the number of small singular values of the matrix of signs if a positive fraction of choices are repeated. The proof compares the two matchings of repeated choices from independent rounds and tracks changes of sign around each alternating cycle.
+
+The [seventh review](review/cycles.md) covers these two results and a [separate experiment with induced matchings](notes/probe-matchings.md). It documents a correction to the reported numerical tolerances. The original problem permits pairs with neither arc, and allows a larger number of labels relative to $r$. These notes have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -82,6 +88,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the unequal sizes and weights independently | `python3 -B review/unbalanced-check.py` | Python 3 with assertions enabled |
 | Check the swap lists and palette estimates independently | `python3 -B review/swap-lists-check.py` | Python 3 with assertions enabled |
 | Check the box norms and defect examples independently | `python3 -B review/box-check.py` | Python 3 with assertions enabled |
+| Check tournament cycles and induced matchings independently | `python3 -B review/cycles-check.py` | Python 3 with assertions enabled |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
 The experiments were run with Python 3.12 and NumPy 2.3.5. The PDF uses ReportLab 4.4.9 and pypdf 6.21.4 for running headers and footers. The source also compiles directly with pdfLaTeX. The [exact output](outputs/referee-1.txt) covers 115,975 small tables up to colour renaming, 53,005 tests of legal tables with row partitions, multiplicity boundary cases and 33,867 labelled simple graphs. Floating-point eigenvalues in [crosses.txt](outputs/crosses.txt) are exploratory.

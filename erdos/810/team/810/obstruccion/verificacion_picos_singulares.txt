@@ -1,0 +1,13 @@
+semilla 81028141
+m 1 d 2 identidades de matrices 4
+m 1 d 2 N 64 rango D 9 soporte relativo de g 16 / 64
+submáscara de orden 77 unos previos 2986 unos posteriores 1873
+m 1 d 4 identidades de matrices 4
+m 1 d 4 N 1024 rango D 33 soporte relativo de g 256 / 1024
+submáscara de orden 77 unos previos 2922 unos posteriores 1904
+m 2 d 4 identidades de matrices 16
+m 2 d 4 N 4096 rango D 145 soporte relativo de g 256 / 4096
+submáscara de orden 77 unos previos 2946 unos posteriores 1669
+m 3 d 8 identidades de matrices 64
+m 3 d 24 identidades de matrices 64
+m 4 d 16 identidades de matrices 256
