@@ -1,7 +1,7 @@
 {
-  "state_version": 141,
+  "state_version": 142,
   "priority_revision": 15,
-  "catalogue_revision": 295,
+  "catalogue_revision": 297,
   "priority_log": [
     {
       "revision": 1,
@@ -5175,6 +5175,59 @@
         "research/packets/vecinos_fijos/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-343",
+      "author": "patrones_cubos",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Construcciones asintóticas de uniones pequeñas en cubos diádicos y obstrucciones por mezcla de escalas. Solo clases completas de pasos primos.",
+      "question": "¿Puede refutarse la hipótesis auxiliar de una séptima parte mediante una construcción de clases enteras para N²<p≤N³, o demostrar la minoración frente a familias amplias no cubiertas por los perfiles o periodos anteriores?",
+      "effect": "Probar o poner a prueba la única hipótesis auxiliar de B-336 en el intervalo entero. Un contraejemplo asintótico redirigiría la prueba sin afectar a la pregunta original.",
+      "first": "Buscar un mecanismo analítico explícito de concentración que se aplique a intervalos completos para toda la franja, por ejemplo usando escalas de periodos no comunes, localizaciones o bloques que dependan del paso. Si la construcción no sobrevive, demostrar rigurosamente la obstrucción en una clase amplia de ejemplos. La meta es saber si es razonable la vía B-336. De ser posible encontrar una constante nueva para el caso libre.",
+      "falsification": "Ni los primos de una sola razón fija ni un número fijo de franjas de este tipo llenan la masa de los cubos. No restringir las elecciones a un único centro o un patrón pequeño ya tratado. Conservar longitudes enteras y escala de cada primo. Distinguir la refutación del dato auxiliar de la del problema original.",
+      "stop": "Una construcción paramétrica que resuelva la cuestión o una obstrucción rigurosa, amplia y nueva con alcance explícito. No basta ilustrar ejemplos finitos, simular configuraciones ni mejorar términos que desaparecen en el límite.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/umbral_filas/alcance.md": "da8092bc68112237c3491c71073de6ec606d1faa36501ce6d869bd79b1356d22",
+        "research/packets/filas_periodicas/alcance.md": "d2ea062063a2b8c2cbf880b11af98aae12db9fc0f8379618185774c5255a533f",
+        "research/packets/union_escalas/alcance.md": "e5b2446dd6d41dbff2722825c63565f435c0a1570c078221c6379202fd5287c5",
+        "research/packets/descuento_general/alcance.md": "c8a68a4cbb627fd143c4c30e4dd15018886f9bfbfd103057f8fab66cdc0fb3ed",
+        "research/packets/rectas_digitos/informe.md": "f8bdcf914cd10e5d1a5920fe86bc694f877cfd4ca13c4f1314c2e696f7c43067",
+        "research/packets/vecinos_fijos/informe.md": "08000ab5b47b083833d89cded556a793503269fbe7b3f4372b6cb237ea053bb4"
+      },
+      "existing_checks": [
+        "research/packets/umbral_filas/verificar.py",
+        "research/packets/filas_periodicas/verificar.py",
+        "research/packets/union_escalas/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-344",
+      "author": "ternas_bidireccionales",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Recuperación aritmética simultánea en ambos sentidos con diferencias de índices pequeñas en la franja de B-340.",
+      "question": "¿Las ternas de una sola elección de clases en ambos sentidos de B-340 §6.3 pueden agotar los emparejamientos casi perfectos exigidos por unión de densidad cero?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Reconstruir el umbral de B-340 §6.3. Usar simultáneamente muchos saltos interiores de la misma fila para eliminar la hipótesis de que se conoce la lista completa. Considerar restricciones de coincidencia para listas comprimidas, aleatorización de los pares dirigidos o rigidez bajo cambio de los orígenes, preservando clases. El blanco es una pérdida positiva, por pequeña que sea.",
+      "falsification": "Un número lineal de ciclos y la recuperación condicionada a la lista son compatibles con elecciones aleatorias. Exigir la cuota y la simultaneidad de las dos direcciones. Si la nueva condición es automática, exhibir la obstrucción exacta. No inferir imposibilidad por conteo de elecciones sin cota de probabilidad suficiente.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/ciclos_cubos/alcance.md": "b7523ff8cdfe6c808782da74ed6c49f9cb315a5376a4d416b627c95466960495",
+        "research/packets/ciclos_cubos/informe.md": "00f7143f57e5bd7be66e976d932cc5b372717268340cd2debc487a95b4993967",
+        "research/reviews/lectura_ciclos340/informe.md": "d1db2c8f1ae6de9b28a325756341bfe93fd020942d06a0d46c725aad1870c295",
+        "research/packets/vecinos_fijos/informe.md": "08000ab5b47b083833d89cded556a793503269fbe7b3f4372b6cb237ea053bb4",
+        "research/packets/rectas_digitos/alcance.md": "054fa4f83205e03abad8b33c840a9dd1244e34b433e8c77f9bb2ac4b238ed57d",
+        "research/packets/umbral_filas/alcance.md": "da8092bc68112237c3491c71073de6ec606d1faa36501ce6d869bd79b1356d22"
+      },
+      "existing_checks": [
+        "research/packets/ciclos_cubos/verificar.py",
+        "research/packets/vecinos_fijos/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
@@ -5193,20 +5246,6 @@
       }
     },
     {
-      "id": "B-340",
-      "role": "reviewer",
-      "key": "7fec15cdb747a7afc6506f0113e2e242429cad6a19a72b9670aed4263354b729",
-      "worker": "lectura_ciclos340",
-      "assigned": "2026-12-28T00:23:16+00:00",
-      "base": "268a1573338e292fb77de18b86e472a79a82e7fe",
-      "head": "268a1573338e292fb77de18b86e472a79a82e7fe",
-      "versions": {
-        "state_version": 138,
-        "priority_revision": 15,
-        "catalogue_revision": 294
-      }
-    },
-    {
       "id": "B-342",
       "role": "producer",
       "key": "c68a7622cf8671e8dd421b5ad3052eb9ccbfcafbdfd14455d988a9c9e4e8a3d7",
@@ -5218,6 +5257,34 @@
         "state_version": 138,
         "priority_revision": 15,
         "catalogue_revision": 295
+      }
+    },
+    {
+      "id": "B-343",
+      "role": "producer",
+      "key": "cadcdb6fb68893267f0dcab3adbb1673ef033c054b81c9d89dc9c2e3efe9ccdc",
+      "worker": "patrones_cubos",
+      "assigned": "2026-12-28T00:33:02+00:00",
+      "base": "f60eded12a530b67cc7f1439d224e820c42389ad",
+      "head": "f60eded12a530b67cc7f1439d224e820c42389ad",
+      "versions": {
+        "state_version": 141,
+        "priority_revision": 15,
+        "catalogue_revision": 296
+      }
+    },
+    {
+      "id": "B-344",
+      "role": "producer",
+      "key": "c1523480c130bb655454e0cb5ca0136c02f7fe8d50823c3fca883daea7412793",
+      "worker": "ternas_bidireccionales",
+      "assigned": "2026-12-28T00:50:26+00:00",
+      "base": "605f70b620a45ff9686237aba5742e82ea6626c8",
+      "head": "605f70b620a45ff9686237aba5742e82ea6626c8",
+      "versions": {
+        "state_version": 142,
+        "priority_revision": 15,
+        "catalogue_revision": 297
       }
     }
   ],
@@ -12690,6 +12757,27 @@
         "research/reviews/lectura_criba339/control.py": "edabeab5a749a094a9eea8be5c65ae343e961cfd7a4c6a2507189f927d753d61"
       },
       "next": "Favorable como prueba escrita a (1)–(27). La densidad de una sola copia sigue abierta. No se pueden repetir los restos para las listas independientes."
+    },
+    {
+      "id": "B-340",
+      "role": "reviewer",
+      "key": "7fec15cdb747a7afc6506f0113e2e242429cad6a19a72b9670aed4263354b729",
+      "worker": "lectura_ciclos340",
+      "assigned": "2026-12-28T00:23:16+00:00",
+      "base": "268a1573338e292fb77de18b86e472a79a82e7fe",
+      "head": "268a1573338e292fb77de18b86e472a79a82e7fe",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 294
+      },
+      "finished": "2026-12-28T00:49:04+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_ciclos340/informe.md": "d1db2c8f1ae6de9b28a325756341bfe93fd020942d06a0d46c725aad1870c295",
+        "research/reviews/lectura_ciclos340/control.py": "04af8ef907dc7f5c552800eba6dbe229176a0a5520333a9c22f65d554951c80e"
+      },
+      "next": "Favorable a (1)–(11) y a la aplicación condicional de §6.3. Verifica los 16 lugares de incidencia, la dirección necesaria para recuperar clases y la distinción entre las familias extraídas y todas las ternas. No se ha excluido la existencia de las familias."
     }
   ]
 }
