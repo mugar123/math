@@ -1,0 +1,13 @@
+b/revision_c.md normal CONTROL_OK 20 7 4 ((17, 29), 15) 5
+b/revision_c.md alterado VIOLATION: dos registros insuficientes
+c/revision_b.md normal CONTROL_OK 12307 13661 6630
+c/revision_b.md alterado VIOLATION: falta la quinta etiqueta
+a/control.py normal CONTROL_OK 1316 trazas y 10 arcos
+a/control.py alterado VIOLATION: primo repetido a distancia dos
+b/control.py normal CONTROL_OK retiros (529, 2) aciertos y centros (5, 2)
+b/control.py alterado VIOLATION: columna de llegada común
+c/control.py normal CONTROL_OK márgenes (5, 5, 3610, 5, 75, 10, 85, 85, 2480, 4700) sitios 80 recuperaciones 48
+c/control.py alterado VIOLATION: dos columnas comunes no recuperan los dos pasos
+d/control.py normal CONTROL_OK 84 pasados con tres perfiles de truncación. Peso máximo 11/15
+d/control.py alterado VIOLATION: incrementos decrecientes
+CONTROL_OK 6 programas con y sin -O y con sus controles negativos

@@ -10,6 +10,8 @@ Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el traba
 
 ## Qué leer primero
 
+**[Sexta sesión sobre los ciclos entre centros](research/packets/ciclos_centros/informe.md).** Si falla la cota positiva de la tercera sesión, casi todas las visitas se pueden agrupar en ciclos que conectan ocho filas distintas. La [comparación de cobertura](research/packets/ciclos_centros/d/informe.md) muestra que pedir esos grupos cuesta una fracción despreciable de las visitas una vez marcadas, con las columnas elegidas allí. Falta excluir que se puedan marcar casi todas. Sigue vigente $1/e$.
+
 **[Quinta sesión sobre los pasos con un mismo primo alto](research/packets/simultaneidad_r/informe.md).** Si falla la cota positiva de la tercera sesión, casi todas las visitas deberían entrar en [ciclos de hasta dieciséis sitios](research/packets/simultaneidad_r/d/refuerzo.md) con una elección común de columnas. Sigue abierto si esas columnas pueden sostener los ciclos en tantos centros diferentes.
 
 **[Cuarta sesión sobre el paso exacto de las progresiones](research/packets/paso_exacto/informe.md).** Para cada paso $pr$ fijado se acota el número de sitios que acumulan marcas en muchos saltos. Si falla la desigualdad de la tercera sesión, se necesitan muchos sitios en los que funcionen simultáneamente varios pasos con un mismo $r$ por sitio. La [estimación para un paso](research/packets/paso_exacto/c/informe.md) no resuelve esa elección.

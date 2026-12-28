@@ -1,0 +1,7 @@
+Lean 4.36.0 CoverClockTest 86500fea829f8353777f26149f95000b52ac38b1df1573220658e48ecd50219d
+Reproducción del núcleo OK
+Erdos688.CoverClock.column_mass OK Classical.choice,Quot.sound,propext
+Erdos688.CoverClock.cap_increment OK Quot.sound,propext
+Erdos688.CoverClock.cap_budget OK Classical.choice,Quot.sound,propext
+Erdos688.CoverClock.variance_cap OK Classical.choice,Quot.sound,propext
+CONTROL_OK 4 teoremas. Sin comprobación automática de fidelidad al enunciado.

@@ -50,3 +50,9 @@ Solo se recomienda estudiar la simultaneidad descrita en $E_{C,K}$ del balance, 
 El [balance de los cuatro pares](research/packets/simultaneidad_r/informe.md) recoge una condición necesaria para el fallo de la cota positiva de (D4). La [selección de representantes](research/packets/simultaneidad_r/a/informe.md) y el [refuerzo de los ciclos](research/packets/simultaneidad_r/d/refuerzo.md) exigen cubrir casi todas las visitas con grupos de caminos de hasta ocho aristas. La aritmética que excluiría esos grupos sigue abierta.
 
 Para continuar por esta vía, estudiar la reutilización de las mismas columnas entre centros, preservando la elección de una clase por primo. Los [cuartetos](research/packets/simultaneidad_r/a/cuartetos.md) dan otro ensayo con una muestra común. Se cierran las sustituciones que pierden la incidencia del primo. No se inicia otra sesión.
+
+## Sexta sesión · B-384 cerrada
+
+El [balance y los cinco dictámenes](research/packets/ciclos_centros/informe.md) muestran que, en las condiciones de la [comparación de D](research/packets/ciclos_centros/d/informe.md), exigir los grupos de ciclos entre centros cuesta solo $o(V)$ visitas adicionales. La [extensión de A](research/packets/ciclos_centros/a/universal.md) trata todas las entradas con ciclos de 32 sitios.
+
+Se cierra el recuento de estos grupos como vía autónoma de mejora. Para reabrir el intento hace falta acotar la masa marcada por las listas calculadas con las clases originales de $P$, o limitar aritméticamente la reutilización de las mismas etiquetas entre muchos centros. La [reconstrucción](research/packets/ciclos_centros/d/semillas.md) requiere conocer la tabla. No se ha excluido su existencia ni demostrado la desigualdad (D4). No se inicia otra sesión.

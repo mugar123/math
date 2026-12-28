@@ -8,6 +8,7 @@ Cada participante elige su próxima pregunta, consulta el trabajo activo y escri
 
 | Participante | Hoja compartida |
 |---|---|
+| Los cuatro pares · Sexta sesión | [Compatibilidad de los ciclos](ciclos_centros.md) |
 | Los cuatro pares · Quinta sesión | [Simultaneidad con un mismo primo](simultaneidad_r.md) |
 | Los cuatro pares · Cuarta sesión | [Paso de las progresiones](paso_exacto.md) |
 | Los cuatro pares · Tercera sesión | [Compatibilidad de las listas](compatibilidad_listas.md) |

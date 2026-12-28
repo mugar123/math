@@ -1,7 +1,7 @@
 {
   "state_version": 179,
   "priority_revision": 16,
-  "catalogue_revision": 378,
+  "catalogue_revision": 380,
   "priority_log": [
     {
       "revision": 1,
@@ -6347,6 +6347,40 @@
       "existing_checks": [
         "research/packets/paso_exacto/comprobar.py",
         "research/packets/paso_exacto/d/verificar_lean.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "B-384",
+      "author": "ciclos_centros",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Longitudes n=5^j suficientemente grandes. Clases enteras libres de P=(.368,.369], T=(.490,.493] en exponentes y S=(n^.4975,2n^.4975]. Criterio (D4)–(D5) de B-381 con listas de umbral .05 y pasos exactamente pr. Sitios E_{C,K} de B-382 para muchos p y un r común que puede depender del sitio. Reutilización de las mismas columnas entre los grupos de caminos de B-383.",
+      "question": "¿Se puede demostrar la cota positiva de (D4) excluyendo que una misma elección de clases sostenga los ciclos de B-383 en muchos centros?",
+      "effect": "Impedir la cobertura de casi todas las visitas con los grupos de B-383 daría una mejora estricta en 1/e.",
+      "first": "Contrastar relaciones entre grupos de caminos y filas, parejas de etiquetas, muestras de cuartetos y capacidad de las clases reutilizadas.",
+      "falsification": "Mantener auténticas las congruencias y una sola opción común por primo, comprobando la masa a escala n/log n y la posible coexistencia de muchos ciclos en una asignación ordinaria.",
+      "stop": "Sexta sesión solicitada de 30 minutos. Se cierra con el balance de la desigualdad y una decisión sobre el método sin abrir otra sesión.",
+      "sources": {
+        "research/packets/simultaneidad_r/informe.md": "51d2790728a0ff8d1f065f4af90cf1be9a91c05e354222ec75d539abd106f56d",
+        "research/packets/simultaneidad_r/a/informe.md": "cf3ad4dad1335133d6ebdc7cf1400bf986b66ae5ad6c3c5085f7e103909d8b10",
+        "research/packets/simultaneidad_r/b/informe.md": "caa4e0ba4187b6cca05331afb3651b2c36068d6a43b30b0add722546e19dbc93",
+        "research/packets/simultaneidad_r/c/informe.md": "a26d32e634a1ff726a6fcf8ee048ef2eb77545381c61988b0acfb69fc6830a7c",
+        "research/packets/simultaneidad_r/d/informe.md": "ed84d44ceb1d14badd506bdbb709a5f0f91fa50db312529168faf4bf7f592045",
+        "research/packets/simultaneidad_r/d/refuerzo.md": "39fe3c46d527179919ac2f4ff88f6b0a8a98ca4c4bf4113be0839c10c1c4610e",
+        "research/packets/simultaneidad_r/a/revision_refuerzo.md": "187bfec596b6797fc117d7b1d20cb4462bca5a80804ac45e45544c4e564a50da",
+        "research/packets/simultaneidad_r/a/cuartetos.md": "9c278b28be5591eebe77a6efe80cd51cda09ccbb2a3dff282e64985d3bd061ee",
+        "research/packets/simultaneidad_r/b/revision_c.md": "9e17c1c0d0166a0d3525b6d0f2b80e43e949792b9d464f331a7b941beb263e4c",
+        "research/packets/compatibilidad_listas/d/informe.md": "4dcfe768246441a54f4000223e2f6042ffacd06d40a796d2b69a48164ee84106",
+        "research/packets/visitas_aritmeticas/listas.md": "2e716c44bf1c83c4341f0a538a12cb2762492b1f6632890ccf00937da328c102",
+        "research/packets/operador_suave/informe.md": "2d9cb6b9d1093da9857d3ddbffe74399f7211e1ebd028ac37aa76d537fc49ec2",
+        "research/packets/copias_filas/informe.md": "3299ebb97ee63c4562cd6bf0a30939b13e79bfab8905977741182c35341adec1",
+        "research/pares/simultaneidad_r.md": "fec1133a25fef65b11be48892425697079d6174b04eb648bd1569ea4e1be190f",
+        "OverlapSync.lean": "c8262c0ec2773d8fd12481985f78515b6e98302a25e8684a3ce9864a7ea3d321"
+      },
+      "existing_checks": [
+        "research/packets/simultaneidad_r/comprobar.py",
+        "research/packets/simultaneidad_r/d/verificar_lean.py"
       ],
       "status": "completed"
     }
@@ -15678,6 +15712,47 @@
         "research/packets/simultaneidad_r/informe.md": "51d2790728a0ff8d1f065f4af90cf1be9a91c05e354222ec75d539abd106f56d"
       },
       "next": "Quinta sesión cerrada con cinco dictámenes. Sigue abierta la cota positiva de (D4). Si fallase, casi toda visita estaría en ciclos alternantes de hasta dieciséis sitios. Falta limitar la reutilización de las mismas columnas entre muchos centros. No se inicia otra sesión."
+    },
+    {
+      "id": "B-384",
+      "role": "producer",
+      "key": "68ee3c92e1f4e6957f9bcae88ea47d9473b0226266565004206b31fb6f621409",
+      "worker": "ciclos_centros",
+      "assigned": "2026-12-28T16:10:16+00:00",
+      "base": "02d4cdd1ef1e17e66af15d11001e5008424a49be",
+      "head": "02d4cdd1ef1e17e66af15d11001e5008424a49be",
+      "versions": {
+        "state_version": 179,
+        "priority_revision": 16,
+        "catalogue_revision": 379
+      },
+      "finished": "2026-12-28T16:34:21+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/ciclos_centros/a/control.py": "d37c734fe46322541fb76f912500171fba65468c9b76a8e03acaef6c5b8f74ff",
+        "research/packets/ciclos_centros/a/informe.md": "349e34fa72d6037059d5901706bbf4a56d7d329093b3d5c9a57cd9a703cf0414",
+        "research/packets/ciclos_centros/a/revision_d.md": "509d59292378a4e4befaec7de232b06f3e690eafcbe517f850bcbdf2a0466c99",
+        "research/packets/ciclos_centros/a/revision_semillas.md": "76cce01f9efa97c6eb2d84f07128dc1d3f77462e5d141313b7881eba34cf924f",
+        "research/packets/ciclos_centros/a/universal.md": "0065d45b97a33faf3e8cb516ea19f7f3695988397ed369c39e380bdad795a3d2",
+        "research/packets/ciclos_centros/archivos.sha256": "4219fca071a35b24dc9bf8a3a537af9aa482c1db57bcea4c5568d363c99d6086",
+        "research/packets/ciclos_centros/b/control.py": "0c46452009fdc5d29c1f4f83a3479424556990c1c1c12c99701e5a8cd1a4b15e",
+        "research/packets/ciclos_centros/b/informe.md": "2705fdefe362d7a764a7308f880087f81bcd8937156381d0e6b6c6f1d35e728e",
+        "research/packets/ciclos_centros/b/revision_c.md": "a71dc48b0a1a6e644e9f6db588367b790c7cf2dd7c64de9c37c7590e645ba15d",
+        "research/packets/ciclos_centros/c/control.py": "ba9766f7de84767fc58d6da25309a3ec31ad5344bacd1db234aee477f2b7a326",
+        "research/packets/ciclos_centros/c/informe.md": "a41f4e39385dfa7a0fdfbf04d0fd13c184121fafb21ff5b4d9302f3e38056ad1",
+        "research/packets/ciclos_centros/c/revision_b.md": "fe527ff7faa1b4c4625816c6e6c310eeaf75e37569883d95665f4c44c025d67b",
+        "research/packets/ciclos_centros/comprobar.py": "b7d9f5654fef50b09b7012ab16b44820f1abb37046f5de73c6fc889a0ee710b9",
+        "research/packets/ciclos_centros/controles.log": "eadd64e395a041050ebb51a6a9b4d93d5ce165843a8957f340c22967358f98cb",
+        "research/packets/ciclos_centros/d/control.py": "55a05e140a17513602f12ed9e9e08706bc6ba1de45999f67f3679160a3cead04",
+        "research/packets/ciclos_centros/d/informe.md": "0a4253600192611f8b1b1a72c695541bff879ed3f0c6b72ca42d14cf26afa839",
+        "research/packets/ciclos_centros/d/lean.log": "d752a3a3962c06e0fbc4a8a49e17ee3e52139ace2ae38d586b85eb64109f5a6b",
+        "research/packets/ciclos_centros/d/lean.md": "9c4d2254f0d56c816fe4126c1e95e35d396c68a8cea943642413bf3180f1b275",
+        "research/packets/ciclos_centros/d/revision_a.md": "accfb87e2d9fe0a63fb258d09e336a33e878173652cff4e12fe62e40fd3e6c29",
+        "research/packets/ciclos_centros/d/semillas.md": "6d49521f9912d39448658b130ccce052ec099ab0f5cd572172341b44e0477237",
+        "research/packets/ciclos_centros/d/verificar_lean.py": "c7f4889afbbd06dc83ea19935e6eac7065ba6a18b897f31a94c31216ee6148c9",
+        "research/packets/ciclos_centros/informe.md": "8f3cdc3b0f6a40be6ee884eb5d2f684d9be84004d49fc4d99e13bff60e8eee5c"
+      },
+      "next": "Sexta sesión cerrada con cinco dictámenes. Sigue abierta la desigualdad (D4). Con las selecciones estudiadas basta marcar las visitas para agruparlas con error o(V). Queda limitar la masa que admite marcas con las clases originales o excluir aritméticamente la reutilización de las mismas etiquetas. No se inicia otra sesión."
     }
   ]
 }
