@@ -1,0 +1,8 @@
+Semilla 81028506
+Orden 10, 40 marcas. Óptimo fraccionario certificado 49201/1231
+Orden 7 en 25 restricciones. Rectángulos, pesos positivos, familias voraces
+477 513 78
+Orden 10 en 25 restricciones. Rectángulos, pesos positivos, familias voraces
+1527 1036 116
+Aristas de los hipergrafos regularizados 39897
+Linealidad, pesos, papeles y certificado verificados con aritmética exacta.

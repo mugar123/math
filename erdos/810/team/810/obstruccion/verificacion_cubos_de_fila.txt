@@ -1,0 +1,18 @@
+Semilla 81028307. Orden 7.
+t 2 centro 0 torneo False fracción 1 estrellas, copias, mixtas (112, 154, 42)
+t 2 centro 0 torneo False fracción 0.84 estrellas, copias, mixtas (94, 111, 17)
+t 2 centro 2 torneo False fracción 1 estrellas, copias, mixtas (112, 154, 0)
+t 2 centro 2 torneo False fracción 0.84 estrellas, copias, mixtas (96, 119, 0)
+t 2 centro 2 torneo True fracción 1 estrellas, copias, mixtas (42, 42, 0)
+t 2 centro 2 torneo True fracción 0.84 estrellas, copias, mixtas (37, 37, 0)
+t 3 centro 0 torneo False fracción 1 estrellas, copias, mixtas (448, 574, 0)
+t 3 centro 0 torneo False fracción 0.84 estrellas, copias, mixtas (368, 408, 0)
+t 3 centro 2 torneo False fracción 1 estrellas, copias, mixtas (448, 574, 0)
+t 3 centro 2 torneo False fracción 0.84 estrellas, copias, mixtas (384, 438, 0)
+t 3 centro 2 torneo True fracción 1 estrellas, copias, mixtas (21, 21, 0)
+t 3 centro 2 torneo True fracción 0.84 estrellas, copias, mixtas (17, 17, 0)
+Proyecciones inyectivas, reconstrucciones y bloques verificados.
+Testigo con colores distintos y torneo transitivo, t 2 celdas ocupadas 9
+Testigo con colores distintos y torneo transitivo, t 3 celdas ocupadas 33
+Testigo con colores distintos y torneo transitivo, t 4 celdas ocupadas 82
+Testigo con colores distintos y torneo transitivo, t 5 celdas ocupadas 165

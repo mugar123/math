@@ -33,14 +33,16 @@ OPENBLAS_NUM_THREADS=1 python3 -B review/defect-check.py > outputs/scratch/defec
 diff -u outputs/defect-review.txt outputs/scratch/defect-review.txt
 OPENBLAS_NUM_THREADS=1 python3 -B review/simple-check.py > outputs/scratch/simple-review.txt
 diff -u outputs/simple-review.txt outputs/scratch/simple-review.txt
-for testname in entropia_vecino bosque
+python3 -B review/turns-check.py > outputs/scratch/turns-review.txt
+diff -u outputs/turns-review.txt outputs/scratch/turns-review.txt
+for testname in entropia_vecino bosque lateral prismas
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
     diff -u "team/810/orquestador/verifica_$testname.out" "outputs/scratch/$testname.out"
 done
 python3 -B team/810/construccion/verifica_inversiones.py > outputs/scratch/inversiones.txt
 diff -u team/810/construccion/verifica_inversiones.txt outputs/scratch/inversiones.txt
-for testname in defecto_hereditario desfase marcadas orientaciones_acotadas picos_singulares rango_por_productos
+for testname in acoplamiento_huecos cubos_de_fila defecto_hereditario desfase giros_equilibrados marcadas orientaciones_acotadas picos_singulares rango_por_productos tetraedros_orientados
 do
     python3 -B "team/810/obstruccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/obstruccion/verificacion_$testname.txt" "outputs/scratch/$testname.txt"

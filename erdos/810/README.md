@@ -140,6 +140,12 @@ The [crossing theorem](notes/simple-crossings.md) gives a positive average overl
 
 The proof uses a [Fourier estimate for direct powers](notes/simple-powers.md) with arbitrary bounded scalar weights. A large operator norm would give an approximate subgroup whose coordinate relations contradict the tests. The proof and [finite checks](outputs/simple-crossings.txt) were the subject of the [fourteenth review](review/simple.md), including [independent calculations](outputs/simple-review.txt). The group generation condition can fail on restricting to fewer rows. Problem 810 has no corresponding group or test assumptions. This result has no Lean verification.
 
+## Rectangles with a missing corner
+
+Consider an $n$ by $n$ array with $O(n)$ colours, proper on its occupied cells $A$, in which every complete rectangle is rainbow. Start from two distinct cells of the same colour. If one of the opposite corners is occupied, the other is empty. The [selection theorem](team/810/obstruccion/giros_equilibrados.md) gives, for fixed $\epsilon>0$ and all sufficiently large $n$, at least $cn$ families of at least $|A|-\epsilon n^2$ such ordered rectangles each. Within a family no cell is repeated in any one of the four roles, and no ordered rectangle is used twice over all families. One may require the two equal-colour cells to have the same type under any fixed finite partition and forbid some $\gamma n^3$ rectangles in advance. Here $c,\gamma>0$ can depend on the parameters.
+
+A [collision estimate](team/810/orquestador/prismas.md) allows a further requirement for a slowly growing number of families. For each empty corner, the occupied opposite corners matched to it can have distinct colours even in a second proper colouring. An empty cell can still be reused across families. The [fifteenth review](review/turns.md) checks both arguments. On one example of order ten, the [independent calculation](outputs/turns-review.txt) gives 37 as the maximum family size out of 40 occupied cells. The fractional optimum is $49201/1231$. The order of the error in the asymptotic result is unknown. These results have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -163,6 +169,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the bilinear and moment calculations independently | `python3 -B review/bilinear-check.py` | Python 3 with assertions enabled |
 | Check the bounds on the number of rows independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/defect-check.py` | Python 3 with assertions enabled |
 | Check the simple group estimates independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/simple-check.py` | Python 3 with assertions enabled |
+| Check rectangle selection and colour collisions independently | `python3 -B review/turns-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
@@ -174,6 +181,6 @@ The [numerical theta search](outputs/permutation-theta.txt) suggested the certif
 
 - [Research log](RESEARCH.md) and [team assignments](AGENTS.md) record the search in Spanish. [Source instructions](sources/README.md) give the pinned catalogue revisions. Third-party paper caches and build dependencies are omitted.
 - [Team notes](team/810/PLAN.md) and [operator experiments](notes/operator.md) record approaches to the full problem. They include preliminary claims, failed attempts and unresolved questions. Each review covers the files it names. The formal proof is independent of these notes.
-- [The first report](review/referee-1.md), [its test program](review/referee-1-check.py) and [the follow-up](review/referee-1-followup.md) document what was checked. The [first draft](review/versions/referee-1-input.tex) is preserved to identify the exact review input.
+- [The first report](review/referee-1.md), [its test program](review/referee-1-check.py) and [the follow-up](review/referee-1-followup.md) document what was checked. The [first draft](review/versions/referee-1-input.tex) is preserved to identify the exact review input. Historical copies in `review/versions/` retain the original bytes for checksum verification. Their relative links refer to the directories of the source notes.
 - [Permutations](notes/commutators.md) and [orientations](notes/orientations.md) give two approaches to the full statement. [The column experiment](review/columns.md) explains why one density amplification fails. The other working notes in `notes/` are exploratory unless explicitly covered in a report.
 - The initial screening also covered other problems. Files named `carry_check`, `hall_ideas`, `644` and `rosen` belong to that preliminary search.

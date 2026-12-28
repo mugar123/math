@@ -1,0 +1,4 @@
+Grafos completos con uno o dos arcos por pareja sobre tres símbolos
+Todos los casos, incluyendo cada predictor y subconjunto: 331776
+Caminos cobrados: 11520
+600 casos en dimensiones cuatro a ocho, semilla 810428. Pruebas superadas.

@@ -1,0 +1,14 @@
+Semilla 81028250. Orden 7.
+1 clases de incidencias. 16 restricciones.
+  Conteos totales 1230 302
+  Medias de producto y varianza 0.027514577259475217 0.028881195335276968
+2 clases de incidencias. 16 restricciones.
+  Conteos totales 515 16
+  Medias de producto y varianza 0.008017492711370262 0.008473032069970845
+3 clases de incidencias. 16 restricciones.
+  Conteos totales 339 0
+  Medias de producto y varianza 0.0036443148688046646 0.003826530612244898
+7 clases de incidencias. 16 restricciones.
+  Conteos totales 142 0
+  Medias de producto y varianza 0.0007288629737609329 0.0009110787172011661
+Cuentas de caras, disjunción y covarianzas verificadas.

@@ -1,0 +1,8 @@
+Semilla 8102853. Tolerancia 2e-10.
+Escalados con pesos no uniformes 440, suma de independencias 1327.
+p 0 pruebas 80 medias diagonal, huecos, entropía 1.0 0.0 0.0
+p 0.25 pruebas 80 medias diagonal, huecos, entropía 0.816672 0.091664 0.269454
+p 0.5 pruebas 80 medias diagonal, huecos, entropía 0.628276 0.185862 0.576324
+p 0.75 pruebas 80 medias diagonal, huecos, entropía 0.520826 0.239587 0.775198
+p 1.0 pruebas 80 medias diagonal, huecos, entropía 0.41393 0.293035 0.98381
+Suma de filas, trazas, colisiones y proyecciones verificadas.

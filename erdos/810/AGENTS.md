@@ -94,3 +94,8 @@ El [decimocuarto dictamen](review/simple.md) de `/root/review_simple` acepta las
 
 El principal estudia ahora la pérdida de generación al restringir las filas. El objetivo inmediato es combinar, en un mismo problema de cruces, desplazamientos sobre campos primos y permutaciones afines con parte lineal no trivial, sin hipótesis probabilísticas sobre los tipos de fila. Las ramas de construcción y de obstrucción mantienen la búsqueda sin estructura de producto.
 
+
+## Familias de rectángulos con un hueco
+
+El [decimoquinto dictamen](review/turns.md) de `/root/review_turns` acepta la [selección de rectángulos](team/810/obstruccion/giros_equilibrados.md) de `/root/orquestador/obstruccion` y la [estimación de colisiones](team/810/orquestador/prismas.md) de `/root/orquestador`, tras precisar qué permutaciones parciales evitan los ciclos de longitud dos y cómo se muestrean los colores. La comprobación de orden diez incluye un óptimo entero calculado por el revisor. La rama de construcción sigue examinando los signos de los giros y los casos de saturación. Las notas auxiliares sin dictamen propio se archivan como exploratorias. Se ha solicitado otro arbitraje a `/root/review_five` para el argumento del principal sobre alfabetos de hasta cinco letras.
+

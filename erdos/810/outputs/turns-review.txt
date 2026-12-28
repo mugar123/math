@@ -1,0 +1,13 @@
+Grafos de cuatro vértices admisibles, de ellos impropios 5265 3776
+Tablas 2×3 propias, arcoíris, traza estricta, pares con G libre de dos etiquetas
+781 607 582 569349
+Orden, marcas, giros, traza, octaedros, prismas 3 4 2 16 18 6
+Orden, marcas, giros, traza, octaedros, prismas 3 4 2 16 18 6
+Orden, marcas, giros, traza, octaedros, prismas 7 28 42 448 532 70
+Orden, marcas, giros, traza, octaedros, prismas 10 40 120 2976 3064 204
+Tablas con tipos y precios, pruebas de energía, refinamientos, omisiones por densidad
+72 740 76 20
+Digones de fila y de columna comprobados, sin digón de color.
+Regularizaciones, aristas totales, aislados originales 6 44280 377
+Óptimo fraccionario, pivotes 49201/1231 911
+Óptimo entero, nodos para excluir 38 37 34000
