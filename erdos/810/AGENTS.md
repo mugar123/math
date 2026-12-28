@@ -145,3 +145,8 @@ El [vigésimo quinto informe](review/energy.md) de `/root/review_energy` acepta 
 
 El [vigésimo sexto dictamen](review/conditional.md) de `/root/review_conditional` acepta las tres notas del principal sobre rangos, proyecciones y frecuencias afines en característica fija. Se especificó qué medida se recupera en cada extremo de una pareja ponderada. Se asigna a `/root/review_rotations` una revisión independiente del argumento sobre rotaciones y recuentos en reflexiones. El principal trabaja además en una reducción directa para listas de rectas sobre cuerpos finitos arbitrarios. Las dos tareas tienen alcances distintos.
 
+
+## Rotaciones y reducción a traslaciones
+
+El [vigésimo séptimo informe](review/rotations.md) de `/root/review_rotations` acepta la estimación de caja y el recuento en reflexiones del principal. Se corrigieron cuatro cuestiones de precisión. El criterio general de /root/orquestador se usa tras cerrar las listas de fases bajo una involución. Para el trabajo separado del principal sobre rectas en característica arbitraria, se encarga el arbitraje independiente a `/root/review_lines`. El orquestador sigue analizando cómo el soporte de una distribución de máscaras restringe sus acoplamientos.
+

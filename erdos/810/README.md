@@ -230,6 +230,17 @@ The [affine proposition](notes/affine-limits.md) deals with arbitrary selections
 
 The [twenty-sixth review](review/conditional.md) checks the three notes, with a clarification about the normalization of pairs. The [author's checks](outputs/affine-limits.txt) and [independent checks](outputs/conditional-review.txt) include finite examples in which truncating the projections too soon fails. These notes have no Lean verification.
 
+## Counting pairs for affine reflections
+
+Let $K$ be the field of order $k^2$ in fixed characteristic, with $\bar X=X^k$. For any finite vector space $W$ over $K$, label both axes by $K\oplus W$ and consider the maps
+$$
+          (X,u)\longmapsto(-\lambda\bar X+c,\lambda u+d),
+   \qquad \lambda\bar\lambda=1,\quad c=\lambda\bar c,\quad d\in W .
+$$
+For $k\to\infty$ the [reflection proposition](notes/affine-reflections.md) forces $\gg n^3$ ordered pairs of distinct marks on a common map with both crossed cells marked, at positive overall density on the board of side $n=k^2|W|$. Each cell may be marked only once. The proof uses a [box estimate for the rotation group](notes/rotation-box.md) and [Ziegler's proof of the inverse theorem for three dependent directions](https://arxiv.org/abs/2612.23315v2).
+
+The [twenty-seventh review](review/rotations.md) checks both notes after four clarifications about energy, approximation and normalization. The [author's checks](outputs/affine-extensions.txt) and [independent checks](outputs/rotations-review.txt) include finite fields of even and odd characteristic. These notes have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -265,6 +276,8 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the finite and metric returns independently | `python3 -B review/returns-check.py` | Python 3 with assertions enabled |
 | Check additive ranks and finite projections | `python3 -B experiments/affine_limits.py` | Python 3.10+ with assertions enabled |
 | Check conditional return independently | `python3 -B review/conditional-check.py` | Python 3.10+ with assertions enabled |
+| Check the joint translation law and circle characters | `python3 -B experiments/affine_extensions.py` | Python 3 with assertions enabled |
+| Check rotations and reflections independently | `python3 -B review/rotations-check.py` | Python 3 with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

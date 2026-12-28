@@ -1,0 +1,5 @@
+k=2 |K|=4 phase identities=36 hyperbola columns sparse=6 circle=3 slope pairs=6
+k=3 |K|=9 phase identities=288 hyperbola columns sparse=56 circle=8 slope pairs=12
+k=5 |K|=25 phase identities=3600 hyperbola columns sparse=552 circle=24 slope pairs=30
+k=7 |K|=49 phase identities=18816 hyperbola columns sparse=2256 circle=48 slope pairs=56
+k=11 |K|=121 phase identities=174240 hyperbola columns sparse=14280 circle=120 slope pairs=132

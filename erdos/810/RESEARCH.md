@@ -504,3 +504,12 @@ La hipótesis espectral aún pide que el operador de intercambios promedie las f
 
 Siguiente paso. Demostrar esta reducción sin condiciones de subcuerpo y extender los lemas de proyección al caso de característica creciente. Hay que controlar las progresiones con subgrupo no trivial y convertir la coincidencia exacta de fases en un retorno a bolas pequeñas. Ninguna de estas hipótesis geométricas viene dada en el caso general.
 
+
+## 08.54 UTC. Recuento de pares sobre reflexiones
+
+Publicada la [proyección según la pendiente](https://github.com/mugar123/math/commit/d791173b9351386a6bb0d18fd89b59c8253914d9). La [revisión de las rotaciones](review/rotations.md) acepta [el lema de caja](notes/rotation-box.md) y [la proposición sobre reflexiones](notes/affine-reflections.md). Las dos notas dan un recuento de orden $n^3$ para una familia de mapas de orden $n$ en característica fija. Se especificaron el denominador, la pérdida al retirar la diagonal, el efecto de refinar la partición sobre el incremento de energía y la tolerancia en las distancias. La [comprobación independiente](outputs/rotations-review.txt) con $k=8$ encontró 3072 pares de tipos coincidentes con distancias distintas, dentro del error permitido. Prescindir de la fase compañera o del término lineal también falla en ejemplos finitos. Se cotejaron las siete huellas y se sustituyó el enlace local del informe por la fuente pública del enunciado.
+
+Para la cuestión de existencia dentro de la familia de rectas, la clasificación de las órbitas sobre subcuerpos resultó innecesaria. Una sola pendiente con alta energía de sus traslaciones permite buscar un tetraedro en un grupo abeliano sobre cuatro conjuntos de tamaño comparable al de las traslaciones. El recuento local que resulta podría ser mucho menor que $n^3$, de modo que mantenemos por separado el resultado de las reflexiones.
+
+Siguiente paso. Someter a revisión el argumento para rectas en característica arbitraria. Investigar además si la propiedad de que cada celda de un cuadrado latino pertenece al grafo de una sola permutación permite usar cambios de variables simultáneos sin suponer formas algebraicas. El álgebra libre por sí sola puede perder que el conjunto de símbolos tiene un tamaño comparable al de las filas.
+

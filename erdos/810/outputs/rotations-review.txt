@@ -1,0 +1,23 @@
+F4 box: signs=512 strict rotation losses=492 twisted tests=256
+F4 nontrivial eigenphase: finite eta_G^8=17/32 (constant phase=1)
+F16 differences: 10240 sign/rotation tests modulo affine signs
+F4 graph minimization: 67 subspaces x 16 maps, largest nongraphs=12
+k=8 subgroup order=3 span=4 H0-averaged alternating generators failing H=15
+k=9 subgroup order=5 span=81 H0-averaged alternating generators failing H=0
+k=2 columns: sparse=6 circle=3
+k=3 columns: sparse=56 circle=8
+k=4 columns: sparse=210 circle=15
+k=5 columns: sparse=552 circle=24
+k=7 columns: sparse=2256 circle=48
+k=8 columns: sparse=3906 circle=63
+k=9 columns: sparse=6320 circle=80
+k=11 columns: sparse=14280 circle=120
+k=2 W=K residual second moments=14283/65536,867/1048576
+k=3 W=K residual second moments=200584/4782969,120573128/3486784401
+k=4 W=K residual second moments=262497415/4294967296,1176775/1099511627776
+k=2 W=K n=16 maps=24 two-step L1=7/16 matched ordered pairs=96 unequal distances=0 exact-type failures without companion=72 without M=72
+k=3 W=K n=81 maps=108 two-step L1=104/243 matched ordered pairs=6480 unequal distances=0 exact-type failures without companion=5184 without M=8352
+k=4 W=0 n=16 maps=20 two-step L1=3/40 matched ordered pairs=480 unequal distances=0 exact-type failures without companion=0 without M=320
+k=8 W=0 n=64 maps=72 two-step L1=7/288 matched ordered pairs=31872 unequal distances=3072 exact-type failures without companion=3456 without M=9216
+k=9 W=0 n=81 maps=90 two-step L1=8/405 matched ordered pairs=36150 unequal distances=13290 exact-type failures without companion=21600 without M=9720
+F4 disjoint marked assignments=1048576 minimum ordered pairs by size 0..16=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 10, 18, 28]
