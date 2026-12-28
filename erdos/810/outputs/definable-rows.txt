@@ -1,0 +1,18 @@
+5 curves codegrees [(0, 240), (1, 40), (2, 100), (4, 20)]
+  walk mass 414720 kernel denominator 15625 distance levels 9 crossings in 60 tests 757
+5 cliques codegrees [(0, 320), (4, 80)]
+  walk mass 262144 kernel denominator 78125 distance levels 1 crossings in 60 tests 747
+5 mixed codegrees [(0, 270), (1, 40), (2, 20), (3, 40), (4, 30)]
+  walk mass 1310720 kernel denominator 15625 distance levels 15 crossings in 60 tests 775
+7 curves codegrees [(0, 1008), (1, 168), (2, 546), (6, 42)]
+  walk mass 34020000 kernel denominator 117649 distance levels 14 crossings in 60 tests 2191
+7 cliques codegrees [(0, 1512), (6, 252)]
+  walk mass 10077696 kernel denominator 823543 distance levels 1 crossings in 60 tests 2217
+7 mixed codegrees [(0, 910), (1, 462), (2, 252), (3, 98), (6, 42)]
+  walk mass 34020000 kernel denominator 117649 distance levels 123 crossings in 60 tests 2207
+11 curves codegrees [(0, 6600), (1, 880), (2, 4510), (10, 110)]
+  walk mass 7217100000 kernel denominator 1771561 distance levels 35 crossings in 60 tests 8688
+11 cliques codegrees [(0, 11000), (10, 1100)]
+  walk mass 1000000000 kernel denominator 19487171 distance levels 1 crossings in 60 tests 8624
+11 mixed codegrees [(0, 5544), (1, 4224), (2, 1430), (3, 572), (5, 220), (10, 110)]
+  walk mass 4687100000 kernel denominator 1771561 distance levels 540 crossings in 60 tests 8744

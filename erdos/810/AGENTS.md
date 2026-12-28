@@ -111,3 +111,7 @@ El [decimoséptimo dictamen](review/linear.md) de `/root/review_linear` examina 
 ## Giros completos y siete etiquetas
 
 El [decimoctavo dictamen](review/layers.md) de `/root/review_layers` acepta la extensión del orquestador a siete letras, la selección con dos clases de parejas de la rama de obstrucción y la combinación de ambas. La selección de orden 18 está ahora identificada con precisión. El equipo continúa investigando si puede imponer también la conservación de ciertas clases de colores o relaciones entre familias. El principal mantiene separada la investigación sobre el operador de cruces y su verificación independiente.
+
+## Filas descritas por fórmulas sobre cuerpos finitos
+
+El [decimonoveno dictamen](review/fields.md) de `/root/review_fields` acepta la [estimación](notes/definable-rows.md) del principal, la partición de operadores y el argumento con series formales. El arbitraje precisó el carácter entero del exponente usado en una dicotomía y verificó las referencias de teoría de modelos. El orquestador retoma el examen del problema sin estructura adicional junto a los dos investigadores. El principal investiga el recuento de cuatro posiciones tras permitir que se borren casillas arbitrarias de una tabla latina, y su relación con operadores que intercambian dos posiciones a la vez.

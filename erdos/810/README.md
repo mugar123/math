@@ -176,6 +176,16 @@ Now suppose the occupancy masks tend in cut norm to a constant $p>0$. By allowin
 
 The [eighteenth review](review/layers.md) checks the arguments, including a correction to [the description of an example of order 18](review/versions/giros_completos-input.md). The [independent calculation](outputs/layers-review.txt) exhibits a repeated colour after reassignment of the diagonal colours to opposite corners. A cell can also recur in several families. These restrictions leave the original problem open. The results have no Lean verification.
 
+## Rows given by a fixed field formula
+
+Suppose a single first-order formula over a finite field $\mathbb F_q$ describes the graph of a list of partial injections $P_i$, including the dependence on $i\in\mathbb F_q$. This includes bounded-degree polynomials in the two variables on rows where they are permutations. The sets $D_i$ can be arbitrary subsets of the domains. Write $M=\sum_i |D_i|$ and $e=\sum_{i,j}|P_i(D_j)\cap P_j(D_i)|$, with undefined evaluations omitted. The [crossing estimate](notes/definable-rows.md) gives
+$$
+                          M\ll q^{31/16}+\sqrt{q e}.
+$$
+The implied constant depends on the formula. Thus pairwise disjointness for distinct rows gives $M=O(q^{31/16})$. At fixed positive density there must be at least a constant times $q^3$ coincidences.
+
+The proof uses [a partition from eight-step counts](notes/field-partitions.md) and [a formal curve through a generic point](notes/field-arcs.md). The [nineteenth review](review/fields.md) covers the three notes. The [author's checks](outputs/definable-rows.txt) compare exact walk counts. The [independent checks](outputs/fields-review.txt) include an example over five elements showing why the disjointness condition matters. On selecting part of a larger Latin square, the two coincident evaluations may be at unselected positions. The permutation reduction from the graph problem gives disjointness but does not guarantee a fixed formula. There is no Lean verification of these notes.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -203,6 +213,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the five-letter argument independently | `python3 -B review/five-check.py` | Python 3 with assertions enabled |
 | Check the finite-field arguments independently | `python3 -B review/linear-check.py` | Python 3 with assertions enabled |
 | Check the coverage and pair bounds independently | `python3 -B review/layers-check.py` | Python 3 with assertions enabled |
+| Check the arguments for definable rows independently | `python3 -B review/fields-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 

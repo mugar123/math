@@ -1,0 +1,14 @@
+walks r=1 cutoff=3: graphs=512 admissible=512 paths=492624 local_tests=16384 loss1=4608 loss2=246
+walks r=2 cutoff=1: graphs=512 admissible=334 paths=15696 local_tests=16384 loss1=4608 loss2=246
+walks r=2 cutoff=2: graphs=512 admissible=511 paths=210312 local_tests=16384 loss1=4608 loss2=246
+selections q=2: row_states=17 lists=289 independent=241 min_e_by_M=[0, 1, 2, 3, 8]
+selections q=3: row_states=139 lists=2685619 independent=1333648 min_e_by_M=[0, 1, 2, 3, 4, 5, 6, 11, 18, 27]
+Latin q=5: rainbow_rectangles=1 hidden_swaps=4
+series p=2: crossings=4 simple_roots=8 outside_base=4 singular_obstructions=0
+series p=3: crossings=9 simple_roots=12 outside_base=6 singular_obstructions=3
+series p=7: crossings=49 simple_roots=84 outside_base=42 singular_obstructions=7
+curves q=37: light=665 heavy=37 asymmetric_E0=340 shared_light=0 max_other_codegree=2 M=696 e=13480 sum_eC=4302 excluded=74
+curves q=49: light=1224 heavy=49 asymmetric_E0=600 shared_light=0 max_other_codegree=2 M=1213 e=30599 sum_eC=9148 excluded=98
+curves q=64: light=2111 heavy=64 asymmetric_E0=1024 shared_light=0 max_other_codegree=2 M=2044 e=66172 sum_eC=16742 excluded=128
+pairs q=19: shared_light=171 shared_codegree=18 max_other_codegree=4
+pairs q=23: shared_light=253 shared_codegree=22 max_other_codegree=4
