@@ -1,7 +1,7 @@
 {
-  "state_version": 147,
+  "state_version": 148,
   "priority_revision": 15,
-  "catalogue_revision": 309,
+  "catalogue_revision": 311,
   "priority_log": [
     {
       "revision": 1,
@@ -5313,7 +5313,7 @@
         "research/packets/incidencias_altas/verificar.py",
         "research/packets/brecha_parejas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-348",
@@ -5369,37 +5369,37 @@
         "research/packets/recuperacion/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-350",
+      "author": "filas_compartidas",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Uniones locales en (M^.583,M^.590] y clases inducidas en muchas filas de primos de la banda inferior del #688. Un mismo resto original por cada primo visitante en todas las filas.",
+      "question": "¿El procedimiento de subfamilias de segundo momento controlado obliga a que las mismas clases verdaderas entren en conjuntos de opciones incompatibles en distintas filas? ¿Se obtiene una proporción fija para clases libres, al menos en la fila media, sin hipótesis de ofertas?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Cotejar el anexo A de la lectura de B-344. Extraer la conclusión determinista más útil al suprimir las ofertas, con muestras de etiquetas compartidas o disjuntas entre filas. Usar que el resto predicho en la fila de p es 1+(z_q-r_p)/p módulo q y debe venir del mismo z_q en todas las filas. Probar a contar coincidencias entre varias predicciones con la aritmética de los pasos.",
+      "falsification": "Una familia pequeña de listas puede contener una opción verdadera por primo. Verificar que cualquier exclusión use la dependencia de los orígenes y que el ejemplo de centros comunes no rompa los pasos. Cambiar solo el margen numérico bajo ofertas no basta. Si falla la ruta, discriminar una obstrucción en los enteros.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/ternas_bidireccionales/alcance.md": "4cdc4ae0d88dbabe335ee366fbbeb11ad0d385cbdd44d3be41035421d1864005",
+        "research/packets/ternas_bidireccionales/informe.md": "0bc4b49db31b381a82ba25b5f5c3d7a526fa2f17d75893c538a5c0ef5912ad7d",
+        "research/reviews/lectura_ternas344/informe.md": "804c2e86c3f204d85f92b5c2d92088394bd8dbe6db1cee96653f451d266ff5d8",
+        "research/packets/patrones_cubos/alcance.md": "f9be4b39b3e4d0e0fcb14a0c52c062387f6202cc00b68a515a30aecb5d2872f5",
+        "research/packets/filas_desiguales/alcance.md": "fc87374da07649457208c4112c795929147a73bf70a08757de699cc79f001897",
+        "research/packets/descuento_general/alcance.md": "c8a68a4cbb627fd143c4c30e4dd15018886f9bfbfd103057f8fab66cdc0fb3ed",
+        "research/packets/poisson_altos/alcance.md": "7c93fb698e767679f5ac6887ac1b690f19baf652d9d739d578cad4d83aaf9185"
+      },
+      "existing_checks": [
+        "research/packets/ternas_bidireccionales/verificar.py",
+        "research/packets/patrones_cubos/verificar.py",
+        "research/packets/filas_desiguales/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
-    {
-      "id": "B-344",
-      "role": "reviewer",
-      "key": "c1523480c130bb655454e0cb5ca0136c02f7fe8d50823c3fca883daea7412793",
-      "worker": "lectura_ternas344",
-      "assigned": "2026-12-28T02:01:30+00:00",
-      "base": "ed4ddec1b2fa59e111625fe6cf5a0ab84a3789fe",
-      "head": "ed4ddec1b2fa59e111625fe6cf5a0ab84a3789fe",
-      "versions": {
-        "state_version": 143,
-        "priority_revision": 15,
-        "catalogue_revision": 306
-      }
-    },
-    {
-      "id": "B-347",
-      "role": "producer",
-      "key": "f6cf7f270df67e7884c90d807afc710c1ae91d6231ea29d673aa5bf9f0de1737",
-      "worker": "pares_activos",
-      "assigned": "2026-12-28T02:14:27+00:00",
-      "base": "29ad833d8e29a8e956c14ac31b9b4f1f1831349d",
-      "head": "29ad833d8e29a8e956c14ac31b9b4f1f1831349d",
-      "versions": {
-        "state_version": 145,
-        "priority_revision": 15,
-        "catalogue_revision": 307
-      }
-    },
     {
       "id": "B-348",
       "role": "producer",
@@ -5426,6 +5426,20 @@
         "state_version": 147,
         "priority_revision": 15,
         "catalogue_revision": 309
+      }
+    },
+    {
+      "id": "B-350",
+      "role": "producer",
+      "key": "fde781a0261a64d5feb803f5b283c62a4a224a0f38c1ad9b31886c2ce11ac227",
+      "worker": "filas_compartidas",
+      "assigned": "2026-12-28T02:27:50+00:00",
+      "base": "8d56bb31916c805110083c77064e430eab134f73",
+      "head": "8d56bb31916c805110083c77064e430eab134f73",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 310
       }
     }
   ],
@@ -13158,6 +13172,48 @@
         "research/reviews/lectura_previas346/control.py": "42359e8612f38b7ce85c53ace3a47b40e63ef045da0b1fc3f619d5aef9e43105"
       },
       "next": "Favorable a los §§1–10 y los certificados de B-197 y B-199 invocados allí como prueba escrita. En §7 cada perfil conserva su propia palabra. La lectura literal universal es distinta. Se confirman los dos umbrales condicionales. Anexos A y B para cotejo aparte."
+    },
+    {
+      "id": "B-344",
+      "role": "reviewer",
+      "key": "c1523480c130bb655454e0cb5ca0136c02f7fe8d50823c3fca883daea7412793",
+      "worker": "lectura_ternas344",
+      "assigned": "2026-12-28T02:01:30+00:00",
+      "base": "ed4ddec1b2fa59e111625fe6cf5a0ab84a3789fe",
+      "head": "ed4ddec1b2fa59e111625fe6cf5a0ab84a3789fe",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 306
+      },
+      "finished": "2026-12-28T02:26:38+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_ternas344/informe.md": "804c2e86c3f204d85f92b5c2d92088394bd8dbe6db1cee96653f451d266ff5d8",
+        "research/reviews/lectura_ternas344/control.py": "d34142503df404b48b6880cfd159b09a07987768dcdbc82f6f20efaee0b5bcc8"
+      },
+      "next": "Favorable a los §§1–7, (1)–(34), con los dominios de la lectura. A tasa 0.180 se aproximan grados sin ternas y a 0.385 se conservan también opciones bajo las hipótesis de (13). El margen depende de las ofertas de (32). El anexo A se cotejará aparte."
+    },
+    {
+      "id": "B-347",
+      "role": "producer",
+      "key": "f6cf7f270df67e7884c90d807afc710c1ae91d6231ea29d673aa5bf9f0de1737",
+      "worker": "pares_activos",
+      "assigned": "2026-12-28T02:14:27+00:00",
+      "base": "29ad833d8e29a8e956c14ac31b9b4f1f1831349d",
+      "head": "29ad833d8e29a8e956c14ac31b9b4f1f1831349d",
+      "versions": {
+        "state_version": 145,
+        "priority_revision": 15,
+        "catalogue_revision": 307
+      },
+      "finished": "2026-12-28T02:41:10+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/pares_activos/informe.md": "e5e678ce96bec7611d2907a7ba9576bde3830f4eddedb2ba2c1eb3dc4b80531d",
+        "research/packets/pares_activos/verificar.py": "ea4a566d74b8311528a47a8f65ca35b7675d15718e303dd51a15e92adb85a40c"
+      },
+      "next": "Revisión independiente de B-347, en especial los márgenes de los caminos y los triángulos de §8, la retirada de códigos repetidos en §9, el recorte de grados de §3 y la transferencia (30). Falta construir una predicción de masa fija para las clases libres."
     }
   ]
 }

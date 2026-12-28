@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 147 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 148 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -39,6 +39,7 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Cálculo entero y revisión matemática | [B-307](../research/packets/tabla_fija/alcance.md) da $L(n)=5$ en 239–598. La mezcla de 599 sobrevive a los precios para un prefijo de tres primos. |
 | Revisión matemática escrita | [B-324](../research/packets/descuento_general/alcance.md) da unión de densidad positiva para perfiles de fase real en bandas fijas de exponentes entre $1/2$ y $1$ bajo los supuestos de masa y coste. (2) requiere $a>1/(e-1)$ para mejorar la cota. |
 | Formalizado con hipótesis | [B-341](../research/packets/septima_lean/alcance.md) deduce de `Cubes` más de seis huecos por millón al corte $0{,}35999$ y $\limsup\varepsilon_n\le0{,}35999$. Falta probar `Cubes`. |
+| Revisión matemática escrita | [B-344](../research/packets/ternas_bidireccionales/alcance.md) aproxima ambos grados sin recibir las ternas con $M^{.180+o(1)}$ datos. El margen de (33) usa la condición de ofertas (32). |
 | Revisión matemática escrita | [B-346](../research/packets/etiquetas_previas/alcance.md) fija las etiquetas antes de cualquier perfil y permite una palabra por perfil. Las pérdidas de $0{,}031542$ y $0{,}030693$ en §9 son hipótesis suficientes para $0{,}36$. |
 | Revisión matemática escrita | [B-342](../research/packets/filas_desiguales/alcance.md) con $w=o(1)$ aproxima las visitas de dos franjas en cada fila media pero excluye la predicción (15). (20) acota el mejor acierto incluso sin hipótesis de pérdida. |
 | Revisión matemática escrita | [B-343](../research/packets/patrones_cubos/alcance.md) supera $9/50$ en casi todos los sistemas de ofertas de §8.4. Con restos libres, una unión de densidad a lo sumo $1/7+o(1)$ exige (35) aun después de borrar $M/1000$ incidencias. |
@@ -470,3 +471,5 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v146.** [B-342](../research/packets/filas_desiguales/alcance.md) separa la distribución de los sitios de la predicción de etiquetas en las filas. Falta garantizar la hipótesis de (19) para las clases libres. [Dictamen](../research/reviews/lectura_filas342/informe.md).
 
 * **v147.** [B-346](../research/packets/etiquetas_previas/alcance.md) da representación simultánea por etiquetas y criterios para muestras de probabilidad pequeña. Sigue abierta (22). [Dictamen](../research/reviews/lectura_previas346/informe.md).
+
+* **v148.** [B-344](../research/packets/ternas_bidireccionales/alcance.md) distingue la aproximación de grados y la conservación de opciones con incidencias de grado acotado. Sigue abierta la cota para clases libres. [Dictamen](../research/reviews/lectura_ternas344/informe.md).
