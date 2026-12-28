@@ -1,7 +1,7 @@
 {
-  "state_version": 168,
+  "state_version": 169,
   "priority_revision": 15,
-  "catalogue_revision": 351,
+  "catalogue_revision": 352,
   "priority_log": [
     {
       "revision": 1,
@@ -5963,6 +5963,38 @@
         "research/packets/umbral_general_lean/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-371",
+      "author": "filas_modulo_q",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Una clase X_p de paso primo p para cada M^0.582<p≤M^0.5821 en [1,M]. Para otro primo q de esta franja las proyecciones de X_p con p≠q son largas progresiones módulo q de longitud ≫q^(2/3+ε). Si la unión tiene densidad decreciente, cada fila no excepcional exige que muchos restos proyectados coincidan en la clase de q, en muchos puntos distintos de X_q.",
+      "question": "¿Se puede acotar la suma sobre q de las incidencias de esas proyecciones en un solo resto elegido por q cuando se cobra como máximo una cantidad moderada en cada sitio original? ¿Se obtiene una obstrucción nueva usando simultáneamente la aritmética de las progresiones módulo todos los q y su gran longitud?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Escribir las cuentas en Z/qZ, separar coincidencias en centros comunes y estimar la cola alta de la superposición en una clase por q. Ensayar momentos de solapamiento entre distintas traslaciones y q o recuento en varias filas auxiliares. Alternativa: probar una clasificación efectiva de las configuraciones que exceden el tamaño medio para muchos q, más fuerte que su mera reconstrucción. Libertad para cambiar de vía si hace falta.",
+      "falsification": "Un solo sitio común a todas las clases invalida una cota O(M) sobre la suma de parejas. Los grados pueden crecer arbitrariamente despacio. Para una conclusión de primer orden no sirven cotas con M^o(1) o log M de exceso sin otro mecanismo. Controlar el alcance de los máximos sobre los restos, la elección de las franjas y la disyunción de p y q. Buscar ejemplos con clases reales que discriminen las conjeturas auxiliares.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02",
+        "research/packets/rango_sin_segmentos/alcance.md": "76a8c49d69912f32fd5ddc974f94a6840ded26e56294f9216cae4aa8c84d9c4f",
+        "research/packets/rango_sin_segmentos/informe.md": "533910a3a20dac2f15be1c577f38afd5025a629eb32008d99d65ebd6e0a876c3",
+        "research/packets/energia_espectral/alcance.md": "81f88d9f3ecb75ee5fd60da7047aaafaa6c637a003a2defdd277507812778ed6",
+        "research/packets/energia_espectral/informe.md": "8d28340b3f9d4c1fe9a4a9799368034782ec1a564a18ab371f1c9b944b4a3b03",
+        "research/packets/momento_filas/informe.md": "02d22488d9f26df6fe6e29a51b40106163c379c8d85ffa7497eb2e62d65c3f7c",
+        "research/packets/anclas_rigidas/alcance.md": "57da175473a4836da81c2b8e852c6131c5188363a77c0abae393374008e4071c",
+        "research/packets/segmentos_propios/informe.md": "10dc5bbe2cdc5edcdcee9f4313cc4a1dc9458b69d9fb8b94b9497a25b95ee658"
+      },
+      "existing_checks": [
+        "research/packets/umbral_general_lean/verificar.py",
+        "research/packets/rango_sin_segmentos/verificar.py",
+        "research/packets/energia_espectral/verificar.py",
+        "research/packets/momento_filas/verificar.py",
+        "research/packets/anclas_rigidas/verificar.py",
+        "research/packets/segmentos_propios/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
@@ -5978,20 +6010,6 @@
         "state_version": 164,
         "priority_revision": 15,
         "catalogue_revision": 347
-      }
-    },
-    {
-      "id": "B-364",
-      "role": "reviewer",
-      "key": "b30f1413f7b5f7dcb52f8d758bdec84df673fcec55f771180e3ac6068ab955c0",
-      "worker": "lectura_menores364",
-      "assigned": "2026-12-28T08:27:31+00:00",
-      "base": "5cdbe6a310157ce1daf942f438b3229a31d7786f",
-      "head": "5cdbe6a310157ce1daf942f438b3229a31d7786f",
-      "versions": {
-        "state_version": 165,
-        "priority_revision": 15,
-        "catalogue_revision": 350
       }
     },
     {
@@ -6020,6 +6038,20 @@
         "state_version": 167,
         "priority_revision": 15,
         "catalogue_revision": 351
+      }
+    },
+    {
+      "id": "B-371",
+      "role": "producer",
+      "key": "b450dc657901aef1fe2861488cba397f518636d969614f94c271cceb5c2ddc68",
+      "worker": "filas_modulo_q",
+      "assigned": "2026-12-28T08:51:05+00:00",
+      "base": "7b8fca9ace20b7dc42d319719a7f1e38433eeb9b",
+      "head": "7b8fca9ace20b7dc42d319719a7f1e38433eeb9b",
+      "versions": {
+        "state_version": 168,
+        "priority_revision": 15,
+        "catalogue_revision": 352
       }
     }
   ],
@@ -14686,6 +14718,27 @@
         "research/reviews/lectura_cocientes368/control.py": "d5bcb28ef7eb6ccba3c7ccb84e365464e9492624536a340acf253c4dd2a6c0f1"
       },
       "next": "Favorable como prueba escrita en §§1–9, (1)–(20), incluidas las versiones ampliadas y la identificación con K_*. Corolarios de Granville bajo sus propias hipótesis. No se obtiene una cota superior para la concentración simultánea."
+    },
+    {
+      "id": "B-364",
+      "role": "reviewer",
+      "key": "b30f1413f7b5f7dcb52f8d758bdec84df673fcec55f771180e3ac6068ab955c0",
+      "worker": "lectura_menores364",
+      "assigned": "2026-12-28T08:27:31+00:00",
+      "base": "5cdbe6a310157ce1daf942f438b3229a31d7786f",
+      "head": "5cdbe6a310157ce1daf942f438b3229a31d7786f",
+      "versions": {
+        "state_version": 165,
+        "priority_revision": 15,
+        "catalogue_revision": 350
+      },
+      "finished": "2026-12-28T08:50:24+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_menores364/informe.md": "53ff8735d6e5d1c03726f5d7e7107eac80b9cf26a3a8025cf4762b402541c03f",
+        "research/reviews/lectura_menores364/control.py": "899fa5c1ab87cbeaa8051fb9ac2167ef139c6949b68c21dd1357a41f66319b49"
+      },
+      "next": "Dictamen favorable al argumento en §§1–8 incluidas las fórmulas intercaladas, y a (R1)–(R3) del anexo A de B-360. (23) abierto y (24) condicional. §9 trata ensayos y propuestas."
     }
   ]
 }

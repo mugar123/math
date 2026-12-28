@@ -49,7 +49,7 @@ Si se alcanzara $1/e$ en el límite superior, se necesitarían intervalos arbitr
 
 ## Los denominadores de los menores
 
-[B-364](research/packets/menores_centrales/informe.md) propone separar los factores estructurales de las cancelaciones en los menores de [B-360](research/packets/paridad_simultanea/alcance.md). La afirmación para los primeros $\lceil M^{9/50}\rceil$ cocientes permite ampliar una vez el conjunto de nodos antes de examinar todos los primos de la franja. Queda por acotar el tamaño del máximo común divisor de sus numeradores. La lectura independiente está pendiente.
+[B-364](research/packets/menores_centrales/alcance.md) separa los factores estructurales de las cancelaciones en los menores de [B-360](research/packets/paridad_simultanea/alcance.md). La afirmación para los primeros $\lceil M^{9/50}\rceil$ cocientes permite ampliar una vez el conjunto de nodos antes de examinar todos los primos de la franja. Queda por acotar el tamaño del máximo común divisor de sus numeradores. La [revisión independiente](research/reviews/lectura_menores364/informe.md) valida también (R1)–(R3) del anexo A del dictamen de B-360.
 
 ## Conjuntos pequeños y segmentos de distintos tamaños
 
