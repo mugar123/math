@@ -1,0 +1,61 @@
+name: Documentation and catalogue
+on:
+  pull_request:
+    branches: [main, research]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  markdown:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y pandoc
+          python3 -m pip install -r requirements.txt
+          python3 scripts/check_project.py
+          python3 -m unittest discover -s scripts
+  github-math:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y pandoc
+          python3 -m pip install -r requirements.txt
+      - name: Check GitHub rendering of changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_github_math.py --changed-since HEAD^1
+  verification-emojis:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_readme_verification.py
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y pandoc
+          python3 scripts/build_site.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogue
+          path: _site/
+          if-no-files-found: error

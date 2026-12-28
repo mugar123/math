@@ -6,3 +6,16 @@ Research notes, reproducible experiments and formal proofs by Nicolás Muñoz Ga
 | --- | --- | --- |
 | [Erdős 688 · Prime residue coverings](erdos/688/) | Open. General bound $\limsup \varepsilon_n\le 1/e$. A sufficient condition for $0.36$ remains unproved. | [Reduction](erdos/688/research/packets/umbral_filas/informe.md) · [Checks](erdos/688/#comprobaciones) |
 | [Erdős 810 · Rainbow four-cycles](erdos/810/) | Partial progress. At most $(1/4+o(1))n^2$ edges for a fixed linear colour budget. Positive density remains open. | [Paper](erdos/810/paper/rainbow.pdf) · [Lean 4](erdos/810/lean/) · [Review](erdos/810/review/responses.md) |
+
+## Research workflow
+
+[Inicio con Codex y Claude Code](docs/setup.md) · [Verification](docs/verification.md) · [Contents](CONTENTS.md) · [History](HISTORY.md)
+
+The projects above are open investigations. The catalogue below is reserved for reviewed results.
+
+**Lean proofs of the 0 ranked results:** ✅ 0 verified · 🟡🟢 0 partial · ⬜ 0 none
+
+## Results
+
+| Problem | Lean verification status | Problem | Lean verification status |
+| :--- | :---: | :--- | :---: |

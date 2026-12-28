@@ -1,0 +1,1 @@
+Historical evidence for the original collection only. [Read the upstream audit](https://github.com/1337isnot1337/solved-conjectures/tree/1bd45cfaf4303a400273f7f3372e959df70439a0/docs/verification/prior-art-audit-20261214).

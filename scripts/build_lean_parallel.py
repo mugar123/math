@@ -166,6 +166,17 @@ def gate_lock(lean):
 
 def process_tree_stats(pid):
     """Include children spawned by every worker thread, not just the main TID."""
+    # Some container kernels expose /proc/*/status but omit task/*/children.
+    by_parent = {}
+    if not Path("/proc/self/task", str(os.getpid()), "children").exists():
+        for status_path in Path("/proc").glob("[0-9]*/status"):
+            try:
+                for line in status_path.read_text(errors="replace").splitlines():
+                    if line.startswith("PPid:"):
+                        by_parent.setdefault(int(line.split()[1]), []).append(int(status_path.parent.name))
+                        break
+            except (FileNotFoundError, ProcessLookupError, PermissionError):
+                continue
     pending, seen = [pid], set()
     rss = high_water = threads = count = 0
     while pending:
@@ -184,6 +195,7 @@ def process_tree_stats(pid):
         high_water += int(fields.get("VmHWM", "0").split()[0])
         threads += int(fields.get("Threads", "0"))
         count += 1
+        pending.extend(by_parent.get(current, ()))
         for children in (proc / "task").glob("*/children"):
             try:
                 pending.extend(map(int, children.read_text().split()))
