@@ -2,6 +2,8 @@
 
 [Incidencia 2](https://github.com/mugar123/math/issues/2) · [Objetivo y fuentes](../../erdos/688/docs/STATE.md) · [Reducción principal](d/relleno.md) · [Verificación](verificacion.md)
 
+[Segundo ensayo sobre D11 determinista](sesion2/README.md) · Caso polinómico demostrado. Persiste la cuestión del signo para las fases generales.
+
 [Primer ensayo con pesos fraccionarios y selección de progresiones completas](sesion1/README.md) · El caso adversario sigue abierto.
 
 **Decisión del 28 de diciembre de 2026.** Cerramos el programa de recuentos locales de solapamientos. Proponemos un ensayo global. La mejor cota general del proyecto sigue siendo $`\limsup\varepsilon_n\le 1/e`$. Las dos preguntas de Erdős siguen abiertas.
