@@ -341,3 +341,8 @@ Se reprodujeron las [salidas del segundo control](outputs/defect-review.txt) y t
 
 Siguiente intento. Estudiar una estimación de norma para tensores de representaciones de un grupo simple no abeliano fijo frente a leyes que no se concentren en clases laterales. El argumento previsto pasa por conjuntos de crecimiento subexponencial, interpolación por palabras del grupo y una cuestión sobre subespacios binarios casi cerrados bajo intersecciones. Una cota sobre medias de representaciones por sí sola no equivale a una cota sobre el operador de cruces.
 
+
+## 04.45 UTC. Versión final del informe
+
+La publicación [18fd80c](https://github.com/mugar123/math/commit/18fd80cd7b0b0a12f5d0ac093476f021406b234a) corresponde al árbol local de c89fb5d. Al integrarla coincidieron dos cambios del revisor. El programa de la revisión bilineal era ya el definitivo, pero el informe conservaba la huella de su versión anterior. Se actualiza el texto del dictamen con sus últimas precisiones y la huella correcta, que comienza por ba90ffad. Se comprobaron otra vez las 14 huellas. Los enunciados, las pruebas y las salidas permanecen iguales.
+
