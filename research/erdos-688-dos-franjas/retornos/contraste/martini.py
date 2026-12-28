@@ -200,4 +200,3 @@ if __name__ == "__main__":
     folder = Path(sys.argv[1])
     for check in (covers, weighted, trees, blocks, trades):
         print(check.__name__, check(folder))
-
