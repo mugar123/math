@@ -1,7 +1,7 @@
 {
   "state_version": 143,
   "priority_revision": 15,
-  "catalogue_revision": 304,
+  "catalogue_revision": 305,
   "priority_log": [
     {
       "revision": 1,
@@ -5286,7 +5286,7 @@
         "research/packets/recuperacion/verificar.py",
         "research/packets/penalizacion/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     }
   ],
   "claims": [
@@ -5330,20 +5330,6 @@
         "state_version": 143,
         "priority_revision": 15,
         "catalogue_revision": 302
-      }
-    },
-    {
-      "id": "B-346",
-      "role": "producer",
-      "key": "4347beb75be0188c13bde1b3ff17b9a8402ae69edb049a3f0a170815fcfa0d25",
-      "worker": "etiquetas_previas",
-      "assigned": "2026-12-28T01:36:11+00:00",
-      "base": "7966edaa1d865144844df60d1740536cc91820d6",
-      "head": "7966edaa1d865144844df60d1740536cc91820d6",
-      "versions": {
-        "state_version": 143,
-        "priority_revision": 15,
-        "catalogue_revision": 304
       }
     }
   ],
@@ -12950,6 +12936,27 @@
         "research/packets/patrones_cubos/verificar.py": "1bcfb2692108e235ede19bb6c2410b056d0647e3c1978cf7bf05123b6275003e"
       },
       "next": "Revisión independiente de la validez y alcance de los §§1–8 y del paso a las filas, en particular el condicionamiento de la criba y (35). Sigue abierta la densidad para clases libres."
+    },
+    {
+      "id": "B-346",
+      "role": "producer",
+      "key": "4347beb75be0188c13bde1b3ff17b9a8402ae69edb049a3f0a170815fcfa0d25",
+      "worker": "etiquetas_previas",
+      "assigned": "2026-12-28T01:36:11+00:00",
+      "base": "7966edaa1d865144844df60d1740536cc91820d6",
+      "head": "7966edaa1d865144844df60d1740536cc91820d6",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 304
+      },
+      "finished": "2026-12-28T01:48:30+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/etiquetas_previas/informe.md": "fb0a9ba79268a44099650767059fcedd39232e7741ee4616274d6e69dc7acda0",
+        "research/packets/etiquetas_previas/verificar.py": "1358dcc1af4cd8ed66a8530a1c60febdbbb90d5ce9a486c60e8fb4d0419efff4"
+      },
+      "next": "Revisar de forma independiente los §§1–10 y los certificados de B-197 y B-199 que se invocan. Importan la concentración con pagos sustituidos, el orden de cuantificadores y los dos umbrales de (13). Falta demostrar (22)."
     }
   ]
 }
