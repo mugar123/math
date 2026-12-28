@@ -1,4 +1,4 @@
-Mapa local de 327 afirmaciones y objetivos. Fuente en 688_map.tsv.
+Mapa local de 329 afirmaciones y objetivos. Fuente en 688_map.tsv.
 Las hipótesis de cada fuente prevalecen sobre el resumen. Una flecha indica dependencias.
 
 [general]
@@ -366,6 +366,8 @@ VYU  reviewed  ← VTT,VWM  research/packets/sumas_conjuntas/alcance.md
 VYV  reviewed  ← VYQ,VYO,VWF  research/packets/filas_compartidas/alcance.md
 VYW  reviewed  ← VWF,VYJ,VYU,VYG  research/packets/sumas_en_fila/alcance.md
 VYX  reviewed  ← VYH,VYF,VTT,VYG  research/packets/anclas_rigidas/alcance.md
+VYY  reviewed  ← VYW,VYU,VYR,VYO  research/packets/etiqueta_de_suma/alcance.md
+VYZ  lean  ← VYG,VYL  research/packets/umbral_general_lean/alcance.md
 
 [certificados]
 VXK  reviewed  ← -  research/packets/tabla_fija/alcance.md

@@ -1,5 +1,5 @@
 {
-  "state_version": 155,
+  "state_version": 157,
   "priority_revision": 15,
   "catalogue_revision": 327,
   "priority_log": [
@@ -5628,34 +5628,6 @@
   ],
   "claims": [
     {
-      "id": "B-354",
-      "role": "reviewer",
-      "key": "72e95883b58618c93e00e3e59c21182c2cf831eac8f2616a50bc46e15253722d",
-      "worker": "lectura_etiqueta354",
-      "assigned": "2026-12-28T04:46:50+00:00",
-      "base": "c0a18163544500f862faf2104e189800e3854916",
-      "head": "c0a18163544500f862faf2104e189800e3854916",
-      "versions": {
-        "state_version": 154,
-        "priority_revision": 15,
-        "catalogue_revision": 323
-      }
-    },
-    {
-      "id": "B-356",
-      "role": "reviewer",
-      "key": "e9c3cbaa357e5c62874d8ac1ced7b9dd1b7519b457b48f3b630fdc620ea04e74",
-      "worker": "lectura_fraccion356",
-      "assigned": "2026-12-28T04:50:26+00:00",
-      "base": "a1be87997d110dff04791b6c8919f98d3bea5866",
-      "head": "a1be87997d110dff04791b6c8919f98d3bea5866",
-      "versions": {
-        "state_version": 154,
-        "priority_revision": 15,
-        "catalogue_revision": 324
-      }
-    },
-    {
       "id": "B-358",
       "role": "producer",
       "key": "807685452fb93dda92b750e30b9d9938b9dd71bf248ed91889bdbd4c7f938d3d",
@@ -5667,6 +5639,34 @@
         "state_version": 155,
         "priority_revision": 15,
         "catalogue_revision": 325
+      }
+    },
+    {
+      "id": "B-357",
+      "role": "reviewer",
+      "key": "bcfe635fd388f55dd0dd9d11418c9cae427d0488853e351cc6b072ec7d10576a",
+      "worker": "lectura_divisor357",
+      "assigned": "2026-12-28T05:06:35+00:00",
+      "base": "1f894423ab06392107922e9d2b097265dc45925e",
+      "head": "1f894423ab06392107922e9d2b097265dc45925e",
+      "versions": {
+        "state_version": 155,
+        "priority_revision": 15,
+        "catalogue_revision": 327
+      }
+    },
+    {
+      "id": "B-355",
+      "role": "reviewer",
+      "key": "57083eef0b516b8060311af8e5c9dba7577525b7713a43e1b1b07f92fbcc96b3",
+      "worker": "lectura_cuatro355",
+      "assigned": "2026-12-28T05:09:31+00:00",
+      "base": "6ad430db4f0f2f9aa1d852c66ef874a3665cebfb",
+      "head": "6ad430db4f0f2f9aa1d852c66ef874a3665cebfb",
+      "versions": {
+        "state_version": 156,
+        "priority_revision": 15,
+        "catalogue_revision": 327
       }
     }
   ],
@@ -13807,6 +13807,49 @@
         "research/packets/denominadores_intervalos/verificar.py": "2bb8a669247e71b851d1bc43d952b2ae706c59f7d5981254dd4ed7bef6ecf7e0"
       },
       "next": "Revisar de manera independiente B-357 §§1–8 y (1)–(24), en especial la necesidad en (11), (12) tanto local como global, la equivalencia para un único dato y la precisión de las constantes. Falta superar 1/(e−1) para el divisor fijo general o un ahorro de primer orden para una sola franja."
+    },
+    {
+      "id": "B-354",
+      "role": "reviewer",
+      "key": "72e95883b58618c93e00e3e59c21182c2cf831eac8f2616a50bc46e15253722d",
+      "worker": "lectura_etiqueta354",
+      "assigned": "2026-12-28T04:46:50+00:00",
+      "base": "c0a18163544500f862faf2104e189800e3854916",
+      "head": "c0a18163544500f862faf2104e189800e3854916",
+      "versions": {
+        "state_version": 154,
+        "priority_revision": 15,
+        "catalogue_revision": 323
+      },
+      "finished": "2026-12-28T05:07:04+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_etiqueta354/informe.md": "e4ffe909523af80904fa5c02e53bcee8d06e59c911ee72cb35b92d5ed61552fd",
+        "research/reviews/lectura_etiqueta354/control.py": "97c9c9fe6bb4f17a15eefa2e56da627fe44ad8d2d9f565435d5a6743efb3e80c"
+      },
+      "next": "Favorable como prueba escrita en §§1–8 y (1)–(32). Tolerancia de §4.1 suficiente, admite relajación. En (19) se mide la ventaja adicional, en (20) la total. Las propuestas de (30) se preparan por separado. Sin mensaje sigue abierta la predicción necesaria."
+    },
+    {
+      "id": "B-356",
+      "role": "reviewer",
+      "key": "e9c3cbaa357e5c62874d8ac1ced7b9dd1b7519b457b48f3b630fdc620ea04e74",
+      "worker": "lectura_fraccion356",
+      "assigned": "2026-12-28T04:50:26+00:00",
+      "base": "a1be87997d110dff04791b6c8919f98d3bea5866",
+      "head": "a1be87997d110dff04791b6c8919f98d3bea5866",
+      "versions": {
+        "state_version": 154,
+        "priority_revision": 15,
+        "catalogue_revision": 324
+      },
+      "finished": "2026-12-28T05:10:19+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/statement_checks/lectura31/lectura.md": "e2e311ea3dd18c3c3bc987ca5e0b05366c65db6a7b0940b44852a773fa4550cf",
+        "research/reviews/lectura_fraccion356/informe.md": "68638beae55947bf22bfeac18b4c5baf26410e1564476ca6b10024d2df5c913a",
+        "research/reviews/lectura_fraccion356/control.py": "ea08a64ca8f15b015834c16f4b1e9d9fb6ef8f209d80430a231fa1eaae5ef29c"
+      },
+      "next": "Favorable a los §§1–7 y (1)–(4) de la fuente y a los tipos de los 43 teoremas nuevos. El §7 del lector es una observación escrita adicional. Sigue abierta la positividad de la densidad local."
     }
   ]
 }

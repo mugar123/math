@@ -160,5 +160,5 @@ La [ronda 20](../RONDA_20.md) parte de la anterior entrega local del 688. La cab
 ## 28 de diciembre de 2026 · Ronda 31
 
 * La [exclusión de la dimensión tres](packets/anclas_rigidas/alcance.md) queda revisada. El encargo B-358 estudia si pueden coexistir suficientes certificados de dimensión dos para los mismos pasos primos.
-* La [reducción general](packets/umbral_general_lean/informe.md) tiene 43 teoremas nuevos compilados. Se han separado tipos y premisas para [la lectura independiente](statement_checks/lectura31/tipos.txt). Las tres cotas numéricas conservan hipótesis abiertas.
+* La [reducción general](packets/umbral_general_lean/informe.md) tiene 43 teoremas nuevos compilados. La [lectura independiente](statement_checks/lectura31/lectura.md) y el [dictamen](reviews/lectura_fraccion356/informe.md) han comprobado el alcance de la formalización. Las tres cotas numéricas conservan hipótesis abiertas.
 * El [divisor fijo de los polinomios](packets/denominadores_intervalos/informe.md) y el coste de interpolar la paridad ofrecen formulaciones del mínimo de la unión auxiliar. Pendiente de revisión. [Estado de la ronda](../RONDA_31.md).

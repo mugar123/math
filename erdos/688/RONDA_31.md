@@ -32,12 +32,12 @@ Al añadir otras filas, [el teorema general](RowFraction.lean) admite incluso $a
 
 La última fila refuerza el corte de [la ronda 30](RONDA_30.md) bajo la misma hipótesis. Es una franja diferente de la estudiada en B-353.
 
-Los nueve módulos han pasado una [comprobación focalizada](research/lean/9-fraccion.log) con reproducción del núcleo y lista de axiomas de los 43 teoremas nuevos. La [auditoría](AUDITORIA.md) agrega esas declaraciones a las de la ronda 30. Están en curso la reproducción completa y la lectura independiente que parte de [los tipos](research/statement_checks/lectura31/tipos.txt) y [las premisas](research/statement_checks/lectura31/premisas.txt).
+Los nueve módulos han pasado una [comprobación focalizada](research/lean/9-fraccion.log) con reproducción del núcleo y lista de axiomas de los 43 teoremas nuevos. La [auditoría](AUDITORIA.md) agrega esas declaraciones a las de la ronda 30. El [dictamen independiente](research/reviews/lectura_fraccion356/informe.md) confirma el [alcance](research/packets/umbral_general_lean/alcance.md) tras una [lectura previa](research/statement_checks/lectura31/lectura.md) de los tipos y premisas. Continúa la reproducción completa.
 
 ## Otras líneas
 
 - [B-350](research/packets/filas_compartidas/alcance.md) da una cuenta que tendría que divergir si las uniones fueran pequeñas en promedio. [B-355](research/packets/cuatro_posiciones/informe.md) estudia las cuatro posiciones involucradas y los efectos del corte de densidad.
-- [B-351](research/packets/sumas_conjuntas/alcance.md) y [B-352](research/packets/sumas_en_fila/alcance.md) limitan qué información se puede extraer al sumar posiciones. [B-354](research/packets/etiqueta_de_suma/informe.md) analiza el efecto de revelar parte de la etiqueta del resultado.
+- [B-351](research/packets/sumas_conjuntas/alcance.md) y [B-352](research/packets/sumas_en_fila/alcance.md) limitan qué información se puede extraer al sumar posiciones. [B-354](research/packets/etiqueta_de_suma/alcance.md) analiza el efecto de revelar parte de la etiqueta del resultado.
 - [B-357](research/packets/denominadores_intervalos/informe.md) estudia el máximo común divisor de los valores de un polinomio y cuánto cuesta interpolar la paridad. Permite preguntar por un solo denominador asociado a un conjunto de enteros. Sigue faltando acotar ese denominador en todos los conjuntos pequeños.
 
-Estos tres últimos ensayos, B-354, B-355 y B-357, están pendientes de revisión. Para la situación exacta de cada prueba véase el [estado matemático](docs/STATE.md).
+B-355 y B-357 están pendientes de revisión. Para la situación exacta de cada prueba véase el [estado matemático](docs/STATE.md).

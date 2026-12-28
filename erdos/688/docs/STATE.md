@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 155 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 157 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -39,6 +39,8 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Cálculo entero y revisión matemática | [B-307](../research/packets/tabla_fija/alcance.md) da $L(n)=5$ en 239–598. La mezcla de 599 sobrevive a los precios para un prefijo de tres primos. |
 | Revisión matemática escrita | [B-324](../research/packets/descuento_general/alcance.md) da unión de densidad positiva para perfiles de fase real en bandas fijas de exponentes entre $1/2$ y $1$ bajo los supuestos de masa y coste. (2) requiere $a>1/(e-1)$ para mejorar la cota. |
 | Formalizado con hipótesis | [B-341](../research/packets/septima_lean/alcance.md) deduce de `Cubes` más de seis huecos por millón al corte $0{,}35999$ y $\limsup\varepsilon_n\le0{,}35999$. Falta probar `Cubes`. |
+| Formalizado con hipótesis | [B-356](../research/packets/umbral_general_lean/alcance.md) parte de $0<\delta\le F_{a,b}$. Si $a>(1-\delta)/(e-1)$ deduce una mejora estricta en $1/e$. La premisa en las franjas pertinentes sigue abierta. |
+| Revisión matemática escrita | [B-354](../research/packets/etiqueta_de_suma/alcance.md) determina en (1) la mejor distinción con un mensaje del primo de la suma. Sin mensaje, (30) limita las propuestas hechas por separado. |
 | Revisión matemática escrita | [B-353](../research/packets/anclas_rigidas/alcance.md) descarta en la segunda selección de B-337 la dimensión tres para $1/(e-1)<a<b<3/5$. En dimensión dos (37)–(40) exigen muchos certificados de tamaño acotado. |
 | Revisión matemática escrita | [B-352](../research/packets/sumas_en_fila/alcance.md) controla el segundo momento tras una retirada por bloques en (16) y el rango necesario para detectar el peso en la suma de dos sitios con sus primos conocidos en (18). |
 | Revisión matemática escrita | [B-350](../research/packets/filas_compartidas/alcance.md) deduce (31) con el cupo compartido de (29) y una ventana descartada por progresión común. Sigue abierta una cota uniforme de (30). |
@@ -494,3 +496,7 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v154.** [B-352](../research/packets/sumas_en_fila/alcance.md) demuestra (15)–(19) para las leyes indicadas, con ambos visitantes conocidos y pesos independientes del segundo en (17). Falta la aproximación de §6.3. [Dictamen](../research/reviews/lectura_fila352/informe.md).
 
 * **v155.** [B-353](../research/packets/anclas_rigidas/alcance.md) excluye la dimensión tres de la selección final de B-337 para $1/(e-1)<a<b<3/5$. Sigue abierta la dimensión dos con los certificados de (37)–(40). [Dictamen](../research/reviews/lectura_anclas353/informe.md).
+
+* **v156.** [B-354](../research/packets/etiqueta_de_suma/alcance.md) establece (1)–(32) con la distinción de ventajas de (19) y (20), y tolerancia suficiente en §4.1. Falta deducir una predicción sin comunicar el acierto. [Dictamen](../research/reviews/lectura_etiqueta354/informe.md).
+
+* **v157.** [B-356](../research/packets/umbral_general_lean/alcance.md) formaliza la mejora desde una franja con densidad suficiente, la reducción a potencias y los tres cortes condicionados. La positividad local sigue abierta. [Dictamen](../research/reviews/lectura_fraccion356/informe.md).
