@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.lake/
+.env
+.env.*
+.claude/settings.local.json
+.local/
+_site/
+*.verification.*.toml

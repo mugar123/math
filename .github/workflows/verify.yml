@@ -1,0 +1,24 @@
+name: Reproducible checks
+on:
+  pull_request:
+    branches: [main, research]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Select this shard's steps
+        id: scope
+        run: python3 scripts/select_verify_steps.py --all
+      - name: Exact checks for Erdős 688 and 810
+        if: ${{ !contains(steps.scope.outputs.skip, ',v001,') }}
+        run: bash scripts/check_erdos.sh

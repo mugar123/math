@@ -1,0 +1,22 @@
+# Controles y alcance
+
+Desde la raíz, con el entorno de [instalación](setup.md) activo, usa estos controles.
+
+| Trabajo de Actions | Comando local | Alcance |
+| --- | --- | --- |
+| markdown | `python3 scripts/check_project.py` y `python3 -m unittest discover -s scripts` | Documentación común, huellas originales, registro y pruebas |
+| github-math | `python3 scripts/check_github_math.py --changed-since origin/main` | Compara las fórmulas modificadas con el renderizador de GitHub usando gh |
+| verification-emojis | `python3 scripts/check_readme_verification.py` | Orden, posiciones y recuento formal |
+| build | `python3 scripts/build_site.py` | Genera el índice y dos manifiestos en `_site/` con el commit actual |
+| verify | `scripts/compute.sh erdos` | Seis controles de 688 con casos adversos y el test de bloques de 810 |
+| lean | `scripts/compute.sh cache` y `scripts/compute.sh lean` | Paquete compartido, auditoría de axiomas y reproducción del núcleo |
+
+La colección inicial tiene cero entradas clasificadas. Los proyectos en curso conservan sus propios formatos. El control de estilo común excluye los documentos históricos de erdos. GitHub comprueba la representación de fórmulas en Markdown modificado. El verificador original de formato se puede ejecutar por separado con `python3 scripts/check_lean_docs.py --changed-since origin/main`.
+
+## Registrar resultados
+
+Usa un directorio `results/<id>/` con README, demostración, fuentes y verificadores. Registra el alcance en [CONTENTS.md](../CONTENTS.md) y la tabla de estado que corresponda. Para el primer resultado sustituye el recuento inicial y añade una fila numerada en el README. Para cada comprobación nueva añade un paso de alcance a [verify.yml](../.github/workflows/verify.yml). Ejecuta `python3 scripts/select_verify_steps.py --list` para obtener la clave libre. El flujo actual ejecuta todos los pasos en una sola partición.
+
+## Lean
+
+[Formalización](formalization.md) explica el registro. Las pruebas en `erdos/688` y `erdos/810/lean` son paquetes independientes. El flujo manual Lean verification permite elegir uno de ellos para ejecutar `lake exe cache get` y `lake build`. En local lanza esos comandos dentro del directorio seleccionado. No mezcles sus archivos lake ni sus objetos compilados con los compartidos. Una compilación local de un paquete histórico no acredita una solución al problema.

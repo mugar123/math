@@ -1,0 +1,2 @@
+# The upstream AGENTS.md exceeds the 32 KiB project document default.
+project_doc_max_bytes = 131072

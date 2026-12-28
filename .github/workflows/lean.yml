@@ -1,0 +1,52 @@
+name: Lean verification
+on:
+  pull_request:
+    branches: [main, research]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Lean package
+        type: choice
+        options: [lean, erdos/688, erdos/810/lean]
+        default: lean
+permissions:
+  contents: read
+concurrency:
+  group: lean-${{ github.ref }}-${{ inputs.project || 'lean' }}
+  cancel-in-progress: true
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PROJECT: ${{ inputs.project || 'lean' }}
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned elan
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build selected package
+        run: |
+          case "$PROJECT" in
+            lean)
+              python3 scripts/cache_lean.py
+              scripts/verify_lean.sh
+              ;;
+            erdos/688|erdos/810/lean)
+              cd "$PROJECT"
+              lake exe cache get
+              lake build
+              ;;
+            *) exit 2 ;;
+          esac
+          git diff --exit-code -- lake-manifest.json lean/lake-manifest.json
