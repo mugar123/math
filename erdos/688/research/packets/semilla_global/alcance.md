@@ -1,0 +1,9 @@
+# B-345 · Muestras dobles, clase preferente y listas
+
+28 de diciembre de 2026 UTC. Acepto (1)–(17) del [informe](informe.md) como prueba escrita en los dominios del [dictamen independiente de lectura_muestra345](../../reviews/lectura_muestra345/informe.md) §§1–7. Producción 6eea4f03eec233301fd854301c45d6523a31ea78, revisión 21931e9748930b19436a53aa58c6d5a36a6c1730. El [control del lector](../../reviews/lectura_muestra345/control.py) se añade a la regresión del proyecto. Se reprodujeron el [programa de autor](verificar.py) y el del lector en modo ordinario y optimizado, con los fallos provocados.
+
+* Para un perfil original fijado antes de muestrear, se lee la clase verdadera de cada primo sorteado. Las probabilidades son proporcionales a $1/p$ y se usan dos muestras nuevas e independientes en cada ronda. El segundo momento cuenta por separado los términos que comparten un índice. La validación también requiere independencia.
+* Si la pérdida tiende a cero, la salida de una clase por primo tiene pérdida decreciente en probabilidad. El presupuesto de masa uno y la cota de omisiones son para las listas completas. Para que la unión de las opciones tenga pérdida decreciente se aplica el recorte de §6.3, que admite un umbral externo. Ninguna de las dos afirmaciones promete acertar el resto único en cada primo.
+* [B-190](../recuperacion/alcance.md) ya permitía este exponente de muestreo. El aporte es otra construcción, con pago acotado y elección de la escala por validación. El factor de [B-197](../penalizacion/alcance.md) corresponde a otro procedimiento y a la franja completa de entrenamiento. Las propuestas de los anexos A–C del revisor se conservan aparte.
+
+La hipótesis (17) exige una cota sobre **todas** las maneras coherentes de completar la muestra en un conjunto de muestras de probabilidad positiva fija. No se ha demostrado ni se ha mejorado la cota general $1/e$.

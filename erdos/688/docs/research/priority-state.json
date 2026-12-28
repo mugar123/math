@@ -1,7 +1,7 @@
 {
-  "state_version": 143,
+  "state_version": 145,
   "priority_revision": 15,
-  "catalogue_revision": 305,
+  "catalogue_revision": 306,
   "priority_log": [
     {
       "revision": 1,
@@ -5227,7 +5227,7 @@
         "research/packets/ciclos_cubos/verificar.py",
         "research/packets/vecinos_fijos/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-345",
@@ -5291,45 +5291,45 @@
   ],
   "claims": [
     {
+      "id": "B-342",
+      "role": "reviewer",
+      "key": "c68a7622cf8671e8dd421b5ad3052eb9ccbfcafbdfd14455d988a9c9e4e8a3d7",
+      "worker": "lectura_filas342",
+      "assigned": "2026-12-28T01:56:22+00:00",
+      "base": "4684204fea0ca11989671146cba12869878c4c3b",
+      "head": "4684204fea0ca11989671146cba12869878c4c3b",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 305
+      }
+    },
+    {
+      "id": "B-346",
+      "role": "reviewer",
+      "key": "4347beb75be0188c13bde1b3ff17b9a8402ae69edb049a3f0a170815fcfa0d25",
+      "worker": "lectura_previas346",
+      "assigned": "2026-12-28T01:59:31+00:00",
+      "base": "61b4d0abdf10fa42443f23d8ae4edd462df26415",
+      "head": "61b4d0abdf10fa42443f23d8ae4edd462df26415",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 306
+      }
+    },
+    {
       "id": "B-344",
-      "role": "producer",
+      "role": "reviewer",
       "key": "c1523480c130bb655454e0cb5ca0136c02f7fe8d50823c3fca883daea7412793",
-      "worker": "ternas_bidireccionales",
-      "assigned": "2026-12-28T00:50:26+00:00",
-      "base": "605f70b620a45ff9686237aba5742e82ea6626c8",
-      "head": "605f70b620a45ff9686237aba5742e82ea6626c8",
-      "versions": {
-        "state_version": 142,
-        "priority_revision": 15,
-        "catalogue_revision": 297
-      }
-    },
-    {
-      "id": "B-345",
-      "role": "reviewer",
-      "key": "6e9eed1923ca751e084aeea47b645c1faa716b7155fb7ba42261c61d1032bdb7",
-      "worker": "lectura_muestra345",
-      "assigned": "2026-12-28T01:33:15+00:00",
-      "base": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
-      "head": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
+      "worker": "lectura_ternas344",
+      "assigned": "2026-12-28T02:01:30+00:00",
+      "base": "ed4ddec1b2fa59e111625fe6cf5a0ab84a3789fe",
+      "head": "ed4ddec1b2fa59e111625fe6cf5a0ab84a3789fe",
       "versions": {
         "state_version": 143,
         "priority_revision": 15,
-        "catalogue_revision": 302
-      }
-    },
-    {
-      "id": "B-343",
-      "role": "reviewer",
-      "key": "cadcdb6fb68893267f0dcab3adbb1673ef033c054b81c9d89dc9c2e3efe9ccdc",
-      "worker": "lectura_menus343",
-      "assigned": "2026-12-28T01:33:15+00:00",
-      "base": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
-      "head": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
-      "versions": {
-        "state_version": 143,
-        "priority_revision": 15,
-        "catalogue_revision": 302
+        "catalogue_revision": 306
       }
     }
   ],
@@ -12957,6 +12957,69 @@
         "research/packets/etiquetas_previas/verificar.py": "1358dcc1af4cd8ed66a8530a1c60febdbbb90d5ce9a486c60e8fb4d0419efff4"
       },
       "next": "Revisar de forma independiente los §§1–10 y los certificados de B-197 y B-199 que se invocan. Importan la concentración con pagos sustituidos, el orden de cuantificadores y los dos umbrales de (13). Falta demostrar (22)."
+    },
+    {
+      "id": "B-344",
+      "role": "producer",
+      "key": "c1523480c130bb655454e0cb5ca0136c02f7fe8d50823c3fca883daea7412793",
+      "worker": "ternas_bidireccionales",
+      "assigned": "2026-12-28T00:50:26+00:00",
+      "base": "605f70b620a45ff9686237aba5742e82ea6626c8",
+      "head": "605f70b620a45ff9686237aba5742e82ea6626c8",
+      "versions": {
+        "state_version": 142,
+        "priority_revision": 15,
+        "catalogue_revision": 297
+      },
+      "finished": "2026-12-28T01:56:57+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/ternas_bidireccionales/informe.md": "0bc4b49db31b381a82ba25b5f5c3d7a526fa2f17d75893c538a5c0ef5912ad7d",
+        "research/packets/ternas_bidireccionales/verificar.py": "8c19cb61706a7c686277ca3c8b69896256fa312cfabd6f66e2c9bedcd919eef4"
+      },
+      "next": "Revisión independiente de §§1–7, en particular las dos tasas de muestreo, el redondeo, las construcciones adversas y el margen condicionado de la franja. Sin hipótesis sigue abierto."
+    },
+    {
+      "id": "B-345",
+      "role": "reviewer",
+      "key": "6e9eed1923ca751e084aeea47b645c1faa716b7155fb7ba42261c61d1032bdb7",
+      "worker": "lectura_muestra345",
+      "assigned": "2026-12-28T01:33:15+00:00",
+      "base": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
+      "head": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 302
+      },
+      "finished": "2026-12-28T01:59:58+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_muestra345/informe.md": "a54720cc70bf9a2f9cb0782007923edc95b829e15dd9f9c637ee536bb2b0d392",
+        "research/reviews/lectura_muestra345/control.py": "bbb7b08d352342cfbe805fe9b58c21a2fecb847ec8e68a2c7789da15a79a3aaf"
+      },
+      "next": "Favorable a (1)–(17) como prueba escrita en su dominio. Mismo exponente que B-190. La lista completa y el recorte tienen garantías distintas. Los anexos del lector se separan."
+    },
+    {
+      "id": "B-343",
+      "role": "reviewer",
+      "key": "cadcdb6fb68893267f0dcab3adbb1673ef033c054b81c9d89dc9c2e3efe9ccdc",
+      "worker": "lectura_menus343",
+      "assigned": "2026-12-28T01:33:15+00:00",
+      "base": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
+      "head": "597afb4a427e08c9074152b6bedba84b69ef7c1b",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 302
+      },
+      "finished": "2026-12-28T02:02:00+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_menus343/informe.md": "1904944e2366e98ef0010a16b7e9f3f4b7385058e7e54f763763ee64586eda02",
+        "research/reviews/lectura_menus343/control.py": "66b8afdbb68eca2d392a67e8ba859a6ddd8bb1ab9118a471665a375b1cc0b1c6"
+      },
+      "next": "Favorable a los §§1–8 en los dominios del dictamen escrito en la rama asignada. Se distingue cada hipótesis de selección y el ajuste de una unidad del ejemplo abstracto. Falta la cota para restos libres."
     }
   ]
 }

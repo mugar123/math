@@ -21,7 +21,11 @@ La segunda implicación está escrita en [siete módulos de Lean](research/packe
 * [B-339](research/packets/union_escalas/alcance.md) da una densidad de $1/5-o(1)$ para la unión de $N$ copias trasladadas, con desplazamientos distintos y diámetro $o(N^3)$. Para alcanzar $1/7-o(1)$ bastan $\lceil 2N/3\rceil$ copias. La hipótesis del cubo solo permite una.
 * [B-340](research/packets/ciclos_cubos/alcance.md) exige más de $0{,}0024665N^3$ ciclos de ocho primos distintos si la séptima parte falla con margen fijo en una sucesión de cubos crecientes. Los ciclos tienen que ser compatibles entre sí. Falta excluirlos.
 
+[B-343](research/packets/patrones_cubos/alcance.md) supera la séptima parte para casi todos los sistemas de ofertas aleatorias del §8.4. En ellos cada primo puede escoger después de ver las opciones de todos. Varios primos comparten opciones. Se alcanza una densidad superior a $9/50$, pero queda sin cubrir el caso de elección entre todos los restos posibles. Con esa libertad, una unión de densidad a lo sumo $1/7+o(1)$ obliga al exceso ponderado de (35) incluso si se retiran $M/1000$ incidencias.
+
 Para cualquier mejora de primer orden hay otra vía. En una hipotética sucesión de coberturas con cortes tendiendo a $1/e$, el exceso de incidencias sobre la primera en cada entero tendría que ser $o(n)$. En una banda con exponentes estrictamente entre $1/e$ y $1/2$, el teorema chino del resto fija, en cambio, un número de parejas de incidencias de orden $n$. El [obstáculo central](docs/research/bottleneck-brief.md) sigue siendo impedir que casi todas las parejas se concentren en muy pocos enteros.
+
+[B-345](research/packets/semilla_global/alcance.md) demuestra cómo pasar de una muestra de primos con sus clases verdaderas a una familia nueva con pérdida decreciente, si existiera una de pérdida decreciente. Emplea dos muestras por ronda y otra para escoger la escala. El exponente de la muestra ya aparecía en [B-190](research/packets/recuperacion/alcance.md). La dificultad sigue siendo excluir todas las opciones de pérdida pequeña.
 
 ## 3. Verificación
 

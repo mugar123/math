@@ -6,6 +6,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 # El control de fibraslibres ya ejecuta internamente sus tres falsaciones.
 CASES = (
+    ("lectura_menus343/control.py", "CONTROL_OK", True),
+    ("lectura_muestra345/control.py", "CONTROL_OK", True),
     ("lectura_cubo341/control.py", "CONTROL_OK", True),
     ("lectura_ciclos340/control.py", "CONTROL_OK", True),
     ("lectura_criba339/control.py", "CONTROL_OK", True),
