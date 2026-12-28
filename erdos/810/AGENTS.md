@@ -75,3 +75,8 @@ El subagente independiente `/root/review_product` revisó la prueba gaussiana, e
 
 El [décimo dictamen](review/entropy.md) de `/root/review_entropy` acepta la versión revisada de las notas del orquestador. Se conservan las versiones iniciales en `review/versions`. El subagente `/root/review_marked` se ocupa del candidato de obstrucción para conjuntos independientes de permutaciones marcadas sin restringir el número de filas. El agente principal estudia operadores de traslaciones bilineales de baja dimensión de llegada. Esta hipótesis adicional debe mantenerse separada del enunciado general.
 
+
+## Familias de marcas sin límite de filas
+
+El [undécimo informe](review/marked.md) de `/root/review_marked` acepta la [construcción por árboles](team/810/obstruccion/marcadas.md) del investigador de obstrucción. Las cotas cuantitativas adicionales que está investigando el revisor se guardan por separado y requieren su propio dictamen. Para las notas sobre formas alternantes se reserva una plaza de revisión independiente, sin comunicar al revisor una valoración previa del argumento.
+

@@ -311,3 +311,8 @@ Se ha cerrado la [revisión independiente](review/entropy.md) de las notas del o
 
 El subagente de obstrucción ha formulado una construcción explícita para la cuestión de capacidad sin restricción de número de filas. Pasa a revisión independiente. El siguiente paso del agente principal estudia el caso de traslaciones en un espacio binario dadas por una forma bilineal alternante a valores vectoriales. La dimensión de salida proporcional a la dimensión de entrada parece ser una restricción útil. Sin cota dimensional aparece un caso de los problemas sobre diferencias simétricas de grafos de [de Rancourt, Dodos y Tyros](https://arxiv.org/abs/2602.03298).
 
+
+## 04.24 UTC. La capacidad sin restringir el número de filas
+
+La [construcción por árboles](team/810/obstruccion/marcadas.md) resuelve la cuestión de capacidad de la nota sobre theta. Para q≥4 la independencia del producto fuerte de k copias alcanza q elevado a 2k. El [undécimo informe](review/marked.md) incluye, para q=4, las 2112 familias de tamaño 16 en la [enumeración](outputs/marked-review.txt). Como mínimo usan diez permutaciones en ese orden. El ejemplo de la nota para q≥5 emplea q² permutaciones en una coordenada, una por marca. Así no se obtiene la condición lineal del 810. El informe no cubre las nuevas cotas de número de filas ni la aplicación de las formas alternantes.
+

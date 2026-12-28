@@ -1,0 +1,9 @@
+G 1 vertices 1 aristas 0 independientes por tamaño [1, 1]
+G 2 vertices 4 aristas 2 independientes por tamaño [1, 4, 4]
+G 3 vertices 18 aristas 45 independientes por tamaño [1, 18, 108, 270, 306, 180, 42]
+G 4 sistemas ensayados 46656 óptimos 2112 por número de filas [(10, 48), (12, 576), (13, 576), (14, 432), (16, 480)] multiplicidad máxima 2
+construcción directa y disyunción de soportes para 1 <= q <= 64
+producto 4 3 marcas 4096 filas 1000 multiplicidad máxima 8
+producto 5 3 marcas 15625 filas 15625 multiplicidad máxima 1
+coincidencia exacta con las familias del autor para 1 <= q <= 32
+salida original reproducida byte a byte

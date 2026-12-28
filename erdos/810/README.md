@@ -99,6 +99,12 @@ $$
 
 For a uniformly sampled cell in a dense $n$ by $n$ table with $O(n)$ colours, this lower bound tends to infinity if $s=o(n)$. A [list argument](team/810/orquestador/listas_mascara.md) treats the case where the decoder does not know the row. A [two-message theorem](team/810/orquestador/entropia_vecino.md) uses weighted triangle removal to show that five bounded conditional mutual informations leave a linear amount of entropy in a uniform word. The [tenth review](review/entropy.md) checks the three results, including the need for each of the five hypotheses. We have no deduction from density alone of a coding scheme that violates these bounds. This work has no Lean verification.
 
+## Filling all the marks with no bound on the number of rows
+
+The [marked permutation graph](notes/marked-theta.md) has vertices $(\sigma,x)$, with $\sigma$ a permutation of $q$ letters. Two distinct vertices $(\sigma,x)$ and $(\tau,y)$ are adjacent if $\sigma y=\tau x$. The previous semidefinite calculation left open the actual size of independent sets. A [construction using rooted trees](team/810/obstruccion/marcadas.md) now gives the exact maximum $q^{2k}$ in the $k$th strong power, for every $q\ge4$. Hence its Shannon capacity is $q^2$. The [eleventh review](review/marked.md) also checks the exceptional small alphabets and [enumerates](outputs/marked-review.txt) the optimum families on four letters.
+
+The number of different permutations is essential. For $q\ge5$ every permutation in this construction has a single mark. For $q=4$ the construction gives at most $2^k$ marks per row in the power. The original problem would require a positive fraction of $q^{2k}$ marks using only $O(q^k)$ permutations. This auxiliary result has no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -118,6 +124,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the uniform tournament bound independently | `python3 -B review/gap-check.py` | Python 3 with assertions enabled |
 | Check product crossings and the theta certificates independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/product-check.py` | Python 3 and NumPy |
 | Check the cube and information arguments independently | `python3 -B review/entropy-check.py` | Python 3 with assertions enabled |
+| Check the marked permutation constructions independently | `python3 -B review/marked-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 
