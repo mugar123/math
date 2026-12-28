@@ -1,7 +1,7 @@
 {
-  "state_version": 138,
+  "state_version": 140,
   "priority_revision": 15,
-  "catalogue_revision": 293,
+  "catalogue_revision": 295,
   "priority_log": [
     {
       "revision": 1,
@@ -5119,37 +5119,65 @@
         "research/packets/vecinos_fijos/verificar.py"
       ],
       "status": "completed"
+    },
+    {
+      "id": "B-341",
+      "author": "septima_lean",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Formalización en Lean de la transferencia de la hipótesis de B-336 a la constante y a los huecos.",
+      "question": "¿Se puede deducir en Lean la cota 0,35999 y más de seis huecos por millón a partir de la única condición de una séptima parte en cubos diádicos?",
+      "effect": "Aislar una sola hipótesis de densidad y comprobar contra el enunciado de Lean su suficiencia cuantitativa con márgenes explícitos.",
+      "first": "Mantener las filas descendentes. Completar por elecciones sucesivas que dejen al menos la media de los huecos. Usar Mertens para el producto y una suma telescópica con la masa log p/p para el factor log p/log(n/p). Evitar perder la constante mediante una aproximación por escalones.",
+      "falsification": "El primo de la propia fila no puede cobrarse otra vez. Hay que separar el límite inferior, las longitudes truncadas, la clase de índice cero y el coste de los extremos. Verificar sobre el enunciado original con hipótesis abierta, sin axiomas propios.",
+      "stop": "Verificar la implicación junto con el recuento de huecos y los axiomas. Si falla, identificar el primer punto no justificado. No promover la hipótesis abierta ni usar el recuento finito como control de un límite.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/umbral_filas/alcance.md": "da8092bc68112237c3491c71073de6ec606d1faa36501ce6d869bd79b1356d22",
+        "research/packets/umbral_filas/informe.md": "acfedb44d9558369af6b5dbe625607e4b51ab238c137ab8a00a5c37f6ce8f756",
+        "research/reviews/lectura_septima/informe.md": "3f6a753e355caf52d77edd5fd763ef8a8e8b134e045fb27b66b0f7219fc98314",
+        "LocalRow.lean": "592bde5857e86f26d9c28ce41404f5f6e160a6fe4b455377138950e0793863af",
+        "LocalReduction.lean": "9e2c571e345e20b738fdc6bb9db33b67ad8cfde8e1de4beee91d579da6d3a3bd",
+        "FixedUnion.lean": "7e4d82f348964412d850c84c6d84d2e9f969b32eabd4513a083beeccef504c95",
+        "BandLimit.lean": "7d2f39e4ac4f54baca65244894dd1adf42fb5f8616b5029b6d3f5aa7b3969557",
+        "PrimeMass.lean": "389d4c65acec0f02af72b5dc96e4b6cf5a5852fb725441ba04e6406e7ca812ef",
+        "AbelPrime.lean": "1e25bd040239c37beaef7cbc8baa4a112bb3f8f5448dc8fbdfb52a1f8eec6cb0",
+        "BandLoss.lean": "2c8b583fa26212cb1434a818ecd0cd2644ec65fe27a56e1592c3e3e441ab4980"
+      },
+      "existing_checks": [
+        "research/packets/umbral_filas/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-342",
+      "author": "filas_desiguales",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Medidas de incidencias normalizadas en una fila elegida con masa recíproca. Dos o más franjas de pasos con exponentes separados.",
+      "question": "Una casi cobertura a 1/e obligaría a que en muchas filas las distribuciones normalizadas de las visitas de progresiones largas y cortas fueran próximas en variación total y vivieran en o(M) sitios. ¿Es incompatible esto con la aritmética de los pasos de longitudes muy distintas?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Reconstruir la consecuencia por Cauchy desde el perfil L² común de los excesos en bandas disjuntas por debajo de la raíz. Probarla uniformemente para todas las particiones fijas. Explotar el contraste de longitudes (ancla cerca de 0,368, socios de exponentes cercanos a 0,37 y 0,49 en la variable original). Intentar forzar dispersión de una fracción fija de la incidencia mediante traslaciones, multiescala, muestreo o una identidad nueva. Estudiar el caso de muchas filas simultáneas si es mejor.",
+      "falsification": "Evitar identificar variación total con control sobre funciones no acotadas. Exigir las AP completas en enteros, no solo restricciones del modelo lineal sobre cuerpos finitos. Reproducir con test adverso las pérdidas al intercambiar subfamilias restringidas y promedios.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/traslado_unico/informe.md": "9ed54811b250193e43644bc80b67e68157d5b1465267c735bd597ae8a30b9a37",
+        "research/packets/union_escalas/informe.md": "6c00c92c8e8e6194e138cc21bebaad9b42820737284b073b987e51e3225f31f7",
+        "research/packets/vecinos_fijos/informe.md": "08000ab5b47b083833d89cded556a793503269fbe7b3f4372b6cb237ea053bb4",
+        "research/packets/rectas_digitos/informe.md": "f8bdcf914cd10e5d1a5920fe86bc694f877cfd4ca13c4f1314c2e696f7c43067",
+        "research/packets/umbral_filas/alcance.md": "da8092bc68112237c3491c71073de6ec606d1faa36501ce6d869bd79b1356d22",
+        "research/packets/descuento_general/informe.md": "f1e22704163c104fb77989736a01ec5529f59079a3a8e11e2fa09a8c28762349"
+      },
+      "existing_checks": [
+        "research/packets/traslado_unico/verificar.py",
+        "research/packets/union_escalas/verificar.py",
+        "research/packets/vecinos_fijos/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
-    {
-      "id": "B-337",
-      "role": "reviewer",
-      "key": "1de4d1dc091278c363e90775dea456774383dbbea7039ba3072c38be7ce002e2",
-      "worker": "lectura_rigidez337",
-      "assigned": "2026-12-27T19:23:27+00:00",
-      "base": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
-      "head": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
-      "versions": {
-        "state_version": 138,
-        "priority_revision": 15,
-        "catalogue_revision": 291
-      }
-    },
-    {
-      "id": "B-338",
-      "role": "reviewer",
-      "key": "dc01e8f8209acbef183f733f6a0f909257e0e3faf3a9c1aa1249316439537561",
-      "worker": "lectura_periodos338",
-      "assigned": "2026-12-27T19:23:27+00:00",
-      "base": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
-      "head": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
-      "versions": {
-        "state_version": 138,
-        "priority_revision": 15,
-        "catalogue_revision": 291
-      }
-    },
     {
       "id": "B-339",
       "role": "reviewer",
@@ -5162,6 +5190,48 @@
         "state_version": 138,
         "priority_revision": 15,
         "catalogue_revision": 293
+      }
+    },
+    {
+      "id": "B-341",
+      "role": "producer",
+      "key": "6740d07dc6418c90fa524c76ad798a79666d1c28f63d913bee9dce4d3df5f55c",
+      "worker": "septima_lean",
+      "assigned": "2026-12-28T00:17:25+00:00",
+      "base": "70ba792628fbf10315d71d1fa280644fb5474dd7",
+      "head": "70ba792628fbf10315d71d1fa280644fb5474dd7",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 294
+      }
+    },
+    {
+      "id": "B-340",
+      "role": "reviewer",
+      "key": "7fec15cdb747a7afc6506f0113e2e242429cad6a19a72b9670aed4263354b729",
+      "worker": "lectura_ciclos340",
+      "assigned": "2026-12-28T00:23:16+00:00",
+      "base": "268a1573338e292fb77de18b86e472a79a82e7fe",
+      "head": "268a1573338e292fb77de18b86e472a79a82e7fe",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 294
+      }
+    },
+    {
+      "id": "B-342",
+      "role": "producer",
+      "key": "c68a7622cf8671e8dd421b5ad3052eb9ccbfcafbdfd14455d988a9c9e4e8a3d7",
+      "worker": "filas_desiguales",
+      "assigned": "2026-12-28T00:24:41+00:00",
+      "base": "9b86c575b92fb3c152a5ba5974ee530717f06cfb",
+      "head": "9b86c575b92fb3c152a5ba5974ee530717f06cfb",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 295
       }
     }
   ],
@@ -12571,6 +12641,48 @@
         "research/packets/union_escalas/verificar.py": "6b7d434d2df8a91f020c94b71761074618a45455a1df0b76ae275b21d381e793"
       },
       "next": "Revisión independiente de la cuenta en arcos, el promedio de subredes, la parte excepcional para listas libres y las constantes. La unión sin trasladar sigue abierta."
+    },
+    {
+      "id": "B-337",
+      "role": "reviewer",
+      "key": "1de4d1dc091278c363e90775dea456774383dbbea7039ba3072c38be7ce002e2",
+      "worker": "lectura_rigidez337",
+      "assigned": "2026-12-27T19:23:27+00:00",
+      "base": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
+      "head": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 291
+      },
+      "finished": "2026-12-28T00:25:16+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_rigidez337/informe.md": "bebea827d8971bbf8683b2814fce30651fe1199f8e45d799670566df9c1831e2",
+        "research/reviews/lectura_rigidez337/control.py": "3578010ba359468d2f29008d85fda0a2cb4ba1b853174e87b2d3c2942baf9a8f"
+      },
+      "next": "Favorable como prueba escrita a las secciones (1)–(32) con selección adicional. Queda por excluir la familia de unión escasa."
+    },
+    {
+      "id": "B-338",
+      "role": "reviewer",
+      "key": "dc01e8f8209acbef183f733f6a0f909257e0e3faf3a9c1aa1249316439537561",
+      "worker": "lectura_periodos338",
+      "assigned": "2026-12-27T19:23:27+00:00",
+      "base": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
+      "head": "2e7877925e12f7c1a750ef47609df58fd94b60ea",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 291
+      },
+      "finished": "2026-12-28T00:25:20+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_periodos338/informe.md": "03f75b564b40539eb85087ea8fdf098a31e0d5f594b6790df43b644988e8d7b7",
+        "research/reviews/lectura_periodos338/control.py": "dc95ab23efeaf8baf05d4b88154957505f1a05c4bd1fc4eb8b7e928f20ff5f24"
+      },
+      "next": "Favorable como prueba escrita a (1)–(19) y apéndice A en sus dominios. La densidad de la máscara no se transmite automáticamente a la unión."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 138 · 27 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 140 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -38,6 +38,8 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Cálculo entero y revisión matemática | [B-309](../research/packets/ramas_cortas/alcance.md) da $L(n)=5$ en 599–630. Para el prefijo central de 599, exigir una sola clase del 17 elimina todas las continuaciones fraccionarias. |
 | Cálculo entero y revisión matemática | [B-307](../research/packets/tabla_fija/alcance.md) da $L(n)=5$ en 239–598. La mezcla de 599 sobrevive a los precios para un prefijo de tres primos. |
 | Revisión matemática escrita | [B-324](../research/packets/descuento_general/alcance.md) da unión de densidad positiva para perfiles de fase real en bandas fijas de exponentes entre $1/2$ y $1$ bajo los supuestos de masa y coste. (2) requiere $a>1/(e-1)$ para mejorar la cota. |
+| Revisión matemática escrita | [B-338](../research/packets/filas_periodicas/alcance.md) obliga a cualquier patrón periódico que contenga la unión en los cubos a ocupar al menos $1/7-o(1)$ del intervalo si su periodo no supera $5N^2$. La hipótesis para la unión queda abierta. |
+| Revisión matemática escrita | [B-337](../research/packets/nucleo_rigido/alcance.md) refuerza B-333 para $b<3/5$. Tras una nueva selección se conserva el rango en los primos propios. En dimensión tres las soluciones adicionales tienen pendientes racionales distintas. |
 | Revisión matemática escrita | [B-336](../research/packets/umbral_filas/alcance.md) prueba que bastaría una densidad $1/7-o(1)$ de la unión de una clase por primo $N^2<p\le N^3$ en $[1,N^3]$ con $N=2^j$ para obtener $\limsup\varepsilon_n\le0.35999$. Hipótesis abierta. |
 | Revisión matemática escrita | [B-333](../research/packets/rectas_digitos/alcance.md) demuestra que la unión escasa para $1/(e-1)<a<b\le 2/3$ requiere grupos con dimensión afín dos o tres estables frente a borrados. Exclusión aritmética pendiente. |
 | Revisión matemática escrita | [B-334](../research/packets/traslado_unico/alcance.md) da cuotas para todas las partes con el mismo traslado, separación de frecuencias y ninguna pareja de colores repetida. Ventana de restos $n^{0.3661}$. Falta la exclusión aritmética. |
@@ -443,3 +445,7 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v137.** [B-333](../research/packets/rectas_digitos/alcance.md) reduce la unión escasa en una franja a grupos con espacios afines de dimensión dos o tres. [Dictamen](../research/reviews/lectura_rectas333/informe.md) favorable a (1)–(32) con las precisiones de (30) y (32).
 
 * **v138.** [B-336](../research/packets/umbral_filas/alcance.md) reduce $0.35999$ a la séptima parte para uniones en cubos. [Dictamen](../research/reviews/lectura_septima/informe.md) favorable a (1)–(19), con extremos inferiores estrictos en la prueba finita de §4.1. La hipótesis queda abierta.
+
+* **v139.** [B-337](../research/packets/nucleo_rigido/alcance.md) obtiene certificados de tamaño logarítmico elevado a 5/2 en dimensión dos y separación de pendientes en dimensión tres tras la selección. La unión escasa no está excluida. [Dictamen](../research/reviews/lectura_rigidez337/informe.md).
+
+* **v140.** [B-338](../research/packets/filas_periodicas/alcance.md) acota la proyección a periodos de orden N² y la densidad de combinaciones fijas bajo límite de periodo común. La unión real puede ser menor. [Dictamen](../research/reviews/lectura_periodos338/informe.md).
