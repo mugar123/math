@@ -56,3 +56,9 @@ Para continuar por esta vía, estudiar la reutilización de las mismas columnas 
 El [balance y los cinco dictámenes](research/packets/ciclos_centros/informe.md) muestran que, en las condiciones de la [comparación de D](research/packets/ciclos_centros/d/informe.md), exigir los grupos de ciclos entre centros cuesta solo $o(V)$ visitas adicionales. La [extensión de A](research/packets/ciclos_centros/a/universal.md) trata todas las entradas con ciclos de 32 sitios.
 
 Se cierra el recuento de estos grupos como vía autónoma de mejora. Para reabrir el intento hace falta acotar la masa marcada por las listas calculadas con las clases originales de $P$, o limitar aritméticamente la reutilización de las mismas etiquetas entre muchos centros. La [reconstrucción](research/packets/ciclos_centros/d/semillas.md) requiere conocer la tabla. No se ha excluido su existencia ni demostrado la desigualdad (D4). No se inicia otra sesión.
+
+## Séptima sesión · B-385 cerrada
+
+Lee el [balance y los cinco dictámenes](research/packets/masa_marcas/informe.md). Los cuatro pares acuerdan cerrar esta vía de recuentos. El [criterio (D7)](research/packets/masa_marcas/d/informe.md) localiza la contribución al déficit y [(D9)](research/packets/masa_marcas/d/traslado.md) permite contar sitios ocupados sin pesos bajo la hipótesis adicional $M=O(\sigma)$. La cota positiva de (D4) sigue abierta.
+
+Para reabrir, identificar una estimación aritmética nueva que fuerce ocupación en las filas auténticas de $S$ o excluya todos los repartos con déficit pequeño, incluidas las listas unitarias. Contrastar con la [construcción condicional de C](research/packets/masa_marcas/c/informe.md). No se inicia otra sesión.

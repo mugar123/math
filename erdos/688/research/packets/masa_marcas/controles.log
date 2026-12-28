@@ -1,0 +1,13 @@
+b/revision_c.md normal CONTROL_OK 17 509/899 41664 [969, 7695, 18810, 14190]
+b/revision_c.md alterado VIOLATION: capa de la población libre
+c/revision_b.md normal CONTROL_OK 260 2206 196 8 196
+c/revision_b.md alterado VIOLATION: par de residuos incompatible
+a/control.py normal CONTROL_OK 1000 listas, 2 familias discrepantes
+a/control.py alterado VIOLATION A3, comparar las dos tallas
+b/control.py normal CONTROL_OK 85 12 72/17 396 6 216
+b/control.py alterado VIOLATION: falta reducir la dirección
+c/control.py normal CONTROL_OK (5, 10, 55, 655, 75, 24325, 4425) emparejamientos 208171/102400000 visitas [0, 4]
+c/control.py alterado VIOLATION: pareja sin reparar
+d/control.py normal CONTROL_OK [4, 11, 11] columnas, siete umbrales por longitud
+d/control.py alterado VIOLATION: normalización de los pesos
+CONTROL_OK 6 programas con y sin -O y con sus controles negativos

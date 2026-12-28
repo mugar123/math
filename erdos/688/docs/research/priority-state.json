@@ -1,7 +1,7 @@
 {
   "state_version": 179,
   "priority_revision": 16,
-  "catalogue_revision": 380,
+  "catalogue_revision": 382,
   "priority_log": [
     {
       "revision": 1,
@@ -6381,6 +6381,42 @@
       "existing_checks": [
         "research/packets/simultaneidad_r/comprobar.py",
         "research/packets/simultaneidad_r/d/verificar_lean.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "B-385",
+      "author": "masa_marcas",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Longitudes n=5^j suficientemente grandes, P=(.368,.369], T=(.490,.493] en exponentes y S=(n^.4975,2n^.4975]. Listas de umbral .05 definidas en B-381 y visitas de B-384 a las clases auténticas de P y S.",
+      "question": "¿Se puede forzar una proporción positiva de visitas con marca acotada por una constante en todas las entradas de M pequeño?",
+      "effect": "La cota equivale a la positividad uniforme de (D4), suficiente para mejorar estrictamente 1/e.",
+      "first": "Contrastar sesgo de las listas, reutilización de parejas entre filas, incidencia de grados bajos y distribución de masa por escalas.",
+      "falsification": "Medir la pérdida a escala n/log n para todas las clases, conservar la normalización de las listas, comprobar la posibilidad de concentración a distintos grados sin una hipótesis de tasa.",
+      "stop": "Séptima sesión de 30 minutos. Se cierra con el balance y las recomendaciones de los cuatro pares sin abrir otra sesión.",
+      "sources": {
+        "research/packets/ciclos_centros/informe.md": "8f3cdc3b0f6a40be6ee884eb5d2f684d9be84004d49fc4d99e13bff60e8eee5c",
+        "research/packets/ciclos_centros/a/informe.md": "349e34fa72d6037059d5901706bbf4a56d7d329093b3d5c9a57cd9a703cf0414",
+        "research/packets/ciclos_centros/b/informe.md": "2705fdefe362d7a764a7308f880087f81bcd8937156381d0e6b6c6f1d35e728e",
+        "research/packets/ciclos_centros/c/informe.md": "a41f4e39385dfa7a0fdfbf04d0fd13c184121fafb21ff5b4d9302f3e38056ad1",
+        "research/packets/ciclos_centros/d/informe.md": "0a4253600192611f8b1b1a72c695541bff879ed3f0c6b72ca42d14cf26afa839",
+        "research/packets/ciclos_centros/a/universal.md": "0065d45b97a33faf3e8cb516ea19f7f3695988397ed369c39e380bdad795a3d2",
+        "research/packets/ciclos_centros/d/revision_a.md": "accfb87e2d9fe0a63fb258d09e336a33e878173652cff4e12fe62e40fd3e6c29",
+        "research/packets/ciclos_centros/a/revision_d.md": "509d59292378a4e4befaec7de232b06f3e690eafcbe517f850bcbdf2a0466c99",
+        "research/packets/ciclos_centros/b/revision_c.md": "a71dc48b0a1a6e644e9f6db588367b790c7cf2dd7c64de9c37c7590e645ba15d",
+        "research/packets/compatibilidad_listas/d/informe.md": "4dcfe768246441a54f4000223e2f6042ffacd06d40a796d2b69a48164ee84106",
+        "research/packets/visitas_aritmeticas/listas.md": "2e716c44bf1c83c4341f0a538a12cb2762492b1f6632890ccf00937da328c102",
+        "research/packets/paso_exacto/c/informe.md": "88d6010416a79b814a268d7d47b83c62c81aea8796055aaa5948806d368cf93d",
+        "research/packets/simultaneidad_r/a/informe.md": "cf3ad4dad1335133d6ebdc7cf1400bf986b66ae5ad6c3c5085f7e103909d8b10",
+        "research/packets/choque_entre_bandas/informe.md": "76d422178e34b0c84fe03f46f1ede73e64c11367b5b966dea977df199db12a59",
+        "research/packets/copias_filas/informe.md": "3299ebb97ee63c4562cd6bf0a30939b13e79bfab8905977741182c35341adec1",
+        "research/pares/ciclos_centros.md": "f1671d77a284402bfce1d56942287066e5168c507d8a832991a501b6ca8d983e",
+        "OverlapSync.lean": "c8262c0ec2773d8fd12481985f78515b6e98302a25e8684a3ce9864a7ea3d321"
+      },
+      "existing_checks": [
+        "research/packets/ciclos_centros/comprobar.py",
+        "research/packets/ciclos_centros/d/verificar_lean.py"
       ],
       "status": "completed"
     }
@@ -15753,6 +15789,47 @@
         "research/packets/ciclos_centros/informe.md": "8f3cdc3b0f6a40be6ee884eb5d2f684d9be84004d49fc4d99e13bff60e8eee5c"
       },
       "next": "Sexta sesión cerrada con cinco dictámenes. Sigue abierta la desigualdad (D4). Con las selecciones estudiadas basta marcar las visitas para agruparlas con error o(V). Queda limitar la masa que admite marcas con las clases originales o excluir aritméticamente la reutilización de las mismas etiquetas. No se inicia otra sesión."
+    },
+    {
+      "id": "B-385",
+      "role": "producer",
+      "key": "3eeb194ed3dff39c350a82bf4304b0a98a622f2a5dae71ab7f31b84913b30788",
+      "worker": "masa_marcas",
+      "assigned": "2026-12-28T16:43:38+00:00",
+      "base": "97c7f67965abc3452157f0617658b05af3114e00",
+      "head": "97c7f67965abc3452157f0617658b05af3114e00",
+      "versions": {
+        "state_version": 179,
+        "priority_revision": 16,
+        "catalogue_revision": 381
+      },
+      "finished": "2026-12-28T17:09:27+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/masa_marcas/a/control.py": "ec378eb2c973ff91868dce0a50cfa2c146dc7dcc9f7870c85c5dfecd632e0e1d",
+        "research/packets/masa_marcas/a/informe.md": "3ec7a2bd424e61742d3f5062943ab5079d0f431acdd1268c2ee85ca16932fb07",
+        "research/packets/masa_marcas/a/ponderacion.md": "8ee79654e899f6ae056d475b1009e95868ab5caca30f3cbe7a60a1260337104e",
+        "research/packets/masa_marcas/a/revision_d.md": "8595a70a3e99d32220099dde44e804a26b7dd3b9e7e8d5a445f05e7e4dd1ef35",
+        "research/packets/masa_marcas/a/revision_traslado.md": "7cb4742a3871c925de82e6274fb631df8e36854e8d910d730c00626da237c1f8",
+        "research/packets/masa_marcas/archivos.sha256": "1ae612f863b5a8b1de43750caabe4ea818b665870ac5c6926727156639a611ed",
+        "research/packets/masa_marcas/b/control.py": "9cddd616865bbfa15e4ec19d0e3c66b734819b4a418220caf7497bd9398e170e",
+        "research/packets/masa_marcas/b/informe.md": "55063c5ef016c355d82f784fe1e1a2bfa9a8fee0cd51e3a3246ea02ad56b6604",
+        "research/packets/masa_marcas/b/revision_c.md": "1f575083b45d5c923e90f585d9fbd67897d5f3cbc1fd5d5a990d037b8d644ee3",
+        "research/packets/masa_marcas/c/control.py": "897618a6f5220413d434db1ab511656fc43d31bb3292408247822e48f18c434f",
+        "research/packets/masa_marcas/c/informe.md": "189590b3d04f2e47ac66a596fec9e573910f4049c02c7f6526e9cf5338fba6c1",
+        "research/packets/masa_marcas/c/revision_b.md": "33d0e897caf6edcee84d7f08a959682dba137c334a26d86b092dc1dbc4df900d",
+        "research/packets/masa_marcas/comprobar.py": "ed41a0c5efa8b5f9061ad234d09ebd3ae9f8bbcffec70902c3e8a019b26dd5f9",
+        "research/packets/masa_marcas/controles.log": "d57c411421622015d989b7dd0bed6233a2feee5d705c995963440f488e4fab6f",
+        "research/packets/masa_marcas/d/control.py": "f42e7d1fc231ad4dedcc2a34c36df649a197834c2de6dd3d9a925c397e468839",
+        "research/packets/masa_marcas/d/informe.md": "e8107e7c0e0d574cd90647a9f256e69e31acc7d09620a2db8b93ef863d70156b",
+        "research/packets/masa_marcas/d/lean.log": "67c87c2d84a1d02bb874ed593980e87c627d3dfeb7f411287a7404feed8c8557",
+        "research/packets/masa_marcas/d/lean.md": "a17310c97456041c3b94648aa08dcf19a0a9188789e66c0c57dd847ad7202d1c",
+        "research/packets/masa_marcas/d/revision_a.md": "7aa283a592abc63b79db255f7318b082c7fe18a3a7a840e75cf82bb43a7834f1",
+        "research/packets/masa_marcas/d/traslado.md": "3576a547d49a39fc4ac9a4573b3113e3efa65235459ec7059b286c5cae44a4bf",
+        "research/packets/masa_marcas/d/verificar_lean.py": "9b7f7a9a3a256d6995ced185526e439571d33a6af155bf8a11f4b4164d69e864",
+        "research/packets/masa_marcas/informe.md": "bd397be0cd2f9c22a7f9f273de36459238d462286c4eda96affb245210cacf4a"
+      },
+      "next": "Séptima sesión cerrada con cinco dictámenes. Los cuatro pares acuerdan cerrar esta vía. Sigue abierta la cota positiva de (D4). La masa pendiente está localizada por (D7). Reabrir solo con una estimación aritmética nueva que fuerce ocupación o excluya todos los repartos compatibles, incluidas las listas unitarias. No se inicia otra sesión."
     }
   ]
 }

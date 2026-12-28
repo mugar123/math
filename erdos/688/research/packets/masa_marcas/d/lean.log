@@ -1,0 +1,7 @@
+Lean 4.36.0 MarkMassTest e736b710c1dff3cebdcd483fc2b90eebcf935ed35adda67b482fa0be01158031
+Reproducción del núcleo OK
+Erdos688.MarkMass.sync_bound OK Classical.choice,Quot.sound,propext
+Erdos688.MarkMass.weighted_square OK Classical.choice,Quot.sound,propext
+Erdos688.MarkMass.discard_point OK Classical.choice,Quot.sound,propext
+Erdos688.MarkMass.discard_sum OK Classical.choice,Quot.sound,propext
+CONTROL_OK 4 teoremas. Sin comprobación automática de fidelidad al enunciado.
