@@ -20,6 +20,8 @@ $$
 
 The second estimate is asymptotically stronger. If the number of edges is at least $(1/4+\varepsilon)n^2$ for fixed $\varepsilon>0$, then at least $c_\varepsilon nL^2$ colours are necessary for all sufficiently large $n$. This uses the finite version of the theorem with the excess fixed before choosing the palette.
 
+A [later technical note](notes/clipped-frequencies.md) improves both asymptotic rates above the same density threshold. The article and the Lean development cover the earlier estimates.
+
 Taking both sets to be the entire vertex set counts each edge twice. For problem 810 this forces $\varepsilon\le1/4$. **The existence of a positive $\varepsilon$ remains open.**
 
 In a balanced bipartite graph, take $n$ to be the size of one part. If each of $t$ colours occurs on $cn$ edges with $0<c\le1$, the theorem gives
@@ -308,6 +310,12 @@ In a proper rainbow table with $n$ rows and at most $Cn$ colours, consider any $
 
 A [symmetric example](team/810/obstruccion/simetria_ventanas.md) has asymptotically one quarter of $n^2$ edges and few conflicting pairs in every colour class. It violates the exact condition. Even after changing $o(n^2)$ adjacencies, no recolouring of this example with $O(n)$ colours can meet the condition. The [thirty-sixth review](review/windows.md) records the corrections and [independent finite tests](outputs/windows-review.txt). Finding the required low-rank families of columns in arbitrary dense graphs remains open.
 
+## A sharper excess bound and a restriction on block patterns
+
+The [clipping argument](notes/clipped-frequencies.md) applies to all tables in the question, including those with repeated colours within a row. At fixed $C$, the positive part of $|E(G)|/n^2-1/4$ is $O(\exp(-c\sqrt{\log^* n}))$. At each fixed excess $\epsilon>0$ the lower bound on the number of colours becomes $n\exp(c_\epsilon\log^* n)$ for large $n$. This refinement is separate from the article and the Lean theorems. It leaves the entire interval $0<\epsilon\le1/4$ undecided in problem 810.
+
+The [complementary rectangles argument](team/810/construccion/rectangulos_locales.md) excludes a dense selection when each block of the test mask consists of two complementary rectangles, with the dimensions specified in the note. With only one rectangle per block, a product construction would already include the general problem. The [thirty-seventh review](review/clipping.md) covers both notes and gives [independent finite checks](outputs/clipping-review.txt).
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -357,6 +365,9 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Compare the explicit thresholds | `python3 -B experiments/color_potential.py` | Python 3 with assertions enabled |
 | Check the two-potential inequality independently | `python3 -B review/potential-check.py` | Python 3.10+ with assertions enabled |
 | Check the window estimates independently | `python3 -B review/windows-check.py` | Python 3.10+ with assertions enabled |
+| Check frequency clipping and the convexity bounds | `python3 -B experiments/clipped_frequencies.py` | Python 3 with assertions enabled |
+| Check the two complementary rectangles in small blocks | `python3 -B team/810/construccion/verifica_rectangulos.py` | Python 3 with assertions enabled |
+| Check the clipping and block arguments independently | `python3 -B review/clipping-check.py` | Python 3.10+ with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the revised article | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

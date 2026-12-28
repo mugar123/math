@@ -1,0 +1,10 @@
+Order 3, (support, partition, test set) 1310720
+Positive maximizing sets, nested potential tests 2414 7627
+Incidence profiles through size 12, peak frequency multiplier 15581 4
+Threshold ties, half dropped, extra block losses 1821 723 1348
+Legal distinguished-colour tests, surviving splits 23499 75129
+2 by 2 blocks, two rectangles, one, one with violations, exact full ordered tournaments 38 79 4 10
+3 by 2 blocks, two rectangles, one, one with violations, exact full ordered tournaments 2160 18279 2512 30
+Attainable mass triples, signed cut comparisons 681 614400
+Monochromatic L counterexamples, order-7 added conflicts 4 882
+All finite checks passed.

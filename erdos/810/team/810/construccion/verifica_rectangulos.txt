@@ -1,0 +1,3 @@
+Both rectangles, single, aligned counterexamples, other aligned: (38, 79, 4, 45)
+Averaging trials and summands: (231, 46278)
+Product palette, marks and new conflicts: (49, 441, 882)

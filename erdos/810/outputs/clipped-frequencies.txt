@@ -1,0 +1,10 @@
+Seed 810281045
+column removals: 2318
+convexity tests: 816
+extra block removals: 88
+large jumps: 860
+large-jump removals: 7070
+retained blocks: 19329
+row removals: 6243
+test cases: 2184
+All checks passed with rational arithmetic.
