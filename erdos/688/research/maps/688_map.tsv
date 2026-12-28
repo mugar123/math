@@ -313,3 +313,4 @@ VYH	B-337 · Obtiene certificados de tamaño logarítmico elevado a 5/2 en dimen
 VYI	B-338 · Acota la proyección a periodos de orden N² y la densidad de combinaciones fijas bajo límite de periodo común. La unión real puede ser menor.	reviewed	VYG	concentración	research/packets/filas_periodicas/alcance.md	2026-12-28T00:27Z
 VYJ	B-339 · Garantiza densidad para N traslaciones en el cubo N³. La densidad de una sola copia continúa abierta.	reviewed	VYG	concentración	research/packets/union_escalas/alcance.md	2026-12-28T00:30Z
 VYK	B-340 · Establece cuotas de ciclos de ocho primos con extremos compartidos y pasos cortos. Sigue abierta la exclusión simultánea.	reviewed	VYG	concentración	research/packets/ciclos_cubos/alcance.md	2026-12-28T00:49Z
+VYL	B-341 · Formaliza el paso de la hipótesis abierta de una séptima parte en cubos a más de seis huecos por millón y a la cota condicional 0,35999.	lean	VYG	concentración	research/packets/septima_lean/alcance.md	2026-12-28T01:21Z

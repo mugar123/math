@@ -98,6 +98,7 @@ for lectura in lectura23 lectura23b lectura24 lectura24b lectura25 lectura26 lec
 done
 python3 -B research/statement_checks/lectura30/extraer.py
 sha256sum --check research/statement_checks/lectura30/lectura.sha256
+sha256sum --check research/statement_checks/lectura30/revision.sha256
 sha256sum --check research/statement_checks/lectura23/anexo.sha256
 python3 -B research/statement_checks/lectura24b/anexo.py
 resultado_anexo=0

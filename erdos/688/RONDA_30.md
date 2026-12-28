@@ -25,7 +25,7 @@ Para cualquier mejora de primer orden hay otra vía. En una hipotética sucesió
 
 ## 3. Verificación
 
-El [índice de 2.537 declaraciones](AUDITORIA.md) reúne la recompilación de 515 módulos y el [control focalizado de los siete nuevos](research/lean/7-condicional.log). En ambos se trataron los avisos como errores y se comprobaron los axiomas de las declaraciones públicas. Los 515 módulos anteriores ya tenían una [reproducción del núcleo](research/lean/515-serial.log) y se ejecutó también `leanchecker -v` por separado sobre cada módulo nuevo. Queda en curso la repetición conjunta de los 522 módulos y la lectura independiente de los [tipos](research/statement_checks/lectura30/tipos.txt).
+El [índice de 2.537 declaraciones](AUDITORIA.md) reúne la recompilación de 515 módulos y el [control focalizado de los siete nuevos](research/lean/7-condicional.log). En ambos se trataron los avisos como errores y se comprobaron los axiomas de las declaraciones públicas. Los 515 módulos anteriores ya tenían una [reproducción del núcleo](research/lean/515-serial.log) y se ejecutó también `leanchecker -v` por separado sobre cada módulo nuevo. Una [lectura independiente de los tipos](research/statement_checks/lectura30/lectura.md) precedió al examen de los argumentos. El [dictamen](research/reviews/lectura_cubo341/informe.md) es favorable a la implicación condicional. Queda en curso la repetición conjunta de los 522 módulos.
 
 Para reproducir la comprobación completa desde la raíz de este proyecto con el entorno de Lean de la versión indicada en [lean-toolchain](lean-toolchain),
 

@@ -1,5 +1,5 @@
 {
-  "state_version": 142,
+  "state_version": 143,
   "priority_revision": 15,
   "catalogue_revision": 299,
   "priority_log": [
@@ -5314,20 +5314,6 @@
         "state_version": 142,
         "priority_revision": 15,
         "catalogue_revision": 298
-      }
-    },
-    {
-      "id": "B-341",
-      "role": "reviewer",
-      "key": "6740d07dc6418c90fa524c76ad798a79666d1c28f63d913bee9dce4d3df5f55c",
-      "worker": "lectura_cubo341",
-      "assigned": "2026-12-28T01:08:17+00:00",
-      "base": "e70361ab1b794c49c428dd7be2572461fc181673",
-      "head": "e70361ab1b794c49c428dd7be2572461fc181673",
-      "versions": {
-        "state_version": 142,
-        "priority_revision": 15,
-        "catalogue_revision": 299
       }
     }
   ],
@@ -12849,6 +12835,28 @@
         "SeventhResult.lean": "57d7482c223a85dcf6f4916086c51753e385007fc0250ce2ef576a8ce547446b"
       },
       "next": "Revisión independiente de la lectura de las 18 declaraciones y del uso de las filas, los extremos y el supremo. Hipótesis de los cubos abierta. Verificar de nuevo el proyecto integrado."
+    },
+    {
+      "id": "B-341",
+      "role": "reviewer",
+      "key": "6740d07dc6418c90fa524c76ad798a79666d1c28f63d913bee9dce4d3df5f55c",
+      "worker": "lectura_cubo341",
+      "assigned": "2026-12-28T01:08:17+00:00",
+      "base": "e70361ab1b794c49c428dd7be2572461fc181673",
+      "head": "e70361ab1b794c49c428dd7be2572461fc181673",
+      "versions": {
+        "state_version": 142,
+        "priority_revision": 15,
+        "catalogue_revision": 299
+      },
+      "finished": "2026-12-28T01:20:34+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/statement_checks/lectura30/lectura.md": "abf9fb26d61ee5e7f13282b7c9b4c57bf1cd3ddc8761be12dcf67076d7929efc",
+        "research/reviews/lectura_cubo341/informe.md": "cb7dfb1af4be89452e25b552e39125e98e7ba2b3c5607cd63089792431de04f0",
+        "research/reviews/lectura_cubo341/control.py": "6d3f4e2c0a654d55c1d59ed455cc98c42085ba29d3012b6756a4d813b39878dd"
+      },
+      "next": "Favorable a los 18 enunciados, las 22 premisas cotejadas y la demostración condicional en el corte 0,35999. Cubes permanece abierto. La prueba independiente detecta contar como activa la propia fila."
     }
   ]
 }
