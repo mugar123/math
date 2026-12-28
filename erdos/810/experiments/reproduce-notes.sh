@@ -35,6 +35,8 @@ OPENBLAS_NUM_THREADS=1 python3 -B review/simple-check.py > outputs/scratch/simpl
 diff -u outputs/simple-review.txt outputs/scratch/simple-review.txt
 python3 -B review/turns-check.py > outputs/scratch/turns-review.txt
 diff -u outputs/turns-review.txt outputs/scratch/turns-review.txt
+python3 -B review/five-check.py > outputs/scratch/five-review.txt
+diff -u outputs/five-review.txt outputs/scratch/five-review.txt
 for testname in entropia_vecino bosque lateral prismas
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
@@ -47,7 +49,7 @@ do
     python3 -B "team/810/obstruccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/obstruccion/verificacion_$testname.txt" "outputs/scratch/$testname.txt"
 done
-for program in bilinear_crossings block_iteration commutators dual_neighbours marked_defect marked_theta metric_lifts orientations pivots probe_matchings simple_crossings swap_entropy swap_lists tensor_rank tournament_cycles tournament_gap tournament_spectrum unbalanced_octahedra
+for program in bilinear_crossings block_iteration commutators dual_neighbours five_letters marked_defect marked_theta metric_lifts orientations pivots probe_matchings simple_crossings swap_entropy swap_lists tensor_rank tournament_cycles tournament_gap tournament_spectrum unbalanced_octahedra
 do
     log="${program//_/-}.txt"
     python3 -B "experiments/$program.py" > "outputs/scratch/$log"

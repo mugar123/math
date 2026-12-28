@@ -1,0 +1,21 @@
+S5 triples, even image size, changed transition: 1728000 60 1684800
+ternary forms, line tests, drops, full rank forms, direct sums per form: 729 29160 19760 468 90
+affine (3, 3) order, subgroups, onto, projected commutator fibres: 18 28 22 54
+affine (3, 5) order, subgroups, onto, projected commutator fibres: 30 28 24 120
+affine (4, 4) order, subgroups, onto, projected commutator fibres: 48 104 37 512
+stabilizers F3^3, coordinate, unary, pair, inverse only: 8 0 20 0
+stabilizers F4^3, coordinate, unary, pair, inverse only: 8 2709 108 18
+stabilizers F5^3, coordinate, unary, pair, inverse only: 8 0 56 0
+F3 x F3, weighted mergers, some branch decreases: 3072 2484
+F3 x F5, weighted mergers: 32768
+exterior F2^6, subspaces, cancellations, probes: 2825 504 22600
+exterior F3^4, subspaces, cancellations, probes: 212 48 1908
+exterior F5^4, subspaces, cancellations, probes: 1120 480 28000
+labels (2, 3) supports, incidence checks, proper lists: 255 1250 19604
+labels (3, 2) supports, incidence checks, proper lists: 511 4452 69282
+labels (2, 4) supports, incidence checks, proper lists: 2517 14648 970280
+C3 anchor covers, cases, links, links without base anchor: 184 124384 282 36
+mixed operator, coefficients, errors with opposite phase, inverse affine: 960 784 627
+trace tests, errors with sums: 30 28
+mixed local moments 1..6, wrong pairing: 0 6 -12 90 -380 2218 -2
+leading even coefficients, k times normalized squared Wick error: 6 108 3240 54

@@ -146,6 +146,18 @@ Consider an $n$ by $n$ array with $O(n)$ colours, proper on its occupied cells $
 
 A [collision estimate](team/810/orquestador/prismas.md) allows a further requirement for a slowly growing number of families. For each empty corner, the occupied opposite corners matched to it can have distinct colours even in a second proper colouring. An empty cell can still be reused across families. The [fifteenth review](review/turns.md) checks both arguments. On one example of order ten, the [independent calculation](outputs/turns-review.txt) gives 37 as the maximum family size out of 40 occupied cells. The fractional optimum is $49201/1231$. The order of the error in the asymptotic result is unknown. These results have no Lean verification.
 
+## Arbitrary lists on up to five symbols
+
+Let $Q$ have one to five symbols and let $r\ge\exp(\alpha n)$ for any fixed $\alpha>0$. Choose $r$ permutations of $Q^n$, each acting separately in every position. The [five-letter theorem](notes/five-letters.md) gives
+$$
+   P_j D_i\cap P_i D_j=\varnothing\quad (i\ne j)
+      \quad\Longrightarrow\quad
+      \frac{1}{r|Q|^n}\sum_i |D_i|=o(1).
+$$
+The list can contain repetitions and the letters can be dependent. The earlier [rank argument](notes/tensor-rank.md) required a number of rows comparable to the number of states. This result also covers every fixed positive power of that number.
+
+The proof follows the subgroups generated when fewer rows are used. It merges affine actions that have a common cyclic quotient and transfers translations to a bilinear map. A [weighted operator bound](notes/mixed-powers.md) handles the remaining noncommutative factors. An [extension of the moment and limit estimates](notes/mixed-alternating.md) allows the three primes to occur together. The [sixteenth review](review/five.md) covers these arguments and provides [independent checks](outputs/five-review.txt) in addition to the [author's checks](outputs/five-letters.txt). General permutations of a set of $5^n$ points can mix the positions. Nothing in problem 810 guarantees the separate actions used here. These notes have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -170,6 +182,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the bounds on the number of rows independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/defect-check.py` | Python 3 with assertions enabled |
 | Check the simple group estimates independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/simple-check.py` | Python 3 with assertions enabled |
 | Check rectangle selection and colour collisions independently | `python3 -B review/turns-check.py` | Python 3 with assertions enabled |
+| Check the five-letter argument independently | `python3 -B review/five-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 

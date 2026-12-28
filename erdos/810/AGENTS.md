@@ -99,3 +99,8 @@ El principal estudia ahora la pérdida de generación al restringir las filas. E
 
 El [decimoquinto dictamen](review/turns.md) de `/root/review_turns` acepta la [selección de rectángulos](team/810/obstruccion/giros_equilibrados.md) de `/root/orquestador/obstruccion` y la [estimación de colisiones](team/810/orquestador/prismas.md) de `/root/orquestador`, tras precisar qué permutaciones parciales evitan los ciclos de longitud dos y cómo se muestrean los colores. La comprobación de orden diez incluye un óptimo entero calculado por el revisor. La rama de construcción sigue examinando los signos de los giros y los casos de saturación. Las notas auxiliares sin dictamen propio se archivan como exploratorias. Se ha solicitado otro arbitraje a `/root/review_five` para el argumento del principal sobre alfabetos de hasta cinco letras.
 
+
+## Listas arbitrarias y componentes de cinco símbolos
+
+El [decimosexto dictamen](review/five.md) de `/root/review_five` acepta las tres notas del principal sobre [campos primos](notes/mixed-alternating.md), [grupos afines y simples](notes/mixed-powers.md) y [restricciones de las filas](notes/five-letters.md), con las precisiones indicadas en el informe. El orquestador coordina de nuevo los dos investigadores. Obstrucción estudia cómo cubrir todo el tablero con parejas de cruces. Construcción explora geometría de grupos y permutaciones afines. El principal trabaja en grupos cuyo orden pueda crecer, así como en las limitaciones de las cotas de rango para tablas generales. La exigencia de una solución completa sigue activa y ninguna de las restricciones de estas notas se añade al enunciado del 810.
+

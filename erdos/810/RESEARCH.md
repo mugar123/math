@@ -372,3 +372,22 @@ Se corrigieron dos puntos. La ausencia de ciclos de longitud dos se refiere a la
 
 El bloqueo para el enunciado completo es que las familias pueden reutilizar los mismos huecos. La existencia de una sola inyección da de nuevo una densidad límite superior de $1/2$ en las tablas. El siguiente paso en esta rama es controlar las coincidencias entre distintas inyecciones aprovechando los tres papeles activos a la vez. Las notas adicionales de la [carpeta de equipo](team/810/PLAN.md) sobre este punto y otras vías son exploratorias salvo indicación expresa de arbitraje.
 
+
+## 05.26 UTC. Candidata para alfabetos de hasta cinco letras
+
+Escribí la [extensión de los momentos, el límite y la estimación de fases a varios campos primos](notes/mixed-alternating.md), la [estimación para productos de grupos simples y afines](notes/mixed-powers.md) y el [argumento de restricción de filas](notes/five-letters.md). El enunciado permite listas arbitrarias de $r\ge\exp(\alpha n)$ permutaciones de palabras de longitud $n$ en un alfabeto de tamaño a lo sumo cinco, para cualquier $\alpha>0$ fijo. Cada permutación actúa por separado en cada posición. Si $P_iD_j\cap P_jD_i$ es vacío para $i\ne j$, la conclusión propuesta es que la densidad media de los $D_i$ tiende a cero. No hay hipótesis sobre la ley conjunta de las letras.
+
+Las transiciones tras un cambio de coordenadas son pares. Todo subgrupo propio de $A_5$ es elemental abeliano o de uno de tres tipos afines. Se agrupan las acciones que comparten cociente cíclico y se incorpora cada acción que pasa a ser conmutativa al término bilineal. La primera elección de energía, proporcional sólo al número de factores activos y al rango, no bastaba, pues un factor podía seguir activo y a la vez crear un nuevo término de rango positivo. El peso de la [fórmula (6)](notes/five-letters.md) paga ese coste mediante la pérdida de dimensión o la fusión de dos factores. Para la parte afín no basta una proporción buena fija de coordenadas independiente de la tasa de las pruebas. Se acota la fracción de coordenadas que quedan fuera de las pruebas por $\exp(-\nu L/2)$ para conservar el margen de la cota de Schur con tasa $\nu/L$.
+
+Falta arbitraje y comprobación finita. No se ha deducido una descomposición coordinada de permutaciones arbitrarias. En particular el parámetro $n$ de esta nota es el número de letras y el orden del conjunto de estados puede ser exponencial en $n$. El 810 general no exige esta descomposición.
+
+
+
+## 05.38 UTC. Revisión cerrada para cinco símbolos
+
+El [informe independiente](review/five.md) acepta las tres notas tras precisar los espacios y alfabetos no vacíos, la normalización inicial, el tratamiento de clases unitarias y el recuento por factores activos distintos aunque sus mapas de etiquetas coincidan. Las veinte huellas coinciden. Volví a ejecutar el guion de las notas técnicas, incluidas las [comprobaciones originales](outputs/five-letters.txt) y las [independientes](outputs/five-review.txt). La medida del incremento se toma en esperanza. El revisor encontró ejemplos de descenso en ramas individuales, por lo que un argumento monótono para cada rama sería incorrecto.
+
+En particular el [resultado de cinco símbolos](notes/five-letters.md) sustituye la hipótesis de un número de filas comparable al de estados de la [prueba de rango](notes/tensor-rank.md) por cualquier potencia positiva fija, dentro de la misma clase de productos. No hay conversión conocida de las permutaciones arbitrarias a esta clase. Tampoco se ha hecho una formalización de estas nuevas notas.
+
+Siguiente paso. Para grupos de orden creciente la pérdida en el argumento del grupo aproximado puede superar la dimensión de la representación. Intentaré una reducción por escape de subgrupos para las transformaciones de la recta proyectiva. Construcción ha encontrado un argumento para la parte afín. En otra vía examinamos si una matriz por color con entradas opuestas que no pueden ser simultáneamente positivas impone una restricción de rango conjunta. La cota elemental para un solo color de tamaño lineal exige sólo rango del orden de la raíz cuadrada del tamaño. Se consultaron los resultados recientes de [Yan y Gan](https://arxiv.org/abs/2612.27001) y [Methawisal](https://arxiv.org/abs/2612.35562) sobre rango por cortes de tensores. No dan directamente la cota conjunta.
+

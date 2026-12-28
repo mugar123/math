@@ -1,0 +1,7 @@
+S5 pair commutators 14400 range 60
+A5 subgroups by order, derived order [((1, 1), 1), ((2, 1), 15), ((3, 1), 10), ((4, 1), 5), ((5, 1), 6), ((6, 3), 10), ((10, 5), 6), ((12, 4), 5), ((60, 60), 1)]
+field, GL(2), diagonal normalizers, indicator tests 3 48 8 1536
+field, GL(2), diagonal normalizers, indicator tests 4 180 18 43740
+field, GL(2), diagonal normalizers, indicator tests 5 480 32 15360
+F4^2 domains, sharp strict-gain bounds, min positive scaled margin 65536 2 450
+finite moments (arity, all zero sums, disjoint plane pairs) [(2, 7, 7), (3, 14, 0), (4, 143, 84), (5, 674, 0), (6, 4923, 720)]
