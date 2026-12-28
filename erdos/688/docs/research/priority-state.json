@@ -1,7 +1,7 @@
 {
-  "state_version": 151,
+  "state_version": 153,
   "priority_revision": 15,
-  "catalogue_revision": 317,
+  "catalogue_revision": 319,
   "priority_log": [
     {
       "revision": 1,
@@ -5454,7 +5454,7 @@
         "research/packets/sumas_conjuntas/verificar.py",
         "research/packets/filas_desiguales/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-353",
@@ -5482,51 +5482,64 @@
         "research/packets/umbral_filas/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-354",
+      "author": "etiqueta_de_suma",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Dos progresiones de primera y segunda entrada de B-352, peso por cada primo del resultado. En la primera ley la etiqueta del resultado se sortea sin ver los sitios. En la otra se elige entre los aciertos.",
+      "question": "¿Cuál es la menor cantidad de información de la etiqueta del resultado que permite distinguir los dos sorteos? ¿Se obtiene sin recibir esa etiqueta alguna predicción suficiente al usar la presencia simultánea de muchas etiquetas de tiempos y tamaños distintos?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Empezar por las listas de candidatos obtenidas al agrupar etiquetas y por el cálculo del sesgo de la prueba de signos ante colisiones. Analizar una agrupación que pueda depender de las dos primeras etiquetas y los orígenes, preservando la elección previa a los sitios.",
+      "falsification": "Si los aciertos tienen muchos primos, la lista puede revelar la etiqueta o perder toda correlación al confundir candidatos espurios. Contrastar la predicción con información lateral y sin ella. Exigir ventaja fija con mezcla equitativa y dejar explícitos los cuantificadores.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/sumas_en_fila/informe.md": "5594750a1099f26cad28b1d1aea62128b0b024f5cb56de80b47dd0189f81494f",
+        "research/packets/sumas_conjuntas/alcance.md": "982d0e688b6cf12f8f85506b443323bc8587c9db457bc7da03023126bc3f3c65",
+        "research/packets/sumas_conjuntas/informe.md": "067c35ed4e3d7d55c5d03f193e5a938e27da17b0592a1a1de63125828eaf1f5e",
+        "research/packets/pares_activos/alcance.md": "683f75f3b264bcc2dd26365684effe25a06bb344ff1b070f4f6a3a19e7ac47f0",
+        "research/packets/filas_desiguales/alcance.md": "fc87374da07649457208c4112c795929147a73bf70a08757de699cc79f001897"
+      },
+      "existing_checks": [
+        "research/packets/sumas_en_fila/verificar.py",
+        "research/packets/sumas_conjuntas/verificar.py",
+        "research/packets/pares_activos/verificar.py",
+        "research/packets/filas_desiguales/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-355",
+      "author": "cuatro_posiciones",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Progresiones comunes, primeras visitas distintas y segundas alejadas bajo (28)–(31) de B-350, con cupo por consulta, para todas las clases verdaderas del problema.",
+      "question": "¿Vale la reducción (L1)–(L3) y queda acotada la cuenta de cuatro sitios distintos y cinco primos al conservar los cupos de primeras visitas? ¿Se puede elegir la primera selección de manera que la cuenta se acote y quede masa fija?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Reconstruir el anexo de lectura_compartidas350, empezando por la diagonal de llegadas. Usar la ecuación de cuatro desplazamientos y la ausencia de repeticiones por consulta. Ensayar una selección común o aleatoria restringida en cada raíz, con costo global controlado.",
+      "falsification": "No permitir que dos consultas paguen inadvertidamente por la misma información ni que los cupos se renueven por auxiliar. Comprobar la necesidad de los cuatro sitios distintos y si hay aciertos pesados coordinados por centros. Verificar los cuantificadores exactos de la implicación.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/filas_compartidas/alcance.md": "e1cdc97cde1ef7f0f283dba0db5be006958c97b0e4cba6543eeec289bc381eb9",
+        "research/packets/filas_compartidas/informe.md": "f1d27be6682dbdff28ff1332208b26805d0373b51e4859824f4a04ed62c03eba",
+        "research/reviews/lectura_compartidas350/informe.md": "2e38a872829203a5833a8cfdc53123aaadc596bf89b4af14a98015f273a459e2",
+        "research/packets/ternas_bidireccionales/alcance.md": "4cdc4ae0d88dbabe335ee366fbbeb11ad0d385cbdd44d3be41035421d1864005",
+        "research/packets/filas_desiguales/alcance.md": "fc87374da07649457208c4112c795929147a73bf70a08757de699cc79f001897",
+        "research/packets/sumas_en_fila/informe.md": "5594750a1099f26cad28b1d1aea62128b0b024f5cb56de80b47dd0189f81494f"
+      },
+      "existing_checks": [
+        "research/packets/filas_compartidas/verificar.py",
+        "research/packets/ternas_bidireccionales/verificar.py",
+        "research/packets/filas_desiguales/verificar.py",
+        "research/packets/sumas_en_fila/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
-    {
-      "id": "B-350",
-      "role": "reviewer",
-      "key": "fde781a0261a64d5feb803f5b283c62a4a224a0f38c1ad9b31886c2ce11ac227",
-      "worker": "lectura_compartidas350",
-      "assigned": "2026-12-28T03:30:58+00:00",
-      "base": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
-      "head": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
-      "versions": {
-        "state_version": 148,
-        "priority_revision": 15,
-        "catalogue_revision": 316
-      }
-    },
-    {
-      "id": "B-351",
-      "role": "reviewer",
-      "key": "89b50ad7b815cbb4ce442d66809803864080164bb92784c43971ccf68fd9c9fb",
-      "worker": "lectura_sumas351",
-      "assigned": "2026-12-28T03:30:58+00:00",
-      "base": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
-      "head": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
-      "versions": {
-        "state_version": 148,
-        "priority_revision": 15,
-        "catalogue_revision": 316
-      }
-    },
-    {
-      "id": "B-352",
-      "role": "producer",
-      "key": "8280b20b1979ebcc3d58369533052bfb91cd9b758af26622422a1a94ebcb9c30",
-      "worker": "sumas_en_fila",
-      "assigned": "2026-12-28T03:33:31+00:00",
-      "base": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
-      "head": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
-      "versions": {
-        "state_version": 150,
-        "priority_revision": 15,
-        "catalogue_revision": 317
-      }
-    },
     {
       "id": "B-353",
       "role": "producer",
@@ -5539,6 +5552,48 @@
         "state_version": 150,
         "priority_revision": 15,
         "catalogue_revision": 317
+      }
+    },
+    {
+      "id": "B-352",
+      "role": "reviewer",
+      "key": "8280b20b1979ebcc3d58369533052bfb91cd9b758af26622422a1a94ebcb9c30",
+      "worker": "lectura_fila352",
+      "assigned": "2026-12-28T03:54:39+00:00",
+      "base": "a8bc35c6cbdccd4f2b72e95b75341c414e5337a0",
+      "head": "a8bc35c6cbdccd4f2b72e95b75341c414e5337a0",
+      "versions": {
+        "state_version": 151,
+        "priority_revision": 15,
+        "catalogue_revision": 318
+      }
+    },
+    {
+      "id": "B-354",
+      "role": "producer",
+      "key": "72e95883b58618c93e00e3e59c21182c2cf831eac8f2616a50bc46e15253722d",
+      "worker": "etiqueta_de_suma",
+      "assigned": "2026-12-28T04:00:21+00:00",
+      "base": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
+      "head": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
+      "versions": {
+        "state_version": 153,
+        "priority_revision": 15,
+        "catalogue_revision": 319
+      }
+    },
+    {
+      "id": "B-355",
+      "role": "producer",
+      "key": "57083eef0b516b8060311af8e5c9dba7577525b7713a43e1b1b07f92fbcc96b3",
+      "worker": "cuatro_posiciones",
+      "assigned": "2026-12-28T04:00:21+00:00",
+      "base": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
+      "head": "70353a5e2da5198a0eebf759e484f8c6bdd8e2d5",
+      "versions": {
+        "state_version": 153,
+        "priority_revision": 15,
+        "catalogue_revision": 319
       }
     }
   ],
@@ -13460,6 +13515,69 @@
         "research/reviews/lectura_forzadas349/control.py": "9fff6e5f7b3f0c00b75103d9cf7f305f564080ba0f6402ce4a7f0da60eec43ec"
       },
       "next": "Favorable tras retirar (18) universal. La cuenta para d=2,b'=1,c=0 falla. Se conservan (17) para el perfil cero y las consecuencias mediante la corrección del revisor. El anexo abstracto no excluye (18) para las progresiones originales. Falta la garantía para los productos dispersos."
+    },
+    {
+      "id": "B-352",
+      "role": "producer",
+      "key": "8280b20b1979ebcc3d58369533052bfb91cd9b758af26622422a1a94ebcb9c30",
+      "worker": "sumas_en_fila",
+      "assigned": "2026-12-28T03:33:31+00:00",
+      "base": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
+      "head": "234d1f23a2aca98e30c5fe70e51e6fd52897f448",
+      "versions": {
+        "state_version": 150,
+        "priority_revision": 15,
+        "catalogue_revision": 317
+      },
+      "finished": "2026-12-28T03:54:24+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/sumas_en_fila/informe.md": "5594750a1099f26cad28b1d1aea62128b0b024f5cb56de80b47dd0189f81494f",
+        "research/packets/sumas_en_fila/verificar.py": "a229a7db4a27b16c28b172c990090b5c95df614c8ab92876d7825a9273b3fa74"
+      },
+      "next": "Revisión de B-352, especialmente ahorro en los puntos excepcionales del §5.2, retirar y restituir los sitios de grado alto por bloques, las fases de (9), ganancia logarítmica del §4.4 y orden de las etiquetas en (17)–(20). El candidato de un bit de §7.1 requiere el primo real del acierto. Falta un detector de coste admisible sin esa etiqueta."
+    },
+    {
+      "id": "B-351",
+      "role": "reviewer",
+      "key": "89b50ad7b815cbb4ce442d66809803864080164bb92784c43971ccf68fd9c9fb",
+      "worker": "lectura_sumas351",
+      "assigned": "2026-12-28T03:30:58+00:00",
+      "base": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
+      "head": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 316
+      },
+      "finished": "2026-12-28T03:55:09+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_sumas351/informe.md": "c5267f8e9947f0ef1749c9086755859247271881af523a0294a9be3e67b66ff5",
+        "research/reviews/lectura_sumas351/control.py": "c3a398f54d5c4f64acbe36339db9cf3b399f487c1a102aebbd51c7f38c232621"
+      },
+      "next": "Favorable a los §§1–7 y (1)–(25) con la precisión de usar el desplazamiento reducido módulo n en la diagonal de (24). Los anexos del lector quedan separados. Sin construir el detector para la mezcla, ni ganancia de primer orden."
+    },
+    {
+      "id": "B-350",
+      "role": "reviewer",
+      "key": "fde781a0261a64d5feb803f5b283c62a4a224a0f38c1ad9b31886c2ce11ac227",
+      "worker": "lectura_compartidas350",
+      "assigned": "2026-12-28T03:30:58+00:00",
+      "base": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
+      "head": "7ad08a350e17b39eefbb5d055334c1e11cb937c1",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 316
+      },
+      "finished": "2026-12-28T03:59:25+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_compartidas350/informe.md": "2e38a872829203a5833a8cfdc53123aaadc596bf89b4af14a98015f273a459e2",
+        "research/reviews/lectura_compartidas350/control.py": "435c4a221130cbd84ef5ea661579ea7dabbe434e9ba95c948587eddda546871b"
+      },
+      "next": "Favorable a B-350 §§1–8 en los regímenes indicados. Falta acotar (30). El anexo propone controlar los cinco primos de cuatro sitios distintos y excluir las llegadas repetidas. Queda separado hasta su revisión."
     }
   ]
 }
