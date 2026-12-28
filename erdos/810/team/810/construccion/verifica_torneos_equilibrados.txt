@@ -1,0 +1,7 @@
+cíclico 7 2 5 longitud 3 marcas 21 imágenes activas [21, 21, 0]
+cíclico 11 9 6 longitud 5 marcas 55 imágenes activas [55, 55, 55, 0, 0]
+codegrados 7 3 pares de incidencias [(2, 52920), (3, 52920)] máximo por número de índices [(2, 5), (3, 5)]
+codegrados 6 4 pares de incidencias [(2, 155520), (3, 311040), (4, 51840)] máximo por número de índices [(2, 12), (3, 12), (4, 4)]
+partición, casillas comunes 1 media condicional 1 momento conjunto 1
+partición, casillas comunes 2 media condicional 1 momento conjunto 2
+partición, casillas comunes 3 media condicional 1 momento conjunto 4

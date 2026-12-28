@@ -1,0 +1,7 @@
+NumPy 2.3.5
+d=4 invertible 100548 of 117649 bilinear_counts [14112, 14406, 14406, 14406, 14406, 14406, 14406]
+seed=810 d=2 n=49 occupied=320 pairs=3620 successes=420 singles=815
+density=0.133277801 Lambda(A,A)=0.003569941 Lambda(A-p,A-p)=0.002340899
+seed=810 d=4 n=2401 occupied=700429 pairs=206477955 successes=3122961 singles=25798386
+density=0.121500985 Lambda(A,A)=0.000225626 Lambda(A-p,A-p)=-0.000007077
+limits density=0.121486581 Lambda(A,A)=0.000170987 Lambda(A-p,A-p)=-0.000048854

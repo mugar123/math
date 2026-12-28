@@ -1,0 +1,5 @@
+Semilla 81028659 clases y tablas 250 pasos 725
+Orden 7 giros 21 tamaño 4 familias 5985
+Orden 11 giros 110 tamaño 2 familias 5775
+Orden 12 giros 48 tamaño 2 familias 1128
+Orden 18 giros 144 tamaño 2 familias 10152

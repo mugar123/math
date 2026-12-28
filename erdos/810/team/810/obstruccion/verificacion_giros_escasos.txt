@@ -1,0 +1,10 @@
+Semilla 81028634
+Orden 7 marcas 21 giros 21 familia 21
+  Sumas cero módulo 7 desplazamientos [(3, 7), (5, 7), (6, 7)] giros con igualdad real 8
+Orden 11 marcas 55 giros 110 familia 55
+  Sumas cero módulo 11 desplazamientos [(2, 11), (6, 11), (7, 11), (8, 11), (10, 11)] giros con igualdad real 26
+Orden 12 marcas 48 giros 48 familia 48
+Orden 18 marcas 108 giros 144 familia 108
+Diferencias independientes para módulos de 2 a 9.
+Varianzas locales exactas para módulos 2, 3 y 5.
+Identidad real en 400 elecciones de etiquetas y recortes.

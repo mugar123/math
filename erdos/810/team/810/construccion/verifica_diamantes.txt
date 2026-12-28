@@ -1,0 +1,3 @@
+S_3   casos=1296   orden_inverso_falla=648
+S_4   casos=331776   orden_inverso_falla=262656
+intervalos   pinturas_binarias=32768

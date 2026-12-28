@@ -194,6 +194,12 @@ For a partial Latin square given by a fixed ring formula over $\mathbb F_q$ sati
 
 The [twentieth review](review/two-swaps.md) includes the correction about uniform fibre sizes. The [author's checks](outputs/two-swaps.txt) compute the Jacobian determinant by interpolation and count paths in two ways. The [independent checks](outputs/two-swaps-review.txt) include finite covers and singular paths. These notes have no Lean verification.
 
+## Tournaments, cycles and group labels
+
+The [tournament argument](team/810/construccion/torneos_equilibrados.md) prescribes all the directions between a fixed number of cells of one colour. A family of such patterns almost covers the marked cells in each specified diagonal role in [the construction of permutations preserving the colours](team/810/construccion/ordenes_marcas.md). Under extra assumptions on the limiting density the [tile selection](team/810/obstruccion/mosaicos.md) and [powers of one permutation](team/810/obstruccion/potencias_giros.md) allow several steps to cover the same set of holes. A [random restriction](team/810/obstruccion/giros_escasos.md) imposes conditions on three label differences at once. These patterns leave open how often a hole can be used across different families.
+
+A [recurrence lemma for finite groups](team/810/construccion/recurrencia_diamantes.md) gives a different obstruction. When the rows are identified with a group, only $o(n^2)$ marked cells can have their displacements to holes in their own column partitioned into a bounded number of product-free sets. [A rank argument](team/810/construccion/tipos_de_ciclos.md) treats masks determined by the cycle types of permutation quotients under a growth assumption. The [twenty-first review](review/tiles.md) covers the seven notes and separates an additional observation by the reviewer. The [finite checks](outputs/tiles-review.txt) use integer and rational arithmetic. These results have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -223,6 +229,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the coverage and pair bounds independently | `python3 -B review/layers-check.py` | Python 3 with assertions enabled |
 | Check the arguments for definable rows independently | `python3 -B review/fields-check.py` | Python 3 with assertions enabled |
 | Check the simultaneous swaps independently | `python3 -B review/two-swaps-check.py` | Python 3 with assertions enabled |
+| Check the group recurrence and tournament patterns independently | `python3 -B review/tiles-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 

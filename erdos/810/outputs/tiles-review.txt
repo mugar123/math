@@ -1,0 +1,44 @@
+Diamantes D8 ternas 512 no degeneradas 320 fallos con factores cambiados 192
+Pinturas binarias D8 mínimos locales 7 mínimo de parejas recíprocas 2
+Diamantes Q8 ternas 512 no degeneradas 288 fallos con factores cambiados 192
+Pinturas binarias Q8 mínimos locales 4 mínimo de parejas recíprocas 3
+Diamantes UT3(F3) ternas 19683 no degeneradas 16848 fallos con factores cambiados 11664
+Intervalos, pinturas de K6 por número de triángulos [(2, 1760), (3, 5760), (4, 7500), (5, 6264), (6, 5040), (7, 3360), (8, 1530), (9, 720), (10, 432), (11, 160), (12, 90), (13, 120), (16, 30), (20, 2)]
+Menores principales comprobados hasta grado 7 40319
+Ciclos S2 parejas 4 certificados sin reordenar bloques 3 rango máximo 2
+Ciclos S3 parejas 36 certificados sin reordenar bloques 16 rango máximo 6
+Ciclos S4 parejas 576 certificados sin reordenar bloques 131 rango máximo 20
+Ciclos S5 parejas 14400 certificados sin reordenar bloques 1496 rango máximo 70
+Potencias 7 X (1, 2, 4) Y (5, 3, 6) proyecciones 9 tamaño 21 diferencias de huecos [3, 5, 6]
+Potencias 11 X (1, 9, 4, 3, 5) Y (6, 10, 2, 7, 8) proyecciones 25 tamaño 55 diferencias de huecos [2, 6, 7, 8, 10]
+Patrones 4 3 p 1/2 grafos 64 inyecciones 192 segundos momentos 9/8 5/16
+Patrones 5 4 p 1/2 grafos 1024 inyecciones 1920 segundos momentos 39/64 15/128
+Patrones 4 4 p 1/3 grafos 729 inyecciones 24 segundos momentos 2/243 2/729
+Patrones 4 3 p 2/5 grafos 729 inyecciones 648 segundos momentos 1584/3125 464/3125
+Potencias 7 X (0, 2, 6) Y (0, 3, 2) proyecciones 9 tamaño 21 diferencias de huecos [2, 4, 5]
+Diferencias modulares 7 [(3, 7), (5, 7), (6, 7)] igualdades reales 8
+Potencias 11 X (0, 9, 2, 5, 10) Y (0, 10, 1, 8, 5) proyecciones 25 tamaño 55 diferencias de huecos [2, 5, 7, 8, 9]
+Diferencias modulares 11 [(2, 11), (6, 11), (7, 11), (8, 11), (10, 11)] igualdades reales 26
+Mosaico 12 X (0, 1, 6, 5) Y (0, 10, 1, 3) cobertura 144 arcos adicionales [] recoloración arcoíris True
+Mosaico 18 X (0, 16, 12, 17, 10, 14) Y (0, 9, 16, 8, 6, 3) cobertura 324 arcos adicionales [(2, 5), (3, 5)] recoloración arcoíris False
+Giros 7 21 familia 21 repeticiones locales 0
+Giros 11 110 familia 55 repeticiones locales 0
+Giros 12 48 familia 48 repeticiones locales 0
+Giros 18 144 familia 108 repeticiones locales 0
+Codegrados, lado 5 papeles 4 listas 100 máximo por número de índices [(2, 1)]
+Codegrados, lado 6 papeles 9 listas 720 máximo por número de índices [(2, 4), (3, 4)]
+Codegrados, lado 5 papeles 16 listas 600 máximo por número de índices [(2, 6), (3, 6), (4, 2)]
+Codegrados, lado 5 papeles 25 listas 600 máximo por número de índices [(2, 6), (3, 6), (4, 2)]
+Etiquetado del torneo, momentos conjuntos condicionales [(0, 80190), (1, 481140), (3, 40095), (27, 481140)]
+Sorteo de huecos 0 1 unión 19 comunes 1 resultados equiprobables con multiplicidad 274877906944
+Tablas de lado 3 y tres símbolos 7588 por giros [(0, 2800), (1, 2376), (2, 1944), (3, 216), (4, 216), (6, 36)] con repetición local de pareja de colores 36
+Etiquetas Z/2 asignaciones 256 Var(Phi) 47871/256 cota Efron–Stein 8505/16 varianza del hueco con igualdad de colores 1
+Etiquetas Z/3 asignaciones 6561 Var(Phi) 2276552/6561 cota Efron–Stein 108896/81 varianza del hueco con igualdad de colores 2
+Regularización 4 vértices 352 grado 7 codegrado 3
+Regularización 5 vértices 585 grado 7 codegrado 4
+Regularización 9 vértices 1989 grado 7 codegrado 4
+Regularización 16 vértices 7360 grado 7 codegrado 4
+Identidades de los dos potenciales 14641 cuádruplas
+Coeficiente óptimo 3, lado 4, seis giros, ocho marcas, r=2, L=1, suma=6
+Asignaciones ternarias 177147 igualdad positiva 2
+Controles terminados sin discrepancias.

@@ -1,0 +1,5 @@
+Orden 12 tamaño 4 grupos 12 arcos fuera de la selección []
+Orden 18 tamaño 6 grupos 18 arcos fuera de la selección [(2, 5), (3, 5)]
+Márgenes (4, 3, 2) orientaciones 64 inyecciones que realizan el patrón 192
+Márgenes (5, 4, 2) orientaciones 1024 inyecciones que realizan el patrón 1920
+Márgenes (4, 4, 3) orientaciones 729 inyecciones que realizan el patrón 24

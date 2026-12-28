@@ -45,14 +45,19 @@ python3 -B review/fields-check.py > outputs/scratch/fields-review.txt
 diff -u outputs/fields-review.txt outputs/scratch/fields-review.txt
 python3 -B review/two-swaps-check.py > outputs/scratch/two-swaps-review.txt
 diff -u outputs/two-swaps-review.txt outputs/scratch/two-swaps-review.txt
-for testname in entropia_vecino bosque lateral prismas siete siete_completas
+python3 -B review/tiles-check.py > outputs/scratch/tiles-review.txt
+diff -u outputs/tiles-review.txt outputs/scratch/tiles-review.txt
+for testname in entropia_vecino bosque lateral dispersion intercambios prismas siete siete_completas
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
     diff -u "team/810/orquestador/verifica_$testname.out" "outputs/scratch/$testname.out"
 done
-python3 -B team/810/construccion/verifica_inversiones.py > outputs/scratch/inversiones.txt
-diff -u team/810/construccion/verifica_inversiones.txt outputs/scratch/inversiones.txt
-for testname in acoplamiento_huecos cubos_de_fila defecto_hereditario desfase giros_completos giros_equilibrados marcadas orientaciones_acotadas picos_singulares rango_por_productos tetraedros_orientados
+for testname in diamantes inversiones torneos_equilibrados
+do
+    python3 -B "team/810/construccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
+    diff -u "team/810/construccion/verifica_$testname.txt" "outputs/scratch/$testname.txt"
+done
+for testname in acoplamiento_huecos cubos_de_fila defecto_hereditario desfase entropia_giros giros_completos giros_equilibrados giros_escasos mosaicos potencias_giros marcadas orientaciones_acotadas picos_singulares rango_por_productos tetraedros_orientados
 do
     python3 -B "team/810/obstruccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/obstruccion/verificacion_$testname.txt" "outputs/scratch/$testname.txt"

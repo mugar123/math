@@ -245,3 +245,23 @@ Se buscan consecuencias de la elección simultánea de familias para el enunciad
 La [versión local de giros completos](obstruccion/giros_completos.md) trabaja directamente con el grafón general sobre regiones de densidad al menos $\tau$. Al retirar un nivel de masa nula se puede proyectar antes de medir los errores y se evita el problema del coste de la paleta. La [extensión del control de parejas](orquestador/siete_completas.md) usa un único latino auxiliar para todos los huecos, también en las parejas que intercambian dos huecos. La [comprobación de momentos](orquestador/verifica_siete_completas.out) incluye cuatro órdenes pequeños.
 
 Obstrucción investiga la posibilidad de exigir ciclos completos dentro de grupos de marcas del mismo color. Construcción continúa las acciones generales. Coordinación deja una plaza libre para el arbitraje independiente solicitado por el principal.
+
+## 06.32 UTC. Tras el arbitraje de las tres extensiones
+
+El [dictamen independiente de las familias completas](../../review/layers.md) acepta los tres resultados parciales de esta línea tras aclarar las parejas seleccionadas en el ejemplo de orden 18. Las familias permiten todavía la reutilización de huecos.
+
+* Construcción desarrolla el [acoplamiento de torneos sobre las marcas](construccion/torneos_equilibrados.md), las [leyes de composición](construccion/ordenes_marcas.md) y el papel de los [tipos de ciclos](construccion/tipos_de_ciclos.md). Examina la acción de las permutaciones de las marcas.
+* Obstrucción obtuvo [mosaicos de tamaño prefijado](obstruccion/mosaicos.md) y [potencias de una permutación con el mismo conjunto de huecos](obstruccion/potencias_giros.md). Investiga la incidencia de los colores originales al variar las familias.
+* Coordinación se separa de la clasificación de los ciclos y trabaja con dos copias simultáneas del intercambio de un color. Se busca una forma de pasar de correlaciones de cuatro posiciones a retornos de dos posiciones en la diagonal, sin geometría supuesta.
+
+El principal investiga [filas definibles](../../notes/definable-rows.md) y otras acciones. El objetivo sigue siendo el caso completo de densidad positiva.
+
+## 06.53 UTC. Intercambios simultáneos y recurrencia
+
+* Coordinación obtuvo una [máscara común a las potencias del intercambio doble](orquestador/recurrencia_intercambios.md). Cualquier selección de marcas de densidad positiva con $o(1)$ infracciones normalizadas y multiplicidad puntual $O(1/n)$ obliga a una máscara real de corte tendente a cero, negativa al intercambiar una casilla y con correlación positiva persistente en todas las potencias pares al intercambiar dos. Para aislarla se pondera por el inverso del tamaño de cada bloque de filas. Si los caminos se dispersan, la conclusión exige que al filtrar los enlaces del núcleo de caminos hasta que tengan corte pequeño, el producto puntual de dos enlaces aleatorios siga teniendo corte grande en promedio. El [criterio de caminos sobre cuerpos finitos](../../notes/two-swap-paths.md) es la fuente del paso de cuatro factores a dos intercambios. Se busca explotar la exclusión exacta para descartar la persistencia de tales enlaces.
+* Construcción obtuvo [recurrencia recíproca en productos no abelianos](construccion/recurrencia_diamantes.md), con [comprobación](construccion/verifica_diamantes.py). Documentó [cómo intentar construir las cajas con operaciones de la propia tabla](construccion/continuacion_cajas.md) y deja temporalmente plaza libre para el arbitraje independiente.
+* Obstrucción amplió la selección a [giros en clases de diferencias escasas](obstruccion/giros_escasos.md) y continúa la investigación general. Las notas nuevas de las tres ramas se consideran candidatas hasta su revisión.
+
+## 06.58 UTC. Límite del criterio de los enlaces
+
+Coordinación obtuvo una [familia con dispersión y correlación negativa](orquestador/dispersion_alternante.md) por $n$ aplicaciones afines alternantes independientes y asignación a la primera solicitud de cada celda. La tabla es propia, tiene $O(n^4)$ octaedros ordinarios y dispersa los caminos simultáneos a longitud cinco. Su máscara centrada tiene corte tendente a cero y satisface las conclusiones de persistencia en los enlaces. Las infracciones conservan densidad positiva. Esto precisa por qué la dispersión y el recuento de octaedros por sí solos no comprueban el criterio. Quedan [pruebas racionales de las desigualdades](orquestador/verifica_intercambios.out) y [comprobaciones de los mapas alternantes](orquestador/verifica_dispersion.out).
