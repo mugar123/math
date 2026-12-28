@@ -20,7 +20,7 @@ $$
 
 The second estimate is asymptotically stronger. If the number of edges is at least $(1/4+\varepsilon)n^2$ for fixed $\varepsilon>0$, then at least $c_\varepsilon nL^2$ colours are necessary for all sufficiently large $n$. This uses the finite version of the theorem with the excess fixed before choosing the palette.
 
-A [later technical note](notes/clipped-frequencies.md) improves both asymptotic rates above the same density threshold. The article and the Lean development cover the earlier estimates.
+Two subsequent notes on [clipping](notes/clipped-frequencies.md) and [variational optimization](notes/variational-bound.md) improve the rates above the same density threshold. The latter gives an error of order $\exp(-cL)$ even for $n\exp(cL)$ colours, with an absolute constant $c>0$. The article and the Lean development cover the earlier estimates.
 
 Taking both sets to be the entire vertex set counts each edge twice. For problem 810 this forces $\varepsilon\le1/4$. **The existence of a positive $\varepsilon$ remains open.**
 
@@ -316,6 +316,16 @@ The [clipping argument](notes/clipped-frequencies.md) applies to all tables in t
 
 The [complementary rectangles argument](team/810/construccion/rectangulos_locales.md) excludes a dense selection when each block of the test mask consists of two complementary rectangles, with the dimensions specified in the note. With only one rectangle per block, a product construction would already include the general problem. The [thirty-seventh review](review/clipping.md) covers both notes and gives [independent finite checks](outputs/clipping-review.txt).
 
+## A variational estimate with logarithmic tower height
+
+The [variational argument](notes/variational-bound.md) proves a simultaneous estimate. Take $c=2^{-52}$ and $L=\log^* n$. For all sufficiently large $n$, at most $n\exp(cL)$ colours imply
+
+$$
+ e(S,U)\le |S||U|/2+\exp(-cL)n\sqrt{|S||U|}.
+$$
+
+In particular the excess above $1/4$ in the number of edges divided by $n^2$ is at most $\exp(-cL)/2$. The maximization chooses column weights and a scale for the excess at each round of the partition argument. The [thirty-eighth review](review/variational.md) includes [exact tests](outputs/variational-review.txt) of an example with 90 rows and 81 certified block optima among the checks. The [numerical experiment](experiments/variational_bound.py) uses a separate iterative method. The proof is in this note, outside the article and the formalized estimates. The question below the threshold is open.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -368,6 +378,8 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check frequency clipping and the convexity bounds | `python3 -B experiments/clipped_frequencies.py` | Python 3 with assertions enabled |
 | Check the two complementary rectangles in small blocks | `python3 -B team/810/construccion/verifica_rectangulos.py` | Python 3 with assertions enabled |
 | Check the clipping and block arguments independently | `python3 -B review/clipping-check.py` | Python 3.10+ with assertions enabled |
+| Run numerical checks on the optimizer | `python3 -B experiments/variational_bound.py` | Python 3 with assertions enabled |
+| Check the variational bound independently | `python3 -B review/variational-check.py` | Python 3.10+ with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the revised article | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

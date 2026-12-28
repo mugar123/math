@@ -1,0 +1,18 @@
+Exact test table n=90, C=10, K=64, maximizing scale=1/16
+3 by 3 partial tables up to colour relabelling: 115975
+K4 masks and edge partitions with any palette: 877
+K4 masks and edge partitions with at most 4 colours: 855
+binary splits with positive pairing: 17
+clipped child colours: 464
+exact block optima: 81
+exact refinement comparisons: 9
+legal 3 by 3 tables: 10601
+legal 4-coloured cycles with a chord: 24
+legal full K4 colourings: 1
+multiplicity filters and recolourings: 31803
+nonzero binary layers: 20
+parameter substitutions: 18
+positive colours below the tiny threshold: 41
+retained colour blocks: 6208
+zero costs at a colour: 2950
+All finite checks passed using exact arithmetic.

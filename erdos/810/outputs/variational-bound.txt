@@ -1,0 +1,9 @@
+Seed 810281130
+clipped child colours: 2054
+layer intervals: 22574
+optimized blocks: 5829
+positive objective: 277
+rational parameter checks: 12
+weighted colour blocks: 16191
+zero objective: 23
+Floating-point diagnostics and rational constant checks passed.

@@ -613,3 +613,23 @@ En las acciones de permutaciones la distinción de los extremos de recorridos no
 
 Siguiente paso en densidad. Intentar que la ganancia por cada refinamiento sea una fracción fija del valor actual de una única función convexa. Los dos tipos de pérdida en el recorte son la concentración de las frecuencias de un color y la variación de la ocupación de una columna. Se ensayará una norma que dependa de ambas familias y escoja automáticamente la escala del exceso. Incluso una mejora en la tasa dejaría pendiente superar el umbral de la mitad.
 
+
+## 11.33 UTC. Ganancia proporcional al valor de una función variacional
+
+Se publicó el [recorte con revisión](https://github.com/mugar123/math/commit/bd3eb5217fa4ee56ff64664a73c0f44d505bce3f) después de reproducir las comprobaciones del proyecto. La carpeta del artículo mantiene la huella de la versión congelada.
+
+El [borrador variacional](notes/variational-bound.md) intenta mejorar la altura a $O(\log(CK))$. Dentro de cada parte de filas se optimizan pesos de columnas. En el máximo, la derivada de la penalización de las frecuencias de los colores da exactamente la masa de cada columna. Si se escoge además la escala $a$ que maximiza $aF_a$, la comparación con $2a$ mantiene al menos un octavo de la masa en columnas con exceso entre $a$ y $16a$. Hace falta una revisión independiente del argumento.
+
+La primera versión de la [prueba numérica](experiments/variational_bound.py) comparaba el recuento en un bloque con la frecuencia normalizada de (5). La primera igualdad falló en tamaño cuatro. Se corrigió el factor del número de filas del bloque tanto en la iteración como en la prueba de la derivada. Se pasaron las comprobaciones sobre 300 casos con 5829 optimizaciones locales, con aritmética de punto flotante para éstas y racional para las constantes. No se simula la torre.
+
+El paso siguiente en el caso extremo es estudiar las incidencias entre vértices y colores de una tabla simétrica cuyas parejas de partes densas tengan densidad próxima a la mitad. La ley de una sola columna no fuerza que estén definidas todas las ordenaciones de una palabra de colores. Se buscan condiciones de extensión que sí se deduzcan de la simetría y de los triángulos.
+
+
+## 11.50 UTC. Cota variacional y paridad
+
+El [arbitraje variacional](review/variational.md) acepta el [argumento](notes/variational-bound.md) con $c=2^{-52}$. Si $L=\log^* n$, para todo orden suficientemente grande basta que la paleta tenga a lo sumo $n\exp(cL)$ colores para que el exceso de la densidad de aristas sobre un cuarto sea a lo sumo $\exp(-cL)/2$. Se explicitó la libertad de elegir un vector de prueba en una columna inactiva y se aclaró el orden de los cuantificadores en el filtro de multiplicidades. El revisor corrigió la prueba informática en la que inicialmente esperaba un $K_4$ con cuatro colores. Necesita seis. La [verificación exacta](review/variational-check.py) incluye 115975 tablas parciales hasta renombrar colores y 81 óptimos de bloque en un ejemplo de noventa filas. Se cotejaron las ocho huellas y se reprodujo el conjunto de pruebas. El resultado nuevo carece de formalización en Lean y se mantiene fuera del artículo.
+
+La búsqueda adicional en GitHub encontró [construcciones finitas hasta 42 vértices](https://github.com/rolottr/erdos-810-dense-rainbow-c4-n26-n42/commit/0343243b2293576a8465611fa026d1cf0351e8a4), cuyo autor distingue las convenciones de densidad y limita la conclusión a órdenes pequeños. Un [recuento de rectángulos con cuatro colores](https://github.com/JuryBu/swarm_math/commit/11d9062345ab27c6d63d44b46cda119418903ac3) optimiza el número de ciclos arcoíris en un bipartito completo. Ese objetivo difiere del 810. En las consultas de OpenAlex sobre sistemas lineales apareció de nuevo el informe de sombras. No se deduce prioridad de estas búsquedas.
+
+En la hipótesis adicional de que los intercambios aplicados a una celda activa tienen pocos conflictos mutuos, hay una propuesta de Transporte para invertir signos mediante permutaciones de cinco letras. Las transferencias están verificadas sólo fuera de sucesos de medida pequeña. No se pueden hacer pruebas sobre una diagonal sin justificar el efecto de sus correlaciones. Se ha identificado un argumento de paridad que impediría usar menos letras para un ciclo impar de esas pruebas con una letra privada en cada comparación. Falta saber si el patrón de dominios requerido por el ciclo de cinco letras aparece a densidad positiva. En paralelo se investiga una identidad de tres letras entre dos raíces distintas que se podría combinar con el recuento de triángulos. La vía tampoco decide todavía si la hipótesis de pocos conflictos se cumple.
+
