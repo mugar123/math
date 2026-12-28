@@ -1,5 +1,5 @@
 {
-  "state_version": 163,
+  "state_version": 164,
   "priority_revision": 15,
   "catalogue_revision": 340,
   "priority_log": [
@@ -5893,20 +5893,6 @@
       }
     },
     {
-      "id": "B-361",
-      "role": "reviewer",
-      "key": "0444bf1f5724c3db21065e721627422d13b4c6b214bb031ade71dbc40a69325e",
-      "worker": "lectura_choques361",
-      "assigned": "2026-12-28T06:44:11+00:00",
-      "base": "04835e783230080aad9d59889fdfec56dc8c31e2",
-      "head": "04835e783230080aad9d59889fdfec56dc8c31e2",
-      "versions": {
-        "state_version": 160,
-        "priority_revision": 15,
-        "catalogue_revision": 336
-      }
-    },
-    {
       "id": "B-364",
       "role": "producer",
       "key": "b30f1413f7b5f7dcb52f8d758bdec84df673fcec55f771180e3ac6068ab955c0",
@@ -5942,6 +5928,20 @@
       "assigned": "2026-12-28T07:15:20+00:00",
       "base": "1202929baae09df4e0271b56c0cf31effd9b67b6",
       "head": "1202929baae09df4e0271b56c0cf31effd9b67b6",
+      "versions": {
+        "state_version": 163,
+        "priority_revision": 15,
+        "catalogue_revision": 340
+      }
+    },
+    {
+      "id": "B-365",
+      "role": "producer",
+      "key": "3aea636a3b3fee9693a50051bccc3b17d77521d770e5faf4811d3a1e264c0117",
+      "worker": "segmentos_propios",
+      "assigned": "2026-12-28T07:17:30+00:00",
+      "base": "07c31e1e9e18f8ec8234eac4941c10751983912b",
+      "head": "07c31e1e9e18f8ec8234eac4941c10751983912b",
       "versions": {
         "state_version": 163,
         "priority_revision": 15,
@@ -14360,6 +14360,27 @@
         "research/reviews/lectura_rango362/control.py": "7bfd1660afddb8e703ce4508855d7a9a14d1d6ac1fa85deb230443e2462f0362"
       },
       "next": "Favorable a los §§1–8 y (1)–(22) de B-362 en sus tres dominios. (3) requiere el grafo tras la nueva retirada, (4) requiere agrupación por sitio. Se separan los anexos A y B del dictamen para una nueva revisión."
+    },
+    {
+      "id": "B-361",
+      "role": "reviewer",
+      "key": "0444bf1f5724c3db21065e721627422d13b4c6b214bb031ade71dbc40a69325e",
+      "worker": "lectura_choques361",
+      "assigned": "2026-12-28T06:44:11+00:00",
+      "base": "04835e783230080aad9d59889fdfec56dc8c31e2",
+      "head": "04835e783230080aad9d59889fdfec56dc8c31e2",
+      "versions": {
+        "state_version": 160,
+        "priority_revision": 15,
+        "catalogue_revision": 336
+      },
+      "finished": "2026-12-28T07:18:12+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_choques361/informe.md": "6c41c5c7c7f5e50f8af8b74534ac5fe87741762df8afbfa19e65258bb22f7be0",
+        "research/reviews/lectura_choques361/control.py": "e52fa4cefc628ce137fcc42d1694b02c645d60e94bdac4ef9794c9559794558f"
+      },
+      "next": "Favorable a los §§1–8 y ecuaciones de B-361 dentro de sus dominios y al uso A.1–A.3 de la lectura de B-355. En (15) respetar la lista común para todo el grupo. La descomposición por signo propuesta por el lector queda para revisión independiente."
     }
   ]
 }
