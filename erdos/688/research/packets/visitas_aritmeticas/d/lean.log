@@ -1,0 +1,7 @@
+Lean 4.36.0 PredictionTest 2937242a7ea5b6a3d9d0571913a04467267c4f1edd059360808a8ef3aed9196d
+Reproducción del núcleo OK
+Erdos688.Prediction.charge_nn OK Classical.choice,Quot.sound,propext
+Erdos688.Prediction.charge_bound OK Classical.choice,Quot.sound,propext
+Erdos688.Prediction.score_bound OK Classical.choice,Quot.sound,propext
+Erdos688.Prediction.prediction_bound OK Classical.choice,Quot.sound,propext
+CONTROL_OK 4 teoremas. Sin comprobación automática de fidelidad al enunciado.

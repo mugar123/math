@@ -10,7 +10,7 @@ Empieza por [autoresearch.md](autoresearch.md) y el [registro de pares](research
 
 ## Sesión del 28 de diciembre de 2026 · B-379 cerrada
 
-La [hoja de coordinación](research/pares/contactos_consecutivos.md) y el [informe con las cuatro revisiones](research/packets/contactos_consecutivos/informe.md) documentan la primera sesión de 30 minutos, de 13:09:06 a 13:39:06 UTC. No queda una segunda sesión en marcha.
+La [hoja de coordinación](research/pares/contactos_consecutivos.md) y el [informe con las cuatro revisiones](research/packets/contactos_consecutivos/informe.md) documentan la primera sesión de 30 minutos, de 13:09:06 a 13:39:06 UTC. La [segunda sesión](research/pares/visitas_aritmeticas.md), solicitada posteriormente, estudia directamente (L) por vías aritméticas diferentes.
 
 **Una pregunta común.** Aplicamos el [diseño aprobado](docs/estrategia-2026-12-28/ensayo.md), en particular (B) del §5. En las franjas de exponentes $P=(0.368,0.369]$, $Q_1=(0.490,0.493]$ y $Q_2=(0.496,0.499]$ estudiamos dos visitas consecutivas $x,x+pr$ de las clases de $p\in P$ y $r\in Q_2$ en tramos de longitud $\lfloor n^{0.863}\rfloor$. La marca es $D_1>K$. El mismo residuo de $r$ rige para todos los $p$ y tramos. La clase de cada $q\in Q_1$ tampoco se puede cambiar entre visitas.
 
@@ -28,3 +28,7 @@ Los cuatro intercambian resultados y objeciones directamente. La hoja recoge las
 **Parada de toda la familia.** Si el cálculo solo reescribe el máximo, pierde los residuos comunes, presupone el ahorro o no obtiene una ganancia neta, se cierra el intento. Al iniciar la sesión se pidió un ahorro local revisado con vía de ampliación, o directamente una estimación global. La vía de ampliación ya se conoce. Falta el ahorro local. Los cambios de parámetros no reinician el presupuesto. Se comunica el resultado y la recomendación al usuario antes de otra sesión. El manuscrito sigue reservado para la resolución completa.
 
 **Decisión.** Los cuatro pares cierran el cálculo con dos visitas centradas por falta de ahorro neto. Para volver a esta pregunta se necesita una idea que controle las coincidencias en las posiciones enteras, respete las cuentas de $Q_1$ con el bloque de $Q_2$ y trate las multiplicidades altas de $P$. La escala y los recuentos auxiliares ya revisados están disponibles. No volver a exigir la uniformidad adicional del diseño original.
+
+## Segunda sesión · B-380 cerrada
+
+Lee el [balance de los cuatro pares](research/packets/visitas_aritmeticas/informe.md) y el [alcance de las listas](research/packets/visitas_aritmeticas/c/revision_listas.md). La estimación (L) sigue abierta. Para continuar, distinguir las dos ramas de multiplicidad y controlar el efecto de las clases omitidas. El número medio de opciones por sí solo no da una contradicción.

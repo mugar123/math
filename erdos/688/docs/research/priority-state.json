@@ -1,7 +1,7 @@
 {
   "state_version": 179,
   "priority_revision": 16,
-  "catalogue_revision": 370,
+  "catalogue_revision": 372,
   "priority_log": [
     {
       "revision": 1,
@@ -6229,6 +6229,33 @@
       "existing_checks": [
         "research/packets/consistencia_local/verificar.py",
         "research/packets/encuentros_forzados/verificar.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "B-380",
+      "author": "visitas_aritmeticas",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Longitudes n=5^j suficientemente grandes. Una clase por primo P=(.368,.369], T=(.490,.493] en exponentes. S=(n^.4975,2n^.4975] en primos. W de P y T a lo sumo τn. Las clases de S son arbitrarias y fijas en todo el intervalo.",
+      "question": "¿Qué restricción aritmética para las clases enteras obliga a que los cruces P,S con D_T≤K sumen al menos c₀ n/log n para K,τ,c₀ fijos como en (L) de B-379?",
+      "effect": "Por B-379 D1–D6, (L) bastaría para mejorar estrictamente 1/e. Una restricción solo necesaria no cambia el exponente.",
+      "first": "Buscar en paralelo un límite de concentración por grados, una criba o dispersión, una descripción aritmética inversa y una restricción por ventanas y clases auténticas. Evitar el recuento de dos saltos.",
+      "falsification": "Probar centros de multiplicidad grande y la compatibilidad de las congruencias en cada escala. Comprobar el orden del mínimo y distinguir el error o(n) de o(n/log n).",
+      "stop": "Segunda sesión de 30 minutos, nueva petición del usuario. Aceptar una mejora solo tras revisión cruzada. Exigir una restricción demostrada sobre el caso extremo o explicar el obstáculo concreto.",
+      "sources": {
+        "research/packets/contactos_consecutivos/informe.md": "74a4c70d6a7d0cf1e69367fb26d2c8c555b2d0d84157030ee8823504b3629455",
+        "research/packets/contactos_consecutivos/d/informe.md": "e1e412fb6357d9a83583c7448d4a6bb4153613a64af1f76cab9c9acee82764af",
+        "research/packets/contactos_consecutivos/a/informe.md": "133db4ab362ccd107da9610a78f22b3aaba87895a584c0ca48e2b1673f5dc0e2",
+        "research/packets/contactos_consecutivos/b/informe.md": "9a8445e8010f03fd3f967fe7746a3e9492bcd98f458c97415846be605e0ef074",
+        "research/packets/contactos_consecutivos/c/informe.md": "00c58e0ee45f6b71557a089bf0cb4c45ae521edd7435c7de562604baf595e32b",
+        "OverlapSync.lean": "c8262c0ec2773d8fd12481985f78515b6e98302a25e8684a3ce9864a7ea3d321",
+        "OverlapMoment.lean": "b4ae4c060783c86e3dbf94d35a0525049e65bdcfeaeed2875e5a7874a99c88e7",
+        "research/packets/consistencia_local/informe.md": "65dc0984d159525dc15df5cac4e2e5ade603e01db53f76bb3ddd2096c85deaff"
+      },
+      "existing_checks": [
+        "research/packets/contactos_consecutivos/comprobar.py",
+        "research/packets/contactos_consecutivos/d/verificar_lean.py"
       ],
       "status": "completed"
     }
@@ -15393,6 +15420,50 @@
         "research/packets/contactos_consecutivos/informe.md": "74a4c70d6a7d0cf1e69367fb26d2c8c555b2d0d84157030ee8823504b3629455"
       },
       "next": "Ensayo cerrado. Los cuatro dictámenes revisan una reducción suficiente a (L), los controles y sus límites. Falta la estimación aritmética para clases auténticas. No ampliar ni abrir otra sesión. La cota sigue en 1/e."
+    },
+    {
+      "id": "B-380",
+      "role": "producer",
+      "key": "f9888e53b8bfee5499bcdd3a2ee9b36b3e1f077a4202891468170566c153c777",
+      "worker": "visitas_aritmeticas",
+      "assigned": "2026-12-28T13:41:53+00:00",
+      "base": "e2f9c3c2eadd220ac19e9b29cfa0b0ed63866b1a",
+      "head": "e2f9c3c2eadd220ac19e9b29cfa0b0ed63866b1a",
+      "versions": {
+        "state_version": 179,
+        "priority_revision": 16,
+        "catalogue_revision": 371
+      },
+      "finished": "2026-12-28T14:08:15+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/visitas_aritmeticas/a/control.py": "99a38becb1bb6ba65a18ad8783136968fa22364830690bfbbf061416258b512d",
+        "research/packets/visitas_aritmeticas/a/control_d.py": "2ac58e9cdd6f13c5074bf3129abe1b4abb834d3b42f062d4c7c6790ec070c246",
+        "research/packets/visitas_aritmeticas/a/fuentes.sha256": "d102eccbb085cc5fd5593a71f36748bfaf0526e5a7865d1eba0ba6fc41f836f6",
+        "research/packets/visitas_aritmeticas/a/informe.md": "0a40d3546612df4c29885b6c5efa56892d01707fe07d71e4050850e18bebb98c",
+        "research/packets/visitas_aritmeticas/a/revision_d.md": "93c39312822046ea7d95eb481de71604b9c720e810a9765c40e0d673428b9c11",
+        "research/packets/visitas_aritmeticas/archivos.sha256": "08c58aa00c7b5d82ec136a70198996281f8d2ed883ac18f8a82b43cb733efbc3",
+        "research/packets/visitas_aritmeticas/b/control.py": "337764c5ffe6d4f9f262f054ee41e38fa0edb1a2049b7700cef9fc54debd10e4",
+        "research/packets/visitas_aritmeticas/b/control_c.py": "96a6a1b540324fd79ba153edcccc3abac216aa83233899a130894dd77dba4f4a",
+        "research/packets/visitas_aritmeticas/b/informe.md": "876d5d2cbb2c396fe0711dd8b9dde7759a5d9013f56e509657b167568886e948",
+        "research/packets/visitas_aritmeticas/b/revision_c.md": "93334169a23e03b89e5903e480db46e573de37a1366a3103590ce2c08ea9c0a7",
+        "research/packets/visitas_aritmeticas/c/control.py": "c5c11b9b31853f0c24228cc712f1121c798db880315ef887e785ed433fd08bc8",
+        "research/packets/visitas_aritmeticas/c/control_b.py": "60f33bb94521d088b2b528471083541a8ee07b4995aab3511ad4449cdc9281fb",
+        "research/packets/visitas_aritmeticas/c/informe.md": "643588d4dd9b0a0dc1cd07def356f0bd3fab0724c51f929570ffd15bde138326",
+        "research/packets/visitas_aritmeticas/c/revision_b.md": "f1d4082f54a196e13716fb3c442d414e3f94de0440f226c1d6c159403c9ab7fa",
+        "research/packets/visitas_aritmeticas/c/revision_listas.md": "921645d37607949274bafc96737d32143ea25fc9deff559611f3a0af48f63eec",
+        "research/packets/visitas_aritmeticas/comprobar.py": "69c14fd12f2a0565fe91fb15c3b6c0589bca98a7ddc33f6adb3343f87eca7e62",
+        "research/packets/visitas_aritmeticas/controles.log": "4b02b661a9fcf2a7a1e632a119169c8e5437ee8f42761fef194b8a419436691e",
+        "research/packets/visitas_aritmeticas/d/control.py": "cb61c4063b42564bb99b72cf96a0777f15f31a3294ed38a7bcbcf9f1df82e48b",
+        "research/packets/visitas_aritmeticas/d/informe.md": "5396d000161cacdecb478e8b66199fd26e203e88a24b5c488fe12d0de6aeb104",
+        "research/packets/visitas_aritmeticas/d/lean.log": "0439e04131dbfce7e24531432b1ccba68c044e14602b92883a19a5f773915013",
+        "research/packets/visitas_aritmeticas/d/lean.md": "f6f1ca47d2a5c475701ea11a469d5ccc4f32356d9b10391e5f857f2ff7c68c1a",
+        "research/packets/visitas_aritmeticas/d/revision_a.md": "f375589cc708ebe0305bdc345409389bceef9e90fddb79abeea87332b143916a",
+        "research/packets/visitas_aritmeticas/d/verificar_lean.py": "dd2191f00efe8de962ccf40c08cb252336ee1cdb9c990834f410b24d04f1195b",
+        "research/packets/visitas_aritmeticas/informe.md": "7ba638374405b3c9e9e63a38c1f0d23b8cf7b250bdb32b4c285ca57b2528cbce",
+        "research/packets/visitas_aritmeticas/listas.md": "2e716c44bf1c83c4341f0a538a12cb2762492b1f6632890ccf00937da328c102"
+      },
+      "next": "Segunda sesión cerrada con cuatro dictámenes y revisión de la síntesis. Las listas de residuos son necesarias en una hipotética excepción a (L). Queda sin probar su incompatibilidad, incluido el caso de crecimientos lentos. No se inicia otra sesión."
     }
   ]
 }

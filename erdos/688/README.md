@@ -10,6 +10,8 @@ Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el traba
 
 ## Qué leer primero
 
+**[Segunda sesión sobre (L)](research/packets/visitas_aritmeticas/informe.md).** Los cuatro pares obtienen una [restricción por listas](research/packets/visitas_aritmeticas/listas.md) con [revisión independiente](research/packets/visitas_aritmeticas/c/revision_listas.md). En una hipotética excepción, bastaría consultar una fracción decreciente de las clases de la primera familia para acotar las opciones de las otras dos en promedio. Sigue pendiente demostrar que tales opciones no pueden coexistir.
+
 **[Primera sesión de la nueva estrategia, con cuatro dictámenes](research/packets/contactos_consecutivos/informe.md).** Para mejorar estrictamente $1/e$ bastaría controlar un solo bloque en todas las potencias de cinco suficientemente grandes. La [transferencia](research/packets/contactos_consecutivos/d/informe.md) está revisada. Falta demostrar la estimación local. Cerramos el ensayo de dos visitas. El [límite cuantitativo](research/packets/contactos_consecutivos/a/techo.md) muestra por qué restar solo la pérdida en estas tres franjas no puede alcanzar $0{,}36$.
 
 **[Estrategia del 28 de diciembre](docs/estrategia-2026-12-28/README.md).** El usuario aprobó la [primera sesión de 30 minutos](research/pares/contactos_consecutivos.md). La [lectura bibliográfica](docs/estrategia-2026-12-28/bibliografia.md) y el [balance de las 33 rondas](docs/estrategia-2026-12-28/historial.md) explican por qué se propone una única prueba de viabilidad. El plan incluye su criterio de parada y mantiene $0{,}36$ como meta cuantitativa. Ninguna de sus desigualdades abiertas se ha añadido al estado como demostrada.

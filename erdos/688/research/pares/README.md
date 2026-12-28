@@ -8,7 +8,8 @@ Cada participante elige su próxima pregunta, consulta el trabajo activo y escri
 
 | Participante | Hoja compartida |
 |---|---|
-| Los cuatro pares · Sesión aprobada | [Contactos consecutivos](contactos_consecutivos.md) |
+| Los cuatro pares · Segunda sesión | [Visitas sin marca](visitas_aritmeticas.md) |
+| Los cuatro pares · Primera sesión | [Contactos consecutivos](contactos_consecutivos.md) |
 | Relaciones enteras | [Progresiones y polinomios](relaciones_enteras.md) |
 | Desviación negativa | [Visitas y momentos](desviacion_negativa.md) |
 | Entropía del máximo | [Concentración y Fourier](entropia_maximo.md) |
