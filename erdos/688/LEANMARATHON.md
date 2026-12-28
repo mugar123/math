@@ -199,3 +199,13 @@ Se integraron 137 teoremas en 46 módulos adicionales. El [primer contraste de e
 [EdgePower](EdgePower.lean) y [EdgeCoeff](EdgeCoeff.lean) ensamblan la prueba para todo $n$ suficientemente grande. [EdgeResult](EdgeResult.lean) incluye las clases enteras y la existencia de una cobertura con fracciones para cada corte en la ventana indicada. El [segundo contraste](research/statement_checks/lectura28b/contraste.md) distingue ese resultado de la [interfaz que recibe una cota sobre ternas](EdgeTrim.lean). La prueba finita [por copias de las filas](research/packets/copias_filas/alcance.md) y su aplicación escrita a la interfaz siguen sin formalizar.
 
 La [auditoría completa](AUDITORIA.md) comprueba 2.310 teoremas públicos. En la [reproducción con leanchecker](research/lean/482-serial.log) pasaron 482 módulos y 1.024 controles de axiomas. El resultado formal no incluye umbral efectivo para $n$ ni una mejora de primer orden.
+
+## Ronda 29 · Investigación escrita
+
+Se mantuvieron las fuentes formales de la ronda 28. El [resumen](RONDA_29.md) distingue los resultados escritos de los que ya tenían comprobación formal.
+
+## Ronda 30 · Del cubo a un corte inferior a 0,36
+
+Las [comprobaciones finitas](research/lean/515-serial.log) se integraron antes de la implicación asintótica. El [contraste de tipos](research/statement_checks/lectura30/lectura.md) de esta última fija la hipótesis sobre una clase por primo en los intervalos de tamaño $8^j$. La [lectura independiente](research/reviews/lectura_cubo341/informe.md) abarca el encadenamiento de las 18 declaraciones de los siete módulos. [SeventhResult](SeventhResult.lean) deduce los huecos, la exclusión de la cobertura y la cota del límite superior bajo esa hipótesis. Demostrar la hipótesis sigue pendiente.
+
+En la [reproducción en serie](research/lean/522-serial.log) pasaron 522 módulos y 1.182 controles de axiomas. La herramienta comprueba la prueba de cada enunciado formal. El contraste con la pregunta de Erdős es una revisión independiente del enunciado.

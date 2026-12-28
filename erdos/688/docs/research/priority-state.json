@@ -1,7 +1,7 @@
 {
-  "state_version": 145,
+  "state_version": 147,
   "priority_revision": 15,
-  "catalogue_revision": 306,
+  "catalogue_revision": 309,
   "priority_log": [
     {
       "revision": 1,
@@ -5287,37 +5287,91 @@
         "research/packets/penalizacion/verificar.py"
       ],
       "status": "completed"
+    },
+    {
+      "id": "B-347",
+      "author": "pares_activos",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Etiquetas activas en puntos de cruce para una clase por primo. Franjas fijas entre 1/e y 1/2 y, en particular, las tres franjas de B-342 (12).",
+      "question": "¿Qué parte de la medida de cruces admite dos o tres etiquetas en alguna lista modular si la lista, la unidad e incluso el módulo se eligen al ver el punto? ¿Se puede excluir también un acierto con etiqueta favorable y parámetro común por punto?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Separar primero el coste de parejas y ternas activas permitidas por todo el repertorio, con independencia del orden de elección. Transferir a los cruces con la envolvente común de la pérdida y acotar su masa sobre conjuntos pequeños mediante una franja auxiliar. Ensayar además el recuento por productos de dos etiquetas activas.",
+      "falsification": "Para dos etiquetas distintas el módulo de su diferencia las hace iguales. Con productos iguales o una misma etiqueta repetida puede fallar la unicidad. Distinguir acierto de etiqueta uniforme, acierto con una etiqueta elegida después y mera existencia de listas en cada cruce. No inferir una mejora por excluir un mecanismo suficiente.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/filas_desiguales/informe.md": "c7dd1c713f0f8d1df3308ee5283a77c9daa33a00d8ead0dff81294edb6cc0db8",
+        "research/packets/incidencias_altas/alcance.md": "696a9f7fadb572c48666e3fb7b68c1e1d268077af405ba0b36cf824bfbe962b4",
+        "research/packets/incidencias_altas/informe.md": "f8c79fd8e1afbda24a1e077ee14fa9a334d9923f45db1a2f1a716b644f3d391d",
+        "research/packets/brecha_parejas/informe.md": "ebe9e6f295751374ca8c0e15def8889d3c91c46b92230a90c788487c5bdedaf3",
+        "research/packets/traslado_unico/informe.md": "9ed54811b250193e43644bc80b67e68157d5b1465267c735bd597ae8a30b9a37",
+        "research/packets/ternas_bidireccionales/informe.md": "0bc4b49db31b381a82ba25b5f5c3d7a526fa2f17d75893c538a5c0ef5912ad7d"
+      },
+      "existing_checks": [
+        "research/packets/filas_desiguales/verificar.py",
+        "research/packets/incidencias_altas/verificar.py",
+        "research/packets/brecha_parejas/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-348",
+      "author": "variacion_filas",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Dos familias de clases de primos con longitudes separadas en el intervalo [1,M] de índices, o las filas por un primo real de una franja. Distribuciones de visitas normalizadas por su masa total.",
+      "question": "¿Hay una elección fija admisible de las tres franjas para la que la variación total entre visitas largas y cortas, sumada a su coste de soporte, esté separada uniformemente de cero? ¿Puede probarse sin conocer qué etiquetas aciertan?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Buscar una función de prueba acotada del sitio que separe ambas distribuciones. Ensayar proyecciones sobre frecuencias de las progresiones largas y eliminación de picos por truncamiento, o una vía de primera norma que explote las clases completas. Se permite usar los orígenes verdaderos de todas las filas.",
+      "falsification": "El acuerdo de las masas o de unas pocas frecuencias gruesas no controla la variación. El centro común concentra la energía cuadrática sin concentrar la masa. Contrastar el mecanismo con los límites de B-273 y B-289 y no reempaquetar el acuerdo de B-342.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/filas_desiguales/alcance.md": "fc87374da07649457208c4112c795929147a73bf70a08757de699cc79f001897",
+        "research/packets/filas_desiguales/informe.md": "c7dd1c713f0f8d1df3308ee5283a77c9daa33a00d8ead0dff81294edb6cc0db8",
+        "research/packets/union_escalas/alcance.md": "e5b2446dd6d41dbff2722825c63565f435c0a1570c078221c6379202fd5287c5",
+        "research/packets/union_escalas/informe.md": "6c00c92c8e8e6194e138cc21bebaad9b42820737284b073b987e51e3225f31f7",
+        "research/packets/energia_breve/alcance.md": "5c9108a1a6b0245bd0b8b47778ab1518462b06ba17d8d4083a11ed727b0984a4",
+        "research/packets/ondas_exactas/alcance.md": "8b9006a5be1f0138b1df9e48b6120adf4cae45d3d93b02fe21b98fd4d819298a",
+        "research/packets/maximo_primos/alcance.md": "68fcf82b8d9ffcc5facbe6a581e72faed2f23d93d8235a49ec6416ca9b9704ba"
+      },
+      "existing_checks": [
+        "research/packets/filas_desiguales/verificar.py",
+        "research/packets/union_escalas/verificar.py",
+        "research/packets/maximo_primos/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-349",
+      "author": "muestras_forzadas",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Muestras de etiquetas en la banda fija (n^u,n^v] con 1/e<u<v≤1/2 y 2mT elecciones. Mínimo de pérdida sobre todos los rellenos coherentes. Se permite adaptar una regla de B-346 si se conserva el control sobre la lectura de cualquier perfil previo.",
+      "question": "¿Se puede encontrar una muestra estructurada que fuerce pérdida positiva para cualquier relleno y cuyo coste probabilístico permita aplicarla a un perfil óptimo? ¿Puede una ley de muestras dependientes o un cambio de orden de las rondas cerrar la brecha de los anexos A y B de B-346?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Cotejar los dos anexos de la lectura de B-346. Buscar una construcción que concentre las etiquetas, los productos o las repeticiones suficientes para obligar a perder masa, conservando el pago agregado y la hipótesis de probabilidad. Probar también el caso de muestras emparejadas o estratificadas si ayuda.",
+      "falsification": "Los residuos no se sortean al tomar el mínimo. Una muestra constante tiene coste excesivo en la ley producto. Mantener válidos los recortes y la concentración para el pasado adaptativo. Si falla la idea, aislar una barrera matemática cuantitativa, no solo el fallo de las constantes.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/etiquetas_previas/alcance.md": "52998f147b7fa215baf875b6409e09af91ceb1e0ee31978a0bd4e4d6afdf41a3",
+        "research/packets/etiquetas_previas/informe.md": "fb0a9ba79268a44099650767059fcedd39232e7741ee4616274d6e69dc7acda0",
+        "research/reviews/lectura_previas346/informe.md": "d65af2e2e15b134b88f3b7b4ef6ef506248284c56cbfaa741236e420c566b2ef",
+        "research/packets/semilla_global/alcance.md": "82c8a3e062574b107c7984039f26b81e519fb13e005bb925f1f0b720bb2a9a93",
+        "research/packets/recuperacion/alcance.md": "a86884f1e38f9d647e1be0f54d5d358edfe097a5241827f178a3f9c0b837bdd0",
+        "research/packets/penalizacion/alcance.md": "18471051003fbb4bd2087fe6bfec5b42cee03c86ca419698a74ed52054746277"
+      },
+      "existing_checks": [
+        "research/packets/etiquetas_previas/verificar.py",
+        "research/packets/semilla_global/verificar.py",
+        "research/packets/recuperacion/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
-    {
-      "id": "B-342",
-      "role": "reviewer",
-      "key": "c68a7622cf8671e8dd421b5ad3052eb9ccbfcafbdfd14455d988a9c9e4e8a3d7",
-      "worker": "lectura_filas342",
-      "assigned": "2026-12-28T01:56:22+00:00",
-      "base": "4684204fea0ca11989671146cba12869878c4c3b",
-      "head": "4684204fea0ca11989671146cba12869878c4c3b",
-      "versions": {
-        "state_version": 143,
-        "priority_revision": 15,
-        "catalogue_revision": 305
-      }
-    },
-    {
-      "id": "B-346",
-      "role": "reviewer",
-      "key": "4347beb75be0188c13bde1b3ff17b9a8402ae69edb049a3f0a170815fcfa0d25",
-      "worker": "lectura_previas346",
-      "assigned": "2026-12-28T01:59:31+00:00",
-      "base": "61b4d0abdf10fa42443f23d8ae4edd462df26415",
-      "head": "61b4d0abdf10fa42443f23d8ae4edd462df26415",
-      "versions": {
-        "state_version": 143,
-        "priority_revision": 15,
-        "catalogue_revision": 306
-      }
-    },
     {
       "id": "B-344",
       "role": "reviewer",
@@ -5330,6 +5384,48 @@
         "state_version": 143,
         "priority_revision": 15,
         "catalogue_revision": 306
+      }
+    },
+    {
+      "id": "B-347",
+      "role": "producer",
+      "key": "f6cf7f270df67e7884c90d807afc710c1ae91d6231ea29d673aa5bf9f0de1737",
+      "worker": "pares_activos",
+      "assigned": "2026-12-28T02:14:27+00:00",
+      "base": "29ad833d8e29a8e956c14ac31b9b4f1f1831349d",
+      "head": "29ad833d8e29a8e956c14ac31b9b4f1f1831349d",
+      "versions": {
+        "state_version": 145,
+        "priority_revision": 15,
+        "catalogue_revision": 307
+      }
+    },
+    {
+      "id": "B-348",
+      "role": "producer",
+      "key": "4131b33253562f7c7b2c0a0613aaf31f974a90a00cbe0a95f84116363a08917d",
+      "worker": "variacion_filas",
+      "assigned": "2026-12-28T02:18:59+00:00",
+      "base": "17c8f9b3acad5615bd582e6d39d0826160dc8e1e",
+      "head": "17c8f9b3acad5615bd582e6d39d0826160dc8e1e",
+      "versions": {
+        "state_version": 146,
+        "priority_revision": 15,
+        "catalogue_revision": 308
+      }
+    },
+    {
+      "id": "B-349",
+      "role": "producer",
+      "key": "8fb3548ba5d0e8387c78004a8edf82fc8d2624af05e9332ec55e7420a1725c4d",
+      "worker": "muestras_forzadas",
+      "assigned": "2026-12-28T02:21:34+00:00",
+      "base": "7f25d299ec49690ae43c450bbdf8ec6cab8d90fa",
+      "head": "7f25d299ec49690ae43c450bbdf8ec6cab8d90fa",
+      "versions": {
+        "state_version": 147,
+        "priority_revision": 15,
+        "catalogue_revision": 309
       }
     }
   ],
@@ -13020,6 +13116,48 @@
         "research/reviews/lectura_menus343/control.py": "66b8afdbb68eca2d392a67e8ba859a6ddd8bb1ab9118a471665a375b1cc0b1c6"
       },
       "next": "Favorable a los §§1–8 en los dominios del dictamen escrito en la rama asignada. Se distingue cada hipótesis de selección y el ajuste de una unidad del ejemplo abstracto. Falta la cota para restos libres."
+    },
+    {
+      "id": "B-342",
+      "role": "reviewer",
+      "key": "c68a7622cf8671e8dd421b5ad3052eb9ccbfcafbdfd14455d988a9c9e4e8a3d7",
+      "worker": "lectura_filas342",
+      "assigned": "2026-12-28T01:56:22+00:00",
+      "base": "4684204fea0ca11989671146cba12869878c4c3b",
+      "head": "4684204fea0ca11989671146cba12869878c4c3b",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 305
+      },
+      "finished": "2026-12-28T02:16:32+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_filas342/informe.md": "db492ad7540999be49eae2d57a8325c3f4e76014d6d2fba1b0af04d7037044b1",
+        "research/reviews/lectura_filas342/control.py": "ac37700b0ff8f793880547719389533866022e80c93896b89e6df8e71d280c3c"
+      },
+      "next": "Favorable a los §§1–7 como prueba escrita en sus dominios. La elección favorable tras conocer el cruce no se deduce de (15). Para acercarse al objetivo falta una predicción de masa fija para todas las clases."
+    },
+    {
+      "id": "B-346",
+      "role": "reviewer",
+      "key": "4347beb75be0188c13bde1b3ff17b9a8402ae69edb049a3f0a170815fcfa0d25",
+      "worker": "lectura_previas346",
+      "assigned": "2026-12-28T01:59:31+00:00",
+      "base": "61b4d0abdf10fa42443f23d8ae4edd462df26415",
+      "head": "61b4d0abdf10fa42443f23d8ae4edd462df26415",
+      "versions": {
+        "state_version": 143,
+        "priority_revision": 15,
+        "catalogue_revision": 306
+      },
+      "finished": "2026-12-28T02:20:46+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_previas346/informe.md": "d65af2e2e15b134b88f3b7b4ef6ef506248284c56cbfaa741236e420c566b2ef",
+        "research/reviews/lectura_previas346/control.py": "42359e8612f38b7ce85c53ace3a47b40e63ef045da0b1fc3f619d5aef9e43105"
+      },
+      "next": "Favorable a los §§1–10 y los certificados de B-197 y B-199 invocados allí como prueba escrita. En §7 cada perfil conserva su propia palabra. La lectura literal universal es distinta. Se confirman los dos umbrales condicionales. Anexos A y B para cotejo aparte."
     }
   ]
 }
