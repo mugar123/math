@@ -1,7 +1,7 @@
 {
   "state_version": 138,
   "priority_revision": 15,
-  "catalogue_revision": 291,
+  "catalogue_revision": 293,
   "priority_log": [
     {
       "revision": 1,
@@ -5092,7 +5092,7 @@
         "research/packets/descuento_general/verificar.py",
         "research/packets/vecinos_fijos/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-340",
@@ -5118,38 +5118,10 @@
         "research/packets/umbral_filas/verificar.py",
         "research/packets/vecinos_fijos/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     }
   ],
   "claims": [
-    {
-      "id": "B-339",
-      "role": "producer",
-      "key": "95506f3480891f2b31ebb2885f224d98af76924d2b1c3810b9addc1e377f4503",
-      "worker": "union_escalas",
-      "assigned": "2026-12-27T18:28:30+00:00",
-      "base": "88ce32acbd852ea247cca50464d4af26a9974b19",
-      "head": "88ce32acbd852ea247cca50464d4af26a9974b19",
-      "versions": {
-        "state_version": 137,
-        "priority_revision": 15,
-        "catalogue_revision": 288
-      }
-    },
-    {
-      "id": "B-340",
-      "role": "producer",
-      "key": "7fec15cdb747a7afc6506f0113e2e242429cad6a19a72b9670aed4263354b729",
-      "worker": "ciclos_cubos",
-      "assigned": "2026-12-27T18:55:24+00:00",
-      "base": "2c0f06aebf0199fe683c93b1bad84403481529a9",
-      "head": "2c0f06aebf0199fe683c93b1bad84403481529a9",
-      "versions": {
-        "state_version": 138,
-        "priority_revision": 15,
-        "catalogue_revision": 289
-      }
-    },
     {
       "id": "B-337",
       "role": "reviewer",
@@ -5176,6 +5148,20 @@
         "state_version": 138,
         "priority_revision": 15,
         "catalogue_revision": 291
+      }
+    },
+    {
+      "id": "B-339",
+      "role": "reviewer",
+      "key": "95506f3480891f2b31ebb2885f224d98af76924d2b1c3810b9addc1e377f4503",
+      "worker": "lectura_criba339",
+      "assigned": "2026-12-28T00:15:10+00:00",
+      "base": "892eaea59da734a65234c5b8e8079ead007976a2",
+      "head": "892eaea59da734a65234c5b8e8079ead007976a2",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 293
       }
     }
   ],
@@ -12543,6 +12529,48 @@
         "research/packets/filas_periodicas/verificar.py": "a41eaf8a43b88d78d5ea6e64333d3e0cfc9c407b5ef4620fb1faf182d06aac2b"
       },
       "next": "Auditar primero la densidad para periodos hasta cinco veces el cuadrado y los rangos de uniformidad. Las reglas con varias máscaras requieren una lectura aparte."
+    },
+    {
+      "id": "B-340",
+      "role": "producer",
+      "key": "7fec15cdb747a7afc6506f0113e2e242429cad6a19a72b9670aed4263354b729",
+      "worker": "ciclos_cubos",
+      "assigned": "2026-12-27T18:55:24+00:00",
+      "base": "2c0f06aebf0199fe683c93b1bad84403481529a9",
+      "head": "2c0f06aebf0199fe683c93b1bad84403481529a9",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 289
+      },
+      "finished": "2026-12-27T19:29:01+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/ciclos_cubos/informe.md": "00f7143f57e5bd7be66e976d932cc5b372717268340cd2debc487a95b4993967",
+        "research/packets/ciclos_cubos/verificar.py": "d8d0bf170906191395a8f275c1b39ebd8f5f11ce09a9b4f2cc6fce9a9e7b8970"
+      },
+      "next": "Auditar las constantes y las etiquetas de los ciclos de ocho, después el argumento con ternas dirigidas. La contradicción aritmética para clases libres sigue abierta."
+    },
+    {
+      "id": "B-339",
+      "role": "producer",
+      "key": "95506f3480891f2b31ebb2885f224d98af76924d2b1c3810b9addc1e377f4503",
+      "worker": "union_escalas",
+      "assigned": "2026-12-27T18:28:30+00:00",
+      "base": "88ce32acbd852ea247cca50464d4af26a9974b19",
+      "head": "88ce32acbd852ea247cca50464d4af26a9974b19",
+      "versions": {
+        "state_version": 137,
+        "priority_revision": 15,
+        "catalogue_revision": 288
+      },
+      "finished": "2026-12-28T00:14:59+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/union_escalas/informe.md": "6c00c92c8e8e6194e138cc21bebaad9b42820737284b073b987e51e3225f31f7",
+        "research/packets/union_escalas/verificar.py": "6b7d434d2df8a91f020c94b71761074618a45455a1df0b76ae275b21d381e793"
+      },
+      "next": "Revisión independiente de la cuenta en arcos, el promedio de subredes, la parte excepcional para listas libres y las constantes. La unión sin trasladar sigue abierta."
     }
   ]
 }
