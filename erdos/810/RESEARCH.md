@@ -304,3 +304,10 @@ El [noveno informe](review/product.md) acepta los tres resultados sobre producto
 
 El estudio de las listas de vecinos del orquestador pasa a una revisión independiente. El siguiente paso principal es distinguir qué estructuras de las filas adversariales pueden mantener una proporción positiva de celdas mientras suprimen todos los cruces.
 
+
+## 04.11 UTC. El coste de dar dos mensajes
+
+Se ha cerrado la [revisión independiente](review/entropy.md) de las notas del orquestador sobre [vecinos del cubo](team/810/orquestador/entropia_vecino.md), [listas](team/810/orquestador/listas_mascara.md) y [bosques](team/810/orquestador/bosque_mascaras.md). Quedan explícitos los cuantificadores sobre h y n, los alfabetos finitos y el relleno con ceros en el ejemplo de orden siete. El [control independiente](outputs/entropy-review.txt) usa aritmética exacta. Las 15 huellas coinciden. El caso del bosque usa la exclusión exacta entre dos cruces y permite incluso que el decodificador conozca la fila verdadera. La conclusión sólo impide una reconstrucción de bajo coste. Por ahora la intersección privada de dos perfiles no produce tal reconstrucción. No se ha añadido una prueba en Lean.
+
+El subagente de obstrucción ha formulado una construcción explícita para la cuestión de capacidad sin restricción de número de filas. Pasa a revisión independiente. El siguiente paso del agente principal estudia el caso de traslaciones en un espacio binario dadas por una forma bilineal alternante a valores vectoriales. La dimensión de salida proporcional a la dimensión de entrada parece ser una restricción útil. Sin cota dimensional aparece un caso de los problemas sobre diferencias simétricas de grafos de [de Rancourt, Dodos y Tyros](https://arxiv.org/abs/2602.03298).
+

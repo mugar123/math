@@ -70,3 +70,8 @@ El [octavo dictamen](review/gap.md) acepta [la nueva cota](notes/tournament-gap.
 
 El subagente independiente `/root/review_product` revisó la prueba gaussiana, el muestreo y el certificado para la función theta. El [noveno informe](review/product.md) acepta los tres resultados tras la aclaración de la norma hilbertiana. El subagente `/root/review_entropy` recibe aparte las notas del orquestador sobre la entropía, las listas y el bosque de máscaras. Las ramas de construcción y de obstrucción continúan. El agente principal busca una obstrucción para permutaciones elegidas arbitrariamente. Distinguir las conclusiones sobre modelos aleatorios de las afirmaciones universales del enunciado.
 
+
+## Arbitraje de las tres estimaciones de información
+
+El [décimo dictamen](review/entropy.md) de `/root/review_entropy` acepta la versión revisada de las notas del orquestador. Se conservan las versiones iniciales en `review/versions`. El subagente `/root/review_marked` se ocupa del candidato de obstrucción para conjuntos independientes de permutaciones marcadas sin restringir el número de filas. El agente principal estudia operadores de traslaciones bilineales de baja dimensión de llegada. Esta hipótesis adicional debe mantenerse separada del enunciado general.
+

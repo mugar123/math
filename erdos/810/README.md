@@ -87,6 +87,18 @@ If $k$ and $r/k$ both tend to infinity, then with probability tending to one **e
 
 A [separate certificate](notes/marked-theta.md) shows that the Lovász theta bound on the graph of marked permutations is exactly $q^{2k}$ for $q\ge4$. Thus even adding entrywise nonnegativity to this relaxation gives only the bound from the clique partition. The [ninth review](review/product.md) covers the three notes and records a clarification of the Hilbert space norm. The [finite checks](outputs/product-review.txt) include exact calculations on the full matrices for $q=4,5$. These notes have no Lean verification.
 
+## Information needed to recover a word on the cube
+
+Choose an occupied cell in a proper table and write $X$ for its row and $I$ for its colour. Let $p_i$ map each row meeting colour $i$ to its column of that colour. The set $E_{ix}$ consists of the rows $u$ in the domain of $p_i$ for which $(x,p_i u)$ is occupied. No two distinct rows $x,u$ of this domain can have both $u\in E_{ix}$ and $x\in E_{iu}$.
+
+Draw an independent uniform word $W$ with one bit per row and flip its bit at $X$ to get $V$. Suppose a decoder, given $I,X$ and a message $D$, can recover $W$ outside $E_{IX}$ with at most $s$ errors. A [forest argument](team/810/orquestador/bosque_mascaras.md) gives, in bits,
+
+$$
+ I(X;D\mid I,W)+I(X;D\mid I,V)\ge H(X\mid I)-2-\log_2(2s+1).
+$$
+
+For a uniformly sampled cell in a dense $n$ by $n$ table with $O(n)$ colours, this lower bound tends to infinity if $s=o(n)$. A [list argument](team/810/orquestador/listas_mascara.md) treats the case where the decoder does not know the row. A [two-message theorem](team/810/orquestador/entropia_vecino.md) uses weighted triangle removal to show that five bounded conditional mutual informations leave a linear amount of entropy in a uniform word. The [tenth review](review/entropy.md) checks the three results, including the need for each of the five hypotheses. We have no deduction from density alone of a coding scheme that violates these bounds. This work has no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -105,6 +117,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check tournament cycles and induced matchings independently | `python3 -B review/cycles-check.py` | Python 3 with assertions enabled |
 | Check the uniform tournament bound independently | `python3 -B review/gap-check.py` | Python 3 with assertions enabled |
 | Check product crossings and the theta certificates independently | `OPENBLAS_NUM_THREADS=1 python3 -B review/product-check.py` | Python 3 and NumPy |
+| Check the cube and information arguments independently | `python3 -B review/entropy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 

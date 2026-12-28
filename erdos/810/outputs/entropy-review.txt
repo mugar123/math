@@ -1,0 +1,7 @@
+Cinco hipótesis por separado y tres leyes cíclicas de orden 7, identidad exacta.
+Eliminación mínima ponderada y con réplicas en 256 soportes, 90 con triángulos nuevos.
+Capas de peso para (6a) en 289 ensayos, 1108 triángulos nuevos.
+Hay masa positiva y cota menor que uno en 1 de ellos.
+Bosques en dimensión 4 por componentes conexas, 4096 torneos con predicción.
+Compresiones por dirección y umbral, 18337 comparaciones y 90 familias de coeficientes.
+Entropías, listas y pesos de 16 canales aleatorios, 21 cotas estrictamente positivas en (4).

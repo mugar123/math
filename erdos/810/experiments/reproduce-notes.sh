@@ -23,6 +23,13 @@ OPENBLAS_NUM_THREADS=1 python3 -B review/product-check.py > outputs/scratch/prod
 diff -u outputs/product-review.txt outputs/scratch/product-review.txt
 OPENBLAS_NUM_THREADS=1 python3 -B experiments/product_sampling.py > outputs/scratch/product-sampling.txt
 diff -u outputs/product-sampling.txt outputs/scratch/product-sampling.txt
+python3 -B review/entropy-check.py > outputs/scratch/entropy-review.txt
+diff -u outputs/entropy-review.txt outputs/scratch/entropy-review.txt
+for testname in entropia_vecino bosque
+do
+    python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
+    diff -u "team/810/orquestador/verifica_$testname.out" "outputs/scratch/$testname.out"
+done
 python3 -B team/810/construccion/verifica_inversiones.py > outputs/scratch/inversiones.txt
 diff -u team/810/construccion/verifica_inversiones.txt outputs/scratch/inversiones.txt
 for testname in defecto_hereditario desfase orientaciones_acotadas picos_singulares rango_por_productos
