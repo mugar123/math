@@ -260,6 +260,12 @@ A [separate return lemma](team/810/construccion/recurrencia_polinomica.md) allow
 
 The [twenty-ninth review](review/signs.md) includes the revisions, [independent checks](outputs/signs-review.txt) and hashes of the five notes. These statements have no Lean verification.
 
+## Projective transformations over arbitrary finite fields
+
+Let the rows and columns both be copies of the projective line over a field of order $q$. Suppose the cells of each symbol lie on the graph of a projective transformation in these common coordinates. A [rainbow selection](notes/projective-extensions.md) with $O(q)$ symbols occupies $o(q^2)$ cells. Both the characteristic and the extension degree may vary. Each symbol may use a bounded number of graphs. One can also allow semilinear transformations if the total list of field automorphisms has bounded size.
+
+The proof treats a quadratic subfield by finding a large sublist with two prescribed images. For involutions with a nontrivial field automorphism it keeps conjugate characters together. See the [thirtieth review](review/extensions.md), [finite field computations](outputs/projective-extensions.txt) and [independent checks](outputs/extensions-review.txt). This restricted theorem has a written proof only. The Lean project covers the general density bound.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -300,6 +306,8 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the tetrahedra and torus identities | `python3 -B experiments/affine_high.py` | Python 3 with assertions enabled |
 | Check the finite field line argument independently | `python3 -B review/lines-check.py` | Python 3 with assertions enabled |
 | Check the signed equations and polynomial phases independently | `python3 -B review/signs-check.py` | Python 3.10+ with assertions enabled |
+| Check projective maps and twists | `python3 -B experiments/projective_extensions.py` | Python 3 with assertions enabled |
+| Check the projective argument over extensions independently | `python3 -B review/extensions-check.py` | Python 3.10+ with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

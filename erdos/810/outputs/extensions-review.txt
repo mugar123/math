@@ -1,0 +1,53 @@
+GF(4) companion=(1, 1)
+q=4 s=2 sublines=10 intersection sizes:counts=[(1, 6), (2, 3)] both signs=0
+  quadratic action n=2 pair orbits=2 Schur tests=4
+q=4 ordered quadruples=120 special-group orbits=2
+  ordinary and applicable signed Fourier coefficient arrays checked for 4 boards
+q=4 twist=1 nonidentity=15 H identities=240 closed tests=120 unclosed failures=0 at equal centers=0
+  second images=960 max distinct slopes=3 missing conjugation errors=228
+q=4 twist=2 nonidentity=10 H identities=160 closed tests=24 unclosed failures=0 at equal centers=0
+  second images=200 max distinct slopes=1 missing conjugation errors=84
+GF(8) companion=(1, 0, 1)
+q=8 s=2 sublines=84 intersection sizes:counts=[(1, 72), (2, 9), (3, 2)] both signs=0
+  cubic group cells=36 wrong product order failures=18
+q=8 ordered quadruples=3024 special-group orbits=6
+  ordinary and applicable signed Fourier coefficient arrays checked for 4 boards
+q=8 twist=1 nonidentity=63 H identities=4032 closed tests=12432 unclosed failures=0 at equal centers=0
+  second images=32256 max distinct slopes=7 missing conjugation errors=3976
+GF(9) companion=(1, 1)
+q=9 s=3 sublines=30 intersection sizes:counts=[(2, 12), (3, 8), (4, 6), (8, 3)] both signs=9
+  quadratic action n=6 pair orbits=4 Schur tests=64
+q=9 ordered quadruples=5040 special-group orbits=14
+  ordinary and applicable signed Fourier coefficient arrays checked for 4 boards
+q=9 twist=1 nonidentity=81 H identities=6561 closed tests=25200 unclosed failures=0 at equal centers=0
+  second images=29520 max distinct slopes=4 missing conjugation errors=3258
+q=9 twist=3 nonidentity=30 H identities=2430 closed tests=4032 unclosed failures=1152 at equal centers=1152
+  witness (matrix,x,u), character index, two lengths and center distance before/after closure (((1, 0, 0, 1), 2, 3), 1, (1, 3, 0), (3, 3, 0))
+  second images=5400 max distinct slopes=2 missing conjugation errors=846
+GF(16) companion=(1, 0, 0, 1)
+q=16 s=2 sublines=680 intersection sizes:counts=[(1, 654), (2, 21), (3, 4)] both signs=0
+q=16 s=4 sublines=68 intersection sizes:counts=[(3, 40), (4, 15), (5, 12)] both signs=0
+  quadratic action n=12 pair orbits=4 Schur tests=4096
+q=16 ordered quadruples=57120 special-group orbits=14
+  ordinary and applicable signed Fourier coefficient arrays checked for 4 boards
+q=16 twist=1 nonidentity=255 H identities=65280 closed tests=661920 unclosed failures=0 at equal centers=0
+  second images=1044480 max distinct slopes=15 missing conjugation errors=65040
+q=16 twist=4 nonidentity=68 H identities=17408 closed tests=97440 unclosed failures=15360 at equal centers=15360
+  second images=55488 max distinct slopes=3 missing conjugation errors=4496
+GF(25) companion=(2, 2)
+q=25 s=5 sublines=130 intersection sizes:counts=[(4, 60), (5, 24), (6, 20), (8, 15), (12, 10)] both signs=25
+  quadratic action n=20 pair orbits=8 Schur tests=211
+q=25 ordered quadruples=358800 special-group orbits=46
+  ordinary and applicable signed Fourier coefficient arrays checked for 4 boards
+q=25 twist=1 nonidentity=625 H identities=390625 closed tests=7314000 unclosed failures=0 at equal centers=0
+q=25 twist=5 nonidentity=130 H identities=81250 closed tests=966000 unclosed failures=163200 at equal centers=144000
+GF(27) companion=(2, 0, 1)
+q=27 s=3 sublines=819 intersection sizes:counts=[(1, 768), (2, 18), (3, 32)] both signs=0
+  cubic group cells=576 wrong product order failures=456
+q=27 ordered quadruples=491400 special-group orbits=50
+  ordinary and applicable signed Fourier coefficient arrays checked for 4 boards
+q=27 twist=1 nonidentity=729 H identities=531441 closed tests=10986300 unclosed failures=0 at equal centers=0
+GF(32) companion=(1, 0, 0, 1, 0)
+q=32 s=2 sublines=5456 intersection sizes:counts=[(1, 5400), (2, 45), (3, 10)] both signs=0
+GF(64) companion=(1, 0, 0, 0, 0, 1)
+q=64 s=2 sublines=43680 intersection sizes:counts=[(1, 43566), (2, 93), (3, 20)] both signs=0

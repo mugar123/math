@@ -1,0 +1,16 @@
+degree two transitive action, two-image tests 2 4 6 6
+q, twist, involutions, distance tests, failures without companion 4 1 15 120 0
+q, twist, involutions, distance tests, failures without companion 4 2 10 24 0
+degree three regular action 2 8 6
+q, twist, involutions, distance tests, failures without companion 8 1 63 12432 0
+degree two transitive action, two-image tests 3 9 12 24
+q, twist, involutions, distance tests, failures without companion 9 1 81 25200 0
+q, twist, involutions, distance tests, failures without companion 9 3 30 4032 1152
+degree two transitive action, two-image tests 4 16 60 80
+q, twist, involutions, distance tests, failures without companion 16 1 255 661920 0
+q, twist, involutions, distance tests, failures without companion 16 4 68 97440 15360
+degree two transitive action, two-image tests 5 25 60 120
+q, twist, involutions, distance tests, failures without companion 25 1 625 7314000 0
+q, twist, involutions, distance tests, failures without companion 25 5 130 966000 163200
+degree three regular action 3 27 24
+q, twist, involutions, distance tests, failures without companion 27 1 729 10986300 0

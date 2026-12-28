@@ -159,3 +159,7 @@ El [vigésimo octavo arbitraje](review/lines.md) de `/root/review_lines` acepta 
 ## Signos y acciones proyectivas
 
 El [vigésimo noveno informe](review/signs.md) de `/root/review_signs` acepta las cinco notas de Construcción tras precisar el uso de conjuntos de columnas, el paso al límite en el número de índices, las hipótesis de densidad y el cuerpo de los momentos. Se encarga a `/root/review_extensions` el examen independiente de la demostración del principal para transformaciones proyectivas en todas las características. El orquestador analiza el coste de los esquemas de eliminación en las potencias de las tablas.
+
+## Extensiones de cuerpo y lecturas triangulares
+
+El [trigésimo arbitraje](review/extensions.md) de `/root/review_extensions` acepta la prueba proyectiva, incluidas las precisiones sobre la norma de corte compleja y el contenido de los cálculos. Se encarga a `/root/review_readings` el examen independiente de las dos notas del orquestador sobre lecturas triangulares y su coste de entropía. El principal investiga la restricción a sublistas de traslaciones en productos de conjuntos de cardinal fijo y el paso a permutaciones generales.
