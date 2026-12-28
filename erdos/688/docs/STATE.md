@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 162 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 163 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -40,6 +40,7 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Revisión matemática escrita | [B-324](../research/packets/descuento_general/alcance.md) da unión de densidad positiva para perfiles de fase real en bandas fijas de exponentes entre $1/2$ y $1$ bajo los supuestos de masa y coste. (2) requiere $a>1/(e-1)$ para mejorar la cota. |
 | Formalizado con hipótesis | [B-341](../research/packets/septima_lean/alcance.md) deduce de `Cubes` más de seis huecos por millón al corte $0{,}35999$ y $\limsup\varepsilon_n\le0{,}35999$. Falta probar `Cubes`. |
 | Formalizado con hipótesis | [B-356](../research/packets/umbral_general_lean/alcance.md) parte de $0<\delta\le F_{a,b}$. Si $a>(1-\delta)/(e-1)$ deduce una mejora estricta en $1/e$. La premisa en las franjas pertinentes sigue abierta. |
+| Revisión matemática escrita | [B-362](../research/packets/rango_sin_segmentos/alcance.md) determina cada residuo tras una muestra común con hasta seis consultas. Requiere conocer las parejas elegidas. Con los grupos por sitio da una cota de rango. |
 | Revisión matemática escrita | [B-360](../research/packets/paridad_simultanea/alcance.md) reduce la condición de densidad a una suma positiva en nodos de saltos impares. Para una clase separada determina un tramo de valuaciones. |
 | Revisión matemática escrita | [B-358](../research/packets/bases_comprimidas/alcance.md) realiza las demandas numéricas sin pesos con pocas marcas por fila. Una unión escasa exigiría además pesos para las mismas dos etiquetas en hasta tres progresiones a la vez. |
 | Revisión matemática escrita | [B-359](../research/packets/arcos_incidencias/alcance.md) conserva muchos encuentros de segmentos con factores primos distintos por etiqueta. Las cotas de rango (22) y (23) fijan qué segmentos se cruzan. |
@@ -515,3 +516,5 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v161.** [B-358](../research/packets/bases_comprimidas/alcance.md) establece (7)–(11) y (15a)–(15d) y contrasta las cantidades sin pesos con los requisitos de una unión escasa. Sigue abierto el tope agregado de §10. [Dictamen](../research/reviews/lectura_bases358/informe.md).
 
 * **v162.** [B-360](../research/packets/paridad_simultanea/alcance.md) prueba las reducciones de (40) y (46) y las identidades de (47)–(50), con separación en (50). Falta la cota uniforme de (40). [Dictamen](../research/reviews/lectura_paridad360/informe.md).
+
+* **v163.** [B-362](../research/packets/rango_sin_segmentos/alcance.md) demuestra (3) para una selección reforzada y (4) cuando se dan las coincidencias por sitio. En ambos casos está fijada la lista de parejas. [Dictamen](../research/reviews/lectura_rango362/informe.md).

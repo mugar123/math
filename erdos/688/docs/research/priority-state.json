@@ -1,7 +1,7 @@
 {
-  "state_version": 162,
+  "state_version": 163,
   "priority_revision": 15,
-  "catalogue_revision": 337,
+  "catalogue_revision": 340,
   "priority_log": [
     {
       "revision": 1,
@@ -5791,23 +5791,93 @@
         "research/packets/union_escalas/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-365",
+      "author": "segmentos_propios",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Unión local o(M) con M^.582<p≤M^.5821. La elección de una única longitud de segmentos de B-359 hace que la probabilidad de actividad por etiqueta tienda a cero. Aunque hay muchos cruces, se pierde el grado alto por sitio.",
+      "question": "¿Se puede obtener la geometría entera y la restricción de rango de B-359 conservando una masa fija de todos los encuentros originales y muchos sitios con una multitud de etiquetas, usando para cada p su escala propia R_p≈√(Mp), D_p=p, H_p=T_p=√(M/p)?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Verificar de forma independiente el anexo A de la lectura de B-359. Escoger una sola dirección θ y un desplazamiento, conservando segmentos verdaderos y cerca de una proporción fija de sitios por etiqueta para muchos p. Permitir muchas aristas en cada sitio. Controlar repeticiones de factores de |h_p s_q−h_q s_p|≈√(pq) por la cuenta de productos del anexo A y un corte grande adecuado. Explotar las concurrencias para el rango o para eliminar las particiones en segmentos.",
+      "falsification": "La unicidad de la fracción activa necesita controlar la constante del arco. No suponer que √(pq) es idéntico para todas las aristas, que hay un peso uniforme por etiqueta o que el grado del grafo supera al de los sitios por un factor que pague log M. Distinguir segmentos con coincidencias auténticas de una gráfica abstracta y la pérdida por extremos.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/arcos_incidencias/alcance.md": "185a8a83d6d7ec806df5d82aff7d6b6bd12777f7c5054e6f4067773e6abd8196",
+        "research/packets/arcos_incidencias/informe.md": "9f9d13f9b5b21eea4dd42da558d72de15afa34a5b217c54f0a641da728d82661",
+        "research/reviews/lectura_arcos359/informe.md": "d54cbd560f6cf041edd68bfa4aa7c2ec73024a0cc6815809f308dd664e768f22",
+        "research/packets/rango_sin_segmentos/informe.md": "533910a3a20dac2f15be1c577f38afd5025a629eb32008d99d65ebd6e0a876c3",
+        "research/packets/rectas_digitos/alcance.md": "054fa4f83205e03abad8b33c840a9dd1244e34b433e8c77f9bb2ac4b238ed57d",
+        "research/packets/anclas_rigidas/alcance.md": "57da175473a4836da81c2b8e852c6131c5188363a77c0abae393374008e4071c"
+      },
+      "existing_checks": [
+        "research/packets/arcos_incidencias/verificar.py",
+        "research/packets/rango_sin_segmentos/verificar.py",
+        "research/packets/rectas_digitos/verificar.py",
+        "research/packets/anclas_rigidas/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-366",
+      "author": "cola_logaritmica",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Para I=[1,M], N(T)=mcd_z∏_{x∈T}(z−x), 0<t<1 fijo y γ>t²/(e−1), bastaría log N(T)≥γ M log M para todo T⊆I de cardinal ⌊tM⌋. Si fallara la fracción local F_{a,1}≥1−t se elige T libre de clases de p>M^a. Como N(T) divide |T|! por diferencias finitas, log N(T)≤t a M log M+O(M). Tomar t/(e−1)<a<γ/t y usar B-356.",
+      "question": "¿Qué cota inferior uniforme se puede demostrar para el coste de los ⌊tM⌋ sitios de menor valor de V(x)=Σ_{p≤M} 1_{p|x−z_p} log p/log M, con una clase por primo libremente elegida? Interesan las constantes cuando t es pequeño. ¿Se puede superar 1/(e−1) en unidades t², o e^{γ_Euler}/(2(e−1)) cuando t≤exp(−γ_Euler)?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Comprobar la dualidad con el mínimo de log N(T) salvo O(M) por potencias superiores, y ensayar cribas ponderadas con restricciones de momento y clases ausentes. Aprovechar que los aciertos simultáneos para todo producto distinto de primos de tamaño ≤M se conocen con error uno. Buscar una mejora genuina de la cota inferior, especialmente cuando t es pequeño pero fijo. El orquestador estudia por separado cómo usar el umbral menor mediante adición de clases al azar.",
+      "falsification": "La estimación trivial por una clase de mínimo o por el primer momento no es uniforme en las asignaciones. Los costes de potencias, repeticiones, error agregado y sesgo en el producto de primos exigen control separado. Una ley abstracta de eventos que satisfaga los momentos puede no corresponder a clases reales; si impide una mejora, precisar las condiciones que alcanza y las que incumple.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/denominadores_intervalos/alcance.md": "e3fa75d267b3f9a342da2abfdfc9e673795562f1f22e77e8bf60e30270d9e91d",
+        "research/packets/denominadores_intervalos/informe.md": "c83717b55378949d32e950fcdc3dd10bb53f79add72902515574e20a52208d3c",
+        "research/reviews/lectura_divisor357/informe.md": "dc7763317ac2315d9b2dc0229a5017baf77cca747afdedff7439783e5f1924d4",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02",
+        "research/packets/umbral_general_lean/informe.md": "b1c4d1a5b3f5a513b3428a7fafaa1efe5154c32e717b6b1a4260cf0732367e30",
+        "research/packets/union_escalas/alcance.md": "e5b2446dd6d41dbff2722825c63565f435c0a1570c078221c6379202fd5287c5"
+      },
+      "existing_checks": [
+        "research/packets/denominadores_intervalos/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py",
+        "research/packets/union_escalas/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-367",
+      "author": "primos_cofactores",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Logaritmo del divisor fijo para cardinal ⌊tM⌋. Si limsup ε_n=1/e, para cualquier a>1/(e−1) se puede dejar libre una proporción tendente a uno de [1,M] al escoger una clase por primo p>M^a en una subsucesión. Una fracción positiva concreta fuerza también los cortes de B-356.",
+      "question": "¿Cuánto log N(T) se puede ahorrar eligiendo T de cardinal exacto dentro de los sitios libres y evaluando el producto en un centro tal que x+h tenga un primo grande y cofactor pequeño para cada x seleccionado? ¿Qué implicación da para la densidad de conjuntos admisibles?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Probar t+exp(−t)−1 como coeficiente en unidades M log M para t<log(e−1) y su versión con proporción libre u. Extender mediante una franja intermedia con centro común y clases independientes por debajo. Estudiar el caso de las tuplas admisibles para contrastar con una obstrucción conocida. Mantener independientes las cotas inferiores uniformes del encargo B-366.",
+      "falsification": "No se puede deducir control del mínimo sobre todas las asignaciones a partir de centros elegidos. Hay que probar la existencia de un mismo traslado para el número de sitios y el coste recortado, aun ante un conjunto libre arbitrario, o evitar esa exigencia. Comprobar la dirección de las implicaciones de la criba. No se puede asumir una conjetura de densidad de tuplas admisibles.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/denominadores_intervalos/alcance.md": "e3fa75d267b3f9a342da2abfdfc9e673795562f1f22e77e8bf60e30270d9e91d",
+        "research/packets/denominadores_intervalos/informe.md": "c83717b55378949d32e950fcdc3dd10bb53f79add72902515574e20a52208d3c",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02",
+        "research/packets/umbral_general_lean/informe.md": "b1c4d1a5b3f5a513b3428a7fafaa1efe5154c32e717b6b1a4260cf0732367e30",
+        "research/packets/centrodil/alcance.md": "cd5241dbdf949786748446d0f9f5890e1e2daefe23c92003c1b5b81f61d693a8",
+        "research/packets/centrodil/informe.md": "2721aa4b7516ef8c33f8363f4d943bca27c4d7e58a82d7aba884872adcd8c116",
+        "research/packets/franjadiv/alcance.md": "b850b273c4ef4a5660e9fb3ec1c3a84aaa5e41f9ea84c30dd060e357681665a4"
+      },
+      "existing_checks": [
+        "research/packets/denominadores_intervalos/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py",
+        "research/packets/centrodil/verificar.py",
+        "research/packets/franjadiv/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
-    {
-      "id": "B-362",
-      "role": "reviewer",
-      "key": "7968832a825400f17dfd6300dddcc4b3fd958af9bec345e455f7b396d73e49b5",
-      "worker": "lectura_rango362",
-      "assigned": "2026-12-28T06:36:30+00:00",
-      "base": "c950ec73eeb31328b65da00ac9ab0775cff8f31b",
-      "head": "c950ec73eeb31328b65da00ac9ab0775cff8f31b",
-      "versions": {
-        "state_version": 160,
-        "priority_revision": 15,
-        "catalogue_revision": 334
-      }
-    },
     {
       "id": "B-363",
       "role": "producer",
@@ -5848,6 +5918,34 @@
         "state_version": 162,
         "priority_revision": 15,
         "catalogue_revision": 337
+      }
+    },
+    {
+      "id": "B-366",
+      "role": "producer",
+      "key": "a2c4e073d6219553af4150eea6de523119013de733a535e3856769f5fd621b4c",
+      "worker": "cola_logaritmica",
+      "assigned": "2026-12-28T07:13:32+00:00",
+      "base": "e99fd0834673d38fc701e61c9adde5b017b0ea73",
+      "head": "e99fd0834673d38fc701e61c9adde5b017b0ea73",
+      "versions": {
+        "state_version": 162,
+        "priority_revision": 15,
+        "catalogue_revision": 339
+      }
+    },
+    {
+      "id": "B-367",
+      "role": "producer",
+      "key": "9cf0ce89780f2c32a54b229066b318c2aa29c8dd83c075cc9a4e306615f9a201",
+      "worker": "primos_cofactores",
+      "assigned": "2026-12-28T07:15:20+00:00",
+      "base": "1202929baae09df4e0271b56c0cf31effd9b67b6",
+      "head": "1202929baae09df4e0271b56c0cf31effd9b67b6",
+      "versions": {
+        "state_version": 163,
+        "priority_revision": 15,
+        "catalogue_revision": 340
       }
     }
   ],
@@ -14241,6 +14339,27 @@
         "research/reviews/lectura_paridad360/control.py": "90a4bb0f2e7a0cd7af80048500d61ac9d35a6c7c624e745934a578738d83d170"
       },
       "next": "Favorable a los §§1–9, (1)–(51) y controles de B-360 dentro de sus dominios. Separar (50) para una clase dominante del caso de empate. Las fórmulas (R1)–(R3) del anexo A requieren revisión aparte."
+    },
+    {
+      "id": "B-362",
+      "role": "reviewer",
+      "key": "7968832a825400f17dfd6300dddcc4b3fd958af9bec345e455f7b396d73e49b5",
+      "worker": "lectura_rango362",
+      "assigned": "2026-12-28T06:36:30+00:00",
+      "base": "c950ec73eeb31328b65da00ac9ab0775cff8f31b",
+      "head": "c950ec73eeb31328b65da00ac9ab0775cff8f31b",
+      "versions": {
+        "state_version": 160,
+        "priority_revision": 15,
+        "catalogue_revision": 334
+      },
+      "finished": "2026-12-28T07:13:58+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_rango362/informe.md": "ad677b74ae3306937fc4194d35a747e6b92b08374664958d8d83d9fabc3d40d0",
+        "research/reviews/lectura_rango362/control.py": "7bfd1660afddb8e703ce4508855d7a9a14d1d6ac1fa85deb230443e2462f0362"
+      },
+      "next": "Favorable a los §§1–8 y (1)–(22) de B-362 en sus tres dominios. (3) requiere el grafo tras la nueva retirada, (4) requiere agrupación por sitio. Se separan los anexos A y B del dictamen para una nueva revisión."
     }
   ]
 }

@@ -32,7 +32,9 @@ Al añadir otras filas, [el teorema general](RowFraction.lean) admite incluso $a
 
 La última fila refuerza el corte de [la ronda 30](RONDA_30.md) bajo la misma hipótesis. Es una franja diferente de la estudiada en B-353.
 
-Los nueve módulos han pasado una [comprobación focalizada](research/lean/9-fraccion.log) con reproducción del núcleo y lista de axiomas de los 43 teoremas nuevos. La [auditoría](AUDITORIA.md) agrega esas declaraciones a las de la ronda 30. El [dictamen independiente](research/reviews/lectura_fraccion356/informe.md) confirma el [alcance](research/packets/umbral_general_lean/alcance.md) tras una [lectura previa](research/statement_checks/lectura31/lectura.md) de los tipos y premisas. La [reproducción en serie](research/lean/531-serial.log) pasó en los 531 módulos y la auditoría de las 1.225 declaraciones seleccionadas. La correspondencia con los enunciados matemáticos se examina aparte. Está en curso una ejecución completa de [verificar.sh](verificar.sh).
+Los nueve módulos han pasado una [comprobación focalizada](research/lean/9-fraccion.log) con reproducción del núcleo y lista de axiomas de los 43 teoremas nuevos. La [auditoría completa](AUDITORIA.md) ha vuelto a comprobar los 2.580 teoremas públicos de 531 módulos. El [dictamen independiente](research/reviews/lectura_fraccion356/informe.md) confirma el [alcance](research/packets/umbral_general_lean/alcance.md) tras una [lectura previa](research/statement_checks/lectura31/lectura.md) de los tipos y premisas. La [reproducción en serie](research/lean/531-serial.log) pasó en los 531 módulos y la auditoría de las 1.225 declaraciones seleccionadas. La correspondencia con los enunciados matemáticos se examina aparte. Los controles auxiliares de [verificar.sh](verificar.sh) siguen en curso.
+
+El [cuaderno ejecutado](Erdos688.ipynb) contiene 165 celdas de código. La celda 154 compara los cortes condicionales y la 155 comprueba márgenes con racionales. Las celdas 156 a 165 ilustran la rigidez, el divisor fijo, las colisiones y las seis consultas.
 
 ## Qué se conserva al dividir las progresiones
 
@@ -44,7 +46,7 @@ Los recuentos de [B-353](research/packets/anclas_rigidas/alcance.md) también se
 
 ## Cuántos datos bastan para identificar las clases
 
-[B-362](research/packets/rango_sin_segmentos/informe.md), pendiente de revisión independiente, añade una retirada al elegir los encuentros. En su grafo se fija una lista de parejas de primos que deben cruzarse. No se dan los segmentos ni los enteros donde se cruzan. El informe distingue dos resultados.
+[B-362](research/packets/rango_sin_segmentos/alcance.md) ha pasado [revisión independiente](research/reviews/lectura_rango362/informe.md). Añade una retirada al elegir los encuentros. En su grafo se fija una lista de parejas de primos que deben cruzarse. No se dan los segmentos ni los enteros donde se cruzan. El informe distingue dos resultados.
 
 1. Una muestra común que contiene una proporción decreciente de las etiquetas determinaría todas las clases. Después de la muestra, cada primo se puede resolver con los cruces prescritos con **hasta seis** primos ya conocidos.
 2. En la selección anterior a dividir las progresiones, si se fija además qué etiquetas deben coincidir en un mismo sitio, las posiciones en las distintas realizaciones generan un espacio racional de dimensión $O(M^{0.1642}/L)$ con $L$ tendiendo a infinito.
