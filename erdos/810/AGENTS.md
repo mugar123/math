@@ -155,3 +155,7 @@ El [vigésimo séptimo informe](review/rotations.md) de `/root/review_rotations`
 
 El [vigésimo octavo arbitraje](review/lines.md) de `/root/review_lines` acepta la reducción a una pendiente y el retorno en característica creciente, con una aclaración de medibilidad conjunta. Para el estudio de las permutaciones sin coordenadas, el orquestador mantiene la distribución de las tareas. Se asigna a `/root/review_signs` el examen independiente de las notas de Construcción sobre signos, choques y fases polinómicas.
 
+
+## Signos y acciones proyectivas
+
+El [vigésimo noveno informe](review/signs.md) de `/root/review_signs` acepta las cinco notas de Construcción tras precisar el uso de conjuntos de columnas, el paso al límite en el número de índices, las hipótesis de densidad y el cuerpo de los momentos. Se encarga a `/root/review_extensions` el examen independiente de la demostración del principal para transformaciones proyectivas en todas las características. El orquestador analiza el coste de los esquemas de eliminación en las potencias de las tablas.

@@ -1,0 +1,24 @@
+Substitution cells, independent and adaptive suffix hits: 32 32 256
+Complete 2 [('families', 2), ('solutions', 128), ('third moments', 2), ('trees', 32), ('trees with repeated endpoints', 16), ('unsigned all-double families', 1), ('weighted terms', 8)]
+Complete 3 []
+Complete 4 [('families', 4485), ('fifths', 13248), ('solutions', 29491200), ('squares', 4608), ('third moments', 770), ('trees', 197120), ('trees with repeated endpoints', 95520), ('weighted terms', 71760)]
+Two states 5 [('families', 6), ('fifths', 18), ('private endpoints', 6), ('third moments', 6), ('unlabelled distance four', 6), ('weighted terms', 60)]
+Two states 6 [('families', 7), ('fifths', 24), ('private endpoints', 12), ('third moments', 7), ('unlabelled distance four', 16), ('weighted terms', 84)]
+Two states 7 [('families', 9), ('fifths', 36), ('private endpoints', 18), ('third moments', 9), ('unlabelled distance four', 36), ('weighted terms', 126)]
+Two states 8 [('families', 8), ('fifths', 34), ('private endpoints', 18), ('third moments', 8), ('unlabelled distance four', 46), ('weighted terms', 128)]
+Two states 9 [('families', 13), ('fifths', 74), ('private endpoints', 46), ('third moments', 13), ('unlabelled distance four', 84), ('weighted terms', 234)]
+Two states 10 [('families', 14), ('fifths', 88), ('private endpoints', 60), ('third moments', 14), ('unlabelled distance four', 108), ('weighted terms', 280)]
+Two states 11 [('families', 17), ('fifths', 114), ('private endpoints', 78), ('third moments', 17), ('unlabelled distance four', 160), ('weighted terms', 374)]
+Two states 12 [('families', 15), ('fifths', 106), ('private endpoints', 74), ('third moments', 15), ('unlabelled distance four', 166), ('weighted terms', 360)]
+Tournament fingerprints, pairs agreeing on triples, nonparallel rows: 208 9912 35560
+Local fourth moment tests: 9216
+Conjugate actions, N, valid lists, independent shift failures: 2 200 48
+Conjugate actions, N, valid lists, independent shift failures: 3 33912 22440
+Three-direction box sums and additive energies: 625
+Binary colourings avoiding two blocks, universe sizes 4,5: 2 0
+Uniform pair laws, distinct grids and total grids: C4 6 64 256
+Uniform pair laws, distinct grids and total grids: C2^2 6 96 256
+Uniform pair laws, distinct grids and total grids: C6 6 576 1296
+Quadratics on C2^3 to fourth roots fixing zero, cube tests: 512 114688
+Translated cubics on C2^4 to eighth roots, cube tests: 16 215040
+Cyclic Latin subtable-colour tests, positive losses attaining twice budget: 262144 8192

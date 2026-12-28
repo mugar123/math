@@ -247,6 +247,19 @@ Let $q\to\infty$ through any prime powers. In a partially filled square indexed 
 
 A local tetrahedron argument rules out large additive energy even among the intercepts at a single slope. The [growing characteristic argument](notes/affine-high.md) handles the remaining invariant frequencies, complementing the [fixed characteristic argument](notes/affine-limits.md). The [twenty-eighth review](review/lines.md) checks both new notes after a clarification about measurable projections. The [author's checks](outputs/affine-high.txt) and [independent checks](outputs/lines-review.txt) include finite Fourier and torus tests. This theorem has no Lean verification. General colour classes need not be supported on lines.
 
+## Signed permutations and polynomial phases
+
+Let $q_1,\ldots,q_r$ be permutations of $N$ states. Suppose signs $s_{zi}$ and $A(i,y)$ satisfy
+$$
+      s_{zi}A(j,q_i z)=-s_{zj}A(i,q_j z)
+                \qquad(i\ne j,\ \text{all }z).
+$$
+For large $N$ one has $r\le N-cN/\log^2 N$ with an absolute $c>0$. The [entropy argument](team/810/construccion/antisimetria_completa.md) treats partial injections. The [expansion argument](team/810/construccion/expansion_por_choques.md) handles collisions between indices at each state. There is also a [tournament proof for double fibres](team/810/construccion/fibras_dobles.md) under additional assumptions. The result still permits $r$ to be a small positive fraction of $N$. The signed equation is stronger than excluding two occupied crosses.
+
+A [separate return lemma](team/810/construccion/recurrencia_polinomica.md) allows a different bounded-degree polynomial phase at each point of a dense subset of a finite abelian group. A positive fraction of pairs return to the values of both phases within any fixed tolerance. This rules out certain descriptions of the mask. The [calculation with two conjugate actions](team/810/construccion/cajas_conjugadas.md) explains the difficulty with using an inverse theorem for commuting translations here.
+
+The [twenty-ninth review](review/signs.md) includes the revisions, [independent checks](outputs/signs-review.txt) and hashes of the five notes. These statements have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -286,6 +299,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check rotations and reflections independently | `python3 -B review/rotations-check.py` | Python 3 with assertions enabled |
 | Check the tetrahedra and torus identities | `python3 -B experiments/affine_high.py` | Python 3 with assertions enabled |
 | Check the finite field line argument independently | `python3 -B review/lines-check.py` | Python 3 with assertions enabled |
+| Check the signed equations and polynomial phases independently | `python3 -B review/signs-check.py` | Python 3.10+ with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

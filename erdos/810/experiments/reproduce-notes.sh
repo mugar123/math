@@ -61,12 +61,14 @@ python3 -B review/rotations-check.py > outputs/scratch/rotations-review.txt
 diff -u outputs/rotations-review.txt outputs/scratch/rotations-review.txt
 python3 -B review/lines-check.py > outputs/scratch/lines-review.txt
 diff -u outputs/lines-review.txt outputs/scratch/lines-review.txt
+python3 -B review/signs-check.py > outputs/scratch/signs-review.txt
+diff -u outputs/signs-review.txt outputs/scratch/signs-review.txt
 for testname in energia_cocientes energia_hamming entropia_vecino bosque lateral dispersion intercambios prismas siete siete_completas rango_huecos retorno
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
     diff -u "team/810/orquestador/verifica_$testname.out" "outputs/scratch/$testname.out"
 done
-for testname in diamantes inversiones torneos_equilibrados
+for testname in expansion fases_cubos diamantes inversiones torneos_equilibrados
 do
     python3 -B "team/810/construccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/construccion/verifica_$testname.txt" "outputs/scratch/$testname.txt"

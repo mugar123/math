@@ -1,0 +1,6 @@
+semilla 8102808
+grado=1   casos=560   dos_esquinas=ok
+grado=2   casos=560   dos_esquinas=ok
+grado=3   casos=560   dos_esquinas=ok
+grado=4   casos=560   dos_esquinas=ok
+grado=5   casos=560   dos_esquinas=ok

@@ -286,3 +286,15 @@ Coordinación obtuvo una [familia con dispersión y correlación negativa](orque
 ## 08.14 UTC. Energía con discrepancias de Hamming
 
 La [estimación para discrepancias](orquestador/energia_hamming.md) de coordinación extiende la cota anterior a una muestra común de $k$ filas. Con cantidades lineales de colores y columnas densas, la probabilidad de que dos sumas de dos máscaras concuerden en la muestra es $O(\log^2(2k)/k^2)$. En particular, observando la suma en $n/(\log n)^a$ filas aleatorias, para $a$ fijo, quedan sólo $O(\log\log n)$ nats en promedio para identificar la pareja original. Se incluyen [pruebas exactas de las identidades](orquestador/verifica_energia_hamming.out). La siguiente cuestión es si los colores permiten acoplar suficientes muestras para transmitir información entre los dos lados.
+
+## 08.26 UTC. Cajas conjugadas y revisión de energía
+
+* Construcción documenta en [cajas conjugadas](construccion/cajas_conjugadas.md) la falta de conmutación de las dos acciones. La trasposición en la tercera dirección tiene un parámetro ya fijado por los dos índices, lo que impide una aplicación directa del inverso para cajas con tres direcciones dependientes.
+* Obstrucción queda temporalmente en pausa durante la revisión de las dos notas de energía. Se han precisado el número de colores respecto al mínimo de marcas, el caso traspuesto y la ausencia de multiplicidades en las relaciones de cuatro vectores.
+* Coordinación estudia el operador de permutaciones de las filas y la información necesaria para reconstruir, a partir de las máscaras de sus vecinos, una posición de un emparejamiento.
+
+## 08.56 UTC. Permutaciones y lectura del orden
+
+* El [dictamen sobre energía aditiva](../../review/energy.md) acepta las dos estimaciones para sumas de dos columnas. Las fórmulas corregidas fijan la razón entre la paleta y el tamaño de las máscaras en ambas orientaciones.
+* Construcción obtuvo [retorno simultáneo de fases polinómicas](construccion/recurrencia_polinomica.md), aplicable a marcas con grupos elegibles por color y grados acotados. En la línea de signos mantiene [una estimación de la pérdida en el caso casi inyectivo](construccion/antisimetria_completa.md) y desarrolla [el argumento por colisiones](construccion/expansion_por_choques.md) para el régimen restante. Son notas candidatas. La condición de signos opuestos es más restrictiva que la ausencia de cruces simultáneos.
+* Coordinación estudia [el orden de dos permutaciones](../../notes/commutators.md) con conjunto inicial de densidad positiva. La lectura del orden a partir del estado final y de las dos letras funciona sin error. Se busca cuantificar qué información aporta en secuencias largas sin suponer la condición más fuerte de signos opuestos. Obstrucción sigue en pausa durante las revisiones independientes.
