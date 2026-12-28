@@ -1,0 +1,3 @@
+orden 20 huecos 0 palabras 340 posiciones de sondeo 13600
+orden 32 huecos 3 palabras 340 posiciones de sondeo 21760
+orden 44 huecos 6 palabras 340 posiciones de sondeo 29920

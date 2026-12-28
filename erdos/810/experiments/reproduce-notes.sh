@@ -67,12 +67,14 @@ python3 -B review/extensions-check.py > outputs/scratch/extensions-review.txt
 diff -u outputs/extensions-review.txt outputs/scratch/extensions-review.txt
 python3 -B review/readings-check.py > outputs/scratch/readings-review.txt
 diff -u outputs/readings-review.txt outputs/scratch/readings-review.txt
-for testname in energia_cocientes lecturas entropia_triangular energia_hamming entropia_vecino bosque lateral dispersion intercambios prismas siete siete_completas rango_huecos retorno
+python3 -B review/dispersion-check.py > outputs/scratch/dispersion-review.txt
+diff -u outputs/dispersion-review.txt outputs/scratch/dispersion-review.txt
+for testname in energia_cocientes dispersion_colores lecturas entropia_triangular energia_hamming entropia_vecino bosque lateral dispersion intercambios prismas siete siete_completas rango_huecos retorno
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
     diff -u "team/810/orquestador/verifica_$testname.out" "outputs/scratch/$testname.out"
 done
-for testname in expansion fases_cubos diamantes inversiones torneos_equilibrados
+for testname in expansion mixta lista fases_cubos diamantes inversiones torneos_equilibrados
 do
     python3 -B "team/810/construccion/verifica_$testname.py" > "outputs/scratch/$testname.txt"
     diff -u "team/810/construccion/verifica_$testname.txt" "outputs/scratch/$testname.txt"

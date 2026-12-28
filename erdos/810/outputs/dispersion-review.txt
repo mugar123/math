@@ -1,0 +1,15 @@
+Nonempty supports, partitions, positive energy jumps, opposite trace errors 527 2586 8424 288
+Order 24, one singleton discarded in both tests, one low-density cell
+Low-weight tests, nonzero equalities in the square-root bound 1836 12
+Assignments, size vectors, nonempty classes, prefix levels, retained mass 729 28 63 168 211/243
+Affine incidence, order, k, alternatives, rectangles, scaled fourth power 4 2 16 24 3/2
+Affine incidence, order, k, alternatives, rectangles, scaled fourth power 9 3 81 135 5/3
+Affine incidence, order, k, alternatives, rectangles, scaled fourth power 25 5 625 1125 9/5
+Affine incidence, order, k, alternatives, rectangles, scaled fourth power 49 7 2401 4459 13/7
+Affine incidence, order, k, alternatives, rectangles, scaled fourth power 121 11 14641 27951 21/11
+Fixed diagonal R, all even n up to 32, mixed trace 2/n and common mass 1/2
+Signed posterior, position, code classes, scale, list hit probability 1 30 3840 2213/3840
+Signed posterior, position, code classes, scale, list hit probability 2 30 3840 2449/3840
+Signed posterior, position, code classes, scale, list hit probability 3 30 3840 457/640
+Signed words, nontrivial minimum covers, maximum number removed 120 6 10
+Without disjointness, nine copies of one label exceed 8L at L = 1

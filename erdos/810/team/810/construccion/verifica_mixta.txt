@@ -1,0 +1,3 @@
+semilla 8102901 casos 480 errores distintos 371 signos opuestos 16
+orden 7 marcas 28 arcoíris comprobado True alternativas por umbral [(0, 0), (1, 49), (2, 91), (7, 112)]
+orden 9 marcas 55 arcoíris comprobado False alternativas por umbral [(0, 0), (1, 8), (2, 43), (9, 359)]

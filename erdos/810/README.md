@@ -276,6 +276,16 @@ The [proof](team/810/orquestador/lecturas_triangulares.md) uses three duplicatio
 
 The [thirty-first review](review/readings.md) discusses which hypotheses are needed and extends an equality example to nonabelian groups. See the [independent checks](outputs/readings-review.txt). These notes have no Lean verification.
 
+## How many colourings can a dense support admit?
+
+Fix a set of $a\ge\delta n^2$ occupied cells and one palette of at most $Cn$ colours. The number of proper colourings with rainbow full rectangles is at most
+$$
+                      n^{a/2}\exp(-\omega(n^2)).
+$$
+The [entropy bound](team/810/orquestador/entropia_soporte.md) also handles random assignments with a subcubic expected number of conflicts, counting pairs in one row or column. Its [matrix estimate](team/810/orquestador/dispersion_colores.md) quantifies the concentration of random laws on cells. In the [mixed version](team/810/construccion/dispersion_mixta.md) one sample can come from a single matching. These bounds allow the existence of an individual colouring.
+
+Separately, [short lists](team/810/construccion/lista_de_letras.md) improve the loss in the opposite-sign model to order $N/\log N$. Exact opposition still imposes an extra hypothesis. The [thirty-second review](review/dispersion.md) records the corrections and the [independent checks](outputs/dispersion-review.txt). The new statements have written proofs only.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -319,6 +329,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check projective maps and twists | `python3 -B experiments/projective_extensions.py` | Python 3 with assertions enabled |
 | Check the projective argument over extensions independently | `python3 -B review/extensions-check.py` | Python 3.10+ with assertions enabled |
 | Check the reading and entropy bounds independently | `python3 -B review/readings-check.py` | Python 3.10+ with assertions enabled |
+| Check the dispersion and list estimates independently | `python3 -B review/dispersion-check.py` | Python 3.10+ with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

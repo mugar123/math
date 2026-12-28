@@ -1,0 +1,5 @@
+seed 810280925
+order 2 support 4 cuts 4
+order 3 support 7 cuts 8
+order 4 support 4 cuts 16
+assignments 243 sizes 21 cell weights ('1/5', '1/5', '1/5', '1/5', '1/5')

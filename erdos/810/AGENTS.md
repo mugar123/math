@@ -167,3 +167,7 @@ El [trigésimo arbitraje](review/extensions.md) de `/root/review_extensions` ace
 ## Lecturas triangulares, dispersión de colores y listas
 
 El [informe trigésimo primero](review/readings.md) de `/root/review_readings` acepta las notas del orquestador una vez precisadas la ley de referencia, la finitud de las entradas y la cota de tamaño en las tres partes. Se encarga a `/root/review_dispersion` el examen independiente de la dispersión de colores, la entropía sobre soporte fijo, la estimación mixta y la cota para listas de letras. El principal trabaja en el argumento de restricciones aleatorias para alfabetos ternarios.
+
+## Dispersión y prioridades del equipo
+
+El [informe trigésimo segundo](review/dispersion.md) de `/root/review_dispersion` acepta las cuatro notas tras corregir los supuestos sobre la paleta, los pesos y los umbrales de la estimación mixta. El examen independiente de las tres notas del principal sobre palabras ternarias queda en manos de `/root/review_ternary`. La prioridad de investigación del equipo es el caso general. El orquestador estudia los emparejamientos involutivos del grafo sin bipartición y coordina la búsqueda de construcciones sin restricciones de signos. El principal investiga la densidad general y los intercambios en tablas arbitrarias.
