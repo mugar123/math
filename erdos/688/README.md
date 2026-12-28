@@ -10,7 +10,7 @@ Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el traba
 
 ## Qué leer primero
 
-**[Propuesta de las dos franjas](docs/propuesta-dos-franjas/README.md) · Pendiente de aprobación.** Los cuatro participantes recomiendan estudiar cómo se reparten las visitas entre las dos mitades de cada bloque. Se ha revisado por escrito la implicación condicional. La estimación que permitiría bajar de $1/e$ sigue abierta.
+**[Sesión de las dos franjas](../../research/erdos-688-dos-franjas/README.md).** La [propuesta](docs/propuesta-dos-franjas/README.md) se aprobó tras revisar las siete sesiones. El trabajo, los controles y los dictámenes se registran en la rama de investigación. Sigue abierta la desigualdad uniforme que permitiría bajar de $1/e$.
 
 **[Séptima sesión sobre las visitas con pocas marcas](research/packets/masa_marcas/informe.md).** Localizamos qué visitas pueden contribuir al déficit. Si el coste $M$ es $O(1/\log n)$, basta [contar los sitios ocupados sin pesos](research/packets/masa_marcas/d/traslado.md) para detectar si el déficit tiende a cero. La cota positiva sigue abierta. Los cuatro pares acuerdan cerrar esta vía de recuentos.
 
