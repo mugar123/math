@@ -1,0 +1,16 @@
+order 5 blocks 1 kernel equality types 8 mean_prediction 13/5 mean_weight 28/5 max_incoming 1
+order 5 blocks 1 kernel metric types 8 mean_prediction 13/5 mean_weight 31/10 max_incoming 1
+order 5 blocks 2 kernel equality types 13 mean_prediction 53/15 mean_weight 6 max_incoming 1
+order 5 blocks 2 kernel metric types 17 mean_prediction 102/25 mean_weight 988/175 max_incoming 15/14
+order 6 blocks 1 kernel equality types 16 mean_prediction 4 mean_weight 8 max_incoming 1
+order 6 blocks 1 kernel metric types 16 mean_prediction 4 mean_weight 1025/189 max_incoming 1
+order 6 blocks 2 kernel equality types 8 mean_prediction 2 mean_weight 8/3 max_incoming 1
+order 6 blocks 2 kernel metric types 8 mean_prediction 2 mean_weight 7/3 max_incoming 1
+order 8 blocks 1 kernel equality types 12 mean_prediction 3 mean_weight 57/8 max_incoming 1
+order 8 blocks 1 kernel metric types 12 mean_prediction 3 mean_weight 47609/10200 max_incoming 1
+order 8 blocks 2 kernel equality types 9 mean_prediction 3 mean_weight 15/4 max_incoming 1
+order 8 blocks 2 kernel metric types 9 mean_prediction 3 mean_weight 249/68 max_incoming 1
+order 9 blocks 1 kernel equality types 14 mean_prediction 8/3 mean_weight 82/9 max_incoming 1
+order 9 blocks 1 kernel metric types 14 mean_prediction 8/3 mean_weight 5413/1035 max_incoming 1
+order 9 blocks 2 kernel equality types 27 mean_prediction 233/54 mean_weight 407/36 max_incoming 1
+order 9 blocks 2 kernel metric types 57 mean_prediction 307/42 mean_weight 1747586376328/107728114725 max_incoming 3178/2945

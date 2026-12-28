@@ -131,3 +131,7 @@ El [vigésimo segundo arbitraje](review/projective-swaps.md) de `/root/review_pr
 ## Modos, rango y recoloración
 
 El [vigésimo tercer informe](review/modes.md) de `/root/review_modes` acepta las tres notas del orquestador, la de Obstrucción tras corregir una recurrencia y la constante óptima que propuso `/root/review_tiles`. El orquestador ha preparado dos criterios, uno con tipos finitos y otro con etiquetas en un espacio métrico. Se reserva una revisión sin historial para estos argumentos. El principal comprueba hasta dónde llegan la formulación con caminos alternantes, la amalgamación sobre un modelo y las acciones de grupos.
+
+## Criterios de retorno y extensiones de cuerpos
+
+El [vigésimo cuarto dictamen](review/returns.md) de `/root/review_returns` acepta los criterios de retorno finito y métrico del orquestador, con cuatro precisiones, y la aplicación a las fases. Se investiga cómo construir esas fases sobre cuerpos de extensión y qué obstrucciones surgen en el caso general. El orquestador y sus ramas siguen encargados de la vía general. El principal trabaja en las frecuencias afines, las rotaciones de la norma y los tests bilineales. Se conserva la separación entre las pruebas de estas ramas y el control independiente de las hipótesis.

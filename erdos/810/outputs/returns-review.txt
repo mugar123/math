@@ -1,0 +1,19 @@
+Corte 3x3: máscaras=512, incrementos no triviales=1848, transferencias=12800, comparaciones anidadas=19456, máximo L1/corte=11/8
+Histogramas, k=1: máximo TV=147/1700, máximo J (radio 2)=104/209
+Histogramas, k=2: máximo TV=819/7130, máximo J (radio 2)=128/385
+Histogramas, k=4: máximo TV=3087/42550, máximo J (radio 2)=7424/79825
+Histogramas, k=8: máximo TV=823599/120857350, máximo J (radio 2)=30199808/5154262225
+Histogramas, k=16: máximo TV=54116037423/1970548177567750, máximo J (radio 2)=506654958288896/22136092908208311505
+Pruebas de subconjuntos=45760, máximo F=131/110
+Escala móvil: sesgo para k=n en 256 medidas = 1/30
+Traslaciones: ternas=8280, entradas=3958, valores > 1=602, máximo=3178/2945
+Cubo igualdad: colores=30, C=2, tipos=6, masa retenida=83250000000031/96000000000048, parejas=486, asimétricas=0, razón máxima=1, cotas de entrada=128
+  intervalos [m,m+1) para las tres masas multiplicadas por 10^6, m=[4242187, 3136718, 2988281]
+Cubo métrico: colores=30, C=2, tipos=6, masa retenida=83250000000031/96000000000048, parejas=486, asimétricas=0, razón máxima=1, cotas de entrada=128
+  intervalos [m,m+1) para las tres masas multiplicadas por 10^6, m=[3199652, 3037760, 2988281]
+Cubo binario: colores=30, C=2, tipos=2, masa retenida=83250000000031/96000000000048, parejas=588, asimétricas=50, razón máxima=10/7, cotas de entrada=128
+  intervalos [m,m+1) para las tres masas multiplicadas por 10^6, m=[1576562, 1559877, 1556640]
+Fases de orden cuatro: pruebas=262144, incrementos=492, parte imaginaria no nula=208, fase no constante=216, identidades bilineales=492
+Mallas: rotaciones=3072, descartes=64, retenidas=960, radio=1/49152, cruces próximos no diagonales=1680
+Triángulo con cuatro tipos: desacuerdos en el mismo tipo=224 de 1024 ternas, C mínimo=32
+Controles exactos superados.

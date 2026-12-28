@@ -212,6 +212,12 @@ For any putative dense family, a [single residual matrix](team/810/orquestador/r
 
 A [count by entropy](team/810/obstruccion/entropia_giros.md) shows that most of the large families of turns considered there give many conflicts under recolouring, even on large subfamilies. It leaves open exceptional choices. The [twenty-third review](review/modes.md) checks these four notes and the sharp coefficient $3$ in [Section 9 of the previous report on turns](review/tiles.md). The [independent checks](outputs/modes-review.txt) include a counterexample to an intermediate bound in the [original entropy argument](review/versions/entropia_giros-input.md). The corrected argument proves the stated estimate. These results have no Lean verification.
 
+## Return criteria for general labels
+
+For two marks of the same colour compare each crossed cell with the mark in its column. The [finite criterion](team/810/orquestador/retorno_por_tipos.md) concerns equality of the two labels. The [metric criterion](team/810/orquestador/retorno_metrico.md) uses distances in a fixed compact doubling metric space. It gives a positive lower bound for a weighted count when these two distances agree to any prescribed tolerance within boundedly many types and the other hypotheses of the theorem hold.
+
+Applied to phases, this separates two tasks. The phases must detect the crossing correlations left over after averaging, and their distances must agree on enough marks. No such family has been found for arbitrary tables. The [twenty-fourth review](review/returns.md) checks both arguments, including the uniformity of the mass in the phase application. The [author's checks](team/810/orquestador/verifica_retorno.out) and [independent checks](outputs/returns-review.txt) use finite examples. These notes have no Lean verification.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -244,6 +250,7 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the group recurrence and tournament patterns independently | `python3 -B review/tiles-check.py` | Python 3 with assertions enabled |
 | Check the projective and affine identities independently | `python3 -B review/projective-swaps-check.py` | Python 3 with assertions enabled |
 | Check the modes, ranks and recolourings independently | `python3 -B review/modes-check.py` | Python 3 with assertions enabled |
+| Check the finite and metric returns independently | `python3 -B review/returns-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |
 

@@ -51,7 +51,9 @@ python3 -B review/projective-swaps-check.py > outputs/scratch/projective-swaps-r
 diff -u outputs/projective-swaps-review.txt outputs/scratch/projective-swaps-review.txt
 python3 -B review/modes-check.py > outputs/scratch/modes-review.txt
 diff -u outputs/modes-review.txt outputs/scratch/modes-review.txt
-for testname in entropia_vecino bosque lateral dispersion intercambios prismas siete siete_completas rango_huecos
+python3 -B review/returns-check.py > outputs/scratch/returns-review.txt
+diff -u outputs/returns-review.txt outputs/scratch/returns-review.txt
+for testname in entropia_vecino bosque lateral dispersion intercambios prismas siete siete_completas rango_huecos retorno
 do
     python3 -B "team/810/orquestador/verifica_$testname.py" > "outputs/scratch/$testname.out"
     diff -u "team/810/orquestador/verifica_$testname.out" "outputs/scratch/$testname.out"
