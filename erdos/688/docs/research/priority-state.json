@@ -1,5 +1,5 @@
 {
-  "state_version": 140,
+  "state_version": 141,
   "priority_revision": 15,
   "catalogue_revision": 295,
   "priority_log": [
@@ -5178,20 +5178,6 @@
     }
   ],
   "claims": [
-    {
-      "id": "B-339",
-      "role": "reviewer",
-      "key": "95506f3480891f2b31ebb2885f224d98af76924d2b1c3810b9addc1e377f4503",
-      "worker": "lectura_criba339",
-      "assigned": "2026-12-28T00:15:10+00:00",
-      "base": "892eaea59da734a65234c5b8e8079ead007976a2",
-      "head": "892eaea59da734a65234c5b8e8079ead007976a2",
-      "versions": {
-        "state_version": 138,
-        "priority_revision": 15,
-        "catalogue_revision": 293
-      }
-    },
     {
       "id": "B-341",
       "role": "producer",
@@ -12683,6 +12669,27 @@
         "research/reviews/lectura_periodos338/control.py": "dc95ab23efeaf8baf05d4b88154957505f1a05c4bd1fc4eb8b7e928f20ff5f24"
       },
       "next": "Favorable como prueba escrita a (1)–(19) y apéndice A en sus dominios. La densidad de la máscara no se transmite automáticamente a la unión."
+    },
+    {
+      "id": "B-339",
+      "role": "reviewer",
+      "key": "95506f3480891f2b31ebb2885f224d98af76924d2b1c3810b9addc1e377f4503",
+      "worker": "lectura_criba339",
+      "assigned": "2026-12-28T00:15:10+00:00",
+      "base": "892eaea59da734a65234c5b8e8079ead007976a2",
+      "head": "892eaea59da734a65234c5b8e8079ead007976a2",
+      "versions": {
+        "state_version": 138,
+        "priority_revision": 15,
+        "catalogue_revision": 293
+      },
+      "finished": "2026-12-28T00:29:55+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_criba339/informe.md": "a5e79a92a7ecf3017b72de7da6f175e4a20cb2026b4e39015b8b600e02bf4596",
+        "research/reviews/lectura_criba339/control.py": "edabeab5a749a094a9eea8be5c65ae343e961cfd7a4c6a2507189f927d753d61"
+      },
+      "next": "Favorable como prueba escrita a (1)–(27). La densidad de una sola copia sigue abierta. No se pueden repetir los restos para las listas independientes."
     }
   ]
 }

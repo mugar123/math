@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 140 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 141 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -38,6 +38,7 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Cálculo entero y revisión matemática | [B-309](../research/packets/ramas_cortas/alcance.md) da $L(n)=5$ en 599–630. Para el prefijo central de 599, exigir una sola clase del 17 elimina todas las continuaciones fraccionarias. |
 | Cálculo entero y revisión matemática | [B-307](../research/packets/tabla_fija/alcance.md) da $L(n)=5$ en 239–598. La mezcla de 599 sobrevive a los precios para un prefijo de tres primos. |
 | Revisión matemática escrita | [B-324](../research/packets/descuento_general/alcance.md) da unión de densidad positiva para perfiles de fase real en bandas fijas de exponentes entre $1/2$ y $1$ bajo los supuestos de masa y coste. (2) requiere $a>1/(e-1)$ para mejorar la cota. |
+| Revisión matemática escrita | [B-339](../research/packets/union_escalas/alcance.md) prueba que $N$ copias trasladadas con diámetro $o(N^3)$ ocupan al menos $1/5-o(1)$ de la longitud. Para listas libres se requieren restos distintos. |
 | Revisión matemática escrita | [B-338](../research/packets/filas_periodicas/alcance.md) obliga a cualquier patrón periódico que contenga la unión en los cubos a ocupar al menos $1/7-o(1)$ del intervalo si su periodo no supera $5N^2$. La hipótesis para la unión queda abierta. |
 | Revisión matemática escrita | [B-337](../research/packets/nucleo_rigido/alcance.md) refuerza B-333 para $b<3/5$. Tras una nueva selección se conserva el rango en los primos propios. En dimensión tres las soluciones adicionales tienen pendientes racionales distintas. |
 | Revisión matemática escrita | [B-336](../research/packets/umbral_filas/alcance.md) prueba que bastaría una densidad $1/7-o(1)$ de la unión de una clase por primo $N^2<p\le N^3$ en $[1,N^3]$ con $N=2^j$ para obtener $\limsup\varepsilon_n\le0.35999$. Hipótesis abierta. |
@@ -449,3 +450,5 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v139.** [B-337](../research/packets/nucleo_rigido/alcance.md) obtiene certificados de tamaño logarítmico elevado a 5/2 en dimensión dos y separación de pendientes en dimensión tres tras la selección. La unión escasa no está excluida. [Dictamen](../research/reviews/lectura_rigidez337/informe.md).
 
 * **v140.** [B-338](../research/packets/filas_periodicas/alcance.md) acota la proyección a periodos de orden N² y la densidad de combinaciones fijas bajo límite de periodo común. La unión real puede ser menor. [Dictamen](../research/reviews/lectura_periodos338/informe.md).
+
+* **v141.** [B-339](../research/packets/union_escalas/alcance.md) garantiza densidad para N traslaciones en el cubo N³. La densidad de una sola copia continúa abierta. [Dictamen](../research/reviews/lectura_criba339/informe.md).
