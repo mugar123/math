@@ -286,6 +286,12 @@ The [entropy bound](team/810/orquestador/entropia_soporte.md) also handles rando
 
 Separately, [short lists](team/810/construccion/lista_de_letras.md) improve the loss in the opposite-sign model to order $N/\log N$. Exact opposition still imposes an extra hypothesis. The [thirty-second review](review/dispersion.md) records the corrections and the [independent checks](outputs/dispersion-review.txt). The new statements have written proofs only.
 
+## Selections on ternary words
+
+Let $n=3^k$. Each of $O(n)$ symbols may occupy any subset of the graph of a permutation of words acting separately on the $k$ letters. For every position the permutation of the three letters is arbitrary. There is no independence hypothesis and only marked cells have to be disjoint. The [theorem](notes/ternary-words.md) gives $o(n^2)$ occupied cells when every full rectangle is rainbow.
+
+First, the [translation lemma](notes/rich-translations.md) bounds the number of translations with a fixed positive proportion of marks in each graph. The [Fourier estimate](notes/ternary-spectrum.md) allows many pairs of signs to agree identically. Random restriction then removes Fourier terms on bounded nonempty sets of positions and distinguishes the bilinear phases that can survive a swap. The [thirty-third review](review/ternary.md) records two clarifications and compares the [finite checks](outputs/ternary-words.txt) with [independent tests](outputs/ternary-review.txt). The proof is written, with no Lean formalization of this restriction.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -330,6 +336,8 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check the projective argument over extensions independently | `python3 -B review/extensions-check.py` | Python 3.10+ with assertions enabled |
 | Check the reading and entropy bounds independently | `python3 -B review/readings-check.py` | Python 3.10+ with assertions enabled |
 | Check the dispersion and list estimates independently | `python3 -B review/dispersion-check.py` | Python 3.10+ with assertions enabled |
+| Check the ternary identities | `python3 -B experiments/ternary_words.py` | Python 3 with assertions enabled |
+| Check the argument for ternary words independently | `python3 -B review/ternary-check.py` | Python 3.10+ with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

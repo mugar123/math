@@ -1,0 +1,4 @@
+characters 81 active 72 phase identities 78732
+two-letter graph tests 62208 hits by branch [279936, 93312]
+nested projection energies 90 strict inequalities [88, 88]
+phase corrections 26244 equal endpoint types 10116

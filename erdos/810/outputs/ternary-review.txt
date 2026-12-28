@@ -1,0 +1,14 @@
+affine line samples: subsets 800 pair-alphabet lines 183
+restriction laws: direct 243 chains 486 supported symbols with repeats 54 marks 468
+partial colored boards 116425 rainbow 54925 rainbow with a rectangle 12744
+weighted swap inequalities 16
+permutation pullbacks 39366 active supports of size 4 or 6 4 4
+two-letter action products 5184 Schur pairs 256 test translates 5184 commutator recoveries 1296
+disjoint tests: uniform cells 59049 graphs 1944 row samples 472392
+GL(3,3) minors 11232 exact sign normalizers 48 nonzero Hamming errors 332352
+diagonal completion cases 753 rank improved 513 shattered sets 7029 ambient failures on nonempty sets 2388
+detection boards 1024 positive Fourier coefficients tested 9216 linear graph bounds 3072
+mixed cube inequalities 2268 strict 1714 support energy bounds 14 strict 13
+frozen error identities 1458 averaged restrictions 162 strict energy gains on refitting 162
+crossed character sums 26244 wrong sums omitting transpose 9072
+distinct pairs of equal corrected type 10752 distance failures without intercept type 12864

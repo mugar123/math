@@ -171,3 +171,7 @@ El [informe trigésimo primero](review/readings.md) de `/root/review_readings` a
 ## Dispersión y prioridades del equipo
 
 El [informe trigésimo segundo](review/dispersion.md) de `/root/review_dispersion` acepta las cuatro notas tras corregir los supuestos sobre la paleta, los pesos y los umbrales de la estimación mixta. El examen independiente de las tres notas del principal sobre palabras ternarias queda en manos de `/root/review_ternary`. La prioridad de investigación del equipo es el caso general. El orquestador estudia los emparejamientos involutivos del grafo sin bipartición y coordina la búsqueda de construcciones sin restricciones de signos. El principal investiga la densidad general y los intercambios en tablas arbitrarias.
+
+## Palabras ternarias y estimación general
+
+El [informe trigésimo tercero](review/ternary.md) de `/root/review_ternary` acepta la prueba del principal tras aclarar el grupo de las seis matrices y los índices de la sucesión de restricciones. Durante el cierre de esa revisión el principal ha obtenido una propuesta para mejorar la estimación de densidad aplicable a todo grafo. El orquestador mantiene el trabajo sobre la brecha estricta respecto a la mitad en la tabla de adyacencia.

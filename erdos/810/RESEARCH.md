@@ -560,3 +560,11 @@ La prioridad queda en el caso general. La cota de densidad de aristas sigue en $
 En un presunto extremo, el intercambio sobre el producto de los extremos de cada emparejamiento intercambia marcas y huecos con pocos errores. El control de los errores en promedio falla en el [ejemplo por bits](team/810/obstruccion/defecto_hereditario.md). Las coincidencias de un índice concreto tienen medida pequeña y son precisamente los lugares donde el ejemplo incumple la exclusión exacta. La amplificación por tuplas también pierde un factor en la anchura, como indica el [dictamen sobre columnas](review/columns.md).
 
 Siguiente paso. Estudiar el operador de intercambio en la escala de las posiciones fijas. Buscar una estimación que mantenga los conflictos exactos en las fibras donde los errores pueden concentrarse y que se aplique a una tabla arbitraria.
+
+## 10.05 UTC. Restricciones aleatorias y una idea para el caso general
+
+Se publicó el [trabajo sobre dispersión](https://github.com/mugar123/math/commit/20feca6717818f41b2882c8f9c0ecff1f2a986ef). Se cerró el [arbitraje para palabras ternarias](review/ternary.md), se cotejaron las nueve huellas y se reprodujo el conjunto de pruebas. Los cambios de signo en distintas posiciones pueden estar ligados de forma arbitraria. Se controla la parte de frecuencias activas de [tamaño grande](notes/ternary-spectrum.md) mediante un argumento de rango y concentración de los patrones, y la de tamaño pequeño mediante [restricción a escalas separadas](notes/ternary-words.md). Es un caso restringido, sin hipótesis adaptables de inmediato al caso general.
+
+Para todas las tablas, la refinación por un color en el manuscrito original usa la norma completa de la suma de pesos. Se pierde la información de que su variación entre particiones sólo depende de los cambios en las frecuencias de aparición de cada color en las filas. El intento de medir estas variaciones por energía cuadrática falla al dividir por una frecuencia pequeña. El potencial logarítmico regularizado absorbe precisamente ese denominador.
+
+Siguiente paso. Establecer el nuevo incremento con las mismas celdas que en la prueba de Lean, estimar al mismo tiempo el crecimiento del exceso y del potencial de los colores, y comprobar los cuantificadores de la nueva cota general. Se mantiene la búsqueda de una brecha estricta respecto a $1/4$.
