@@ -1,7 +1,7 @@
 {
-  "state_version": 157,
+  "state_version": 159,
   "priority_revision": 15,
-  "catalogue_revision": 327,
+  "catalogue_revision": 330,
   "priority_log": [
     {
       "revision": 1,
@@ -5624,6 +5624,87 @@
         "research/packets/rectas_digitos/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-359",
+      "author": "arcos_incidencias",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Franjas locales M^a<p≤M^b, 1/2<a<b<1. Una clase por primo. Se observan las mismas clases desde arcos de longitud c/M en las frecuencias y desde un segundo corte común de sus fases.",
+      "question": "¿La divergencia de cruces frente a la masa de cada fila al suponer unión escasa persiste en grafos de posiciones enteras con una solución afín adicional explícita? ¿Pueden existir en estos grafos las mismas bases afines pequeñas y muy repetidas que se exigen fuera del arco?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Calcular la ley de selección de una pareja con sus numeradores reducidos y la pérdida del corte común. Comparar después todas las escalas a la vez e imponer divisibilidad y tamaños a los determinantes. Buscar una cota que no dependa de M.",
+      "falsification": "Una sola estrella con pesos de tamaños dispares puede tener norma grande y grado medio pequeño. La activación común puede correlacionarse con excepcionalidad de la red, sitios iguales y elecciones del representante vertical. Exigir primos y progresiones verdaderas en las consecuencias positivas.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/anclas_rigidas/alcance.md": "57da175473a4836da81c2b8e852c6131c5188363a77c0abae393374008e4071c",
+        "research/packets/anclas_rigidas/informe.md": "811480831e07b2a49520298ee5fc415e6cf97eef7f8f3be3b31941e7b650f429",
+        "research/packets/nucleo_rigido/alcance.md": "8784b79a020a4a77c3e39b754fac52a867f7dc40724619fa0fdb72844c440e00",
+        "research/packets/union_escalas/alcance.md": "e5b2446dd6d41dbff2722825c63565f435c0a1570c078221c6379202fd5287c5",
+        "research/packets/union_escalas/informe.md": "6c00c92c8e8e6194e138cc21bebaad9b42820737284b073b987e51e3225f31f7",
+        "research/packets/rectas_digitos/alcance.md": "054fa4f83205e03abad8b33c840a9dd1244e34b433e8c77f9bb2ac4b238ed57d"
+      },
+      "existing_checks": [
+        "research/packets/anclas_rigidas/verificar.py",
+        "research/packets/nucleo_rigido/verificar.py",
+        "research/packets/union_escalas/verificar.py",
+        "research/packets/rectas_digitos/verificar.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "B-360",
+      "author": "paridad_simultanea",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "En B-357, paridad en un conjunto S de tamaño o(M), 1/(e−1)<a<b≤1 y grado m=⌊λM⌋ para 0<λ<1 fijo en la base de binomiales. Se permite elegir una franja concreta y λ.",
+      "question": "¿Hay una manera de interpolar la paridad en S con ahorro proporcional a M log M en los denominadores de la franja, por un argumento conjunto que aproveche las traslaciones unitarias, los menores enteros u otra propiedad de los nodos enteros?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Ensayar un solo polinomio de grado m o una sola familia de menores para todas las valuaciones. Comparar el coste con el truncamiento p a p del anexo A del dictamen de B-357 y buscar un ahorro estricto. Como vía alternativa estudiar el divisor fijo de los productos con casi todos los nodos en el intervalo.",
+      "falsification": "Para un solo primo hay progresiones completas con coste máximo. El término por grado extra depende de todos los tamaños de las clases y los nodos auxiliares pueden cambiar con el primo. Ahorrar O(M) no discrimina frente al criterio de (4).",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/denominadores_intervalos/alcance.md": "e3fa75d267b3f9a342da2abfdfc9e673795562f1f22e77e8bf60e30270d9e91d",
+        "research/packets/denominadores_intervalos/informe.md": "c83717b55378949d32e950fcdc3dd10bb53f79add72902515574e20a52208d3c",
+        "research/reviews/lectura_divisor357/informe.md": "dc7763317ac2315d9b2dc0229a5017baf77cca747afdedff7439783e5f1924d4",
+        "research/packets/union_escalas/alcance.md": "e5b2446dd6d41dbff2722825c63565f435c0a1570c078221c6379202fd5287c5",
+        "research/packets/umbral_filas/alcance.md": "da8092bc68112237c3491c71073de6ec606d1faa36501ce6d869bd79b1356d22"
+      },
+      "existing_checks": [
+        "research/packets/denominadores_intervalos/verificar.py",
+        "research/packets/union_escalas/verificar.py",
+        "research/packets/umbral_filas/verificar.py"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B-361",
+      "author": "choques_comunes",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Selección creciente de B-355 con una prueba por grupo de primeras marcas. Mantener el presupuesto por consulta y el corte original antes de podar. Se puede fijar una subfranja como en el anexo A del revisor.",
+      "question": "¿Se puede coordinar una selección de primeras marcas por grupos de filas con el presupuesto de rango y de casillas de B-355 para forzar una pérdida de proporción fija? Si falla, ¿qué obstrucción produce la cuenta de choques en los mismos grupos?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Reconstruir el anexo A del revisor de B-355. Examinar los choques en los mismos grupos de A.3, el coste de sus casillas y si pueden producirse o garantizarse en el orden creciente con las clases reales. Buscar también un control directo del resto de E si la agrupación fracasa.",
+      "falsification": "Aciertos y coste pueden proceder de grupos incompatibles. Una prueba por fila o una lista renovada por auxiliar excede el presupuesto. La construcción relajada del §7 no pasa el corte original ni siquiera para Z=1.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/cuatro_posiciones/alcance.md": "f97749078fc0d01b36ba2422dc19b00358d5f229ebbe18dfd288fc1f7a1db26e",
+        "research/packets/cuatro_posiciones/informe.md": "c985a0eb2b517196dee93904cde30ffefe986a0d037fcd94963df5aeed9dba3a",
+        "research/reviews/lectura_cuatro355/informe.md": "996302b85ae9a8a9b4fc64f3a89030a7a3cfc775fb983faabed126a1c9b601a2",
+        "research/packets/filas_compartidas/alcance.md": "e1cdc97cde1ef7f0f283dba0db5be006958c97b0e4cba6543eeec289bc381eb9",
+        "research/packets/filas_compartidas/informe.md": "f1d27be6682dbdff28ff1332208b26805d0373b51e4859824f4a04ed62c03eba",
+        "research/packets/sumas_en_fila/alcance.md": "80a5d1761ece68eb8061172799f39971e9e2ad3fe66c576a75fa92455c53e2fd"
+      },
+      "existing_checks": [
+        "research/packets/cuatro_posiciones/verificar.py",
+        "research/packets/filas_compartidas/verificar.py",
+        "research/packets/sumas_en_fila/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
@@ -5642,31 +5723,31 @@
       }
     },
     {
-      "id": "B-357",
-      "role": "reviewer",
-      "key": "bcfe635fd388f55dd0dd9d11418c9cae427d0488853e351cc6b072ec7d10576a",
-      "worker": "lectura_divisor357",
-      "assigned": "2026-12-28T05:06:35+00:00",
-      "base": "1f894423ab06392107922e9d2b097265dc45925e",
-      "head": "1f894423ab06392107922e9d2b097265dc45925e",
+      "id": "B-360",
+      "role": "producer",
+      "key": "c173cfcec5dfdeeca9a669fbdb4dc512a6fcdfbe20f388161baddc30237177ad",
+      "worker": "paridad_simultanea",
+      "assigned": "2026-12-28T05:26:34+00:00",
+      "base": "e15991ce0cd5660c3496a5cf4bd4d34c1e326e7f",
+      "head": "e15991ce0cd5660c3496a5cf4bd4d34c1e326e7f",
       "versions": {
-        "state_version": 155,
+        "state_version": 158,
         "priority_revision": 15,
-        "catalogue_revision": 327
+        "catalogue_revision": 328
       }
     },
     {
-      "id": "B-355",
-      "role": "reviewer",
-      "key": "57083eef0b516b8060311af8e5c9dba7577525b7713a43e1b1b07f92fbcc96b3",
-      "worker": "lectura_cuatro355",
-      "assigned": "2026-12-28T05:09:31+00:00",
-      "base": "6ad430db4f0f2f9aa1d852c66ef874a3665cebfb",
-      "head": "6ad430db4f0f2f9aa1d852c66ef874a3665cebfb",
+      "id": "B-361",
+      "role": "producer",
+      "key": "0444bf1f5724c3db21065e721627422d13b4c6b214bb031ade71dbc40a69325e",
+      "worker": "choques_comunes",
+      "assigned": "2026-12-28T05:39:09+00:00",
+      "base": "4e4b6322c2d10c889f771d61fee323a5f7ea79fe",
+      "head": "4e4b6322c2d10c889f771d61fee323a5f7ea79fe",
       "versions": {
-        "state_version": 156,
+        "state_version": 159,
         "priority_revision": 15,
-        "catalogue_revision": 327
+        "catalogue_revision": 329
       }
     }
   ],
@@ -13850,6 +13931,69 @@
         "research/reviews/lectura_fraccion356/control.py": "ea08a64ca8f15b015834c16f4b1e9d9fb6ef8f209d80430a231fa1eaae5ef29c"
       },
       "next": "Favorable a los §§1–7 y (1)–(4) de la fuente y a los tipos de los 43 teoremas nuevos. El §7 del lector es una observación escrita adicional. Sigue abierta la positividad de la densidad local."
+    },
+    {
+      "id": "B-357",
+      "role": "reviewer",
+      "key": "bcfe635fd388f55dd0dd9d11418c9cae427d0488853e351cc6b072ec7d10576a",
+      "worker": "lectura_divisor357",
+      "assigned": "2026-12-28T05:06:35+00:00",
+      "base": "1f894423ab06392107922e9d2b097265dc45925e",
+      "head": "1f894423ab06392107922e9d2b097265dc45925e",
+      "versions": {
+        "state_version": 155,
+        "priority_revision": 15,
+        "catalogue_revision": 327
+      },
+      "finished": "2026-12-28T05:25:33+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_divisor357/informe.md": "dc7763317ac2315d9b2dc0229a5017baf77cca747afdedff7439783e5f1924d4",
+        "research/reviews/lectura_divisor357/control.py": "b1cf35be695c8c600391567150337ff7f1229292ad58c72124610874c4c2c576"
+      },
+      "next": "Favorable como prueba escrita en §§1–8 y (1)–(24). Cada uno de los dos datos sirve por separado en (4). El coste común de (12) no da el de un dato fijo. Anexo A del lector pendiente de revisión aparte. Se mantiene la barrera de 1/2 para (24)."
+    },
+    {
+      "id": "B-355",
+      "role": "reviewer",
+      "key": "57083eef0b516b8060311af8e5c9dba7577525b7713a43e1b1b07f92fbcc96b3",
+      "worker": "lectura_cuatro355",
+      "assigned": "2026-12-28T05:09:31+00:00",
+      "base": "6ad430db4f0f2f9aa1d852c66ef874a3665cebfb",
+      "head": "6ad430db4f0f2f9aa1d852c66ef874a3665cebfb",
+      "versions": {
+        "state_version": 156,
+        "priority_revision": 15,
+        "catalogue_revision": 327
+      },
+      "finished": "2026-12-28T05:38:09+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_cuatro355/informe.md": "996302b85ae9a8a9b4fc64f3a89030a7a3cfc775fb983faabed126a1c9b601a2",
+        "research/reviews/lectura_cuatro355/control.py": "167e68c791b75d721cc0b6d00e6d682e90069b506867f78bae5b79e77bb0c22b"
+      },
+      "next": "Favorable como prueba escrita en §§1–9, (1)–(18) y (L1)–(L3). El corte se toma antes de podar y con longitud nominal. La referencia de §6.1 sobre curvatura apunta a B-350 §3.2. El anexo A del lector queda aparte. Pendiente el tope de (18)."
+    },
+    {
+      "id": "B-359",
+      "role": "producer",
+      "key": "aa34f4f82adcbab138034c181b5758f5ce0fc0a8086b87ecb4368b1abdf8ea14",
+      "worker": "arcos_incidencias",
+      "assigned": "2026-12-28T05:26:34+00:00",
+      "base": "e15991ce0cd5660c3496a5cf4bd4d34c1e326e7f",
+      "head": "e15991ce0cd5660c3496a5cf4bd4d34c1e326e7f",
+      "versions": {
+        "state_version": 158,
+        "priority_revision": 15,
+        "catalogue_revision": 328
+      },
+      "finished": "2026-12-28T05:52:51+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/arcos_incidencias/informe.md": "9f9d13f9b5b21eea4dd42da558d72de15afa34a5b217c54f0a641da728d82661",
+        "research/packets/arcos_incidencias/verificar.py": "5ae17858078f3b4e34ce5af89112b155f033f0ce19b9a87cc5d58068500477a7"
+      },
+      "next": "Revisar de manera independiente B-359 §§1–8 y (1)–(23). En particular la tercera activación en (10) con t fijado, el uso de Burgess y de (15), la separación de §6.2 y el determinante de rango de §7.2 con varias apariciones de un mismo primo. La información de los pares de segmentos se fija en (22) y (23). Sigue abierta la cota superior para la primera suma de (5)."
     }
   ]
 }

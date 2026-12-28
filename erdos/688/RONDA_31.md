@@ -34,10 +34,16 @@ La última fila refuerza el corte de [la ronda 30](RONDA_30.md) bajo la misma hi
 
 Los nueve módulos han pasado una [comprobación focalizada](research/lean/9-fraccion.log) con reproducción del núcleo y lista de axiomas de los 43 teoremas nuevos. La [auditoría](AUDITORIA.md) agrega esas declaraciones a las de la ronda 30. El [dictamen independiente](research/reviews/lectura_fraccion356/informe.md) confirma el [alcance](research/packets/umbral_general_lean/alcance.md) tras una [lectura previa](research/statement_checks/lectura31/lectura.md) de los tipos y premisas. Continúa la reproducción completa.
 
+## Qué se conserva al dividir las progresiones
+
+El argumento escrito de [B-359](research/packets/arcos_incidencias/informe.md), pendiente de revisión independiente, compara longitudes diferentes. En la franja de exponentes $(0.582,0.5821]$ reparte las clases en segmentos de tamaños parecidos y representa los seleccionados por rectas enteras. Si la unión tuviera densidad tendente a cero, seguirían quedando muchos encuentros en posiciones distintas, incluso al exigir factores primos distintos en todos los encuentros de cada etiqueta. La prueba usa la desigualdad de Burgess para controlar las repeticiones.
+
+Si se fijan las direcciones y **qué segmentos se encuentran**, los términos de las rectas se determinarían con una cantidad de datos que, dividida por el número de etiquetas, tiende a cero. La elección de esos encuentros sigue siendo libre. Aún no se ha excluido su existencia.
+
 ## Otras líneas
 
-- [B-350](research/packets/filas_compartidas/alcance.md) da una cuenta que tendría que divergir si las uniones fueran pequeñas en promedio. [B-355](research/packets/cuatro_posiciones/informe.md) estudia las cuatro posiciones involucradas y los efectos del corte de densidad.
+- [B-350](research/packets/filas_compartidas/alcance.md) da una cuenta que tendría que divergir si las uniones fueran pequeñas en promedio. [B-355](research/packets/cuatro_posiciones/alcance.md) estudia las cuatro posiciones involucradas y los efectos del corte de densidad.
 - [B-351](research/packets/sumas_conjuntas/alcance.md) y [B-352](research/packets/sumas_en_fila/alcance.md) limitan qué información se puede extraer al sumar posiciones. [B-354](research/packets/etiqueta_de_suma/alcance.md) analiza el efecto de revelar parte de la etiqueta del resultado.
-- [B-357](research/packets/denominadores_intervalos/informe.md) estudia el máximo común divisor de los valores de un polinomio y cuánto cuesta interpolar la paridad. Permite preguntar por un solo denominador asociado a un conjunto de enteros. Sigue faltando acotar ese denominador en todos los conjuntos pequeños.
+- [B-357](research/packets/denominadores_intervalos/alcance.md) estudia el máximo común divisor de los valores de un polinomio y cuánto cuesta interpolar la paridad. Permite preguntar por un solo denominador asociado a un conjunto de enteros. Sigue faltando acotar ese denominador en todos los conjuntos pequeños.
 
-B-355 y B-357 están pendientes de revisión. Para la situación exacta de cada prueba véase el [estado matemático](docs/STATE.md).
+La [revisión de B-357](research/reviews/lectura_divisor357/informe.md) confirma que basta con interpolar la paridad. Su segunda prueba de la fórmula de grado acotado usa menores enteros. El criterio global pide superar $1/(e-1)=0.581976\ldots$ y por ahora se garantiza $1/2$. La [revisión de B-355](research/reviews/lectura_cuatro355/informe.md) confirma el control de una parte de la cuenta de cuatro posiciones. El resto sigue abierto. Para la situación exacta de cada prueba véase el [estado matemático](docs/STATE.md).
