@@ -1,7 +1,7 @@
 {
   "state_version": 148,
   "priority_revision": 15,
-  "catalogue_revision": 311,
+  "catalogue_revision": 314,
   "priority_log": [
     {
       "revision": 1,
@@ -5341,7 +5341,7 @@
         "research/packets/union_escalas/verificar.py",
         "research/packets/maximo_primos/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-349",
@@ -5368,7 +5368,7 @@
         "research/packets/semilla_global/verificar.py",
         "research/packets/recuperacion/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-350",
@@ -5397,37 +5397,39 @@
         "research/packets/filas_desiguales/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-351",
+      "author": "sumas_conjuntas",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Medidas de los puntos de cruce en franjas fijas entre 1/e y 3/8. Pruebas que miran los dos sitios simultáneamente al formar un tercer sitio por suma, diferencia o afinidad. Máscaras de matrices de rango creciente y decisiones sobre etiquetas.",
+      "question": "¿La ley aditiva de B-266 subsiste con una prueba de ambos sitios que no se separa en dos marcas y con una selección libre de parejas en el tercero? En caso de pérdida decreciente, ¿puede un cálculo de rango pequeño predecir la pertenencia de la suma a otro conjunto de cruces?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Usar el límite de Fourier de B-273 junto con el tercer momento recortado y el coste de los grados extremos de B-218. Separar el recorte común necesario para las pruebas a dos entradas de la retirada de valores grandes en el tercer sitio. Ensayar una prueba de rango bajo a partir de las clases para contradecir la concentración.",
+      "falsification": "Un centro con todas las clases impide conservar sin más el tercer momento de la ley de parejas. Con máscaras de las dos entradas arbitrarias se puede consultar directamente la respuesta. Distinguir sitio típico en el intervalo de sitio típico entre cruces, y el límite de una franja fija de uno sin regularidad. Aislar una barrera si no se obtiene la mejora.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/operador_filas/alcance.md": "8a3de62451d732e9f9636c3c28465ca8aada29d8627c0117e0cccfc7a738dd2b",
+        "research/packets/operador_filas/informe.md": "f1154041c9fb0fe99ef83c8008ada28a1f07c9f5c26b39122228544ef7a89121",
+        "research/packets/energia_breve/alcance.md": "5c9108a1a6b0245bd0b8b47778ab1518462b06ba17d8d4083a11ed727b0984a4",
+        "research/packets/energia_breve/informe.md": "ef80960b4e33fc2145db74419e3caf2f64b6187d0380ab49c85000a0938d8ddb",
+        "research/packets/incidencias_altas/alcance.md": "696a9f7fadb572c48666e3fb7b68c1e1d268077af405ba0b36cf824bfbe962b4",
+        "research/packets/incidencias_altas/informe.md": "f8c79fd8e1afbda24a1e077ee14fa9a334d9923f45db1a2f1a716b644f3d391d",
+        "research/packets/filas_desiguales/alcance.md": "fc87374da07649457208c4112c795929147a73bf70a08757de699cc79f001897",
+        "research/packets/pares_activos/informe.md": "e5e678ce96bec7611d2907a7ba9576bde3830f4eddedb2ba2c1eb3dc4b80531d"
+      },
+      "existing_checks": [
+        "research/packets/operador_filas/verificar.py",
+        "research/packets/energia_breve/verificar.py",
+        "research/packets/incidencias_altas/verificar.py",
+        "research/packets/pares_activos/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
-    {
-      "id": "B-348",
-      "role": "producer",
-      "key": "4131b33253562f7c7b2c0a0613aaf31f974a90a00cbe0a95f84116363a08917d",
-      "worker": "variacion_filas",
-      "assigned": "2026-12-28T02:18:59+00:00",
-      "base": "17c8f9b3acad5615bd582e6d39d0826160dc8e1e",
-      "head": "17c8f9b3acad5615bd582e6d39d0826160dc8e1e",
-      "versions": {
-        "state_version": 146,
-        "priority_revision": 15,
-        "catalogue_revision": 308
-      }
-    },
-    {
-      "id": "B-349",
-      "role": "producer",
-      "key": "8fb3548ba5d0e8387c78004a8edf82fc8d2624af05e9332ec55e7420a1725c4d",
-      "worker": "muestras_forzadas",
-      "assigned": "2026-12-28T02:21:34+00:00",
-      "base": "7f25d299ec49690ae43c450bbdf8ec6cab8d90fa",
-      "head": "7f25d299ec49690ae43c450bbdf8ec6cab8d90fa",
-      "versions": {
-        "state_version": 147,
-        "priority_revision": 15,
-        "catalogue_revision": 309
-      }
-    },
     {
       "id": "B-350",
       "role": "producer",
@@ -5440,6 +5442,48 @@
         "state_version": 148,
         "priority_revision": 15,
         "catalogue_revision": 310
+      }
+    },
+    {
+      "id": "B-351",
+      "role": "producer",
+      "key": "89b50ad7b815cbb4ce442d66809803864080164bb92784c43971ccf68fd9c9fb",
+      "worker": "sumas_conjuntas",
+      "assigned": "2026-12-28T02:59:31+00:00",
+      "base": "1d96935f782e6c6e0f5a990a9d18b21f0a61026f",
+      "head": "1d96935f782e6c6e0f5a990a9d18b21f0a61026f",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 312
+      }
+    },
+    {
+      "id": "B-347",
+      "role": "reviewer",
+      "key": "f6cf7f270df67e7884c90d807afc710c1ae91d6231ea29d673aa5bf9f0de1737",
+      "worker": "lectura_activos347",
+      "assigned": "2026-12-28T03:07:01+00:00",
+      "base": "bffa809c67283fe9f5cd33ba00ae3b161a67105e",
+      "head": "bffa809c67283fe9f5cd33ba00ae3b161a67105e",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 312
+      }
+    },
+    {
+      "id": "B-349",
+      "role": "reviewer",
+      "key": "8fb3548ba5d0e8387c78004a8edf82fc8d2624af05e9332ec55e7420a1725c4d",
+      "worker": "lectura_forzadas349",
+      "assigned": "2026-12-28T03:10:08+00:00",
+      "base": "0dd9b4908dba2dd89a449843608f7bb0f11bb881",
+      "head": "0dd9b4908dba2dd89a449843608f7bb0f11bb881",
+      "versions": {
+        "state_version": 148,
+        "priority_revision": 15,
+        "catalogue_revision": 313
       }
     }
   ],
@@ -13214,6 +13258,48 @@
         "research/packets/pares_activos/verificar.py": "ea4a566d74b8311528a47a8f65ca35b7675d15718e303dd51a15e92adb85a40c"
       },
       "next": "Revisión independiente de B-347, en especial los márgenes de los caminos y los triángulos de §8, la retirada de códigos repetidos en §9, el recorte de grados de §3 y la transferencia (30). Falta construir una predicción de masa fija para las clases libres."
+    },
+    {
+      "id": "B-349",
+      "role": "producer",
+      "key": "8fb3548ba5d0e8387c78004a8edf82fc8d2624af05e9332ec55e7420a1725c4d",
+      "worker": "muestras_forzadas",
+      "assigned": "2026-12-28T02:21:34+00:00",
+      "base": "7f25d299ec49690ae43c450bbdf8ec6cab8d90fa",
+      "head": "7f25d299ec49690ae43c450bbdf8ec6cab8d90fa",
+      "versions": {
+        "state_version": 147,
+        "priority_revision": 15,
+        "catalogue_revision": 309
+      },
+      "finished": "2026-12-28T03:08:01+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/muestras_forzadas/informe.md": "cb3fcfb35f087ebfa08d44067bd5a7ccf8f8f86d552e805577ff9c14e14fc618",
+        "research/packets/muestras_forzadas/verificar.py": "dbbfe085652627cc7dce8fa9195919f591a7791471c60c73e7dd24e1b332ade8"
+      },
+      "next": "Revisión independiente de B-349, en particular factor 39/25 y redondeo en §§3–4, coste de las derivadas en §5, mínimos y presupuestos de (19b), barrera de §7 y desigualdades con estados alcanzados en §8. Falta forzar pérdida para las muestras dispersas admisibles."
+    },
+    {
+      "id": "B-348",
+      "role": "producer",
+      "key": "4131b33253562f7c7b2c0a0613aaf31f974a90a00cbe0a95f84116363a08917d",
+      "worker": "variacion_filas",
+      "assigned": "2026-12-28T02:18:59+00:00",
+      "base": "17c8f9b3acad5615bd582e6d39d0826160dc8e1e",
+      "head": "17c8f9b3acad5615bd582e6d39d0826160dc8e1e",
+      "versions": {
+        "state_version": 146,
+        "priority_revision": 15,
+        "catalogue_revision": 308
+      },
+      "finished": "2026-12-28T03:10:40+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/variacion_filas/informe.md": "f4fb3bece1bc3449cab4d7edd16dfe15ac269ec590b54ab0f202569e121cc7ff",
+        "research/packets/variacion_filas/verificar.py": "ef4ed53859e0cea1f2a1d3d4ce77598c6d99a25d7ab0be74c7961bdf4a532936"
+      },
+      "next": "Revisión independiente de B-348, en particular §1.4–5 sobre las condiciones alternativas y el detector, el umbral de las listas, la extensión a frecuencias arbitrarias de §4, los límites del recorte de §6 y la reducción cúbica (32). Sigue pendiente la cota superior de §7.3."
     }
   ]
 }

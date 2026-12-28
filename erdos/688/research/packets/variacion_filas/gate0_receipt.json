@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verificar.py",
+  "script_sha256": "ef4ed53859e0cea1f2a1d3d4ce77598c6d99a25d7ab0be74c7961bdf4a532936",
+  "status": "pass",
+  "stdout_bytes": 315,
+  "stdout_sha256": "e74670441401ae281ac68e3c391f1ae1ecb520a9145c76a0a53dba89e6e7be23",
+  "stdout_tail": "CONTROL_OK B-348\nfilas 655 p\u00e9rdidas [124, 131, 115, 132, 138]\ndetector, casos y extremos de n\u00b7\u03a6 (324, 19, 25)\nnumeradores de (31) [-2377768763634, -773326692960]\nperfiles 385 m\u00e1scaras 27 n\u00facleos 4\ncota de p\u00e9rdida para M=216 76/99\nm\u00e1ximo de reemplazos 136387/1358280 marcas [1, 2, 0, 0] se\u00f1ales de Hankel 97\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.627
+}
