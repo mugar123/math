@@ -1,7 +1,7 @@
 {
   "state_version": 179,
   "priority_revision": 16,
-  "catalogue_revision": 368,
+  "catalogue_revision": 369,
   "priority_log": [
     {
       "revision": 1,
@@ -6204,9 +6204,51 @@
         "research/packets/choque_entre_bandas/verificar.py"
       ],
       "status": "completed"
+    },
+    {
+      "id": "B-379",
+      "author": "contactos_consecutivos",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "P,Q₁,Q₂ y tramos enteros de longitud ⌊n^0.863⌋ del ensayo de 28 de diciembre, §1. Con una clase por primo de P,Q₁ la pérdida es o(n). S es el bloque de primos entre n^0.4975 y dos veces ese valor. Conservamos todos los p y un único resto por r.",
+      "question": "¿Hay un ahorro fijo en la suma de las marcas centradas en x y x+pr bajo el máximo común de cada r, según (B), con errores o(n/log n) y posibilidad concreta de uniformización?",
+      "effect": "Un ahorro local sería una prueba de viabilidad. Solo si se extiende a bloques de masa conjunta fija y conserva el ahorro, buscar la contradicción con la saturación al corte crítico.",
+      "first": "Comprobar el enlace global, estudiar la dependencia aritmética de las marcas y los acarreos, buscar un contraejemplo y auditar los signos y errores en paralelo.",
+      "falsification": "Reetiquetar residuos artificialmente por tramo y reordenar tramos completos. Revisar la diferencia entre un bloque de masa decreciente y toda la franja. Un control artificial no es una elección entera.",
+      "stop": "Una sola sesión de 30 minutos para la familia entera. Exigir ahorro neto revisado con vía de extensión o documentar el fallo preciso y detener la prueba.",
+      "sources": {
+        "docs/estrategia-2026-12-28/ensayo.md": "539a7ec9e39bc5caaa538c154c5d2ffc973bb65ab020f18d642cd8fc3f281715",
+        "OverlapSync.lean": "c8262c0ec2773d8fd12481985f78515b6e98302a25e8684a3ce9864a7ea3d321",
+        "OverlapAgreement.lean": "bc49995e6afe4eb231f328fcf0aec38cf1b7ce6a1123ab6a96ee6f860370f47c",
+        "OverlapLimit.lean": "0b456f8e93712470fda65e7701186c30358b29a881336141a8a9acf6ae46fd50",
+        "research/packets/maximo_primos/informe.md": "af72b06aac12e40ad64cad902f77baeb38c988818c2bf98accae54241bc974e7",
+        "research/packets/consistencia_local/informe.md": "65dc0984d159525dc15df5cac4e2e5ade603e01db53f76bb3ddd2096c85deaff",
+        "research/packets/encuentros_forzados/informe.md": "76f276ed356e581c50dda47eff83f18401e70b2639bd39b431df868a1064c1d7",
+        "research/packets/energia_recortada/informe.md": "d442ec37171b3430645335e6fba8d23b5049ec90d9f9ea7d51986d104a95df59"
+      },
+      "existing_checks": [
+        "research/packets/consistencia_local/verificar.py",
+        "research/packets/encuentros_forzados/verificar.py"
+      ],
+      "status": "open"
     }
   ],
-  "claims": [],
+  "claims": [
+    {
+      "id": "B-379",
+      "role": "producer",
+      "key": "e54176deb91d546674f674dbc2ce8e95f716541512d00f187e83f55ada8fdc3e",
+      "worker": "contactos_consecutivos",
+      "assigned": "2026-12-28T13:13:04+00:00",
+      "base": "f9b637eb775bc37cc794eae1a7daaca85f0481ef",
+      "head": "f9b637eb775bc37cc794eae1a7daaca85f0481ef",
+      "versions": {
+        "state_version": 179,
+        "priority_revision": 16,
+        "catalogue_revision": 369
+      }
+    }
+  ],
   "handoffs": [
     {
       "id": "B-141",

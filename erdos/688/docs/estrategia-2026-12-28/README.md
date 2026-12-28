@@ -1,6 +1,6 @@
 # Erdős 688 · Una prueba de viabilidad antes de otra ronda
 
-**Propuesta de los cuatro participantes, 28 de diciembre de 2026. Pendiente de aprobación.** La mejor cota general de primer orden del proyecto sigue siendo $\limsup \varepsilon_n\le 1/e$. No hemos resuelto ninguna de las dos preguntas. Este documento propone el siguiente trabajo. No cambia el enunciado, las prioridades activas ni el manuscrito.
+**Propuesta de los cuatro participantes, 28 de diciembre de 2026. Primera sesión autorizada el 28 de diciembre.** Véase la [hoja de trabajo y decisión](../../research/pares/contactos_consecutivos.md). La mejor cota general de primer orden del proyecto sigue siendo $\limsup \varepsilon_n\le 1/e$. No hemos resuelto ninguna de las dos preguntas. Este documento propone el siguiente trabajo. No cambia el enunciado, las prioridades activas ni el manuscrito.
 
 [Fuentes y precedentes](bibliografia.md) · [Balance de las 33 rondas](historial.md) · [Comparación de objetivos](objetivos.md) · [Prueba propuesta y condiciones de parada](ensayo.md)
 
@@ -25,7 +25,7 @@ Solo nos interesan las elecciones que ya desperdician poco en las dos primeras f
 * **El contraste puede fallar pronto.** Reetiquetar residuos por tramo o cambiar el orden de los tramos permite comprobar si una estimación utiliza la información que se quería añadir.
 * **Las alternativas tienen obstáculos identificados.** Los resultados de criba que leímos dejan sin controlar demasiados primos, las cotas de unión no dan la densidad necesaria y la vía constructiva necesita todavía un corte fijo. Las [comparaciones y objeciones](objetivos.md) explican qué justificaría retomarlas.
 
-## Qué autorizaría un visto bueno
+## Alcance de la autorización
 
 El primer ensayo se limita a los primos de la tercera franja entre $n^{0.4975}$ y $2n^{0.4975}$. Buscamos que una fracción fija de esas visitas falle, con errores menores que la escala $n/\log n$. El [apartado 5 del ensayo](ensayo.md) indica qué daría una respuesta favorable y cómo se intentaría extenderla. El [apartado 5 de la comparación](objetivos.md) recoge los criterios para volver a las dos preguntas de Erdős. El éxito en ese bloque aislado no cambia la cota.
 
