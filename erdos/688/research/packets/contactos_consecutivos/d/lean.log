@@ -1,0 +1,13 @@
+Lean 4.36.0 ContactTest 0f81ea087d9ff2c99605d9f4c77dc9164d99ca3fec3bfb3eb8dc705202ef0b7c
+Reproducción del núcleo OK
+Erdos688.Contact.point OK Classical.choice,Quot.sound,propext
+Erdos688.Contact.square_sum OK Classical.choice,Quot.sound,propext
+Erdos688.Contact.unmarked_bound OK Classical.choice,Quot.sound,propext
+Erdos688.Contact.signed_loss OK Classical.choice,Quot.sound,propext
+Erdos688.Contact.center_bound OK Classical.choice,Quot.sound,propext
+Erdos688.Contact.jump_identity OK Classical.choice,Quot.sound,propext
+Erdos688.Contact.link_point OK Classical.choice,Quot.sound,propext
+Erdos688.Contact.chain_bound OK Classical.choice,Quot.sound,propext
+Erdos688.Contact.sum_unmarked OK Classical.choice,Quot.sound,propext
+Erdos688.Contact.lift_bound OK Classical.choice,Quot.sound,propext
+CONTROL_OK 10 teoremas. Sin comprobación automática de fidelidad al enunciado.

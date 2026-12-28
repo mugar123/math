@@ -1,0 +1,15 @@
+a/control.py normal CONTROL_OK puntuales 15000 casos (434, 2, 1, 0) (68, 1147, 0, 1) (68, 1147, 0, 1) (101, 101, 0, 2)
+a/control.py alterado VIOLATION productos negativos omitidos
+a/control_d.py normal CONTROL_OK 83 92 170 3 77
+a/control_d.py alterado VIOLATION se repite la terna
+b/control.py normal CONTROL_OK saltos (9420, (3328, 6092), 259) proyección (255255, 105, (72, 72, 72))
+b/control.py alterado VIOLATION: proyección sobre tres etiquetas
+b/lectura_c/control.py normal CONTROL_OK cadenas (7, 407, 2520, [(0, 672), (1, 48)]) momentos (36, 63)
+b/lectura_c/control.py alterado VIOLATION: falta el primo que divide la longitud del tramo
+c/control.py normal CONTROL_OK marcas 7 visitas 407 máximos [(0, 672), (1, 48)] masa mezclada 2520
+c/control.py alterado VIOLATION: cambiar el nombre de la columna al transportar tramos
+c/lectura_b/control.py normal CONTROL_OK saltos (3300, 36, 36) proyecciones y signos (20, 360)
+c/lectura_b/control.py alterado VIOLATION: el extremo derecho requiere acarreo estricto
+d/control.py normal CONTROL_OK escalas 220 cadenas 5120 saldos 384
+d/control.py alterado VIOLATION bloques consecutivos solapados
+CONTROL_OK 7 programas con y sin -O y con sus controles negativos

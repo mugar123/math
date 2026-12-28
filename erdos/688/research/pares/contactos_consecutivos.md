@@ -10,3 +10,10 @@
 | D · Escala y Lean | Dependencia de los parámetros y comprobación formal focalizada. | A |
 
 A mitad de sesión se revisan juntos las fórmulas, los términos que conservan las fases y los errores. El último cuarto se reserva para revisión cruzada. Antes de decidir, separar las deducciones condicionales de una cota para las marcas auténticas. Ningún agente inicia un segundo intento tras el cierre.
+
+## Resolución de la sesión
+
+* En paralelo se contrastaron el coste de las visitas sin marca, los acarreos de los saltos y los modelos perturbados. Antes del intercambio intermedio, D comunicó la posibilidad de cambiar la longitud de los intervalos manteniendo el bloque fijo en exponente.
+* A mitad de sesión se cotejaron los signos, la clase común de cada primo y la condición de pérdida. Se separó el paso condicional al exponente del problema aritmético.
+* A y D contrastaron las dos direcciones del enlace y el traslado de ventanas. B y C revisaron la estimación y los controles adversarios en las versiones definitivas. El [informe](../packets/contactos_consecutivos/informe.md) enlaza los cuatro dictámenes y los controles de reproducción.
+* Decisión compartida de cerrar B-379. Se conserva (L) como criterio suficiente. No hubo ahorro neto para las marcas auténticas. No se inicia otra sesión ni se toca el manuscrito.

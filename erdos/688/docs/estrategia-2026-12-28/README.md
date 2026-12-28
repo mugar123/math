@@ -4,6 +4,8 @@
 
 [Fuentes y precedentes](bibliografia.md) · [Balance de las 33 rondas](historial.md) · [Comparación de objetivos](objetivos.md) · [Prueba propuesta y condiciones de parada](ensayo.md)
 
+**Resultado posterior.** La [primera sesión terminó con cuatro revisiones](../../research/packets/contactos_consecutivos/informe.md). A diferencia de lo previsto en el diseño original, cambiar las longitudes elimina la necesidad de probar uniformidad en varios bloques. La estimación local sigue abierta. Se archiva el ensayo de dos visitas consecutivas. Conservamos debajo el plan que se sometió a aprobación.
+
 ## Qué proponemos decidir
 
 **Mantener $0{,}36$ como meta cuantitativa y dedicar el próximo ensayo a obtener cualquier mejora estricta en $1/e$.** Buscamos una pérdida que sea una fracción positiva del intervalo y que persista cuando el tamaño crezca. No contamos como éxito mejorar un término que acaba en cero.
