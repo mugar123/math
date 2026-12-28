@@ -10,6 +10,8 @@ Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el traba
 
 ## Qué leer primero
 
+**[Propuesta de las dos franjas](docs/propuesta-dos-franjas/README.md) · Pendiente de aprobación.** Los cuatro participantes recomiendan estudiar cómo se reparten las visitas entre las dos mitades de cada bloque. Se ha revisado por escrito la implicación condicional. La estimación que permitiría bajar de $1/e$ sigue abierta.
+
 **[Séptima sesión sobre las visitas con pocas marcas](research/packets/masa_marcas/informe.md).** Localizamos qué visitas pueden contribuir al déficit. Si el coste $M$ es $O(1/\log n)$, basta [contar los sitios ocupados sin pesos](research/packets/masa_marcas/d/traslado.md) para detectar si el déficit tiende a cero. La cota positiva sigue abierta. Los cuatro pares acuerdan cerrar esta vía de recuentos.
 
 **[Sexta sesión sobre los ciclos entre centros](research/packets/ciclos_centros/informe.md).** Si falla la cota positiva de la tercera sesión, casi todas las visitas se pueden agrupar en ciclos que conectan ocho filas distintas. La [comparación de cobertura](research/packets/ciclos_centros/d/informe.md) muestra que pedir esos grupos cuesta una fracción despreciable de las visitas una vez marcadas, con las columnas elegidas allí. Falta excluir que se puedan marcar casi todas. Sigue vigente $1/e$.
