@@ -1,0 +1,11 @@
+seed=81028
+Z/12: m=6 |2B|=6 marks=23 tetrahedra at zero=138 others=168
+Z/21: m=8 |2B|=19 marks=47 tetrahedra at zero=376 others=144
+Z/64: m=6 |2B|=15 marks=26 tetrahedra at zero=156 others=0
+prime=2 Fourier fourth moments=3
+prime=3 Fourier fourth moments=7
+prime=5 Fourier fourth moments=31
+prime=7 Fourier fourth moments=127
+torus grid=11 matched tests=9075 second distance larger=3080
+torus grid=23 matched tests=39675 second distance larger=14168
+torus grid=41 matched tests=126075 second distance larger=45920

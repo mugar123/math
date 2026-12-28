@@ -513,3 +513,14 @@ Para la cuestión de existencia dentro de la familia de rectas, la clasificació
 
 Siguiente paso. Someter a revisión el argumento para rectas en característica arbitraria. Investigar además si la propiedad de que cada celda de un cuadrado latino pertenece al grafo de una sola permutación permite usar cambios de variables simultáneos sin suponer formas algebraicas. El álgebra libre por sí sola puede perder que el conjunto de símbolos tiene un tamaño comparable al de las filas.
 
+
+## 09.02 UTC. Rectas sobre cualquier cuerpo finito
+
+Publicado el [recuento de reflexiones](https://github.com/mugar123/math/commit/67631866f316e0d6833ba98b3c3d41b778438753). El [arbitraje para rectas](review/lines.md) acepta [el argumento local de traslaciones y la conclusión para todos los cuerpos](notes/affine-extensions.md) y [la extensión a característica creciente](notes/affine-high.md). Se precisó cómo elegir versiones conjuntamente medibles de las proyecciones en un grupo compacto variable. Se comprobaron las siete huellas y se reprodujeron ambos verificadores. La [prueba de control en una malla de lado 29](outputs/lines-review.txt) encontró 8640 casos donde imponer el mismo radio para los dos cruces no bastaba. La demostración amplía el segundo radio en una razón que depende de la dimensión y controla el cambio de volumen antes de variar la dimensión.
+
+En un tablero de orden $q$ sobre un cuerpo cualquiera, $O(q)$ símbolos sostenidos cada uno en una recta en coordenadas comunes sólo permiten $o(q^2)$ posiciones. La prueba necesita la prohibición exacta de cruces. La energía de una familia de traslaciones puede ser alta dentro de una fracción despreciable de todas las rectas. En general no se obtiene del lema local una cantidad de rectángulos de orden $q^3$.
+
+Para un cuadrado latino arbitrario, intentar imitar el tetraedro con sus cuatro esquinas como términos de las operaciones del cuadrado tropieza con la identidad entre las dos diagonales. Si se calculan tres de las coordenadas y se resuelve por la cuarta, esta última puede depender de todas las variables. Las aristas de un tetraedro necesitan omitir una cada una. Tampoco basta una afirmación de límite para cruces independientes, dado el ejemplo del [defecto hereditario](team/810/obstruccion/defecto_hereditario.md). Búsquedas adicionales sobre cuadrados latinos, eliminación y conjuntos de engaño en arXiv no han indicado una solución previa del problema completo.
+
+Siguiente paso. Concentrar la búsqueda en cómo usar la prohibición exacta sobre familias pequeñas de permutaciones que comparten imágenes o perfiles. Buscar un análogo del argumento de una pendiente que implique una obstrucción local aun sin estructura de cuerpo. En paralelo estudiar la distribución de las orientaciones y si las estimaciones de energía de las máscaras permiten construir tales familias.
+

@@ -241,6 +241,12 @@ For $k\to\infty$ the [reflection proposition](notes/affine-reflections.md) force
 
 The [twenty-seventh review](review/rotations.md) checks both notes after four clarifications about energy, approximation and normalization. The [author's checks](outputs/affine-extensions.txt) and [independent checks](outputs/rotations-review.txt) include finite fields of even and odd characteristic. These notes have no Lean verification.
 
+## Arbitrary selections on lines over all finite fields
+
+Let $q\to\infty$ through any prime powers. In a partially filled square indexed by $\mathbb F_q\times\mathbb F_q$, suppose each of $O(q)$ symbols is supported on part of an affine line in these common coordinates. The [line theorem](notes/affine-extensions.md) gives $o(q^2)$ occupied cells if every filled rectangle is rainbow. Both the characteristic and the extension degree may grow. Each symbol can use an arbitrary subset of its line.
+
+A local tetrahedron argument rules out large additive energy even among the intercepts at a single slope. The [growing characteristic argument](notes/affine-high.md) handles the remaining invariant frequencies, complementing the [fixed characteristic argument](notes/affine-limits.md). The [twenty-eighth review](review/lines.md) checks both new notes after a clarification about measurable projections. The [author's checks](outputs/affine-high.txt) and [independent checks](outputs/lines-review.txt) include finite Fourier and torus tests. This theorem has no Lean verification. General colour classes need not be supported on lines.
+
 ## Reproduction
 
 Run these commands from this problem directory. The mathematical proof is independent of the experiments.
@@ -278,6 +284,8 @@ Run these commands from this problem directory. The mathematical proof is indepe
 | Check conditional return independently | `python3 -B review/conditional-check.py` | Python 3.10+ with assertions enabled |
 | Check the joint translation law and circle characters | `python3 -B experiments/affine_extensions.py` | Python 3 with assertions enabled |
 | Check rotations and reflections independently | `python3 -B review/rotations-check.py` | Python 3 with assertions enabled |
+| Check the tetrahedra and torus identities | `python3 -B experiments/affine_high.py` | Python 3 with assertions enabled |
+| Check the finite field line argument independently | `python3 -B review/lines-check.py` | Python 3 with assertions enabled |
 | Check the energy estimates independently | `python3 -B review/energy-check.py` | Python 3 with assertions enabled |
 | Repeat the optional numerical theta search | `OPENBLAS_NUM_THREADS=1 python3 -B experiments/permutation_theta.py {2..12}` | Bash, NumPy, SciPy and Clarabel 0.11.1 |
 | Typeset the complete PDF | `python3 paper/build.py` | latexmk, pdfLaTeX with Latin Modern, reportlab and pypdf |

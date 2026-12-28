@@ -1,0 +1,13 @@
+Z/2 x Z/2 subsets=15 zero=224 nonzero=384
+Z/2 x Z/4 subsets=255 zero=22528 nonzero=53248
+Z/3 x Z/3 subsets=511 zero=62208 nonzero=131328
+F4 fourth moments=15
+F4 invariant pairings=12 failures with inverse scale=2
+F4 mixed ranks 0/1/2=48/432/288 failures with plain adjoint=24 corrected pairs=3072
+F9 fourth moments=511
+F9 invariant pairings=72 failures with inverse scale=36
+F9 mixed ranks 0/1/2=648/20736/31104 failures with plain adjoint=432 corrected pairs=472392
+F25 fourth moments=780
+F25 invariant pairings=600 failures with inverse scale=500
+projection pairs=61 pointwise coefficients=44469 outputs past input stage=74
+grid=29 ball sizes=193/373 weighted trials=208440 equal-radius failures=8640
