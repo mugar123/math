@@ -1,7 +1,7 @@
 {
-  "state_version": 169,
+  "state_version": 170,
   "priority_revision": 15,
-  "catalogue_revision": 352,
+  "catalogue_revision": 355,
   "priority_log": [
     {
       "revision": 1,
@@ -5995,6 +5995,66 @@
         "research/packets/segmentos_propios/verificar.py"
       ],
       "status": "open"
+    },
+    {
+      "id": "B-372",
+      "author": "cocientes_sin_excepciones",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Para K_* de B-366 y B-368, C_s y Ĉ_s hasta ahora solo exigen defectos medios tendentes a cero de las densidades b_z(d), permitiendo divisores excepcionales entre los que crecen con M. Trabajar con los mismos intervalos y una sola traslación. Fijar primero un entero J≥1 y un objetivo λ<K_*.",
+      "question": "¿Se puede exigir una cota por abajo para cada uno de los d≤M^s con Ω(d)≤J y para todas las potencias de un primo, sin excepciones y con s positivo fijo dependiente de J y λ? ¿Daría una condición nueva si se alcanzase 1/e?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Tomar diferencias de Möbius de los recuentos en d para obtener un presupuesto cuadrático global sin pesos por Parseval en el traslado. Separar las frecuencias cuyo denominador residual supera un límite fijo. En la parte finita usar optimalidad de densidad sobre cada progresión de paso pequeño, variables independientes por primo, elección adaptativa de las más influyentes y lema local. Para cada primo ensayar una reparación directa hasta el mayor exponente.",
+      "falsification": "Los malos sucesos compartirían todos los primos de la criba. Demostrar primero una aproximación simultánea que respete el grafo de dependencia. El número de primos fijos ha de poder crecer sin que se anule la probabilidad de evitar todos los sucesos. Evitar el círculo entre el umbral de truncación de la criba y el coste de la elección favorable. Un defecto cuadrático medio no implica un mínimo. No asimilar el criterio mejorado a una cota superior ya demostrada.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/cocientes_simultaneos/alcance.md": "7b21165a98a6b1837def264e2daa8b265a17adf5c96e69f0d70d5ac216ec3f5f",
+        "research/packets/cocientes_simultaneos/informe.md": "99c4d2b209f6000e6b7974cb5d32ed64882d04234b594903712254c1585df2d0",
+        "research/reviews/lectura_cocientes368/informe.md": "a1e386f278ca845237a1c317fe8a79e6974448d9206cdaad8695e84e1fb36052",
+        "research/packets/cola_logaritmica/alcance.md": "d5aee19452b6f84ab06650268ccf6cb45cbb627d293ffb17931a139c47db7d9a",
+        "research/packets/cola_logaritmica/informe.md": "77cfa1636031b49c120a0b6b36430dc046ab986db8b065874f670939823527fc",
+        "research/packets/primos_cofactores/alcance.md": "8b1004efa1e5018c8d96f5d26928978358e20dc3f75e95ef5d95bf520177a8e3",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02"
+      },
+      "existing_checks": [
+        "research/packets/cocientes_simultaneos/verificar.py",
+        "research/packets/cola_logaritmica/verificar.py",
+        "research/packets/primos_cofactores/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "B-373",
+      "author": "terceros_segmentos",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Supóngase la unión escasa de B-365 y úsese el grafo A de segmentos con factores primos distintos. Si dos segmentos primarios de una arista se encuentran, sus terceros segmentos comunes con tres sitios distintos se limitan a O(M^0.0011) etiquetas. En la selección A el primo del determinante no se repite por etiqueta.",
+      "question": "¿Cuántas etiquetas comunes de dos segmentos que se cortan se pueden forzar? ¿Proporcionan los determinantes y los contactos de los grupos de B-365 otra incompatibilidad al usar terceros segmentos, varios niveles de la misma etiqueta o ciclos de segmentos?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Ensayar §12.2 y el paso siguiente del dictamen. Estudiar simultáneamente las dos primeras divisibilidades y el coste de la tercera, conservando el índice real en la progresión original. Si no basta, probar una cuenta de caminos y de ciclos cortos forzados o de terceros contactos en las otras dos direcciones y buscar incompatibilidad modular con los factores distintos.",
+      "falsification": "No se puede asumir distribución aleatoria o ingenua de los índices y de los primos de las terceras etiquetas, ni confundir una fila con un segmento. Un grafo abstracto puede ser bipartito. Comprobar qué sobrevive al elegir los dos parámetros comunes y el dominio del rango. Separar las reuniones en un único sitio de las intersecciones en lugares diferentes. Una estimación ejemplar debe usar clases reales y no solo un grafo.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/segmentos_propios/alcance.md": "bb9665c5c5a24d4cc8b68da5da4d96a9e9acf47a53a1f8b0f77fe1bd7aeb2ae5",
+        "research/packets/segmentos_propios/informe.md": "10dc5bbe2cdc5edcdcee9f4313cc4a1dc9458b69d9fb8b94b9497a25b95ee658",
+        "research/reviews/lectura_segmentos365/informe.md": "ddef5eef29e11882591b92e2466ab7802831ebc4c0ab867f1808f354e2d3d34d",
+        "research/packets/arcos_incidencias/alcance.md": "185a8a83d6d7ec806df5d82aff7d6b6bd12777f7c5054e6f4067773e6abd8196",
+        "research/packets/arcos_incidencias/informe.md": "9f9d13f9b5b21eea4dd42da558d72de15afa34a5b217c54f0a641da728d82661",
+        "research/packets/rango_sin_segmentos/alcance.md": "76a8c49d69912f32fd5ddc974f94a6840ded26e56294f9216cae4aa8c84d9c4f",
+        "research/packets/anclas_rigidas/alcance.md": "57da175473a4836da81c2b8e852c6131c5188363a77c0abae393374008e4071c",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02"
+      },
+      "existing_checks": [
+        "research/packets/segmentos_propios/verificar.py",
+        "research/packets/arcos_incidencias/verificar.py",
+        "research/packets/rango_sin_segmentos/verificar.py",
+        "research/packets/anclas_rigidas/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
@@ -6010,20 +6070,6 @@
         "state_version": 164,
         "priority_revision": 15,
         "catalogue_revision": 347
-      }
-    },
-    {
-      "id": "B-365",
-      "role": "reviewer",
-      "key": "3aea636a3b3fee9693a50051bccc3b17d77521d770e5faf4811d3a1e264c0117",
-      "worker": "lectura_segmentos365",
-      "assigned": "2026-12-28T08:38:20+00:00",
-      "base": "4501007e680d27c6d070815bc4676b4b7b1e6bb6",
-      "head": "4501007e680d27c6d070815bc4676b4b7b1e6bb6",
-      "versions": {
-        "state_version": 166,
-        "priority_revision": 15,
-        "catalogue_revision": 350
       }
     },
     {
@@ -6052,6 +6098,20 @@
         "state_version": 168,
         "priority_revision": 15,
         "catalogue_revision": 352
+      }
+    },
+    {
+      "id": "B-373",
+      "role": "producer",
+      "key": "c588539096af0e520cc3dc24bd9abc6497c004dc2ae88ecd0a84a3e2488ee2c0",
+      "worker": "terceros_segmentos",
+      "assigned": "2026-12-28T09:05:45+00:00",
+      "base": "5c0167db11da6a3246f19b319959dc950a832c21",
+      "head": "5c0167db11da6a3246f19b319959dc950a832c21",
+      "versions": {
+        "state_version": 170,
+        "priority_revision": 15,
+        "catalogue_revision": 354
       }
     }
   ],
@@ -14739,6 +14799,48 @@
         "research/reviews/lectura_menores364/control.py": "899fa5c1ab87cbeaa8051fb9ac2167ef139c6949b68c21dd1357a41f66319b49"
       },
       "next": "Dictamen favorable al argumento en §§1–8 incluidas las fórmulas intercaladas, y a (R1)–(R3) del anexo A de B-360. (23) abierto y (24) condicional. §9 trata ensayos y propuestas."
+    },
+    {
+      "id": "B-365",
+      "role": "reviewer",
+      "key": "3aea636a3b3fee9693a50051bccc3b17d77521d770e5faf4811d3a1e264c0117",
+      "worker": "lectura_segmentos365",
+      "assigned": "2026-12-28T08:38:20+00:00",
+      "base": "4501007e680d27c6d070815bc4676b4b7b1e6bb6",
+      "head": "4501007e680d27c6d070815bc4676b4b7b1e6bb6",
+      "versions": {
+        "state_version": 166,
+        "priority_revision": 15,
+        "catalogue_revision": 350
+      },
+      "finished": "2026-12-28T09:04:19+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_segmentos365/informe.md": "ddef5eef29e11882591b92e2466ab7802831ebc4c0ab867f1808f354e2d3d34d",
+        "research/reviews/lectura_segmentos365/control.py": "7867f714618db6dba76072b1ac8d68e7b400cd2e9828e7d2ea39fd6add8b6e74"
+      },
+      "next": "Favorable a los dominios en §§1.1–1.2 y al anexo A de la lectura de B-359. En §11.6 la estimación directa o(L_*M) basta para el resultado principal. Se deja aparte la poda alternativa del dictamen para una versión con o(M). La obstrucción de multiplicidad es condicional."
+    },
+    {
+      "id": "B-372",
+      "role": "producer",
+      "key": "b6de64c19e5f56bab44924cb9fac3c482fdf4bf348da1a4aa09d8b7bee4802b4",
+      "worker": "cocientes_sin_excepciones",
+      "assigned": "2026-12-28T09:03:54+00:00",
+      "base": "b21ca0c008fecb3d661a82652a9d1633f2b9d25f",
+      "head": "b21ca0c008fecb3d661a82652a9d1633f2b9d25f",
+      "versions": {
+        "state_version": 169,
+        "priority_revision": 15,
+        "catalogue_revision": 353
+      },
+      "finished": "2026-12-28T09:21:01+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/cocientes_sin_excepciones/informe.md": "a98e42c83a8438d3fb62dbe3545795dd0b4d852be10ab73fb36a95781b5e8c48",
+        "research/packets/cocientes_sin_excepciones/verificar.py": "06ce9d6f72a959bd625e7c477e20d8494beb9ec5612e82819f93917b45f72aef"
+      },
+      "next": "Revisar B-372 §§1–12, en particular la suma espectral sin pesos, el lema maximal, la elección con cargas, el paso a los primos largos, los criterios de B-367 y los ejemplos reales de §11.2."
     }
   ]
 }

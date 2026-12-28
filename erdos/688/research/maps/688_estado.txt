@@ -1,4 +1,4 @@
-Mapa local de 341 afirmaciones y objetivos. Fuente en 688_map.tsv.
+Mapa local de 342 afirmaciones y objetivos. Fuente en 688_map.tsv.
 Las hipótesis de cada fuente prevalecen sobre el resumen. Una flecha indica dependencias.
 
 [general]
@@ -380,6 +380,7 @@ VZI  lean  ← VYZ,VZA  research/packets/divisor_fijo_lean/alcance.md
 VZJ  reviewed  ← VYZ,VZA  research/packets/cola_logaritmica/alcance.md
 VZK  reviewed  ← VZH,VZJ  research/packets/cocientes_simultaneos/alcance.md
 VZL  reviewed  ← VZE,VZA  research/packets/menores_centrales/alcance.md
+VZM  reviewed  ← VZC,VZF,VYX  research/packets/segmentos_propios/alcance.md
 
 [certificados]
 VXK  reviewed  ← -  research/packets/tabla_fija/alcance.md

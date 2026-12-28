@@ -1,6 +1,6 @@
 # Estado matemático del problema 688
 
-**Versión 169 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
+**Versión 170 · 28 de diciembre de 2026.** Ambas preguntas siguen abiertas. La mejor cota general de primer orden verificada aquí es $\limsup \varepsilon_n\le 1/e=0{,}36787944\ldots$. No hemos probado $0{,}36$.
 
 ## Enunciado que manda
 
@@ -41,6 +41,7 @@ Dado un entero $n\ge 2$, para cada primo $n^c<p\le n$ se elige una clase módulo
 | Formalizado con hipótesis | [B-341](../research/packets/septima_lean/alcance.md) deduce de `Cubes` más de seis huecos por millón al corte $0{,}35999$ y $\limsup\varepsilon_n\le0{,}35999$. Falta probar `Cubes`. |
 | Formalizado con hipótesis | [B-356](../research/packets/umbral_general_lean/alcance.md) parte de $0<\delta\le F_{a,b}$. Si $a>(1-\delta)/(e-1)$ deduce una mejora estricta en $1/e$. La premisa en las franjas pertinentes sigue abierta. |
 | Formalizado con hipótesis | [B-363](../research/packets/divisor_fijo_lean/alcance.md) prueba la identidad exacta mediante el divisor fijo y reduce la mejora a una minoración uniforme para un solo cardinal $\lfloor tM\rfloor$. |
+| Revisión matemática escrita | [B-365](../research/packets/segmentos_propios/alcance.md) conserva una proporción de los encuentros a escalas propias y acota el rango por grupos con incidencias auxiliares. |
 | Revisión matemática escrita | [B-364](../research/packets/menores_centrales/alcance.md) separa las cancelaciones de los menores y prueba la estimación (2) para los primeros $\lceil M^{9/50}\rceil$ cocientes tras una ampliación común. |
 | Revisión matemática escrita | [B-368](../research/packets/cocientes_simultaneos/alcance.md) fuerza densidades altas para muchos cocientes de un mismo intervalo si se alcanza $1/e$. |
 | Revisión matemática escrita | [B-366](../research/packets/cola_logaritmica/alcance.md) identifica el límite para conjuntos pequeños y descarta el primer criterio del divisor fijo para $0<t\le9/40$ mediante clases genuinas. |
@@ -536,3 +537,5 @@ El [mapa de resultados](../research/maps/688_map.tsv) permite encontrar los ante
 * **v168.** [B-368](../research/packets/cocientes_simultaneos/alcance.md) prueba (1)–(20), incluido el límite de los dos coeficientes simultáneos y la separación condicional del §7.2. No se conoce una cota superior suficiente para estos coeficientes. [Dictamen](../research/reviews/lectura_cocientes368/informe.md).
 
 * **v169.** [B-364](../research/packets/menores_centrales/alcance.md) prueba (1)–(29) y confirma (R1)–(R3) del anexo A de la lectura de B-360. La cota uniforme de (23) sigue abierta. [Dictamen](../research/reviews/lectura_menores364/informe.md).
+
+* **v170.** [B-365](../research/packets/segmentos_propios/alcance.md) valida §§1.1–1.2 y el anexo A de la lectura de B-359. En §11.6 se usa $o(L_*M)$ y la poda adicional queda aparte. Falta excluir una unión escasa. [Dictamen](../research/reviews/lectura_segmentos365/informe.md).
