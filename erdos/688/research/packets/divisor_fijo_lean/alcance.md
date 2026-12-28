@@ -1,0 +1,9 @@
+# B-363 · Cobertura mínima, divisor fijo y un tamaño de conjunto
+
+**28 de diciembre de 2026.** Aceptados los §§1–7 y (1)–(7) del [informe](informe.md). Los nueve módulos se comprobaron con [reproducción del núcleo](../../lean/9-divisor.log). Otro agente reconstruyó primero los [enunciados](../../statement_checks/lectura32/lectura.md) y después emitió el [dictamen](../../reviews/lectura_fijo363/informe.md). Las [178 huellas](../../statement_checks/lectura32/revision.sha256) identifican el material revisado con el cierre de importaciones locales.
+
+Para $I=[1,M]\cap\mathbb Z$ y $T\subseteq I$ sea $N(T)$ el máximo divisor común positivo de todos los valores enteros de $\prod_{x\in T}(z-x)$. El [mínimo de la unión](../../../FixedCost.lean) sobre las clases de restos de una franja es el mínimo, para $S\subseteq I$, de $|S|+\sum_p v_p N(I\setminus S)$, con $p$ en esa franja. Se obtiene una [equivalencia](../../../FixedCriterion.lean) para la densidad de la unión. El divisor $N(T)$ [divide](../../../FixedFactorial.lean) a $|T|!$.
+
+Para mejorar $1/e$ basta un solo $0<t<1$ con una minoración de $\log N(T)$ por $\gamma M\log M$ para todos los $T$ de cardinal $\lfloor tM\rfloor$ y todo $M$ suficientemente grande, donde $\gamma>t^2/(e-1)$. Para $t=6/7$ y $\gamma>4/7$ se obtiene incluso el corte estricto $0.359986$. [FixedSlice.lean](../../../FixedSlice.lean) prueba las dos implicaciones. Sigue pendiente encontrar un $t$ y demostrar la minoración uniforme con el margen requerido.
+
+El ensayo auxiliar de §6 enumeraba $T$ y consultaba el primer coste para $S=\varnothing$, cuando correspondía el último. Se corrigió el [verificador](verificar.py), se añadió una prueba que detecta el índice invertido y se precisó su primer fallo en $M=4$ con $p=2$. El lector reprodujo la corrección. La objeción original queda registrada en el dictamen. Ninguna declaración de Lean dependía de ese ensayo.

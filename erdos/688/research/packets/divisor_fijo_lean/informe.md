@@ -104,12 +104,12 @@ Elaboré los módulos en orden de dependencia y después reproduje cada uno con 
 El [contraste entero](verificar.py) usa exclusivamente la biblioteca estándar de Python. Para calcular el divisor fijo de un polinomio de grado $d$ bastan $d+1$ argumentos consecutivos. La diferencia de orden $d+1$ se anula y expresa cada evaluación siguiente o anterior como combinación entera de las demás en esa ventana. Esto justifica el algoritmo finito. La definición de Lean cuantifica directamente sobre todos los enteros.
 
 ~~~text
-CONTROL_OK [8191, 46549, 4294, 30693, 78] [138, 10579, 48, 48] 1/20000 [8191, 5652, 75, 5577]
-VIOLATION: igualdad, corte, extremo, margen, grado
+CONTROL_OK [8191, 46549, 4294, 30693, 78] [138, 10579, 48, 48, 44] 1/20000 [8191, 5652, 75, 5577]
+VIOLATION: igualdad, corte, extremo, vacío, margen, grado
 ~~~
 
 * Para $0\le M\le12$ se verifican 8.191 conjuntos, con dos ventanas de evaluación, y 46.549 contrastes de valuaciones. En 4.294 la desigualdad de (2) es estricta. Se verifica la igualdad en las 30.693 comparaciones con $p^2>M$. En 78 de ellas hay alguna clase con al menos $p$ raíces.
-* Se comparan los dos mínimos de (4) en 138 franjas de primos consecutivos, también vacías, y 10.579 asignaciones. En las 48 franjas que empiezan en un primo pequeño el conjunto vacío de puntos iniciales no minimiza el coste. La afirmación se refiere solo a estos ejemplos.
+* Se comparan los dos mínimos de (4) en 138 franjas de primos consecutivos, también vacías, y 10.579 asignaciones. En las 48 franjas que empiezan en un primo pequeño el conjunto vacío de puntos iniciales no minimiza el coste. La comprobación se refiere solo a estos ejemplos. El dictamen independiente encontró que la primera versión del control usaba el índice de $S=I$ en lugar de $S=\varnothing$. En la corrección del 28 de diciembre, el coste en `costs[-1]` se contrasta con la suma de las valuaciones de $M!$. En 44 de las 48 franjas difiere de `costs[0]`. Una sexta perturbación recupera el índice erróneo y el control la detecta por primera vez en $M=4$ con el primo 2, donde el coste correcto es 3 y el erróneo es 4. La corrección no cambia las declaraciones de Lean.
 * Para la cota desplazada el programa usa $\sum_{j=0}^9 1/j!<e<11/4$. La cota superior se obtiene, por ejemplo, sumando hasta el término de índice tres y acotando el resto por $(1/24)/(1-1/5)$. Con $\gamma=3/4+1/10000$ la mitad de la holgura en el corolario de [FixedTotal](../../../FixedTotal.lean) es $1/20000$.
 * El último vector cuenta 8.191 pruebas de (6) con signo y 5.652 casos donde se puede extraer el subconjunto exacto de los huecos. En 75 el tamaño es cero y en 5.577 el tamaño es positivo y la franja tiene primos. La negativa impone la igualdad universal en (2), altera por separado los extremos de la franja, quita el margen en el logaritmo y reduce el grado del factorial en una unidad.
 
@@ -133,5 +133,5 @@ a46d5da4956b144c0a62381b9676ecabc7e03ab46f5c44f9a1cb29165b2f7043  FixedCriterion
 2030bd9a1e01c50507dd48d649611856f5788efd8b770aaf686208264202dc72  FixedHead.lean
 5b0bd49940916c677682cb571236595942f1156e144b7e4c45fbf5e2c5ea6fcf  FixedTotal.lean
 ee6074a736e4ce0d4a34bfbf1760faa26c0eca90ff4e143e4891bdf656e5df4d  FixedSlice.lean
-06fb57031cda0a09b065622a5d60034c229b224f2bc13f19aa987e2d034abd55  research/packets/divisor_fijo_lean/verificar.py
+a98de3e5d7b79cfd9d51d3fc816e521fb41922180d872c02d28a1fcfc1bff4fa  research/packets/divisor_fijo_lean/verificar.py
 ~~~

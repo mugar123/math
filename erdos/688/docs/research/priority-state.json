@@ -1,7 +1,7 @@
 {
-  "state_version": 164,
+  "state_version": 166,
   "priority_revision": 15,
-  "catalogue_revision": 345,
+  "catalogue_revision": 350,
   "priority_log": [
     {
       "revision": 1,
@@ -5818,7 +5818,7 @@
         "research/packets/rectas_digitos/verificar.py",
         "research/packets/anclas_rigidas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-366",
@@ -5845,7 +5845,7 @@
         "research/packets/umbral_general_lean/verificar.py",
         "research/packets/union_escalas/verificar.py"
       ],
-      "status": "open"
+      "status": "completed"
     },
     {
       "id": "B-367",
@@ -5903,49 +5903,94 @@
         "research/packets/franjadiv/verificar.py"
       ],
       "status": "completed"
+    },
+    {
+      "id": "B-369",
+      "author": "tuplas_lean",
+      "family": "concentración",
+      "weight": 10,
+      "domain": "Sea M la longitud de una fila, R cualquier conjunto de sitios libres de una clase por primo M^(3/5)<p≤M. Todo conjunto admisible omite una clase para cada primo. La pregunta sobre el diámetro del #1204 implica una cota eventual de su cardinal por C M/log M para cada C>1.",
+      "question": "¿Puede probarse en Lean, sin introducir como hipótesis una estimación de cribado, que si eventualmente todo conjunto admisible tiene cardinal a lo sumo 1,02 M/log M, entonces el límite superior de ε_n es estrictamente inferior a 1/e?",
+      "effect": "Forzar una pérdida de proporción fija en una banda por encima de 1/e o excluir la existencia de una sucesión de casi coberturas en el corte crítico. En cualquiera de los dos casos verificar la deducción de un margen constante.",
+      "first": "Usar un traslado uniforme, cribar juntos los primos medios y elegir una clase poco poblada para los pequeños. En vez de Dickman usar una minoración cuadrática en log d/log M. Demostrar por una recurrencia en d y en el conjunto de primos permitidos que la penalización geométrica para el cofactor se compensa exactamente con el producto de supervivencia. Normalizar con la primera estimación de Mertens y el teorema de los números primos del proyecto.",
+      "falsification": "Cada coeficiente debe salir de Lean, incluso al pasar simultáneamente por todos los cofactores, sin introducir axiomas ni hipótesis de densidad auxiliares. Distinguir la existencia del traslado y la eliminación de las clases pequeñas. Precisar qué versión de la conjetura de tuplas se necesita.",
+      "stop": "Obtener un margen fijo o un lema que elimine una hipótesis crucial. Si no se alcanza, identificar el primer fallo con prueba o construcción discriminante. No basta mejorar cotas que tienden a cero ni postular de nuevo la meta.",
+      "sources": {
+        "docs/research/bottleneck-brief.md": "fe03cf316caaf801e385c9e079b7fa97214e423628971af3127818d4a83ab194",
+        "research/packets/primos_cofactores/informe.md": "a14b16fe087b9d08ee23eed6d2212e370516eadd24ff7bc9ae6c007f865c4af7",
+        "research/packets/umbral_general_lean/alcance.md": "3a316219cf59d7a26e742a7ac34d1e928737d6971fa40c40f72177685d161c02",
+        "research/packets/umbral_general_lean/informe.md": "b1c4d1a5b3f5a513b3428a7fafaa1efe5154c32e717b6b1a4260cf0732367e30",
+        "RowFraction.lean": "d5768c053f28afaf5c854318f354918aaf8992559b310890ff25129370d9304d",
+        "RowFractionBands.lean": "9109cdd5893aa03419186717f94dd08df71e117c33f649578edea7334e8f5b7b",
+        "Bands.lean": "8ae0a659fb62648b659794a73f9b72e959bd9439eed7545de294c5b72a847c8b",
+        "MassLower.lean": "3ee8d27879047614bd5f191e4aa58346ff9d4139827d836ce8d011a382fa3585",
+        "Capacity.lean": "51837bdb6752636882ea09e4b073e8abe127f3a1dccf9def8b34abcb2644b590",
+        "PrimeMass.lean": "389d4c65acec0f02af72b5dc96e4b6cf5a5852fb725441ba04e6406e7ca812ef",
+        "PrimeMassFactorial.lean": "b958e10caf32d35af34078abb49bb2eb1ef2a890f5e0099ed91417d737498815",
+        "RealBridge.lean": "61cd6b4934c42a2d6a4464ef6186a432e8ce52fd1655e48dc180771f2c486bcc"
+      },
+      "existing_checks": [
+        "research/packets/primos_cofactores/verificar.py",
+        "research/packets/umbral_general_lean/verificar.py"
+      ],
+      "status": "open"
     }
   ],
   "claims": [
     {
-      "id": "B-366",
+      "id": "B-369",
       "role": "producer",
-      "key": "a2c4e073d6219553af4150eea6de523119013de733a535e3856769f5fd621b4c",
-      "worker": "cola_logaritmica",
-      "assigned": "2026-12-28T07:13:32+00:00",
-      "base": "e99fd0834673d38fc701e61c9adde5b017b0ea73",
-      "head": "e99fd0834673d38fc701e61c9adde5b017b0ea73",
-      "versions": {
-        "state_version": 162,
-        "priority_revision": 15,
-        "catalogue_revision": 339
-      }
-    },
-    {
-      "id": "B-365",
-      "role": "producer",
-      "key": "3aea636a3b3fee9693a50051bccc3b17d77521d770e5faf4811d3a1e264c0117",
-      "worker": "segmentos_propios",
-      "assigned": "2026-12-28T07:17:30+00:00",
-      "base": "07c31e1e9e18f8ec8234eac4941c10751983912b",
-      "head": "07c31e1e9e18f8ec8234eac4941c10751983912b",
-      "versions": {
-        "state_version": 163,
-        "priority_revision": 15,
-        "catalogue_revision": 340
-      }
-    },
-    {
-      "id": "B-363",
-      "role": "reviewer",
-      "key": "b7aaffd3f63ee5356a2eb7f3041e03464909d0d68576856a594eaec31a54d28a",
-      "worker": "lectura_fijo363",
-      "assigned": "2026-12-28T07:53:44+00:00",
-      "base": "24dacd6219c011b92f2abe2c123434f6e93cbb29",
-      "head": "24dacd6219c011b92f2abe2c123434f6e93cbb29",
+      "key": "b71e9c58ee9510f515f9bab8ee8e94ba06e28af5ff05e48b343ae3b8844f117d",
+      "worker": "tuplas_lean",
+      "assigned": "2026-12-28T08:11:24+00:00",
+      "base": "e14be0d5f659826c8cf14ba55e3c81ed70f05ceb",
+      "head": "e14be0d5f659826c8cf14ba55e3c81ed70f05ceb",
       "versions": {
         "state_version": 164,
         "priority_revision": 15,
-        "catalogue_revision": 343
+        "catalogue_revision": 347
+      }
+    },
+    {
+      "id": "B-366",
+      "role": "reviewer",
+      "key": "a2c4e073d6219553af4150eea6de523119013de733a535e3856769f5fd621b4c",
+      "worker": "lectura_coste366",
+      "assigned": "2026-12-28T08:15:00+00:00",
+      "base": "3b66c143cfb2fb90f07b13f2d4bfadf7cc9a8291",
+      "head": "3b66c143cfb2fb90f07b13f2d4bfadf7cc9a8291",
+      "versions": {
+        "state_version": 164,
+        "priority_revision": 15,
+        "catalogue_revision": 347
+      }
+    },
+    {
+      "id": "B-368",
+      "role": "reviewer",
+      "key": "bb2f8befd430c2ae5ccbe6f80519c882335adb6b601c4e210af3bb1e5363131f",
+      "worker": "lectura_cocientes368",
+      "assigned": "2026-12-28T08:24:16+00:00",
+      "base": "c29dc1d6ac333611dc13920d9e6b4b01f064f4f7",
+      "head": "c29dc1d6ac333611dc13920d9e6b4b01f064f4f7",
+      "versions": {
+        "state_version": 164,
+        "priority_revision": 15,
+        "catalogue_revision": 350
+      }
+    },
+    {
+      "id": "B-364",
+      "role": "reviewer",
+      "key": "b30f1413f7b5f7dcb52f8d758bdec84df673fcec55f771180e3ac6068ab955c0",
+      "worker": "lectura_menores364",
+      "assigned": "2026-12-28T08:27:31+00:00",
+      "base": "5cdbe6a310157ce1daf942f438b3229a31d7786f",
+      "head": "5cdbe6a310157ce1daf942f438b3229a31d7786f",
+      "versions": {
+        "state_version": 165,
+        "priority_revision": 15,
+        "catalogue_revision": 350
       }
     }
   ],
@@ -14398,8 +14443,8 @@
       "finished": "2026-12-28T07:33:39+00:00",
       "outcome": "completed",
       "evidence": {
-        "research/packets/divisor_fijo_lean/informe.md": "726488274811cda7afe55390aefaf71f46a2a411b5bcf25970046d60e2877ffb",
-        "research/packets/divisor_fijo_lean/verificar.py": "06fb57031cda0a09b065622a5d60034c229b224f2bc13f19aa987e2d034abd55",
+        "research/packets/divisor_fijo_lean/informe.md": "809c523d4fc1d625ec18751ce2a3acc56bcf665c56022f2f695dd278268022b4",
+        "research/packets/divisor_fijo_lean/verificar.py": "a98de3e5d7b79cfd9d51d3fc816e521fb41922180d872c02d28a1fcfc1bff4fa",
         "FixedDivisor.lean": "9b213b3873dc4092eb4b6245f811b08617fa7df35c3f75611cecac0723bbc701",
         "FixedLift.lean": "6ae0d46885fe6da54121288da4513fd2eb45e18dcb1fccde7c687f3dce238e0e",
         "FixedCost.lean": "875435c4377f071d435082710caa69b4133e1cc29a88b312feb918cc4e7f417d",
@@ -14410,7 +14455,18 @@
         "FixedTotal.lean": "5b0bd49940916c677682cb571236595942f1156e144b7e4c45fbf5e2c5ea6fcf",
         "FixedSlice.lean": "ee6074a736e4ce0d4a34bfbf1760faa26c0eca90ff4e143e4891bdf656e5df4d"
       },
-      "next": "Revisión independiente de 9 módulos, 51 declaraciones y §§1–7 de B-363. Leer tipos y premisas antes de conocer el informe. Comprobar valuaciones nulas, clases libres, primos pequeños, extremos de bandas, transferencia al supremo y el umbral t²/(e−1) para cardinal exacto. No se prueba la cota uniforme de Slice."
+      "next": "Revisión independiente de 9 módulos, 51 declaraciones y §§1–7 de B-363. Leer tipos y premisas antes de conocer el informe. Comprobar valuaciones nulas, clases libres, primos pequeños, extremos de bandas, transferencia al supremo y el umbral t²/(e−1) para cardinal exacto. No se prueba la cota uniforme de Slice.",
+      "correction": {
+        "before": {
+          "research/packets/divisor_fijo_lean/informe.md": "726488274811cda7afe55390aefaf71f46a2a411b5bcf25970046d60e2877ffb",
+          "research/packets/divisor_fijo_lean/verificar.py": "06fb57031cda0a09b065622a5d60034c229b224f2bc13f19aa987e2d034abd55"
+        },
+        "review": "979620748d9ef62da2194e66e34a08c82070e471",
+        "reason": "La enumeración usa raíces T. Para S vacío corresponde su último término. Se añade una falsación con el otro extremo y se repiten las pruebas. Se precisa que el primer ensayo de la inversión usa M=4 porque se exige p²≤M.",
+        "intermediate": {
+          "research/packets/divisor_fijo_lean/informe.md": "52bf951e0e710eab7d71104bbcca6e4992e5db4a5c8246c7c9f3d66de397d6b3"
+        }
+      }
     },
     {
       "id": "B-367",
@@ -14474,6 +14530,91 @@
         "research/packets/cocientes_simultaneos/verificar.py": "12dad0d3bd88af78b4c35d1add838ca8332b6ee5547fbb190d697fca823ea140"
       },
       "next": "Revisión independiente de §§1–9 y (1)–(20). Comprobar la selección al aumentar la densidad, inclusión y exclusión con Fourier uniforme, gran criba en los módulos compuestos, varianza condicional al levantar, extensión a cocientes largos, distinción frente a Granville y límite de las dos constantes. Contrastar la dependencia de B-367 sin usarlo como premisa aceptada si continúa pendiente."
+    },
+    {
+      "id": "B-366",
+      "role": "producer",
+      "key": "a2c4e073d6219553af4150eea6de523119013de733a535e3856769f5fd621b4c",
+      "worker": "cola_logaritmica",
+      "assigned": "2026-12-28T07:13:32+00:00",
+      "base": "e99fd0834673d38fc701e61c9adde5b017b0ea73",
+      "head": "e99fd0834673d38fc701e61c9adde5b017b0ea73",
+      "versions": {
+        "state_version": 162,
+        "priority_revision": 15,
+        "catalogue_revision": 339
+      },
+      "finished": "2026-12-28T08:08:29+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/cola_logaritmica/informe.md": "77cfa1636031b49c120a0b6b36430dc046ab986db8b065874f670939823527fc",
+        "research/packets/cola_logaritmica/verificar.py": "9fc73a424070613164dc0e649f6488f4f18dc93755b07b87a3832a05af1401ba"
+      },
+      "next": "Revisión independiente de B-366 §§1–11, en particular el cuadrado de criba, el ejemplo de clases auténticas, las relajaciones con enteros y la identificación de la constante límite. Separar las afirmaciones que no se hayan revisado íntegramente. Se retiró una línea en blanco al final del informe al integrarlo."
+    },
+    {
+      "id": "B-365",
+      "role": "producer",
+      "key": "3aea636a3b3fee9693a50051bccc3b17d77521d770e5faf4811d3a1e264c0117",
+      "worker": "segmentos_propios",
+      "assigned": "2026-12-28T07:17:30+00:00",
+      "base": "07c31e1e9e18f8ec8234eac4941c10751983912b",
+      "head": "07c31e1e9e18f8ec8234eac4941c10751983912b",
+      "versions": {
+        "state_version": 163,
+        "priority_revision": 15,
+        "catalogue_revision": 340
+      },
+      "finished": "2026-12-28T08:22:59+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/packets/segmentos_propios/informe.md": "10dc5bbe2cdc5edcdcee9f4313cc4a1dc9458b69d9fb8b94b9497a25b95ee658",
+        "research/packets/segmentos_propios/verificar.py": "7c05b7d0efa76fd843c999c1d5c75694967c359b98a1bec2d77987c853ce7270"
+      },
+      "next": "Revisión independiente de B-365, con atención al enlace con B-359, el coste del rango y los cuantificadores de la multiplicidad. Separar las afirmaciones no revisadas por completo y la parte condicional."
+    },
+    {
+      "id": "B-367",
+      "role": "reviewer",
+      "key": "9cf0ce89780f2c32a54b229066b318c2aa29c8dd83c075cc9a4e306615f9a201",
+      "worker": "lectura_tuplas367",
+      "assigned": "2026-12-28T08:07:44+00:00",
+      "base": "149a885b540e857a379621cdc7a90957a3275ee6",
+      "head": "149a885b540e857a379621cdc7a90957a3275ee6",
+      "versions": {
+        "state_version": 164,
+        "priority_revision": 15,
+        "catalogue_revision": 345
+      },
+      "finished": "2026-12-28T08:25:16+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_tuplas367/informe.md": "e93d1cb9cc891eb0a5fa1c0156673377b7c2b20f6948f35814bdc69facacb625",
+        "research/reviews/lectura_tuplas367/control.py": "52bc58004ea32a9c3744c2b25ededefa3000a48cc1832fdf1f8d714ff1f66492"
+      },
+      "next": "Favorable a B-367 §§1–8 y (1)–(16) como prueba escrita. Revisión del promedio común, certificados independientes y cardinal exacto. El anexo del revisor sigue pendiente y no se usa en el dictamen. No se resuelve la hipótesis del #1204."
+    },
+    {
+      "id": "B-363",
+      "role": "reviewer",
+      "key": "b7aaffd3f63ee5356a2eb7f3041e03464909d0d68576856a594eaec31a54d28a",
+      "worker": "lectura_fijo363",
+      "assigned": "2026-12-28T07:53:44+00:00",
+      "base": "24dacd6219c011b92f2abe2c123434f6e93cbb29",
+      "head": "24dacd6219c011b92f2abe2c123434f6e93cbb29",
+      "versions": {
+        "state_version": 164,
+        "priority_revision": 15,
+        "catalogue_revision": 343
+      },
+      "finished": "2026-12-28T08:28:00+00:00",
+      "outcome": "completed",
+      "evidence": {
+        "research/reviews/lectura_fijo363/informe.md": "3ddade191126d7920c0628bc145d69cbe19667bb38e04b0d139e390d0087f887",
+        "research/reviews/lectura_fijo363/control.py": "26c1a03508a99f5683562c3c42be0968e8bf0b5a876617cd538ba2c89570b784",
+        "research/statement_checks/lectura32/lectura.md": "53ccee24d3bf45dfbce44eb228a45d917820d30e09233c7b420ce8cab17255ac"
+      },
+      "next": "Favorable a los tipos, pruebas y enunciados de B-363. Comprobada por separado la corrección del ensayo de S vacío en §6 con M=4, donde la inversión daría 4 en lugar de 3. No se demuestra la hipótesis uniforme sobre el divisor fijo."
     }
   ]
 }

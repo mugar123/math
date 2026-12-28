@@ -31,7 +31,7 @@ El [argumento](FixedCost.lean) usa que cada evaluación tiene al menos tantos fa
 
 Un conjunto de enteros es admisible si omite al menos una clase de restos módulo cada primo. Escribamos $B^*(M)$ para el máximo cardinal de un conjunto admisible en $[1,M]$ y $C=\limsup B^*(M)\log M/M$. Si $A(k)$ es el diámetro mínimo de una tupla admisible de $k$ enteros, se tiene $\liminf A(k)/(k\log k)=1/C$. La pregunta sobre el diámetro del [problema 1204](https://www.erdosproblems.com/1204) equivale a $C=1$.
 
-La [prueba de autor de B-367](research/packets/primos_cofactores/informe.md) está pendiente de revisión independiente. Usa la selección de enteros con un primo grande y cofactor liso de [Ke Yu](https://doi.org/10.5281/zenodo.25472547), añadiendo una traslación común para trabajar con clases ya elegidas. Propone las siguientes implicaciones.
+La [prueba de B-367](research/packets/primos_cofactores/alcance.md) ha recibido [dictamen favorable](research/reviews/lectura_tuplas367/informe.md) en los apartados 1 a 8. Usa la selección de enteros con un primo grande y cofactor liso de [Ke Yu](https://doi.org/10.5281/zenodo.25472547), añadiendo una traslación común para trabajar con clases ya elegidas. Establece las siguientes implicaciones.
 
 | Hipótesis | Consecuencia |
 |---|---|
@@ -39,7 +39,7 @@ La [prueba de autor de B-367](research/packets/primos_cofactores/informe.md) est
 | $C\le1.009$ | $\limsup\varepsilon_n\le0.35998$ |
 | $C=1$ | $\limsup\varepsilon_n\le0.35895$ |
 
-No se conoce cuál de esas hipótesis es cierta. El [apartado 7](research/packets/primos_cofactores/informe.md#7-una-cota-más-fuerte-para-tamaños-pequeños) propone además que basta una cota $0.43058\,t^2$ para el límite inferior del mínimo de $\log N(T)/(M\log M)$ cuando $|T|=\lfloor tM\rfloor$, para un solo $0<t\le0.18$, a fin de mejorar estrictamente $1/e$. La cota sigue abierta. El [verificador](research/packets/primos_cofactores/verificar.py) utiliza fracciones exactas para los márgenes de los tres cortes.
+No se conoce cuál de esas hipótesis es cierta. El [apartado 7](research/packets/primos_cofactores/informe.md#7-una-cota-más-fuerte-para-tamaños-pequeños) prueba además que basta una cota $0.43058\,t^2$ para el límite inferior del mínimo de $\log N(T)/(M\log M)$ cuando $|T|=\lfloor tM\rfloor$, para un solo $0<t\le0.18$, a fin de mejorar estrictamente $1/e$. La cota sigue abierta. El [verificador](research/packets/primos_cofactores/verificar.py) utiliza fracciones exactas para los márgenes de los tres cortes.
 
 ## Un mismo intervalo para muchos cocientes
 
@@ -51,6 +51,12 @@ Si se alcanzara $1/e$ en el límite superior, se necesitarían intervalos arbitr
 
 [B-364](research/packets/menores_centrales/informe.md) propone separar los factores estructurales de las cancelaciones en los menores de [B-360](research/packets/paridad_simultanea/alcance.md). La afirmación para los primeros $\lceil M^{9/50}\rceil$ cocientes permite ampliar una vez el conjunto de nodos antes de examinar todos los primos de la franja. Queda por acotar el tamaño del máximo común divisor de sus numeradores. La lectura independiente está pendiente.
 
+## Conjuntos pequeños y segmentos de distintos tamaños
+
+El [informe de B-366](research/packets/cola_logaritmica/informe.md) estudia el coste de los $\lfloor tM\rfloor$ sitios más baratos. Para $0<t\le1/2$ propone una minoración asintótica de $t^2/4+t^3/12-t^5/32$ en unidades de $M\log M$. Separa dos límites del método. Con clases de restos auténticas descarta el umbral $t^2/(e-1)$ cuando $t\le9/40$. Para el umbral más bajo $0.43058\,t^2$ de B-367, los ejemplos propuestos en el régimen de $t$ pequeño solo cumplen las condiciones de una relajación. Está pendiente la revisión independiente.
+
+En la vía geométrica [B-365](research/packets/segmentos_propios/informe.md) asigna una escala a cada primo. La construcción mantiene una proporción fija de los encuentros y acota el rango de las posiciones mediante mínimos comunes múltiplos. Si se imponen además factores primos distintos, para conservar esa proporción se usa la hipótesis (38). La prueba de autor está pendiente de revisión y aún no descarta que todos esos encuentros se concentren en pocos sitios.
+
 ## Comprobaciones
 
-Los [nueve módulos](research/lean/9-divisor.log) de B-363 compilaron con los avisos tratados como errores en la prueba individual. El núcleo reprodujo cada módulo y se consultaron los axiomas de las 51 declaraciones nuevas. El [índice de 540 módulos](AUDITORIA.md) incorpora estas comprobaciones a la auditoría anterior. Están pendientes la reproducción conjunta, la auditoría completa y el dictamen independiente. Los [tipos](research/statement_checks/lectura32/tipos.txt) y [premisas](research/statement_checks/lectura32/premisas.txt) se entregan al lector antes del argumento del autor.
+Los [nueve módulos](research/lean/9-divisor.log) de B-363 compilaron con los avisos tratados como errores en la prueba individual. El núcleo reprodujo cada módulo y se consultaron los axiomas de las 51 declaraciones nuevas. El [índice de 540 módulos](AUDITORIA.md) incorpora estas comprobaciones a la auditoría anterior. Están pendientes la reproducción conjunta y la auditoría completa. La [lectura previa](research/statement_checks/lectura32/lectura.md) y el [dictamen independiente](research/reviews/lectura_fijo363/informe.md) son favorables. En el [alcance](research/packets/divisor_fijo_lean/alcance.md) se documenta la corrección del índice de una prueba auxiliar. Los [tipos](research/statement_checks/lectura32/tipos.txt) y [premisas](research/statement_checks/lectura32/premisas.txt) se entregan al lector antes del argumento del autor.

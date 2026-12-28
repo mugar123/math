@@ -102,6 +102,9 @@ sha256sum --check research/statement_checks/lectura30/revision.sha256
 python3 -B research/statement_checks/lectura31/extraer.py
 sha256sum --check research/statement_checks/lectura31/lectura.sha256
 sha256sum --check research/statement_checks/lectura31/revision.sha256
+python3 -B research/statement_checks/lectura32/extraer.py
+sha256sum --check research/statement_checks/lectura32/lectura.sha256
+sha256sum --check research/statement_checks/lectura32/revision.sha256
 sha256sum --check research/statement_checks/lectura23/anexo.sha256
 python3 -B research/statement_checks/lectura24b/anexo.py
 resultado_anexo=0

@@ -80,7 +80,7 @@ def in_band(m, a, b, bad=None):
 
 
 def minimization(bad=None):
-    tests = [0, 0, 0, 0]
+    tests = [0, 0, 0, 0, 0]
     for m in range(1, 13):
         universe = set(range(1, m+1))
         vals = [(m-len(t), divisor(t)) for t in powerset(m)]
@@ -100,8 +100,14 @@ def minimization(bad=None):
                 check(min(panel) == min(costs), "mínimo exacto")
                 if band and band[0]**2 <= m:
                     tests[2] += 1
-                    if min(costs) < costs[0]:
-                        tests[3] += 1
+                    # Se enumeran las raíces T, con S = I \\ T. El último T es I.
+                    empty = costs[0] if bad == "vacío" else costs[-1]
+                    zero = sum(order(factorial(m), p) for p in band)
+                    check(vals[-1][0] == 0 and empty == zero, "coste de S vacío")
+                    check(min(panel) < empty, "el vacío no minimiza")
+                    tests[3] += 1
+                    if costs[0] != empty:
+                        tests[4] += 1
         for a, b in ((Q(0), Q(1)), (Q(1, 2), Q(1)), (Q(2, 3), Q(3, 4))):
             band = in_band(m, a, b, bad)
             # Distinto cálculo de los dos cortes. Se comparan potencias con
@@ -171,7 +177,8 @@ def main():
     if args.self_test:
         failed = []
         for f, name in ((valuations, "igualdad"), (minimization, "corte"),
-                        (minimization, "extremo"), (threshold, "margen"),
+                        (minimization, "extremo"), (minimization, "vacío"),
+                        (threshold, "margen"),
                         (slices, "grado")):
             try:
                 f(name)

@@ -10,7 +10,7 @@ Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el traba
 
 ## Qué leer primero
 
-La [ronda 32](RONDA_32.md) estudia el divisor común de los valores de un polinomio con raíces enteras distintas. Para bajar de $1/e$ basta una [cota inferior para todos los conjuntos de un solo tamaño](FixedSlice.lean). La cota es una hipótesis abierta.
+La [ronda 32](RONDA_32.md) estudia el divisor común de los valores de un polinomio con raíces enteras distintas. Para bajar de $1/e$ basta una [cota inferior para todos los conjuntos de un solo tamaño](FixedSlice.lean). La cota es una hipótesis abierta. Además, la [conexión con el problema 1204](research/packets/primos_cofactores/alcance.md) implica que alcanzar $1/e$ exigiría tuplas admisibles de diámetro inferior a $0.8612\,k\log k$ para infinitos $k$.
 
 La [ronda 31](RONDA_31.md) se centra en obtener una mejora estricta en $1/e$. La [exclusión de la dimensión tres](research/packets/anclas_rigidas/alcance.md) deja una configuración geométrica por estudiar en las franjas próximas al corte. [La formalización de la reducción](RowFraction.lean) permite fijar, entre otras, la franja $(M^{7/12},M^{59/100}]$ y buscar cualquier densidad positiva uniforme para la unión auxiliar. La premisa sigue abierta.
 
