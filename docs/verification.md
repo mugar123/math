@@ -12,6 +12,7 @@ Desde la raíz, con el entorno de [instalación](setup.md) activo, usa estos con
 | verify | `python3 -I -B results/samberg-grid-walk/check.py` | Tres recorridos de Samberg, tablas del artículo y datos de Lean |
 | verify | `python3 -I -B results/kahle-poisson-redundancy/check.py` | Testigos racionales y constantes exactas de Kahle–Oelbermann–Schwabe |
 | verify | [Tres comandos del suplemento](../results/paw-inducibility/#reproduction) | Dos verificadores racionales independientes para el grafo paw, búsqueda exhaustiva hasta 12 vértices y tabla hasta 50 |
+| verify | `python3 -I -B results/joint-entropy/check.py` | Momentos gaussianos, covarianza y márgenes racionales de las dos violaciones en el mismo estado |
 | lean | `scripts/compute.sh cache` y `scripts/compute.sh lean` | Paquete compartido, auditoría de axiomas y reproducción del núcleo |
 
 Los proyectos en curso conservan sus propios formatos. El control de estilo común excluye los documentos históricos de erdos. GitHub comprueba la representación de fórmulas en Markdown modificado. El verificador original de formato se puede ejecutar por separado con `python3 scripts/check_lean_docs.py --changed-since origin/main`.

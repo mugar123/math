@@ -2,3 +2,8 @@ import Conjectures.Smoke
 import Conjectures.Samberg.Raw
 import Conjectures.Kahle.PoissonOptimal
 import Conjectures.Paw.PawTuples
+import Conjectures.JointEntropy.Comparison
+import Conjectures.JointEntropy.Resolution
+import Conjectures.JointEntropy.EntropyLimit
+import Conjectures.JointEntropy.QuantumObservables
+import Conjectures.JointEntropy.MetaLimit

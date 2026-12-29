@@ -13,13 +13,19 @@ Pontus von Brömssen’s [OEIS A352667](https://oeis.org/A352667). The exact max
 
 [Paper](results/paw-inducibility/paper/paw.pdf) · [LaTeX](results/paw-inducibility/paper/paw.tex) · [Lean](lean/Conjectures/Paw/) · [Exact checks](results/paw-inducibility/certificates/) · [Review](results/paw-inducibility/review.md)
 
-### 2. [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/)
+### 2. [Simultaneous violations of Wigner and quadrature entropy bounds](results/joint-entropy/)
+
+[Walborn and Cerf, Sec. V](https://arxiv.org/pdf/2612.43831v1#page=9) leave open whether the same Wigner-positive state can violate both proposed bounds. A rank-three state does. The paper classifies all possible one-mode covariances and proves a sharp low-energy law. Lean verifies the construction at every admissible covariance, including its measured quadratures.
+
+[Paper](results/joint-entropy/paper/joint.pdf) · [LaTeX](results/joint-entropy/paper/joint.tex) · [Lean](lean/Conjectures/JointEntropy/) · [Exact check](results/joint-entropy/check.py) · [Review](results/joint-entropy/review.md)
+
+### 3. [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/)
 
 Conjecture 3.5 from arXiv:1510.05261v1. Lean proves a common finite cutoff at every positive interaction order. At order two the least cutoffs are five for the normalized printed polynomial, three for the model's intensity ratios and seven uniformly for the literal printed polynomial. The Kiefer–Wolfowitz equivalence theorem identifies the ratio test with D-optimality for the corner design. Lean proves the characterization for all interaction orders and the sharp triple test at order two.
 
 [Paper](results/kahle-poisson-redundancy/paper/redundancy.pdf) · [LaTeX](results/kahle-poisson-redundancy/paper/redundancy.tex) · [Lean theorems](lean/Conjectures/Kahle/PoissonOptimal.lean) · [D-optimality](results/kahle-poisson-redundancy/optimality.md) · [Proof map](results/kahle-poisson-redundancy/formalization.md) · [Independent checks](results/kahle-poisson-redundancy/review.md)
 
-### 3. [Samberg’s grid walk](results/samberg-grid-walk/)
+### 4. [Samberg’s grid walk](results/samberg-grid-walk/)
 
 [OEIS A387494](https://oeis.org/A387494) asks for the longest corner walk in a grid when every revisit must immediately lead to a new vertex. The exact length in every positive dimension refutes both proposals in revision 68 and proves the earlier dimension-three formula. One entry covers the entire family.
 

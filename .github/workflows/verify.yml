@@ -34,3 +34,6 @@ jobs:
           python3 -I -B results/paw-inducibility/certificates/check.py
           python3 -I -B results/paw-inducibility/certificates/verify.py
           python3 -I -B results/paw-inducibility/table.py
+      - name: Wigner and quadrature entropy moment and margin checks
+        if: ${{ !contains(steps.scope.outputs.skip, ',v005,') }}
+        run: python3 -I -B results/joint-entropy/check.py

@@ -73,11 +73,19 @@ run_cmd do
     `Kahle.poisson_dOptimal_triples, `Kahle.dCutoff_iff, `Kahle.strictDCutoff_iff,
     `Kahle.dOptimal_finite, `Kahle.dOptimal_sharp, `Kahle.printed_passes_but_suboptimal,
     `Paw.odd_step, `Paw.odd_tie, `Paw.even_tie, `Paw.interior,
-    `Paw.split_tie, `Paw.wins_iff, `Paw.family_iff]
+    `Paw.split_tie, `Paw.wins_iff, `Paw.family_iff,
+    `JointEntropy.example_rank, `JointEntropy.simultaneous_violation,
+    `JointEntropy.Quantum.witness_position, `JointEntropy.Quantum.witness_momentum,
+    `JointEntropy.Cov.fixed_covariance_above, `JointEntropy.Cov.exact_energy,
+    `JointEntropy.Cov.state_after_common_unitary, `JointEntropy.Cov.fixed_covariance_measured,
+    `JointEntropy.Cov.exact_energy_measured, `JointEntropy.Quantum.witness_op,
+    `JointEntropy.Quantum.canonical_commutator, `JointEntropy.Quantum.paper_covariance,
+    `JointEntropy.Quantum.simultaneous_measured, `JointEntropy.Quantum.witness_symXP,
+    `JointEntropy.tendsto_mixed_seed_deficit, `JointEntropy.entropy_comparison]
   for name in required do
     let _ ← getConstInfo name
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let prefixes := #["Conjectures.Smoke.", "Samberg.", "KahleChecks.", "Kahle.", "Paw."]
+  let prefixes := #["Conjectures.Smoke.", "Samberg.", "KahleChecks.", "Kahle.", "Paw.", "JointEntropy."]
   let env ← getEnv
   let mut theorems : Nat := 0
   let mut others : Nat := 0

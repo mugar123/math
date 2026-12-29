@@ -13,11 +13,11 @@ Research notes, reproducible experiments and formal proofs by Nicolás Muñoz Ga
 
 The projects above are open investigations. The catalogue below records results after independent internal review. Its symbols describe Lean verification. Journal peer review is a separate process.
 
-**Lean proofs of the 3 ranked results:** ✅ 2 verified · 🟡🟢 1 partial · ⬜ 0 none
+**Lean proofs of the 4 ranked results:** ✅ 2 verified · 🟡🟢 2 partial · ⬜ 0 none
 
 ## Results
 
 | Problem | Lean verification status | Problem | Lean verification status |
 | :--- | :---: | :--- | :---: |
-| **1.** [The maximum number of induced paws](results/paw-inducibility/) | 🟢 | **3.** [Samberg’s grid walk](results/samberg-grid-walk/) | ✅ |
-| **2.** [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/) | ✅ |  |  |
+| **1.** [The maximum number of induced paws](results/paw-inducibility/) | 🟢 | **3.** [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/) | ✅ |
+| **2.** [Simultaneous violations of Wigner and quadrature entropy bounds](results/joint-entropy/) | 🟡 | **4.** [Samberg’s grid walk](results/samberg-grid-walk/) | ✅ |
