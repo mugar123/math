@@ -103,8 +103,8 @@ theorem simultaneous_measured :
       HasRaw ρ.bornX 1 0 ∧ HasRaw ρ.bornP 1 0 ∧
       HasRaw ρ.bornX 2 (b+1) ∧ HasRaw ρ.bornP 2 (b+1) ∧ ρ.cxp hd = 1 ∧
       EntropyIntegrable W ∧ EntropyIntegrable ρ.bornX ∧ EntropyIntegrable ρ.bornP ∧
-      9 / 10000000 < log (π * exp 1) - entropy W ∧
-      1 / 5 < log (π * exp 1) + ρ.measuredCorrection hd - entropy ρ.bornX - entropy ρ.bornP := by
+      9996593 / 10000000000000 < log (π * exp 1) - entropy W ∧
+      2938857323 / 10000000000 < log (π * exp 1) + ρ.measuredCorrection hd - entropy ρ.bornX - entropy ρ.bornP := by
   have ht : 0 < T := by norm_num [T]
   have he : 0 < P := by norm_num [P]
   have he' : P < 1 := by norm_num [P]

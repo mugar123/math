@@ -35,7 +35,7 @@ def marginalDeficit (w : ℝ × ℝ → ℝ) : ℝ :=
 theorem phase_space_violation :
     EntropyIntegrable mixW ∧ EntropyIntegrable (posLaw mixW) ∧
     EntropyIntegrable (momLaw mixW) ∧
-    9/10000000 < wignerDeficit mixW ∧ 1/5 < marginalDeficit mixW := by
+    9996593/10000000000000 < wignerDeficit mixW ∧ 2938857323/10000000000 < marginalDeficit mixW := by
   have ht : 0 < T := by norm_num [T]
   have hx : MarginalBound (posLaw (seedW T)) (1+6*T) := seed_marginal_x ht le_rfl
   have hp : MarginalBound (momLaw (seedW T)) (1+6*T) := seed_marginal_p ht le_rfl

@@ -39,8 +39,8 @@ theorem simultaneous_violation :
       HasMoment (fun z => W z * (z.1*z.2)) 1 ∧
       HasMoment (fun z => W z * ((z.1^2+z.2^2-1)/2)) (1+3*(1-P)*T) ∧
       EntropyIntegrable W ∧ EntropyIntegrable (posLaw W) ∧ EntropyIntegrable (momLaw W) ∧
-      9 / 10000000 < log (π * exp 1) - entropy W ∧
-      1 / 5 < log (π * exp 1) + correction W - entropy (posLaw W) - entropy (momLaw W) := by
+      9996593 / 10000000000000 < log (π * exp 1) - entropy W ∧
+      2938857323 / 10000000000 < log (π * exp 1) + correction W - entropy (posLaw W) - entropy (momLaw W) := by
   refine ⟨exampleState, mixW, example_density, example_rank, example_wigner, mixW_pos, mixW_mass,
     mixW_x, mixW_p, mixW_xx, mixW_pp, mixW_xp, mixW_energy, ?_⟩
   rw [Real.log_mul Real.pi_pos.ne' (Real.exp_pos _).ne', Real.log_exp]

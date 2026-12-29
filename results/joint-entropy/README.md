@@ -1,37 +1,39 @@
 # Simultaneous violations of Wigner and quadrature entropy bounds
 
-[Paper](paper/joint.pdf) · [LaTeX](paper/joint.tex) · [Lean](../../lean/Conjectures/JointEntropy/) · [Exact check](check.py) · [Review and verification](review.md) · [Sources](sources.md) · [Issue 8](https://github.com/mugar123/math/issues/8)
+[Paper](paper/joint.pdf) · [LaTeX](paper/joint.tex) · [Lean](../../lean/Conjectures/JointEntropy/) · [Proof map](formalization.md) · [Verification](review.md) · [Independent reviews](independent-reviews.md) · [Sources](sources.md) · [Issue 8](https://github.com/mugar123/math/issues/8)
 
-**Can a single Wigner-positive state violate both proposed entropy bounds? Yes.** [Walborn and Cerf, Sec. V, p. 9](https://arxiv.org/pdf/2612.43831v1#page=9) explicitly leave this possibility open. The two inequalities had separate counterexamples. Here the same positive trace-one operator violates both, even with a strictly positive Wigner density.
+**How large can both violations be at low energy?** For one mode with a nonnegative Wigner function and mean photon number at most E, the best value of the smaller of the two deficits satisfies
 
-## What fails and by how much
+```math
+B(E)=\sup_{W\ge 0,\ \langle\mathcal N\rangle\le E}
+\min(D_{\mathrm W},D_3)\sim\frac{8}{3\sqrt{3}}E^{3/2}
+\qquad(E\downarrow 0).
+```
 
-Take ℏ = 1 and use natural logarithms. Write γ for the symmetrized covariance of position and momentum. Let W be the Wigner density and h differential entropy. The deficits for [Hertz, Jabbour and Cerf, Eqs. (22) and (25)](https://arxiv.org/abs/1702.07286v2) are
+The same leading constant holds with **exact energy, zero means, rank three and strict Wigner positivity**. The upper estimate comes from optimizing the marginal inequality. For the lower estimate one chooses a large photon level first and then sends the energy to zero. This controls both deficits on the same state.
+
+## Which inequalities fail
+
+[Walborn and Cerf, Section V](https://arxiv.org/pdf/2612.43831v1#page=9) leave open whether the same state can violate both proposals of [Hertz, Jabbour and Cerf, (22) and (25)](https://arxiv.org/abs/1702.07286v2). Take ℏ = 1, natural logarithms and the centered symmetrized covariance γ. The deficits use differential entropy h and Wigner density W.
 
 ```math
 D_{\mathrm W}=\log(\pi e)-h(W),\qquad
 D_3=\log(\pi e)+\frac12\log\frac{\gamma_{11}\gamma_{22}}{\det\gamma}-h(X)-h(P).
 ```
 
-The subscript 3 refers to the original marginal bound in Eq. (3) of Walborn and Cerf. Their revised Eq. (29) is consistent with the example.
+* A single centered rank-three operator gives **more than 0.0000009996593 nats** in Wigner deficit and **more than 0.2938857323 nats** in marginal deficit. The example uses vacuum–three-photon coherence and a displaced vacuum with probability one in a trillion. The conditional displacement is large. The constraint is on the mean energy.
+* Both deficits can be positive at a prescribed positive definite covariance exactly when its off-diagonal entry is nonzero and its determinant exceeds 1/4. A rank-three state with W strictly positive everywhere suffices.
+* Theorem 1 gives the exact marginal supremum at fixed covariance under simultaneous violation. Section 4 gives that supremum at each positive energy or under the corresponding cap. Theorem 2 concerns the joint low-energy limit. No minimum rank or attainment of the optimum is claimed.
 
-* **One state.** Section 1 gives a centered rank-three state with a Wigner deficit above 0.0000009 nats and a marginal deficit above 0.2 nats.
-* **All covariances.** For a positive definite one-mode covariance, both deficits can be positive precisely when its off-diagonal entry is nonzero and its determinant exceeds 1/4. Theorem 1 gives the exact supremum of the marginal deficit under these restrictions and simultaneous violation.
-* **Low energy.** Simultaneous failure occurs at every positive mean photon number. Theorem 2 gives the best leading constant for the smaller of the two deficits under an energy cap.
+## Scope and credit
 
-```math
-\sup_{W\ge 0,\ \langle\mathcal N\rangle\le E}
-\min(D_{\mathrm W},D_3)\sim\frac{8}{3\sqrt{3}}E^{3/2}
-\qquad(E\downarrow 0).
-```
-
-The state uses coherence between the vacuum and the three-photon level to reduce joint entropy. A displaced vacuum component with probability one in a trillion then changes second moments by a fixed amount, at very small cost in entropy. This example has a large displacement conditional on that rare outcome. The energy constraint in the theorem bounds the mean.
+The seed and cubic certificate specialize [He’s Appendix B.3](https://arxiv.org/pdf/2609.13312v2#page=15). The higher-level family also appears in [Van Herstraeten, Cerf and Chabaud](https://arxiv.org/abs/2609.24670v1). Walborn and Cerf established the region for the marginal violation alone and developed the rare-displacement construction. Their revised (29) follows from [Lian’s weighted quadrature theorem](https://hexagonmath.org/pdf/2612.01035v1). The paper gives an independent differential proof. See the [source comparison](sources.md) for the exact parameter change and the limits of the priority search.
 
 ## Verification and reproduction
 
-The proof is analytical. The [measured-observable theorem](../../lean/Conjectures/JointEntropy/QuantumObservables.lean) and [phase-space theorem](../../lean/Conjectures/JointEntropy/Resolution.lean) each prove the existence claim with no hypotheses. The [general construction](../../lean/Conjectures/JointEntropy/MetaLimit.lean) gives such states at every admissible covariance and at every positive mean energy. It approaches the predicted marginal supremum. The necessity and optimality arguments and the full energy asymptotic have written proofs, so the catalogue marks the paper as partially formalized. [Independent internal reviews](review.md) cover both theorems.
+[PhysicalTheorems](../../lean/Conjectures/JointEntropy/PhysicalTheorems.lean) proves both general results for density operators. [PhysicalExample](../../lean/Conjectures/JointEntropy/PhysicalExample.lean) identifies the explicit operator, energy, rank, covariance and strict margins. The [proof map](formalization.md) also covers the universal bound on finite-energy states without a Wigner sign assumption. The separate comparison with Lian uses his cited theorem as a premise only to show its implication.
 
-Use Python 3 and the [shared Lean setup](../../docs/setup.md) from the repository root.
+From the repository root with the [shared Lean setup](../../docs/setup.md), run
 
 ```bash
 python3 -I -B results/joint-entropy/check.py
@@ -39,6 +41,6 @@ scripts/compute.sh cache
 scripts/compute.sh lean
 ```
 
-The Python check uses exact rational arithmetic and only the standard library. The Lean commands fetch the pinned Mathlib cache, build the shared package, audit transitive axioms and replay the proof modules. Compile [joint.tex](paper/joint.tex) twice with pdfLaTeX in the paper directory.
+The [Python check](check.py) uses rational arithmetic and the standard library. The [audit guide](review.md) explains the pinned kernel replay, transitive axioms, [Lean4Lean and Nanoda checks](audit.sh) and PDF build.
 
-This is a result of the mathematics project of Nicolás Muñoz García. OpenAI Codex performed the source search, mathematical work, formalization, independent agent reviews and writing.
+This is a result of the mathematics project of Nicolás Muñoz García. OpenAI Codex performed the source search, mathematical work, formalization, separate agent reviews and writing.

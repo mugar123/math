@@ -91,19 +91,22 @@ theorem physical {t : ℝ} (ht : 0 < t) (h : t ≤ T) :
   nlinarith
 
 /- u is the interference term, including the angular cosine. -/
-theorem wigner_positive {R t u : ℝ} (hR : 0 ≤ R) (ht : 0 < t) (h : t ≤ T)
+theorem wigner_margin {R t u : ℝ} (hR : 0 ≤ R) (ht : 0 < t) (h : t ≤ T)
     (hu : u^2 ≤ 14/3*t*R^3) :
-    0 < 1 + t*A R + u := by
+    1/20 < 1 + t*A R + u := by
   have h₁ : -u ≤ 5/4*t*R^3 + 14/15 := by
     apply le_of_sq_le_sq _ (by positivity)
     nlinarith only [hu, sq_nonneg (5/4*t*R^3 - 14/15)]
-  have h₂ : -31106 ≤ A R - 5/4*R^3 := by
+  have h₂ : -4610 ≤ A R - 5/4*R^3 := by
     unfold A
-    rcases le_total R 72 with k|k
-    · nlinarith [mul_nonneg hR (sq_nonneg R)]
-    · nlinarith [mul_nonneg (sq_nonneg R) (sub_nonneg.mpr k)]
+    nlinarith only [hR, mul_nonneg (sq_nonneg (R - 48)) (show 0 ≤ R+24 by linarith)]
   unfold T at h
   linarith [mul_le_mul_of_nonneg_left h₂ ht.le]
+
+theorem wigner_positive {R t u : ℝ} (hR : 0 ≤ R) (ht : 0 < t) (h : t ≤ T)
+    (hu : u^2 ≤ 14/3*t*R^3) :
+    0 < 1 + t*A R + u :=
+  lt_trans (by norm_num : (0:ℝ) < 1/20) (wigner_margin hR ht h hu)
 
 /- Q is the moment table of a positive measure. We verify the polynomial
    expansions at a point (Q j = r^j) and their integrated values after
@@ -141,7 +144,13 @@ lemma log_lower {x : ℝ} (hx : 0 < x) : 1 - x⁻¹ ≤ log x := by
   rw [Real.log_inv] at h
   linarith
 
-theorem binary_upper : binary P ≤ 109 * P := by
+/-- A lower Taylor sum for the exponential gives a rational logarithm cap. -/
+theorem log_ten_bound : log 10 < 2303/1000 := by
+  apply (Real.log_lt_iff_lt_exp (by norm_num : (0:ℝ) < 10)).2
+  apply lt_of_lt_of_le _ (Real.sum_le_exp_of_nonneg (by norm_num : (0:ℝ) ≤ 2303/1000) 10)
+  norm_num [Finset.sum_range_succ, Nat.factorial]
+
+theorem binary_upper : binary P ≤ (1 + 12*(2303/1000)) * P := by
   have h₁ : 0 < 1 - P := by norm_num [P]
   have h₂ : -(1-P)*log (1-P) ≤ P := by
     have h := mul_le_mul_of_nonneg_left (log_lower h₁) h₁.le
@@ -150,14 +159,28 @@ theorem binary_upper : binary P ≤ 109 * P := by
   have h₃ : log P = -12*log 10 := by
     rw [show P = ((10:ℝ)^12)⁻¹ by norm_num [P], Real.log_inv, Real.log_pow]
     norm_num
-  have h₄ := Real.log_le_sub_one_of_pos (show (0:ℝ) < 10 by norm_num)
   unfold binary
   rw [h₃]
   unfold P at *
-  linarith
+  linarith only [log_ten_bound, h₂]
 
 def b : ℝ := 1/2+3*(1-P)*T
 def ratio : ℝ := (b+1)^2/(b*(b+2))
+
+/-- Every omitted term is nonnegative. This also covers the zero argument. -/
+theorem odd_log_lower {a : ℝ} (ha : 0 ≤ a) (n : ℕ) :
+    (∑ k ∈ Finset.range n, (2 : ℝ) * (1 / (2 * k + 1)) *
+        (a / (a + 2)) ^ (2 * k + 1)) ≤ log (1 + a) :=
+  sum_le_hasSum _ (fun k _ => by positivity) (Real.hasSum_log_one_add ha)
+
+/-- Eight terms of the odd-power logarithm series suffice. -/
+theorem correction_lower :
+    2938917324/10000000000 < log ratio / 2 := by
+  have h := odd_log_lower (show 0 ≤ ratio - 1 by norm_num [ratio,b,T,P]) 8
+  rw [add_sub_cancel] at h
+  apply (lt_div_iff₀ (by norm_num : (0:ℝ) < 2)).2
+  apply lt_of_lt_of_le _ h
+  norm_num [Finset.sum_range_succ, ratio, b, T, P]
 
 /- The two means are -p*d and (1-p)*d in each coordinate. -/
 theorem between_means {p d : ℝ} (hd : p*(1-p)*d^2 = 1) :
@@ -174,19 +197,19 @@ theorem determinant (w : ℝ) : (w+1)^2 - 1 = w*(w+2) := by ring
 theorem witness_margins {DW D3 : ℝ}
     (hW : (1-P)*seedBound T - binary P ≤ DW)
     (h3 : log ratio / 2 - (1-P)*log (1+6*T) - 2*binary P ≤ D3) :
-    9/10000000 < DW ∧ 1/5 < D3 := by
+    9996593/10000000000000 < DW ∧ 2938857323/10000000000 < D3 := by
   have hw := binary_upper
-  have hl := log_lower (show 0 < ratio by norm_num [ratio, b, T, P])
+  have hl := correction_lower
   have hg := mul_le_mul_of_nonneg_left
     (Real.log_le_sub_one_of_pos (show 0 < 1+6*T by norm_num [T]))
     (show 0 ≤ 1 - P by norm_num [P])
   constructor
   · apply lt_of_lt_of_le _ hW
-    have hc : 9/10000000 < (1-P)*seedBound T - 109*P := by
+    have hc : 9996593/10000000000000 < (1-P)*seedBound T - (1+12*(2303/1000))*P := by
       norm_num [P, T, seedBound]
     linarith only [hc, hw]
   · apply lt_of_lt_of_le _ h3
-    have hc : 1/5 < (1-ratio⁻¹)/2 - (1-P)*(1+6*T-1) - 2*(109*P) := by
+    have hc : 2938857323/10000000000 < 2938917324/10000000000 - (1-P)*(1+6*T-1) - 2*((1+12*(2303/1000))*P) := by
       norm_num [ratio, b, T, P]
     linarith only [hc, hg, hl, hw]
 
