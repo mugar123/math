@@ -14,11 +14,11 @@
 
 [Problem 810](https://erdosproblemaday.com/problem/810) asks whether some constant $\varepsilon>0$ works for **every** sufficiently large order $n$. The requirement is a simple graph with at least $\varepsilon n^2$ edges, a palette of at most $n$ colours and four distinct edge colours on each four-cycle, including cycles with chords. See the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/43e3765f4d82ffb28063d87c8baa201f2f010031/FormalConjectures/ErdosProblems/810.lean).
 
-Let $e(S,U)$ count ordered adjacent pairs in $S\times U$. Write $L=\log^* n$ in base two for $n\ge2$. The two estimates proved in Lean give
+Let $e(S,U)$ count ordered adjacent pairs in $S\times U$. Write $`L=\log^* n`$ in base two for $n\ge2$. The two estimates proved in Lean give
 
-$$
+```math
 e(S,U)\le \frac{|S||U|}{2}+C n^2\min\left(\frac{168}{L},\frac{524288(2+\log(1+8L^2))}{L^2}\right).
-$$
+```
 
 The second estimate is asymptotically stronger. If the number of edges is at least $(1/4+\varepsilon)n^2$ for fixed $\varepsilon>0$, then at least $c_\varepsilon nL^2$ colours are necessary for all sufficiently large $n$. This uses the finite version of the theorem with the excess fixed before choosing the palette.
 
@@ -28,9 +28,9 @@ Taking both sets to be the entire vertex set counts each edge twice. For problem
 
 In a balanced bipartite graph, take $n$ to be the size of one part. If each of $t$ colours occurs on $cn$ edges with $0<c\le1$, the theorem gives
 
-$$
+```math
 \frac{t}{n}\le \frac{1}{2c}+\frac{168}{c^2\log^*n}.
-$$
+```
 
 For $2/3<c<1$ the first term improves the limiting coefficient obtained from [Gyárfás and Sárközy, Theorem 2.2](https://doi.org/10.1556/012.2023.01539) by $(1-c)/(2c)$. The original paper explains the comparison and its range.
 
@@ -57,9 +57,9 @@ This leaves the case of few octahedra open. The spectral estimate still allows a
 
 The [extension to unequal part sizes](notes/unbalanced-octahedra.md) lets us retain any growing number $s$ of colours, rows or columns, even when the sizes of the other two parts grow arbitrarily fast compared with $s$. If $d_x$ counts the entries incident with a retained label $x$, the octahedron count on the restriction is
 
-$$
-                             o\left(s^2\sum_x d_x^2\right).
-$$
+```math
+o\left(s^2\sum_x d_x^2\right).
+```
 
 The note also proves a weighted version and a comparison with an arbitrary second partial Latin table. The [fourth review](review/unbalanced.md) checks the estimates and gives an example in which the largest singular value of the weighted operator remains one. This is a partial result with a separate Codex review. Lean covers only the first paper.
 
@@ -67,10 +67,10 @@ The note also proves a weighted version and a comparison with an arbitrary secon
 
 In a properly coloured $n$ by $n$ table with every full rectangle rainbow, each colour can cover at most $n$ positions. At density $1/2$ this gives $n/2$ as a first lower bound on the number of colours. The [list argument](notes/swap-lists.md) shows that the excess over this bound must grow. For some absolute $c>0$ and all sufficiently large $n$,
 
-$$
+```math
 |A|\ge n^2/2 \quad\Longrightarrow\quad
 m\ge n/2+c n\frac{\log\log n}{(\log n)^2},
-$$
+```
 
 where $A$ is the set of occupied cells and $m$ is the number of colours. Conversely, if $m\le n/2$, the table has at most $n^2/2-c n^2/(\log n)^2$ occupied cells. The proof uses the information a product of swaps reveals about each individual swap. The [fifth review](review/swap-lists.md) checks both estimates and gives explicit constants for the underlying entropy bound. These estimates leave open the case of small positive density and a linear number of colours. They have no Lean verification.
 
@@ -106,9 +106,9 @@ Choose an occupied cell in a proper table and write $X$ for its row and $I$ for 
 
 Draw an independent uniform word $W$ with one bit per row and flip its bit at $X$ to get $V$. Suppose a decoder, given $I,X$ and a message $D$, can recover $W$ outside $E_{IX}$ with at most $s$ errors. A [forest argument](team/810/orquestador/bosque_mascaras.md) gives, in bits,
 
-$$
- I(X;D\mid I,W)+I(X;D\mid I,V)\ge H(X\mid I)-2-\log_2(2s+1).
-$$
+```math
+I(X;D\mid I,W)+I(X;D\mid I,V)\ge H(X\mid I)-2-\log_2(2s+1).
+```
 
 For a uniformly sampled cell in a dense $n$ by $n$ table with $O(n)$ colours, this lower bound tends to infinity if $s=o(n)$. A [list argument](team/810/orquestador/listas_mascara.md) treats the case where the decoder does not know the row. A [two-message theorem](team/810/orquestador/entropia_vecino.md) uses weighted triangle removal to show that five bounded conditional mutual informations leave a linear amount of entropy in a uniform word. The [tenth review](review/entropy.md) checks the three results, including the need for each of the five hypotheses. We have no deduction from density alone of a coding scheme that violates these bounds. This work has no Lean verification.
 
@@ -122,11 +122,11 @@ The number of different permutations is essential. For $q\ge5$ every permutation
 
 Take a set $A$ of at least $2^{\alpha n}$ different $n$-bit words, where $\alpha>0$ is fixed. Let $B$ be an alternating bilinear map from pairs of $n$-bit words to $k$-bit words, with $k\le Cn$. For each $i\in A$ choose a domain $D_i$ of $k$-bit words. The [bilinear estimate](notes/bilinear-crossings.md) states that
 
-$$
+```math
 D_i\cap(D_j+B(i,j))=\varnothing\quad(i\ne j)
 \quad\Longrightarrow\quad
 \frac{1}{|A|2^k}\sum_{i\in A}|D_i|\longrightarrow0.
-$$
+```
 
 The proof restricts the sets of rows and output words until the low rank Fourier terms satisfy a [moment bound](notes/alternating-moments.md). A [limit argument](notes/alternating-limits.md) then uses a Gaussian rotation to show that the average of the translated indicators cannot approach zero on a fixed positive fraction of the output words.
 
@@ -136,10 +136,10 @@ One application allows rows acting independently on each letter of a word by sym
 
 On $q$ letters let $R(q)$ be the minimum number of permutations needed to mark every pair $(x,z)$ as $(x,P_i x)$ under the disjointness condition $P_iD_j\cap P_jD_i=\varnothing$ for $i\ne j$. The [counting argument and lattice construction](notes/marked-defect.md) give
 
-$$
+```math
 \left(\frac{191+\sqrt{118401}}{256}-o(1)\right)q
  \le R(q)\le q\exp\big(O(\sqrt{\log q})\big).
-$$
+```
 
 The coefficient on the left exceeds $2.09$. With at most $2q$ permutations one can mark at most $203q^2/208+O(q)$ pairs. The note also gives an example in which filling missing pairs while keeping the old marks together in their rows would require a superlinear number of rows. The [thirteenth review](review/defect.md) checks the proofs and provides [independent tests](outputs/defect-review.txt).
 
@@ -162,11 +162,11 @@ A [collision estimate](team/810/orquestador/prismas.md) allows a further require
 ## Arbitrary lists on up to five symbols
 
 Let $Q$ have one to five symbols and let $r\ge\exp(\alpha n)$ for any fixed $\alpha>0$. Choose $r$ permutations of $Q^n$, each acting separately in every position. The [five-letter theorem](notes/five-letters.md) gives
-$$
-   P_j D_i\cap P_i D_j=\varnothing\quad (i\ne j)
+```math
+P_j D_i\cap P_i D_j=\varnothing\quad (i\ne j)
       \quad\Longrightarrow\quad
       \frac{1}{r|Q|^n}\sum_i |D_i|=o(1).
-$$
+```
 The list can contain repetitions and the letters can be dependent. The earlier [rank argument](notes/tensor-rank.md) required a number of rows comparable to the number of states. This result also covers every fixed positive power of that number.
 
 The proof follows the subgroups generated when fewer rows are used. It merges affine actions that have a common cyclic quotient and transfers translations to a bilinear map. A [weighted operator bound](notes/mixed-powers.md) handles the remaining noncommutative factors. An [extension of the moment and limit estimates](notes/mixed-alternating.md) allows the three primes to occur together. The [sixteenth review](review/five.md) covers these arguments and provides [independent checks](outputs/five-review.txt) in addition to the [author's checks](outputs/five-letters.txt). General permutations of a set of $5^n$ points can mix the positions. Nothing in problem 810 guarantees the separate actions used here. These notes have no Lean verification.
@@ -174,9 +174,9 @@ The proof follows the subgroups generated when fewer rows are used. It merges af
 ## Linear groups over growing finite fields
 
 Let $`\mathop{\mathrm{GL}}_2(q)`$ act on any finite nonempty set $\Omega$. Take any list of elements $P_i$ and sets $D_i\subseteq\Omega$ with $P_jD_i\cap P_iD_j=\varnothing$ for all $i\ne j$. The [two-dimensional result](notes/linear-two.md) gives, for every fixed $\delta>0$,
-$$
-                 \#\{i: |D_i|\ge\delta|\Omega|\}=o_\delta(q)
-$$
+```math
+\#\{i: |D_i|\ge\delta|\Omega|\}=o_\delta(q)
+```
 as $q$ grows through prime powers. It also applies to actions of the special linear group and both projective groups. In particular a list of at least $cq$ Möbius transformations has vanishing mean domain density for any fixed $c>0$.
 
 For [affine maps](team/810/construccion/area_afin.md) a change of variables produces a determinant, and a large Fourier coefficient forces additive structure. For rows escaping all proper subgroups, [incidences on the projective line and on subfield cosets](notes/projective-incidence.md) control the [operator for paths of length 23](notes/projective-operator.md). The [seventeenth review](review/linear.md) examines these proofs. The [author's checks](outputs/linear-two.txt) enumerate matrices over fields of orders $4,9,25$. The [independent checks](outputs/linear-review.txt) include finite optimizations and the use of weights on individual paths. The original problem allows arbitrary permutations, which need not arise from these actions. This result has no Lean verification.
@@ -192,9 +192,9 @@ The [eighteenth review](review/layers.md) checks the arguments, including a corr
 ## Rows given by a fixed field formula
 
 Suppose a single first-order formula over a finite field $\mathbb F_q$ describes the graph of a list of partial injections $P_i$, including the dependence on $i\in\mathbb F_q$. This includes bounded-degree polynomials in the two variables on rows where they are permutations. The sets $D_i$ can be arbitrary subsets of the domains. Write $M=\sum_i |D_i|$ and $e=\sum_{i,j}|P_i(D_j)\cap P_j(D_i)|$, with undefined evaluations omitted. The [crossing estimate](notes/definable-rows.md) gives
-$$
-                          M\ll q^{31/16}+\sqrt{q e}.
-$$
+```math
+M\ll q^{31/16}+\sqrt{q e}.
+```
 The implied constant depends on the formula. Thus pairwise disjointness for distinct rows gives $M=O(q^{31/16})$. At fixed positive density there must be at least a constant times $q^3$ coincidences.
 
 The proof uses [a partition from eight-step counts](notes/field-partitions.md) and [a formal curve through a generic point](notes/field-arcs.md). The [nineteenth review](review/fields.md) covers the three notes. The [author's checks](outputs/definable-rows.txt) compare exact walk counts. The [independent checks](outputs/fields-review.txt) include an example over five elements showing why the disjointness condition matters. On selecting part of a larger Latin square, the two coincident evaluations may be at unselected positions. The permutation reduction from the graph problem gives disjointness but does not guarantee a fixed formula. There is no Lean verification of these notes.
@@ -246,10 +246,10 @@ The [twenty-sixth review](review/conditional.md) checks the three notes, with a 
 ## Counting pairs for affine reflections
 
 Let $K$ be the field of order $k^2$ in fixed characteristic, with $\bar X=X^k$. For any finite vector space $W$ over $K$, label both axes by $K\oplus W$ and consider the maps
-$$
-          (X,u)\longmapsto(-\lambda\bar X+c,\lambda u+d),
+```math
+(X,u)\longmapsto(-\lambda\bar X+c,\lambda u+d),
    \qquad \lambda\bar\lambda=1,\quad c=\lambda\bar c,\quad d\in W .
-$$
+```
 For $k\to\infty$ the [reflection proposition](notes/affine-reflections.md) forces $\gg n^3$ ordered pairs of distinct marks on a common map with both crossed cells marked, at positive overall density on the board of side $n=k^2|W|$. Each cell may be marked only once. The proof uses a [box estimate for the rotation group](notes/rotation-box.md) and [Ziegler's proof of the inverse theorem for three dependent directions](https://arxiv.org/abs/2612.23315v2).
 
 The [twenty-seventh review](review/rotations.md) checks both notes after four clarifications about energy, approximation and normalization. The [author's checks](outputs/affine-extensions.txt) and [independent checks](outputs/rotations-review.txt) include finite fields of even and odd characteristic. These notes have no Lean verification.
@@ -263,10 +263,10 @@ A local tetrahedron argument rules out large additive energy even among the inte
 ## Signed permutations and polynomial phases
 
 Let $q_1,\ldots,q_r$ be permutations of $N$ states. Suppose signs $s_{zi}$ and $A(i,y)$ satisfy
-$$
-      s_{zi}A(j,q_i z)=-s_{zj}A(i,q_j z)
+```math
+s_{zi}A(j,q_i z)=-s_{zj}A(i,q_j z)
                 \qquad(i\ne j,\ \text{all }z).
-$$
+```
 For large $N$ one has $r\le N-cN/\log^2 N$ with an absolute $c>0$. The [entropy argument](team/810/construccion/antisimetria_completa.md) treats partial injections. The [expansion argument](team/810/construccion/expansion_por_choques.md) handles collisions between indices at each state. There is also a [tournament proof for double fibres](team/810/construccion/fibras_dobles.md) under additional assumptions. The result still permits $r$ to be a small positive fraction of $N$. The signed equation is stronger than excluding two occupied crosses.
 
 A [separate return lemma](team/810/construccion/recurrencia_polinomica.md) allows a different bounded-degree polynomial phase at each point of a dense subset of a finite abelian group. A positive fraction of pairs return to the values of both phases within any fixed tolerance. This rules out certain descriptions of the mask. The [calculation with two conjugate actions](team/810/construccion/cajas_conjugadas.md) explains the difficulty with using an inverse theorem for commuting translations here.
@@ -282,9 +282,9 @@ The proof treats a quadratic subfield by finding a large sublist with two prescr
 ## Independent inputs and repeated patterns of symbols
 
 Let $H$ be a partial Latin square with each part of size at most $n$. Write $O(H)$ for the number of ordered pairs of rectangles with the same four symbols in the same positions, allowing degeneracies. Give three readers independent inputs $a,b,c$. Each reader sees a different pair of inputs and may also use private randomness. Given either input, the chance of any particular output must be at most $1/n$. If $\beta$ is the supremum of the probability of reading a triple of $H$, then
-$$
-                   \beta^8\le O(H)/n^5\le\beta .
-$$
+```math
+\beta^8\le O(H)/n^5\le\beta .
+```
 The [proof](team/810/orquestador/lecturas_triangulares.md) uses three duplications in one direction and roots a pair of rectangles at one cell in the other. The [entropy inequality](team/810/orquestador/entropia_triangular.md) quantifies the cost of using dependent inputs, including for large powers of a table. These results restrict an approach to finding a repeated diagonal. They leave open how to find the required readings on an arbitrary dense board.
 
 The [thirty-first review](review/readings.md) discusses which hypotheses are needed and extends an equality example to nonabelian groups. See the [independent checks](outputs/readings-review.txt). These notes have no Lean verification.
@@ -292,9 +292,9 @@ The [thirty-first review](review/readings.md) discusses which hypotheses are nee
 ## How many colourings can a dense support admit?
 
 Fix a set of $a\ge\delta n^2$ occupied cells and one palette of at most $Cn$ colours. The number of proper colourings with rainbow full rectangles is at most
-$$
-                      n^{a/2}\exp(-\omega(n^2)).
-$$
+```math
+n^{a/2}\exp(-\omega(n^2)).
+```
 The [entropy bound](team/810/orquestador/entropia_soporte.md) also handles random assignments with a subcubic expected number of conflicts, counting pairs in one row or column. Its [matrix estimate](team/810/orquestador/dispersion_colores.md) quantifies the concentration of random laws on cells. In the [mixed version](team/810/construccion/dispersion_mixta.md) one sample can come from a single matching. These bounds allow the existence of an individual colouring.
 
 Separately, [short lists](team/810/construccion/lista_de_letras.md) improve the loss in the opposite-sign model to order $N/\log N$. Exact opposition still imposes an extra hypothesis. The [thirty-second review](review/dispersion.md) records the corrections and the [independent checks](outputs/dispersion-review.txt). The new statements have written proofs only.
@@ -319,17 +319,17 @@ A [symmetric example](team/810/obstruccion/simetria_ventanas.md) has asymptotica
 
 ## A sharper excess bound and a restriction on block patterns
 
-The [clipping argument](notes/clipped-frequencies.md) applies to all tables in the question, including those with repeated colours within a row. At fixed $C$, the positive part of $|E(G)|/n^2-1/4$ is $O(\exp(-c\sqrt{\log^* n}))$. At each fixed excess $\epsilon>0$ the lower bound on the number of colours becomes $n\exp(c_\epsilon\log^* n)$ for large $n$. This refinement is separate from the article and the Lean theorems. It leaves the entire interval $0<\epsilon\le1/4$ undecided in problem 810.
+The [clipping argument](notes/clipped-frequencies.md) applies to all tables in the question, including those with repeated colours within a row. At fixed $C$, the positive part of $|E(G)|/n^2-1/4$ is $`O(\exp(-c\sqrt{\log^* n}))`$. At each fixed excess $\epsilon>0$ the lower bound on the number of colours becomes $`n\exp(c_\epsilon\log^* n)`$ for large $n$. This refinement is separate from the article and the Lean theorems. It leaves the entire interval $0<\epsilon\le1/4$ undecided in problem 810.
 
 The [complementary rectangles argument](team/810/construccion/rectangulos_locales.md) excludes a dense selection when each block of the test mask consists of two complementary rectangles, with the dimensions specified in the note. With only one rectangle per block, a product construction would already include the general problem. The [thirty-seventh review](review/clipping.md) covers both notes and gives [independent finite checks](outputs/clipping-review.txt).
 
 ## A variational estimate with logarithmic tower height
 
-The [variational argument](notes/variational-bound.md) proves a simultaneous estimate. Take $c=2^{-52}$ and $L=\log^* n$. For all sufficiently large $n$, at most $n\exp(cL)$ colours imply
+The [variational argument](notes/variational-bound.md) proves a simultaneous estimate. Take $c=2^{-52}$ and $`L=\log^* n`$. For all sufficiently large $n$, at most $n\exp(cL)$ colours imply
 
-$$
- e(S,U)\le |S||U|/2+\exp(-cL)n\sqrt{|S||U|}.
-$$
+```math
+e(S,U)\le |S||U|/2+\exp(-cL)n\sqrt{|S||U|}.
+```
 
 In particular the excess above $1/4$ in the number of edges divided by $n^2$ is at most $\exp(-cL)/2$. The maximization chooses column weights and a scale for the excess at each round of the partition argument. The [thirty-eighth review](review/variational.md) includes [exact tests](outputs/variational-review.txt) of an example with 90 rows and 81 certified block optima among the checks. The [numerical experiment](experiments/variational_bound.py) uses a separate iterative method. The proof is in this note, outside the article and the formalized estimates. The question below the threshold is open.
 

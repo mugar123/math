@@ -170,7 +170,7 @@ Cada investigador mantiene [su hoja de trabajo](research/pares/README.md), compa
 
 ## 1. Qué hay que demostrar
 
-Para $n\ge 2$ y $c>0$, escribimos $P_c(n)=\{p\text{ primo}:n^c<p\le n\}$. Se elige una clase $a_p$ por primo. Sea $C(n,c)$ la existencia de una elección que cubra todos los enteros de $[1,n]$. El parámetro $\varepsilon_n$ es el supremo de los exponentes admisibles, con la convención de la formalización para el conjunto vacío.
+Para $n\ge 2$ y $c>0$, escribimos $`P_c(n)=\{p\text{ primo}:n^c<p\le n\}`$. Se elige una clase $a_p$ por primo. Sea $C(n,c)$ la existencia de una elección que cubra todos los enteros de $[1,n]$. El parámetro $\varepsilon_n$ es el supremo de los exponentes admisibles, con la convención de la formalización para el conjunto vacío.
 
 * **Parte I.** Dar una escala explícita y significativa $f(n)$ tal que $\varepsilon_n=\Theta(f(n))$.
 * **Parte II.** Decidir si $\varepsilon_n=o(1)$. La vía afirmativa exige probar que para cada $c>0$ existe $N(c)$ tal que para todo $n\ge N(c)$ y **toda** elección de residuos queda al menos un entero sin cubrir. La vía negativa exige un $c>0$ fijo y coberturas para una sucesión no acotada de $n$.
@@ -192,29 +192,39 @@ La equivalencia de la formulación afirmativa con el límite usa monotonía en $
 
 Una clase módulo $p$ cubre a lo sumo $\lceil n/p\rceil$ enteros. Para $0<c<1$ fijo, Mertens y $\pi(n)=o(n)$ dan la condición necesaria
 
-$$1\le \frac{1}{n}\sum_{p\in P_c(n)}\lceil n/p\rceil
-=\log(1/c)+o(1).$$
+```math
+1\le \frac{1}{n}\sum_{p\in P_c(n)}\lceil n/p\rceil
+=\log(1/c)+o(1).
+```
 
 Esto explica la constante $1/e$. Para mejorarla interesa cuantificar cuántas incidencias se pierden por solapamiento. Las [notas de una formalización previa](https://github.com/acikgozibrahim032-hub/erdos688-lean4-proof/blob/main/notes/erdos688_analysis.md) identifican el riesgo de concentración. No se asume que sus afirmaciones de imposibilidad cubran todas las técnicas.
 
 Sea $Q=P_c(n)\cap[1,\sqrt n]$ con $0<c<1/2$. Para cada $m$, sean $t_m$ el número total de clases que lo cubren y $d_m$ el número que procede de $Q$. Para un entero $K\ge1$ definimos
 
-$$T=\sum_{m=1}^n d_m(d_m-1),\qquad
-E_K=\sum_{m=1}^n(d_m-K)_+(d_m-1)_+,\qquad x_+=\max(x,0).$$
+```math
+T=\sum_{m=1}^n d_m(d_m-1),\qquad
+E_K=\sum_{m=1}^n(d_m-K)_+(d_m-1)_+,\qquad x_+=\max(x,0).
+```
 
 **Verificado localmente en Lean.** Si hay cobertura, entonces
-$$T\le K\left(\sum_m t_m-n\right)+E_K.$$
+```math
+T\le K\left(\sum_m t_m-n\right)+E_K.
+```
 En cada punto se tiene $d_m\le t_m$ y $t_m\ge1$. Si $d_m\le K$, los pares ordenados cuestan a lo sumo $K(t_m-1)$. Si $d_m>K$, la parte que falta está acotada por el sumando de $E_K$. Esta desigualdad se aplica incluso a módulos compuestos.
 
 **Límite verificado en Lean.** [PairLimit.lean](PairLimit.lean) comprueba el límite uniforme de los pares para el corte 9/25. [MassLower.lean](MassLower.lean) y [Capacity.lean](Capacity.lean) dan cotas unilaterales. Cada par ordenado de primos distintos de $Q$ prescribe por el teorema chino del resto una clase módulo $pq$, con $n/(pq)+O(1)$ representantes. El error total es $O(\pi(\sqrt n)^2)=o(n)$, uniforme en los residuos. La diagonal se elimina porque $\sum_{p>n^c}p^{-2}=o(1)$. Así,
 
-$$\frac{T}{n}=\left(\sum_{p\in Q}1/p\right)^2+o(1)
-=\log^2(1/(2c))+o(1).$$
+```math
+\frac{T}{n}=\left(\sum_{p\in Q}1/p\right)^2+o(1)
+=\log^2(1/(2c))+o(1).
+```
 
 Como $\sum_m t_m/n\le\log(1/c)+o(1)$, **toda cobertura** con $c=9/25$ y $K=4$ obligaría a
 
-$$E_4/n \ge \log^2(25/18)-4(\log(25/9)-1)+o(1)
-=0.021309931889\ldots+o(1).$$
+```math
+E_4/n \ge \log^2(25/18)-4(\log(25/9)-1)+o(1)
+=0.021309931889\ldots+o(1).
+```
 
 **Hipótesis por investigar.** Bastaría probar $E_4\le 0.020n$ uniformemente para todas las elecciones y todo $n$ suficientemente grande. Una versión restringida a supuestas coberturas también bastaría. Se obtendría $\limsup\varepsilon_n\le0.36$. La cifra 0.020 deja margen estricto y no procede de un ajuste a ejemplos. El objetivo completo sigue exigiendo todos los $c>0$.
 
