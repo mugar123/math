@@ -17,7 +17,7 @@ python3 scripts/verify_lean_target.py --root Conjectures.Smoke --require Conject
 
 ## Redundancia de Kahle–Oelbermann–Schwabe
 
-[Constants](../lean/Conjectures/Kahle/Constants.lean) comprueba 24 declaraciones aritméticas del artículo; la demostración general permanece escrita. Véase la [revisión](../results/kahle-poisson-redundancy/review.md).
+[Cutoffs](../lean/Conjectures/Kahle/Cutoffs.lean) demuestra la existencia de una cota finita para cada orden positivo y los tres mínimos de orden dos. Son cinco para el polinomio normalizado, tres para el cociente de intensidades y siete para la cota uniforme en el intercepto del polinomio literal. La [demostración de Kiefer–Wolfowitz](../results/kahle-poisson-redundancy/optimality.md) cubre los diseños finitos y las medidas de probabilidad en espacios compactos. [PoissonOptimal](../lean/Conjectures/Kahle/PoissonOptimal.lean) caracteriza la optimalidad D para todo orden y demuestra que en orden dos basta comprobar las ternas cuando los coeficientes no constantes son no positivos. La [guía de las pruebas](../results/kahle-poisson-redundancy/formalization.md) vincula las fórmulas, los testigos, la auditoría y la reproducción en el núcleo.
 
 ## Máximo de copias inducidas del grafo paw
 

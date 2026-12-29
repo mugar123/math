@@ -2,4 +2,5 @@
 
 | Result | Scope | Evidence |
 | --- | --- | --- |
+| [Kahle–Oelbermann–Schwabe redundancy](../results/kahle-poisson-redundancy/) | Finite cutoff at every positive order, least cutoffs 5, 3 and 7 for the three systems at order two, and the Kiefer–Wolfowitz proof of the D-optimality criterion | [Lean](../lean/Conjectures/Kahle/PoissonOptimal.lean) · [Optimality](../results/kahle-poisson-redundancy/optimality.md) · [Proof map](../results/kahle-poisson-redundancy/formalization.md) · [Audit](../results/kahle-poisson-redundancy/review.md) |
 | [Samberg’s grid walk](../results/samberg-grid-walk/) | Exact maximum for all positive side lengths and dimensions, stepwise equivalence and both refutations | [Proofs](../lean/Conjectures/Samberg/) · [Audit and replay](../results/samberg-grid-walk/review.md) |

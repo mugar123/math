@@ -11,3 +11,7 @@ The historical withdrawals mentioned in the imported bibliography belong to [the
 [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/) resolves the 2015 normalized polynomial conjecture, including the sharp cutoff five. The written proof was independently reviewed and finite arithmetic checked in Lean. Inserted ahead of Samberg because it resolves a decade-old unbounded family of algebraic-statistics inequalities rather than a recently posed walk formula.
 
 [The maximum number of induced paws](results/paw-inducibility/) settles von Brömssen’s multiplicity prediction and the table in A352667. The proof removes the large-order threshold for the extremal structure and gives all equality cases. The entry ranks first for its exact classification over all finite hosts and its quantitative exclusion of even a single triangle in the complement at orders above ten.
+
+The [Kahle formalization](results/kahle-poisson-redundancy/formalization.md) extends the 24 arithmetic checks to arbitrary finite predictor sets and real parameters. It proves all three sharp cutoffs, uniform finite redundancy at every positive order, and the order-two sensitivity identity. The catalogue retains the original entry and rank.
+
+The [D-optimality proof](results/kahle-poisson-redundancy/optimality.md) formalizes Kiefer–Wolfowitz and applies it to the Poisson corner design at every order. The corrected ratio test has sharp cutoff three at order two for nonpositive nonempty log coefficients. A determinant counterexample separates it from the printed equation.
