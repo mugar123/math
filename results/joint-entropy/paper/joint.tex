@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=31mm,top=30mm,bottom=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153F54}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Simultaneous violations of Wigner and quadrature entropy bounds},
+pdfauthor={Mathematics project of Nicolas Munoz Garcia, with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\DW}{D_{\mathrm W}}
+\newcommand{\DM}{D_{3}}
+\newcommand{\IG}{I_{\mathrm G}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Lz}{L_0}
+\newcommand{\vv}{\boldsymbol{v}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\p}{\partial}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\title{\textbf{Simultaneous violations of Wigner and\\quadrature entropy bounds}}
+\author{Mathematics project of Nicol\'as Mu\~noz Garc\'ia\\[3pt]
+\small Mathematical research, formalization and drafting by OpenAI Codex}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a single quantum state violate both the vacuum lower bound on Wigner entropy and the original covariance-corrected entropic uncertainty relation of Hertz, Jabbour and Cerf? We exhibit a one-mode example with strictly positive Wigner density. In units $[X,P]=i$, the admissible covariances are precisely the positive definite matrices $\gamma$ with $\gamma_{12}\ne0$ and $\det\gamma>1/4$. A centered state of rank three suffices at each such covariance. We compute the supremum of the marginal violation under simultaneous failure. Under a mean photon number limit $E$, the supremum of the smaller violation is asymptotic to $8E^{3/2}/(3\sqrt3)$ nats as $E\downarrow0$. The construction uses coherence to lower phase-space entropy and a rare displacement to set the covariance.
+\end{abstract}
+
+\section*{Introduction}
+Walborn and Cerf \cite[pp.~8--9]{wc} point out that their mixed-state examples refuting the original Hertz--Jabbour--Cerf (HJC) relation obey the Wigner entropy bound. They also report that their numerical tests of the explicit one-mode Wigner counterexamples in \cite{he,vcc,lq} found no violation of the HJC relation. They explicitly leave open the possibility of a common counterexample. We give a common counterexample and determine exactly when the two violations can coexist.
+
+The distinction matters because second moments and entropy respond differently to rare events. For a state with a nonnegative Wigner function, the entropy sum of the two measured quadratures is the joint entropy plus their classical mutual information. The original covariance correction subtracts the mutual information of a Gaussian with the same covariance. A rare displacement can increase this Gaussian quantity even as the additional entropy of the mixture tends to zero.
+
+\topic{Conventions.} Work in $L^2(\mathbb R)$ with $[X,P]=i$, the number operator $\mathcal N=(X^2+P^2-1)/2$ and natural logarithms. We use states of finite mean photon number. Our convention for the Wigner transform is
+\[
+ W_\rho(x,p)=\frac{1}{\pi}\int_{\mathbb R}e^{-2ipy}\rho(x+y,x-y)\,dy .
+\]
+For a sum of rank-one operators formed from subnormalized wave functions the kernel is the sum of $\psi(x+y)\overline{\psi(x-y)}$. Write $h(f)=-\int f\log f$, and use $h(X),h(P)$ for the entropies of the measured quadratures. For a state with centered symmetrized covariance $\gamma$, let
+\[
+ v=\sqrt{\gamma_{11}\gamma_{22}},\qquad c=|\gamma_{12}|,\qquad
+ d=v^2-c^2,\qquad m=v-c,\qquad \IG=\log(v/\sqrt d).
+\]
+For a nonnegative Wigner density $W$, its two marginals are the quadrature laws. With $\Lz=\log(\pi e)$, define the deficits in the two proposed inequalities \cite[Eqs.~(22), (25)]{hjc} by
+\[
+ \DW=\Lz-h(W),\qquad \DM=\Lz+\IG-h(X)-h(P).
+\]
+A positive deficit indicates a violation. $D_3$ refers to Eq.~(3) of \cite{wc}. The revised Eq.~(29) uses a weakly smaller correction. Joint entropy is finite at finite energy since displaced parity gives $W\le 1/\pi$ and a Gaussian with the same covariance bounds entropy above.
+
+\begin{theorem}\label{th:covariance} For a prescribed real positive definite one-mode covariance, both deficits can be positive in the same state if and only if
+\[
+ \boxed{\quad c>0\qquad\text{and}\qquad d>1/4.\quad}
+\]
+A centered state of rank three with $W>0$ everywhere suffices. At every such covariance the supremum of $\DM$ subject to these strict conditions is
+\[
+ \IG-G(m),\qquad
+ G(m)=\begin{cases}\log(m+1/(4m)), & 0<m<1/2,\\ 0,&m\ge1/2.\end{cases}
+\]
+
+\end{theorem}
+
+\begin{theorem}\label{th:energy} At every mean photon number $E>0$ simultaneous violation occurs. If $B(E)$ is the supremum of $\min(\DW,\DM)$ over states with $W\ge0$ and mean photon number at most $E$, then
+\[
+ \boxed{\displaystyle B(E)\sim\frac{8}{3\sqrt3}E^{3/2}\quad(E\downarrow0).}
+\]
+The same leading constant holds at exact energy for centered rank-three states with $W>0$.
+
+\end{theorem}
+
+\topic{Related results and strategy.} The two individual violations have several constructions. See \cite{wc,vcc,he,lq,mz,he2,yu,omega}. In particular the pure-state results in \cite{he2,yu} concern the corrected marginal bound and do not require a nonnegative Wigner function. Coherence between the vacuum and a higher number state lowers joint entropy. A rare displacement changes second moments by a prescribed amount at a cost in entropy bounded by the entropy of the mixing probabilities. The cost can be made smaller than the joint deficit. The two ingredients appear separately in \cite[Secs.~II A--C]{wc} and \cite[App.~B]{vcc}. In particular \cite{wc} already shows violation of Eq.~(3) alone at every covariance in Theorem 1. Sections 1 and 2 below give a direct existence proof independent of the sharp upper bounds.
+
+
+\section{An explicit counterexample}
+We give a state with $\DW>9\cdot 10^{-7}$ and $\DM>1/5$. All numerical inequalities in this section follow from rational estimates.
+\topic{A strictly positive Wigner density.} For $0<t\le10^{-6}$ consider a state supported on the vacuum and the three-photon level. In the ordered basis $\ket{0},\ket{3}$ set
+\[
+ \sigma_t=\begin{pmatrix}1-t&\sqrt{7t/8}\\ \sqrt{7t/8}&t\end{pmatrix}.
+\]
+It has trace one and determinant $t(1/8-t)>0$. Its mean is zero and its covariance is $(1/2+3t)I$, since products of at most two ladder operators cannot connect these levels. For $R=x^2+p^2$, $\theta=\arg(x+ip)$ and $g=e^{-R}/\pi$, the Fock formulas \cite[Appendix A]{vcc} give
+\[
+ \begin{gathered}
+ W_{\sigma_t}=g(1+z),\qquad z=tA(R)+u,\\
+ A=-2+6R-6R^2+\tfrac43R^3,\quad
+ u=\sqrt{14t/3}\,R^{3/2}\cos(3\theta).\end{gathered}
+\]
+Here $R^{3/2}\cos(3\theta)=x^3-3xp^2$, which also defines the term at the origin. The bound $u^2\le(14/3)tR^3$ gives a global positivity estimate. Since $-u\le5tR^3/4+14/15$ and $R^3/12-6R^2\ge-31104$ (split at $R=72$), we have $1+z\ge 1/15-31106t>0$ throughout the plane.
+
+\topic{Entropy certificate.} Under $g$ the angle is uniform and independent of $R$, with $\E R^j=j!$. Hence $\E A=0$, $\E RA=6$, $\E A^2=244$, $\E A^3=173392$ and $\E(R^3 A)=372$. The angular average of $u^2$ is $7tR^3/3$, and odd powers average to zero. Thus
+\[
+ \E z=0,\qquad \E z^2=14t+244t^2,\qquad
+ \E z^3=2604t^2+173392t^3.
+\]
+For $z>-1$, $(1+z)\log(1+z)-z\ge z^2/2-z^3/6$. The difference has second derivative $z^2/(1+z)$ and vanishing value and derivative at zero. This global bound controls the tails. Since $-\int W_{\sigma_t}\log g=\Lz+6t$, we obtain
+\[
+ \DW(\sigma_t)=\E[(1+z)\log(1+z)]-6t
+ \ \ge\ t-312t^2-\tfrac{86696}{3}t^3=:a(t).
+\]
+
+\topic{A rare displacement.} Take $t=10^{-6}$, $\varepsilon=t^2$ and $\vv=(1,1)^T$. Write $D_z$ for the unitary shifting the phase-space mean by $z$. With $z_0=-\sqrt{\varepsilon/(1-\varepsilon)}\,\vv$ and $z_1=\sqrt{(1-\varepsilon)/\varepsilon}\,\vv$ form
+\[
+ \rho=(1-\varepsilon) D_{z_0}\sigma_t D_{z_0}^\dagger+
+ \varepsilon D_{z_1}\ket{0}\bra{0}D_{z_1}^\dagger .
+\]
+This centered state has strictly positive Wigner density and $\gamma=bI+\vv\vv^T$ where $b=1/2+3(1-\varepsilon)t$. Its mean photon number is $1+3(1-\varepsilon)t$. The rare component requires a large conditional displacement.
+
+For a mixture $f=\sum_i p_i f_i$, concavity and $f\ge p_i f_i$ give
+\[
+  \sum_i p_i h(f_i)\le h(f)\le\sum_i p_i h(f_i)-\sum_i p_i\log p_i.
+\]
+Mixing the two components above therefore costs at most $H=-\varepsilon\log\varepsilon-(1-\varepsilon)\log(1-\varepsilon)$ in excess of the weighted average entropy. The Gaussian maximum at fixed variance gives a marginal entropy sum at most $\Lz+\log(1+6t)$ for the first component and $\Lz$ for the second. Thus
+\[
+ \begin{aligned}
+ \DW&\ge(1-\varepsilon)a(t)-H>9\cdot10^{-7},\\
+ \DM&\ge\tfrac12\log\!\frac{(b+1)^2}{b(b+2)}
+ -(1-\varepsilon)\log(1+6t)-2H>1/5 .
+ \end{aligned}
+\]
+The strict margins follow from $1-1/x\le\log x\le x-1$ and $H\le(1+12\log 10)\varepsilon\le109\varepsilon$. All entropy integrals converge absolutely by Gaussian decay and $|f\log f|\le C\sqrt f$ on bounded density ranges.
+
+
+\section{The admissible covariances}
+
+\topic{Necessity.} The usual position--momentum entropy bound \cite{bbm} gives $h(X)+h(P)\ge\Lz$, so $c=0$ precludes $\DM>0$. Schr\"odinger--Robertson gives $d\ge1/4$. At equality, center the state and apply $(2\gamma)^{-1/2}$ to its quadratures. A real two-by-two matrix of determinant one is symplectic, implemented by a Gaussian unitary with phase-space action $W\mapsto W\circ S^{-1}$. This preserves joint entropy. The new covariance is $I/2$, so the expectation of the number operator $(X^2+P^2-1)/2$ vanishes. Positivity forces the vacuum, which has $\DW=0$.
+
+\topic{Sufficiency.} Let $c>0$ and $d>1/4$. By reciprocal rescaling $(X,P)\mapsto (aX,P/a)$ with $a=(\gamma_{22}/\gamma_{11})^{1/4}$, and a quarter turn if necessary, the target becomes
+\[
+ \Gamma=\begin{pmatrix}v&c\\c&v\end{pmatrix},\qquad
+ m=v-c,\quad M=v+c,\quad d=mM.
+\]
+Undo these operations at the end. They preserve both deficits. Use the same weights as in Section 1 with $t$ now tending to zero. The average internal covariance before applying any unitary is $\ell I$ with $\ell=1/2+3(1-\varepsilon)t<\sqrt d$ for small $t$.
+
+We need a matrix $B>0$ of determinant $\ell^2$ such that $\Gamma-B$ has rank one and is positive semidefinite. There are two cases.
+\begin{itemize}\setlength\itemsep{3pt}
+\item If $m<\ell$, keep the eigenvectors of $\Gamma$ and replace $M$ by $\ell^2/m<M$, retaining the eigenvalue $m$.
+\item If $m\ge\ell$, take $B=\diag(a_1,a_2)$ with $a_1a_2=\ell^2$ and $a_1+a_2=(d+\ell^2)/v$. The sum is at least $2\ell$ since $(v-\ell)^2\ge c^2$, so positive roots exist. Both are below $v$ since $(v-a_1)(v-a_2)=c^2>0$ and $a_1+a_2<2v$. Thus the residual is positive semidefinite with determinant zero and nonzero off-diagonal entry.
+\end{itemize}
+
+Write $\Gamma-B=\vv\vv^T$. Apply the same Gaussian unitary with $S=(B/\ell)^{1/2}$ to both components before the shifts of Section 1, now using this $\vv$. The covariance is exactly $B+\vv\vv^T=\Gamma$. The result has rank three. Undoing the first shift and the common unitary maps the two-dimensional support to $\ket{0},\ket{3}$ and the last vector to a nontrivially displaced vacuum. Its one-photon component is nonzero.
+
+\topic{Two strict inequalities.} Joint entropy is invariant under the common unitary, so $\DW\ge(1-\varepsilon)a(t)-H>0$ since $H=O(t^2|\log t|)$. By Gaussian entropy maximization for each marginal, the mixture bound and concavity of the logarithm,
+\[
+ h(X)+h(P)-\Lz\le 2H+\log(2\sqrt{B_{11}B_{22}})
+ =2H+\begin{cases}
+ \log(m+\ell^2/m),&m<\ell,\\
+ \log(2\ell),&m\ge\ell .
+ \end{cases} \tag{1}
+\]
+The right side tends to $G(m)$. For $m\ge1/2$ we have $\IG>0=G(m)$. Otherwise $\IG=\log((q+1/q)/2)$ with $q=\sqrt d/m>1/(2m)>1$. Substituting $1/(2m)$ for $q$ gives $G(m)$, strictly smaller. This proves existence and the lower estimate on the supremum in Theorem 1. Indeed, the strictly positive gap dominates the errors for small $t$.
+
+\topic{Relation to weighted quadrature bounds.} The upper estimate on $\DM$ also follows from the weighted theorem of Lian \cite[Thm.~1.1 and Cor.~6.1, Eq.~(14)]{lian}. For $0<m<1/2$ use $X,P,U=(X-P)/\sqrt2$ in balanced coordinates with weights $1,1,\omega$, where
+\[
+ \omega=2(1-4m^2)/(1+4m^2)\in(0,2).
+\]
+Each weight is less than the sum of the others. The minimizing Gaussian in \cite{lian} has variances $1/\sqrt{4-\omega^2}=(m+1/(4m))/2$ in each of $X,P$ and $\tfrac12\sqrt{(2-\omega)/(2+\omega)}=m$ in $U$. Since the actual variance of $U$ is also $m$, subtracting the Gaussian upper bound on $\omega h(U)$ leaves $h(X)+h(P)\ge\Lz+G(m)$. For $m\ge1/2$ use \cite{bbm}. The following two sections give a separate derivation and the energy optimization.
+
+
+\section{An independent bound on marginal entropy}
+
+To prove sharpness we derive $h(X)+h(P)\ge \Lz+G(m)$ for all finite-energy states, allowing Wigner negativity. This is the revised Eq.~(29) of \cite{wc}. The bound also follows from \cite{lian}, as explained in Section 2. Our proof avoids reliance on recent preprints \cite{lian,stone}. First displace to zero mean, preserving the entropies and covariance. Write $A=d-1/4$. If $c\le A$, then $m\ge1/2$ and \cite{bbm} suffices. Suppose $c>A$ and use the balanced coordinates of Section 2.
+
+\topic{A path at fixed determinant.} Vary the cross covariance $u$ from $A$ to $c$ with common variance $V=\sqrt{d+u^2}$. The state at $u$ is obtained from the target at $c$ by the Hamiltonian $(P^2-X^2)/2$ for time
+\[
+ r(u)=\tfrac12\big[\operatorname{arsinh}(u/\sqrt d)-\operatorname{arsinh}(c/\sqrt d)\big].
+\]
+Indeed $\dot X=P$, $\dot P=X$ in this time variable, so $du/dr=2V$. In the canonical axes $Q=(X+P)/\sqrt2$ and $K=(P-X)/\sqrt2$ the evolution is the dilation $(Q,K)\mapsto(e^r Q,e^{-r}K)$.
+
+First take a finite ensemble of Schwartz vectors with a positive weight of a pure Gaussian. These properties persist along the path. On the compact interval, the Gaussian term bounds either marginal density below by $a e^{-b y^2}$ for some $a,b>0$. The wavefunctions and their derivatives decay rapidly and uniformly, so the logarithm grows at most quadratically and we may differentiate the entropies and integrate by parts. Concretely, the evolution in $Q$ coordinates is $\phi(q)\mapsto e^{-r/2}\phi(e^{-r}q)$, so Schwartz seminorms and their time-derivative counterparts are bounded on this interval. The Gaussian term has bounded mean and variance, with variance bounded away from zero.
+
+\topic{A differential estimate.} For either marginal $f(y)$ let $F$ be the vector of wavefunctions in its representation, multiplied by square roots of their weights. Then $f=F^\dagger F$. Put
+\[
+ j=\pm\operatorname{Im}(F^\dagger\p_y F),\quad b=j/f,\quad
+ s=\p_y\log f,\quad J=\E_f s^2,\quad
+ D_f=\tfrac12\log(2\pi e V)-h(f).
+\]
+Use plus in position space and minus in momentum space. The Schr\"odinger equation gives $\p_u f=-\p_y j/(2V)$, hence $h'(f)=-\E_f[bs]/(2V)$ with prime denoting differentiation in $u$. Pointwise Cauchy--Schwarz gives
+\[
+ j^2+(\p_y f)^2/4\le f\|\p_y F\|^2,\qquad
+ \E_f b^2+J/4\le V .
+\]
+In particular $\int |js|<\infty$ by Cauchy--Schwarz, while the boundary term $j\log f$ vanishes by rapid decay. The last step in the display integrates the kinetic energy in the conjugate representation. Also $\E_f[yb]=u$ by the symmetrized moment and $\E_f[ys]=-1$. Set $z_f=(VJ-1)/2$. Since $V'=u/V$,
+\[
+ \begin{aligned}
+ 2V D_f'&=\E_f[(b-uy/V)(s+y/V)],\\
+ \E_f[(b-uy/V)^2]&\le V-J/4-u^2/V=(A-z_f/2)/V,\\
+ \E_f[(s+y/V)^2]&=J-1/V=2z_f/V .
+ \end{aligned}
+\]
+It follows that $0\le z_f\le 2A$ and
+\[
+ |D_f'|\le\frac{\sqrt{A^2-(z_f-A)^2}}{2V^2}.\tag{2}
+\]
+The real wavefunction $\sqrt f$ is normalized. It has square-integrable derivative since its derivative has squared norm $J/4$. Its momentum mean is zero by integration of $\p_y f$. Its momentum variance is therefore $J/4$. Apply \cite{bbm} to this wavefunction, then bound its momentum entropy by the Gaussian maximum. This gives $h(f)\ge\tfrac12\log(2\pi e/J)$, or $VJ\ge e^{2D_f}$.
+
+
+\section{Comparison and energy optimization}
+
+\topic{Comparison.} Let $D=D_X+D_P$ and $\bar z=(z_X+z_P)/2$. The arithmetic-geometric mean inequality gives $\bar z\ge(e^D-1)/2$. By concavity of the upper semicircle in (2),
+\[
+ V^2D'\le\sqrt{A^2-(\bar z-A)^2}.
+\]
+Write $m_u=V-u$. The desired upper bound on $D$ is
+\[
+ T(u)=\log(2V)-G(m_u)=\log\left(1+\frac{A}{m_u^2+1/4}\right).
+\]
+Here $m_u\le1/2$ and $2Vm_u=d+m_u^2$. At $u=A$ one has $m_A=1/2$, so \cite{bbm} gives $D(A)\le T(A)$. Since $m_u'=-m_u/V$,
+\[
+ z_T=\frac{e^T-1}{2}=\frac{2A}{1+4m_u^2}\ge A,\qquad
+ V^2T'=\frac{4A m_u}{1+4m_u^2}=\sqrt{A^2-(z_T-A)^2}.
+\]
+Wherever $D>T$ one has $\bar z>z_T\ge A$, so $D'<T'$ by strict decrease on that half of the semicircle. If $A=0$, the strict inequality $\bar z>z_T$ is itself impossible. If $D(c)>T(c)$, take the last point of $[A,c]$ with $D\le T$. Such a point exists by closedness. The mean-value theorem between that point and $c$ contradicts the strict derivative inequality. This proves $D(c)\le T(c)$.
+
+\topic{Approximation.} For arbitrary finite-energy states, each marginal is bounded. The Sobolev estimate $\|\psi\|_\infty^2\le2\|\psi\|_2\|\psi'\|_2$ and Cauchy--Schwarz in a spectral ensemble give $\|f_X\|_\infty\le 2\sqrt{\langle P^2\rangle}$, and likewise for $P$. On a common bounded range $|f\log f|\le C\sqrt f$, and
+\[
+ \int_{|y|>R}\sqrt f\,dy\le
+ \left(\int y^2 f\,dy\right)^{1/2}\sqrt{2/R}.
+\]
+Thus the entropies are finite and continuous along trace-norm convergent sequences with uniformly bounded second moments. Indeed measurement densities converge in $L^1$, and uniform continuity of $x\log x$ on bounded ranges suffices on compact intervals.
+
+For sufficiently large $n$, truncate to levels $0,\ldots,n$ by $\Pi_n$, normalize and mix in vacuum weight $1/(n+1)$. These approximations converge in trace norm and in first and second moments. With number operator $\mathcal N$, $(1+\mathcal N)^{1/2}\rho^{1/2}$ is Hilbert--Schmidt and $\Pi_n$ commutes with $\mathcal N$. The form bounds $X^2,P^2\le 2\mathcal N+1$ give Hilbert--Schmidt convergence of $X\Pi_n\rho^{1/2}$ and $P\Pi_n\rho^{1/2}$ to their untruncated limits. Their inner product controls the cross moment. The smooth result therefore passes to the limit. In particular $\DM\le\IG-G(m)$, proving Theorem 1 together with (1).
+
+\topic{Exact energy optimization.} Write $S=1/2+E$. For fixed $m$, the function $\IG=\log(v/\sqrt{m(2v-m)})$ has derivative $(v-m)/(v(2v-m))\ge0$ in $v$. The arithmetic-geometric mean inequality gives $v\le(\gamma_{11}+\gamma_{22})/2\le S$. The maximum allowable $v$ is $S$, achieved by centered states with equal variances. The range is $S-\sqrt{S^2-1/4}\le m\le S$. For $m\ge1/2$ the objective $\IG-G(m)$ decreases with $m$. Below $1/2$ its derivative is
+\[
+ \frac{8m^3-12Sm^2+S}{m(2S-m)(1+4m^2)}.
+\]
+On $0\le m\le 1/2$ the numerator decreases from $S$ to $1-2S<0$. The objective vanishes at the physical left endpoint and is positive at $1/2$, so its maximum is at the unique interior root $m_*$. The maximizing covariance has $c>0$ and $d>1/4$. Thus Theorem 1 gives the exact supremum of $\DM$ subject to simultaneous violation at energy $E$,
+\[
+  \log(S/\sqrt{m_*(2S-m_*)})-G(m_*).
+\]
+The same expression applies to an energy cap $E$.
+
+
+\section{Sharp size at low energy}
+
+\topic{Upper bound.} By Section 4 it suffices to maximize $\IG-G(m)$ at $v=1/2+E$, where $c^2\le E+E^2$. Uniformly, $\IG=2c^2+O(E^2)$. If $c\le E$, the deficit is at most $O(E^2)$. For $c>E$ put $r=c-E$, so $m=1/2-r$ and $G(m)=2r^2+4r^3+O(E^2)$. Thus
+\[
+ \DM\le4c(E-c^2)+O(E^2)\le C E^{3/2}+O(E^2),\qquad C=\frac{8}{3\sqrt3},
+\]
+by maximizing the cubic at $c=\sqrt{E/3}$.
+
+\topic{Lower bound.} Replace level three in Section 1 by a fixed $n\ge3$, retaining coherence $\sqrt{\kappa t}$ with $\kappa=7/8$. The covariance is $(1/2+nt)I$. For the Laguerre polynomial $L_n$ and $q_n=(2R)^{n/2}/\sqrt{n!}$, the Wigner ratio to $g$ becomes $1+z$, with
+\[
+ z=t\big[(-1)^n L_n(2R)-1\big]+2\sqrt{\kappa t}\,q_n\cos(n\theta).
+\]
+The polynomial $(-1)^nL_n(2R)-1-(15/16)q_n^2$ is bounded below by $-K_n$ on $R\ge0$ since its leading coefficient is positive. Completing the square gives $1+z\ge 1/15-tK_n>0$ for small $t$. The angular average and $\E R^n=n!$ give $\E[(2q_n\cos n\theta)^2]=2^{n+1}$. The function $(1+z)\log(1+z)-z$ lies between zero and $z^2$ and is asymptotic to $z^2/2$ at zero. After division by $t$, an integrable polynomial in $R$ dominates the integrand under $g$ for $0<t<t_0(n)<1/8$ with $t_0(n)K_n<1/15$. Dominated convergence therefore yields
+\[
+ \DW(\sigma_{n,t})=(\kappa 2^n-2n)t+o_n(t).
+\]
+
+Take $v=1/2+E$, $c=\sqrt{E/3}$, $t=CE^{3/2}/(\kappa 2^n)$ and $\varepsilon=t^2$. Now $d=1/4+2E/3+E^2$, so $m<1/2<\ell=1/2+(1-t^2)nt<\sqrt d$ for small $E$. Use Section 2's rank-three construction. The entropy cost $H=o(t)$ and (1) give
+\[
+ \begin{aligned}
+ \DW&\ge(\kappa2^n-2n)t+o_n(t),\\
+ \DM&\ge \IG-G(m)-\log\left(1+\frac{\ell^2-1/4}{m^2+1/4}\right)-2H
+      =CE^{3/2}-2nt+o_n(t).
+ \end{aligned}
+\]
+Hence $\liminf_{E\downarrow0}B(E)/E^{3/2}\ge C(1-2n/(\kappa 2^n))$. We may take the supremum over fixed $n$, proving Theorem 2 without a uniform expansion in photon number. These states have exact mean photon number $E$ because they are centered and the target covariance has trace $1+2E$.
+
+
+\section*{Verification of the example}
+The accompanying Lean theorem \texttt{JointEntropy.simultaneous\_violation} formalizes the example of Section 1. Its quantum state is a sum of three positive rank-one operators on complex $L^2(\mathbb R)$ with unit total trace. The formal proof evaluates the kernel integral for $W$ and uses its marginals and moments. The state has no free parameters in this theorem. The general upper estimates, covariance classification and asymptotic results are proved in the text.
+
+For clarity, the following identifies the phase-space definitions with the usual observables. The three amplitudes in the construction are translated, modulated polynomial multiples of a Gaussian and hence are Schwartz functions. Put $F_x(y)=\rho(x+y,x-y)$. Fourier inversion gives
+\[
+ F_x(y)=\int e^{2ipy} W(x,p)\,dp .
+\]
+At $y=0$ this gives the position law. The change of variables $(s,r)=(x+y,x-y)$ in the integral over $x,y$ gives the momentum law $\sum_j|\widehat\psi_j(p)|^2$ for the unitary Fourier transform with phase $e^{-ipx}$. Differentiation at $y=0$ gives
+\[
+ \int xp\,W(x,p)\,dx\,dp
+ = \frac{1}{2i}\int x F'_x(0)\,dx
+ = \operatorname{Re}\sum_j\langle X\psi_j,P\psi_j\rangle ,
+ \qquad P=-i\partial_x .
+\]
+This is the symmetrized second moment. All changes of variables and differentiations here are justified by Schwartz decay.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{wc} S. P. Walborn and N. J. Cerf.
+\source{2612.43831v1}{Entropic uncertainty relations incorporating position-momentum correlations} (2026), Eqs.~(3), (29), Secs.~II A--C and V.
+\bibitem{hjc} A. Hertz, M. G. Jabbour and N. J. Cerf.
+\source{1702.07286v2}{Entropy-power uncertainty relations: towards a tight inequality for all Gaussian pure states}.
+J. Phys. A \textbf{50}, 385301 (2017).
+\bibitem{vcc} Z. Van Herstraeten, N. J. Cerf and U. Chabaud.
+\source{2609.24670v1}{Wigner-positive quantum states can have lower entropy than the vacuum} (2026), Appendices A and B.
+\bibitem{bbm} I. Bia{\l}ynicki-Birula and J. Mycielski.
+Uncertainty relations for information entropy in wave mechanics.
+Commun. Math. Phys. \textbf{44}, 129--132 (1975).
+\bibitem{he} Z. He. \source{2609.13312v2}{Wigner entropy below vacuum: physical counterexamples and stability limits} (2026).
+\bibitem{lq} A.-X. Liu and C.-F. Qiao. \source{2609.23277v1}{Radial coarse graining restores vacuum majorization in Wigner phase space} (2026).
+\bibitem{lian} P. Lian. \href{https://hexagonmath.org/pdf/2612.01035v1}{Sharp entropic uncertainty inequality for several quadratures} (2026), Theorem 1.1 and Corollary 6.1.
+\bibitem{stone} B. Stone. \href{https://github.com/blakestone-x/math/tree/a7efdb6bb1437410d6d8609aed6538e7a8dc3128/Mathematical-Physics/Holevo-General-Gaussian-Measurement-HGM-Threshold-Free-Capacity-20261229}{A common Gaussian minimizer for weighted families of general Gaussian measurement entropies}, repository draft, 29 December 2026.
+
+\bibitem{mz} H. Ma and W. Zhang. \href{https://doi.org/10.5281/zenodo.24377112}{Unbounded violations of Hertz--Jabbour--Cerf's uncertainty bound: A pure-ensemble extension of Huang's concavity counterexample} (2026).
+\bibitem{he2} Z. He. \href{https://doi.org/10.5281/zenodo.25032367}{Failure of covariance-corrected entropic uncertainty near every pure one-mode Gaussian} (2026).
+\bibitem{yu} Y. Yu. \href{https://doi.org/10.5281/zenodo.24764478}{Independent rediscovery of a counterexample to the Hertz--Jabbour--Cerf tight entropic uncertainty relation, with pure chirped cat states (priority: Ma \& Zhang 2026)} (2026).
+\bibitem{omega} The Omega Institute. \href{https://github.com/the-omega-institute/trureturing/issues/26413}{Hertz--Jabbour--Cerf 2017, mixed-state counterexample}, public record of 4 November 2026.
+\end{thebibliography}
+\end{document}
