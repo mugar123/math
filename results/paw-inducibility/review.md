@@ -39,6 +39,8 @@ On 29 December 2026, Lean 4.35.0 with Mathlib `56a005855ea17e0b0958f73ec801ae140
 
 ## Hosted verification
 
+All six checks passed on the [mathematical revision a2138be](https://github.com/mugar123/math/commit/a2138bebeb7f93825dd04c23d32c119e8ffa8c51/checks). See [Lean](https://github.com/mugar123/math/actions/runs/52452951787), [exact verification](https://github.com/mugar123/math/actions/runs/52452951844) and [documentation, ranking and catalogue](https://github.com/mugar123/math/actions/runs/52452951808). The [catalogue artifact](https://github.com/mugar123/math/actions/runs/52452951808/artifacts/18115574910) had SHA-256 `45294cf2a880c0d14384332bf8d26cfe40dcd2a28c83bb039b87e7aa877fb568`. Its manifests and HTML identified the paw theorem at rank one with partial formalization and computation. The proof files identified below are unchanged.
+
 The [tracking issue](https://github.com/mugar123/math/issues/6) records the publication revision, PR and run links. The [exact checks](../../.github/workflows/verify.yml) run both rational verifiers and the table computation. The [Lean workflow](../../.github/workflows/lean.yml) runs the shared package.
 
 ## SHA-256 digests
