@@ -1,55 +1,107 @@
-# Review and verification
+# Joint entropy verification
 
-[Result](README.md) · [Paper](paper/joint.pdf) · [Source checks](sources.md) · [Tracking issue](https://github.com/mugar123/math/issues/8)
+[Paper](paper/joint.pdf) · [Source](paper/joint.tex) · [Claim-by-claim map](formalization.md) · [Independent reviews](independent-reviews.md) · [Attribution and search](sources.md)
 
-## Scope of the review on 29 December 2026
+## Scope
 
-Several OpenAI Codex agents worked independently of the proof authors on the mathematical review. The construction, the differential estimate, and the sharp bounds were checked separately. Another reviewer read the assembled paper against the primary sources without using the earlier reports. Two additional reviewers compared the formal definitions with the physics of the example. All found the simultaneous counterexample valid. The final paper review also passed both general theorems.
+Both theorems, the universal covariance-sensitive marginal inequality, the exact marginal optimization and the explicit counterexample have unconditional Lean proofs on their stated physical domains. The [proof map](formalization.md) traces the supporting arguments. On the full oscillator Hilbert space, positivity, trace one and finite mean number are properties of the operator. The proof of the revised marginal inequality allows Wigner negativity. The joint entropy results require nonnegative Wigner densities. All witnesses for strict coexistence have zero means, rank three and everywhere positive Wigner density.
 
-### Checks of the construction and the two theorems
+The comparison with Lian is a separate implication about the three actual measurement laws. [WeightedLawReduction](../../lean/Conjectures/JointEntropy/WeightedLawReduction.lean) takes the cited weighted inequality as an explicit premise there. The main proof uses the differential comparison and a proved sharp ordinary Fourier uncertainty inequality. Neither [PathRevised](../../lean/Conjectures/JointEntropy/PathRevised.lean) nor [PhysicalTheorems](../../lean/Conjectures/JointEntropy/PhysicalTheorems.lean) imports the weighted comparison. There is no claim to verify the full generality of any cited paper or historical priority.
 
-1. **Statement and convention.** The source asks about one state and two particular inequalities. The reviewers matched the signs, factors of two, Gaussian correction, logarithm base and quadrature normalization with Eqs. (22) and (25) of Hertz, Jabbour and Cerf. The individual violations and the weighted route to the revised bound are credited in the paper.
-2. **Positivity and tails.** The two-level determinant is positive. Completing the square and splitting at squared radius 72 give a strictly positive lower bound of 53341/1500000 on the seed Wigner ratio at the stated parameter. The cubic entropy minorant holds on the entire positive half-line after shifting the variable by one. No small-perturbation assumption in the tails is needed.
-3. **Moments.** Independent radial integration gives 0, 6, 244, 173392 and 372 for the five moments of the radial polynomial listed in Section 1. The angular averages remove the odd powers. A separate [Cartesian calculation](check.py) uses one-dimensional Gaussian moments through total degree 18. Both methods give the same rational lower bounds, greater than 0.00000099957 and 0.22221 nats. The script checks the arithmetic, with the functional inequalities justified in the proof.
-4. **Covariances.** The determinant boundary forces a displaced squeezed vacuum, and zero correlation invokes the usual entropy inequality. In the converse direction both choices of the internal covariance leave a nonzero positive rank-one residual. The displaced extra vacuum has a nonzero one-photon component after undoing the common transformation. The mixture therefore has rank exactly three. The entropy cost tends to zero faster than the seed deficit.
-5. **Upper bound.** The two probability currents have opposite signs in their respective representations. With these signs both yield the required cross moment. The Gaussian component controls the logarithms when differentiating, and the kinetic energy bounds the current and Fisher terms. Each estimate was checked after subtracting the linear part. Above the comparison function the derivative is strictly smaller. For general states the spectral truncation converges in the energy form norm, and the uniform density and tail estimates justify convergence of marginal entropies. The alternative derivation from Lian gives the same bound.
-6. **Energy.** The derivative numerator has a unique admissible maximizing zero. The low-energy expansion is uniform on the allowed correlation range. In the matching lower bound the photon level stays fixed during dominated convergence. The supremum over levels is taken only after the lower limit in energy. The constructed states are centered and have the specified energy exactly.
+## Local verification record · 29 December 2026
 
-### Check of the observable definitions
+The clean run used an archive of the proof sources with a fresh project build directory and a cached pinned dependency checkout. The release contains the same proof tree, registrations, manifest, checker and rational verification code. Lean was 4.35.0 with Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. The [kernel replay](../../scripts/replay_lean.py) and [project audit](../../lean/ProofAudit.lean) are separate checks.
 
-A reviewer independently re-elaborated the existence proof from sources. Another verified the extra observable identities, checked equality of the two witness definitions, and recovered the covariance determinant and mean energy from the measured moments. These comparisons used Lean 4.37.1 and Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. The shared package uses its own pinned versions below. The version adjustment in the rank proof cancels a nonzero denominator by multiplying by the inverse.
-
-* [The state](../../lean/Conjectures/JointEntropy/QuantumWave.lean) is a sum of rank-one operators on complex Lebesgue L². The diagonal sum equals one in every Hilbert basis. The integral kernel represents that same operator. The two seed amplitudes give the prescribed two-by-two matrix in the orthonormal Hermite pair. [Displacement](../../lean/Conjectures/JointEntropy/QuantumUnitary.lean) is a complex linear isometric equivalence. [Rank three](../../lean/Conjectures/JointEntropy/QuantumRank.lean) follows from independence at two zeros of the Hermite polynomial.
-* The [Wigner integral](../../lean/Conjectures/JointEntropy/QuantumWigner.lean) has the paper’s sign and normalization. [Fourier inversion and the marginal identities](../../lean/Conjectures/JointEntropy/QuantumMarginals.lean) give the position and momentum laws. The relative-coordinate substitution has Jacobian factor one half. Differentiating the inverse transform at zero gives the [symmetrized moment](../../lean/Conjectures/JointEntropy/QuantumCovariance.lean). [The domain proof](../../lean/Conjectures/JointEntropy/QuantumDomain.lean) puts both transformed vectors in L² and identifies the real inner product. The example uses the oscillator quadratic form. A general spectral theory of unbounded operators is unnecessary here.
-* [The phase-space theorem](../../lean/Conjectures/JointEntropy/Resolution.lean) and [the measured-observable theorem](../../lean/Conjectures/JointEntropy/QuantumObservables.lean) use the same normalized state. Both yield the strict margins with all required moment and entropy integrability. Neither theorem has a free hypothesis.
-
-### General construction
-
-An additional independent reader checked the [fixed-covariance theorem](../../lean/Conjectures/JointEntropy/MetaLimit.lean) by rebuilding the imported sources and restating its conclusions in terms of measured quantities. The first variance is positive, the signed cross moment is nonzero and the determinant is strictly greater than 1/4. The second variance is then positive automatically. For any requested deficit strictly below the expression in Theorem 1 the construction gives a physical state exceeding that target and zero, while its Wigner deficit is positive. Both signs of the cross moment are covered.
-
-The [matrix decomposition](../../lean/Conjectures/JointEntropy/CovMatrix.lean) uses a lower triangular determinant-one factor. A [unitary dilation and quadratic phase](../../lean/Conjectures/JointEntropy/MetaUnitary.lean) implement it on complex L². The [operator identity](../../lean/Conjectures/JointEntropy/MetaIntertwine.lean) recovers the order of transformations in the paper. [Moment and Born identities](../../lean/Conjectures/JointEntropy/MetaMeasured.lean) hold for the same state, with rank three and the required domains. Equal variances of 1/2 plus the requested positive energy and a cross moment equal to that energy yield the exact-energy result. The theorems assert approximation to the marginal supremum and do not require its attainment.
-
-## Formal scope and reproducible checks
-
-The [38 Lean modules](../../lean/Conjectures/JointEntropy/) cover the explicit example and the construction for arbitrary admissible covariances. [EntropyLimit](../../lean/Conjectures/JointEntropy/EntropyLimit.lean) also proves the three-photon asymptotic after arbitrary translations with the specified mixing weights. [Comparison](../../lean/Conjectures/JointEntropy/Comparison.lean) proves the scalar comparison from stated differential hypotheses and the cubic maximum. The necessity direction, the all-state differential and approximation arguments and the general sharp optimization are established by the written paper. This distinction determines the catalogue symbol.
-
-The [reproduction commands](README.md#verification-and-reproduction) use Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. The local [axiom audit](../../lean/ProofAudit.lean) covered 1126 theorems and 355 other declarations across the shared package. The only logical axioms allowed are `propext`, `Classical.choice` and `Quot.sound`. The [kernel replay](../../scripts/verify_lean.sh) checked all 46 registered proof modules. The independent Python check passed. The PDF compiled twice with pdfLaTeX, and all eight pages were inspected.
-
-The initial explicit example and unchanged paper were checked in [the Lean run](https://github.com/mugar123/math/actions/runs/52495609677), [the arithmetic run](https://github.com/mugar123/math/actions/runs/52495609640) and [the documentation and catalogue run](https://github.com/mugar123/math/actions/runs/52495609675) at revision `1e909e7`. The [checks for the final revision](https://github.com/mugar123/math/pull/9/checks) include the additional general construction. The [tracking issue](https://github.com/mugar123/math/issues/8) records the merge and run links.
-
-## SHA-256 digests
-
-| Item | Digest |
+| Operation | Observed result |
 | --- | --- |
-| [LaTeX](paper/joint.tex) | `ed518415dd516ae1fb17f506a2f385e44e928326e20b0c232a2290b38f10021b` |
-| [PDF](paper/joint.pdf) | `2f6ac32f5b77bab9d4934efcf6c4c08f360c4c88c77e7cacaf81266190492190` |
-| [Python](check.py) | `919da5a4a4a4738ef6155e7dafd497af9c32c67a9480f2c7102ac2a25e9ec0d2` |
-| Lean source list | `64b5d44dbcccc9aac72dad3b8fb8f4ee4b15ca0fc5f1559443b7260b8e9afe51` |
+| [Exact Python verifier](check.py) | Hermite and Wigner kernel polynomials, Cartesian Gaussian moments through degree 18 and both rational comparisons passed |
+| [Shared verifier](../../scripts/verify_lean.sh) | 12 serial prebuild shards, then a complete build and proof audit. All 4,573 project theorems and 946 other project declarations passed |
+| Pinned Lean kernel replay | All 261 selected proof modules replayed exactly once, including 222 in this result |
+| Joint Entropy module audit | 4,361 declarations including private and generated constants, of which 3,674 are theorem entries and 687 are other entries |
+| Explicit `#print axioms` | 2,897 printable public names. The independent enumeration uses `collectAxioms` on all 4,361 local declarations |
+| [Declaration links](verify_exports.py) | 67 claim rows with 358 references resolving to 351 distinct names in 147 files |
+| Full export | 71,506 distinct kernel names including dependencies. All 4,361 local roots present |
+| Lean4Lean | Checked 69132 declarations on the full export |
+| Nanoda | Checked 71501 declarations with no errors. No missing retained roots |
 
-Recompute from the repository root with GNU coreutils.
+The exporter and independent checkers count different objects. The first figure counts kernel names recovered from the JSON Lines file, including names grouped in inductive declarations. Each checker’s summary is reported separately. The Lean4Lean input is the full export. Nanoda rejects five compiler-generated partial recursion helpers named `_unsafe_rec`. Its input was freshly exported from the kernel with those five helpers omitted as roots. Their parent declarations are `High.laguerre`, `High.phi`, `Path.spatial`, `gm` and the private `rising`. All mathematical definitions and theorems remain. The [comparison](verify_exports.py) requires precisely those five names as the difference between the exports. No exported proof was edited. The original pinned replay covers all modules.
+
+### Transitive axioms
+
+For each of the following endpoints, the reported set was exactly `propext`, `Classical.choice`, `Quot.sound`. Names are relative to `JointEntropy`.
+
+| Claim | Declarations |
+| --- | --- |
+| One physical example | `simultaneous_violation`, `Quantum.simultaneous_measured`, `Physical.example_operator` |
+| Every finite-energy density, both approximation routes | `Quantum.IsDensity.revised`, `Quantum.IsDensity.revised_by_projection` |
+| Covariance region and sharp marginal value | `Physical.joint_region`, `Physical.joint_region_three`, `Physical.sharp_covariance` |
+| Every positive energy and exact marginal optimum | `Physical.joint_every_energy`, `Physical.sharp_energy` |
+| Leading joint coefficient in both classes | `Physical.sharp_joint_rates`, `Physical.sharp_joint_low_energy` |
+| Comparison of the two optimization scales | `Physical.scale_separation` |
+
+Over the 4,361 local declarations, 3,743 use all three, 65 use only `propext` and `Quot.sound`, 513 use only `propext` and 40 use no axioms. The source review found no admissions, added axioms or native computation shortcuts.
+
+### Numerical certificate
+
+The following are the lower estimates printed by the [rational verifier](check.py). The strict comparisons use fractions before decimal formatting.
+
+```text
+Wigner deficit >= 0.000000999659335100 > 9996593/10000000000000 nats.
+HJC deficit >= 0.293885732365393469 > 2938857323/10000000000 nats.
+```
+
+The paper and Lean state the strict right-hand thresholds. The [previous version](https://github.com/mugar123/math/tree/83042796f42772e02f63dc73fa9e2cfa443e1b2e/results/joint-entropy) gave 0.0000009 and 0.2. Exact checks of the finite sums and error budgets appear in the [independent mathematical review](independent-reviews.md). Python is a cross-check. It supplies no proof terms.
+
+## Reproduction
+
+From the repository root, with the [shared environment](../../docs/setup.md) and the pinned toolchain’s binaries on the search path, use a fresh checkout and a new output directory. To reproduce the serial prebuild, use the following commands. The ordinary Lean verification workflow also runs the full shared verifier without prebuild sharding.
+
+```bash
+python3 -I -B results/joint-entropy/check.py
+scripts/compute.sh cache
+for shard in {0..11}
+do
+  nice -n 19 ionice -c3 bash scripts/verify_lean.sh --prebuild-shard "$shard" 12
+done
+scripts/compute.sh lean
+mkdir -p .local
+bash results/joint-entropy/audit.sh .local/joint-entropy
+```
+
+[The extra check](audit.sh) uses `leanexport`, `lean4lean` and `nanoda_bin`. Its outputs include the per-declaration `audit.log`, all explicit axiom prints in `print.log`, the export name checks and the checker summaries in `l4l.log` and `nanoda/nano.log`. It stops on unexpected axioms, missing roots, mismatched declaration references and checker failures. Nanoda’s configuration rejects unpermitted axioms. The complete procedure was run locally. [Hosted Lean verification](https://github.com/mugar123/math/actions/workflows/lean.yml) uses the shared verifier. The [reproducible checks workflow](https://github.com/mugar123/math/actions/workflows/verify.yml) runs the exact example check. The [documentation workflow](https://github.com/mugar123/math/actions/workflows/lean-docs.yml) covers the catalogue and rendering.
+
+The PDF was built with pdfTeX 1.40.26 and shell escape disabled. Three passes resolved the cross-references. From the paper directory use
+
+```bash
+export SOURCE_DATE_EPOCH=1798545600 FORCE_SOURCE_DATE=1
+for pass in 1 2 3
+do
+  pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode joint.tex
+done
+```
+
+## Evidence digests
+
+The Git tree object of the proof directory is `814a234136d41669878cce808bb12eb448a4577f`. The following SHA-256 values identify the checked files and local verification outputs. Build logs may vary with time, paths or ordering. Full local logs and declaration inventories are regenerated by the commands above.
+
+| Material | SHA-256 |
+| --- | --- |
+| [LaTeX](paper/joint.tex) | `75cd7d2fbdcf0d226be32807290a2deba2af86d0eecc403b28b12dfcf44b0d72` |
+| [PDF](paper/joint.pdf) | `2977fc9df7e0f93d4cbbac0b858fe8f5cfd25777adb309c73e20339bcd2f7857` |
+| [Python](check.py) | `6a549f23c0004d101731cd0d7880529346ac8cb70df80be5908d8acb512d140a` |
+| Lean source list | `78f6ed4d8004f14f754ec2ad5a5f2bc6e2bfce2030da542b0f58d0301d85369f` |
+| [Manifest](../../lean/lake-manifest.json) | `02e7d705d4ea86c9cfdc22f5eceb2b5bbe5a2c14806c1f3b0f6f1c251c6f2953` |
+| [Project axiom audit](../../lean/ProofAudit.lean) | `10aa242abe3ab7969a6dba77fe89f154b7f9b0946eed8116761391abeb0ed5ca` |
+| [Shared verifier](../../scripts/verify_lean.sh) | `26dff167a9fac50592fb7309567be9a0028229acbb858bbd880ce0d16205f350` |
+| Shared build and kernel replay log | `89f51ddd3792deff649b75e9b703e02ebc4cc7a96b8e271e3193dd1957f5a4dd` |
+| All declaration axiom checks | `c0c483529eebf29a24b302496af1bf8cea2a70d09ac9614ba6d4a373950f29b4` |
+| Explicit axiom output | `d6021f3bc886ff08ef8add53d54bfa9b97c1e3f9cbceb21b9832d292e818d4ed` |
+| Lean4Lean log | `ceb619a659f9d2999851db7639ed2451ae2dcc9130652a73c57ae53037a04f0a` |
+| Nanoda log | `f31c87e111250867709cef8dd1d6df43922f47660da0d736637607c9584e0d50` |
+
+Recompute the Lean source digest from the repository root with GNU coreutils.
 
 ```bash
 export LC_ALL=C
-sha256sum results/joint-entropy/paper/joint.tex results/joint-entropy/paper/joint.pdf results/joint-entropy/check.py
 sha256sum lean/Conjectures/JointEntropy/*.lean | sha256sum
 ```
