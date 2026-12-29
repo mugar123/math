@@ -75,7 +75,7 @@ For a uniformly sampled cell in a dense $n$ by $n$ table with $O(n)$ colours, th
 
 ## Filling all the marks with no bound on the number of rows
 
-The [marked permutation graph](notes/marked-theta.md) has vertices $(\sigma,x)$, with $\sigma$ a permutation of $q$ letters. Two distinct vertices $(\sigma,x)$ and $(\tau,y)$ are adjacent if $\sigma y=\tau x$. The previous semidefinite calculation left open the actual size of independent sets. A [construction using rooted trees](team/810/obstruccion/marcadas.md) now gives the exact maximum $q^{2k}$ in the $k$th strong power, for every $q\ge4$. Hence its Shannon capacity is $q^2$. The [eleventh review](review/marked.md) also checks the exceptional small alphabets and [enumerates](outputs/marked-review.txt) the optimum families on four letters.
+The [marked permutation graph](notes/marked-theta.md) has vertices $(\sigma,x)$, with $\sigma$ a permutation of $q$ letters. Two distinct vertices $(\sigma,x)$ and $(\tau,y)$ are adjacent if $\sigma y=\tau x$. The previous semidefinite calculation left open the actual size of independent sets. A [construction using rooted trees](team/810/obstruccion/marcadas.md) now gives the exact maximum $q^{2k}$ in the strong power of order $k$, for every $q\ge4$. Hence its Shannon capacity is $q^2$. The [eleventh review](review/marked.md) also checks the exceptional small alphabets and [enumerates](outputs/marked-review.txt) the optimum families on four letters.
 
 The number of different permutations is essential. For $q\ge5$ every permutation in this construction has a single mark. For $q=4$ the construction gives at most $2^k$ marks per row in the power. The original problem would require a positive fraction of $q^{2k}$ marks using only $O(q^k)$ permutations. This auxiliary result has no Lean verification.
 
@@ -162,7 +162,7 @@ The proof uses [a partition from eight-step counts](notes/field-partitions.md) a
 
 ## Arbitrary selections from some definable partial Latin squares
 
-For a symbol $z$ let $p_z$ take each of its rows to the corresponding column. Apply the partial map $(x,y)\mapsto(p_z^{-1}y,p_zx)$ to two cells using the same $z$. In [the walk condition](notes/two-swap-paths.md), almost all length-$l$ paths of these ordered pairs have at most $Cq^{l-4}$ paths with the same endpoints, counting exceptions on the scale $q^{4+l}$. The length and constant are fixed.
+For a symbol $z$ let $p_z$ take each of its rows to the corresponding column. Apply the partial map $(x,y)\mapsto(p_z^{-1}y,p_zx)$ to two cells using the same $z$. In [the walk condition](notes/two-swap-paths.md), almost all paths of length $l$ of these ordered pairs have at most $Cq^{l-4}$ paths with the same endpoints, counting exceptions on the scale $q^{4+l}$. The length and constant are fixed.
 
 For a partial Latin square given by a fixed ring formula over $\mathbb F_q$ satisfying this condition, **any** selection of at least $\delta q^2$ cells has $\Omega_\delta(q^3)$ ordered pairs of distinct cells with equal symbol and both crossed cells selected. The implicit constant can depend on the family. The [pair tests](notes/field-triangles.md) use finite covers, and a [crossing estimate](notes/lifted-masks.md) accounts for arbitrary choices of the lifts. The [example with four swaps](notes/rational-swaps.md) has density tending to one half in every characteristic. Neither the definability assumption nor the walk condition has been established for the unrestricted question.
 
