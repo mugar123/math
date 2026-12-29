@@ -47,7 +47,7 @@ The local [Python check](check.py) passed. It compares all vertex lists with the
 
 The local Lean 4.35.0 build and [axiom audit](../../lean/ProofAudit.lean) passed. At initial publication the project had 176 audited theorems and 124 other declarations. Only `propext`, `Classical.choice` and `Quot.sound` were allowed. The pinned kernel replay passed for both Samberg modules and the installation test. A standalone check under Lean 4.37.1 also passed with Lean4Lean and Nanoda before the module import was qualified for this repository.
 
-Hosted checks are recorded in [Lean verification](https://github.com/mugar123/math/actions/workflows/lean.yml) and [Reproducible checks](https://github.com/mugar123/math/actions/workflows/verify.yml). The tracking issue links the publication commit and its runs.
+Hosted verification of [the reviewed files](https://github.com/mugar123/math/commit/a5ddabf18c8a7ff436445c8a7ec16d6f11bdddc8) passed in [Lean verification](https://github.com/mugar123/math/actions/runs/52420116714), [Reproducible checks](https://github.com/mugar123/math/actions/runs/52420116657) and [Documentation and catalogue](https://github.com/mugar123/math/actions/runs/52420116644). The hashes below identify the mathematical files independently of subsequent documentation updates. The tracking issue records the final publication.
 
 Build the paper with pdfLaTeX, Latin Modern and the standard AMS and microtype packages. PDF metadata can vary with the build environment.
 
