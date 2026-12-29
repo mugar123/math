@@ -47,7 +47,7 @@ The model has many aligned Latin subsquares. A general Latin square need not hav
 
 ## An obstruction for arbitrary partial Latin squares
 
-The [octahedron bound](notes/octahedra.md) concerns any partial Latin square of order $n$ with at most $Kn$ symbols for fixed $K$. If every full rectangle on distinct rows and columns is rainbow, the number of ordered pairs of rectangles with the same symbol matrix is $o_K(n^5)$. Equivalently, two copies of a three-corner pattern in such a table rarely agree at the fourth corner on the scale $n^5$. One consequence is $\operatorname{tr}(L^4)=o_K(n)$ for the normalised crossing operator $L$.
+The [octahedron bound](notes/octahedra.md) concerns any partial Latin square of order $n$ with at most $Kn$ symbols for fixed $K$. If every full rectangle on distinct rows and columns is rainbow, the number of ordered pairs of rectangles with the same symbol matrix is $o_K(n^5)$. Equivalently, two copies of a three-corner pattern in such a table rarely agree at the fourth corner on the scale $n^5$. One consequence is $\mathop{\mathrm{tr}}(L^4)=o_K(n)$ for the normalised crossing operator $L$.
 
 The proof uses a [sampling argument](team/810/obstruccion/sanders.md), [short steps](notes/metric-paths.md), [a local group](notes/metric-quotient.md) and [Ramsey selection](notes/metric-ramsey.md). It rules out positive density in metric group models with a fixed small error. Gowers and Long's theorem then gives the octahedron estimate without assuming such a model. The [third review](review/octahedra.md) checks the argument and explains how to pass from graphs to properly coloured tables.
 
@@ -173,7 +173,7 @@ The proof follows the subgroups generated when fewer rows are used. It merges af
 
 ## Linear groups over growing finite fields
 
-Let $\operatorname{GL}_2(q)$ act on any finite nonempty set $\Omega$. Take any list of elements $P_i$ and sets $D_i\subseteq\Omega$ with $P_jD_i\cap P_iD_j=\varnothing$ for all $i\ne j$. The [two-dimensional result](notes/linear-two.md) gives, for every fixed $\delta>0$,
+Let $`\mathop{\mathrm{GL}}_2(q)`$ act on any finite nonempty set $\Omega$. Take any list of elements $P_i$ and sets $D_i\subseteq\Omega$ with $P_jD_i\cap P_iD_j=\varnothing$ for all $i\ne j$. The [two-dimensional result](notes/linear-two.md) gives, for every fixed $\delta>0$,
 $$
                  \#\{i: |D_i|\ge\delta|\Omega|\}=o_\delta(q)
 $$
@@ -215,7 +215,7 @@ A [recurrence lemma for finite groups](team/810/construccion/recurrencia_diamant
 
 ## Arbitrary lists of lines and projective transformations
 
-Let $p$ tend to infinity through primes. On a square with both axes labelled by $\mathbb P^1(\mathbb F_p)$, assign each of $O(p)$ colours a projective transformation $p_z$. Choose any subset of its graph $y=p_z x$ as the cells of that colour, with at most one colour per cell. If every filled rectangle is rainbow, [the number of selected cells is $o(p^2)$](notes/projective-swaps.md). The same conclusion holds on the affine board for arbitrary lists of lines, including horizontal and vertical lines. Both the list and the selection can depend on $p$. The general problem allows colour matchings that need not admit such coordinates.
+Let $p$ tend to infinity through primes. On a square with both axes labelled by $\mathbb P^1(\mathbb F_p)$, assign each of $O(p)$ colours a projective transformation $p_z$. Choose any subset of its graph $y=p_z x$ as the cells of that colour, with at most one colour per cell. If every filled rectangle is rainbow, [the number of selected cells](notes/projective-swaps.md) is $o(p^2)$. The same conclusion holds on the affine board for arbitrary lists of lines, including horizontal and vertical lines. Both the list and the selection can depend on $p$. The general problem allows colour matchings that need not admit such coordinates.
 
 The [mixing argument](notes/projective-pairs.md) separates a case governed by cross ratios. The affine case uses estimates for [scalars preserving small sumsets](notes/scalar-stabilizers.md), [the spectrum of the swap](notes/affine-spectrum.md) and [the invariant frequencies](notes/affine-invariants.md). A [weighted recurrence argument](notes/phase-return.md) handles the character tests in both cases. The [twenty-second review](review/projective-swaps.md) covers the six notes. The [author's checks](outputs/projective-swaps.txt) and [independent checks](outputs/projective-swaps-review.txt) include finite Fourier sums and weighted counts. These results have no Lean verification.
 
