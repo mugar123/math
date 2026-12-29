@@ -10,7 +10,7 @@ Desde la raíz, con el entorno de [instalación](setup.md) activo, usa estos con
 | build | `python3 scripts/build_site.py` | Genera el índice y dos manifiestos en `_site/` con el commit actual |
 | verify | `scripts/compute.sh erdos` | Seis controles de 688 con casos adversos y el test de bloques de 810 |
 | verify | `python3 -I -B results/samberg-grid-walk/check.py` | Tres recorridos de Samberg, tablas del artículo y datos de Lean |
-| verify | `python3 -I -B results/kahle-poisson-redundancy/check.py` | Testigos racionales y constantes exactas de Kahle–Oelbermann–Schwabe |
+| verify | `python3 -I -B results/kahle-poisson-redundancy/check.py` | Testigos de los tres umbrales de Kahle–Oelbermann–Schwabe, cotas de los coeficientes y comparación exacta de determinantes |
 | verify | [Tres comandos del suplemento](../results/paw-inducibility/#reproduction) | Dos verificadores racionales independientes para el grafo paw, búsqueda exhaustiva hasta 12 vértices y tabla hasta 50 |
 | verify | `python3 -I -B results/joint-entropy/check.py` | Momentos gaussianos, covarianza y márgenes racionales de las dos violaciones en el mismo estado |
 | lean | `scripts/compute.sh cache` y `scripts/compute.sh lean` | Paquete compartido, auditoría de axiomas y reproducción del núcleo |
