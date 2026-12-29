@@ -60,4 +60,4 @@ The pinned Lean, Mathlib and dependency revisions, the initial 24 comparisons an
 
 ## Hosted verification
 
-The [publication checks](https://github.com/mugar123/math/actions?query=branch%3Areview%2Fkahle-lean-optimality) run the [shared Lean verifier](../../.github/workflows/lean.yml), the arithmetic checks and the documentation checks. The module counts and hashes above refer to the local runs.
+The [checks for PR #10](https://github.com/mugar123/math/pull/10/checks) run the [shared Lean verifier](../../.github/workflows/lean.yml), the arithmetic checks and the documentation checks. The module counts and hashes above refer to the local runs. After [PR #9](https://github.com/mugar123/math/pull/9) the shared replay includes 77 registered modules.
