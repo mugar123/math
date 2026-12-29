@@ -1,6 +1,8 @@
 # Erdős 688 · Plan de investigación
 
-[**Ronda 33**](RONDA_33.md) · [Ronda 32](RONDA_32.md) · [Ronda 31](RONDA_31.md) · [Ronda 30](RONDA_30.md) · [Ronda 29](RONDA_29.md) · [Ronda 28](RONDA_28.md) · [Ronda 27](RONDA_27.md) · [Ronda 26](RONDA_26.md) · [Ronda 25](RONDA_25.md) · [Ronda 24](RONDA_24.md) · [Ronda 23](RONDA_23.md) · [Ronda 22](RONDA_22.md) · [Ronda 21](RONDA_21.md) · [Ronda 20](RONDA_20.md) · [Ronda 19](RONDA_19.md) · [Ronda 18](RONDA_18.md) · [Ronda 17](RONDA_17.md) · [Decimosexta ronda](RONDA_16.md) · [Decimoquinta ronda](RONDA_15.md) · [Decimocuarta ronda](RONDA_14.md) · [Decimotercera ronda](RONDA_13.md) · [Duodécima ronda](RONDA_12.md) · [Undécima ronda](RONDA_11.md) · [Décima ronda](RONDA_10.md) · [Novena ronda](RONDA_09.md) · [Octava ronda](RONDA_08.md) · [Séptima ronda](RONDA_07.md) · [Sexta ronda](RONDA_06.md) · [Quinta ronda](RONDA_05.md) · [Cuarta ronda](RONDA_04.md) · [Tercera ronda](RONDA_03.md) · [Segunda ronda](RONDA_02.md) · [Primera ronda](RONDA_01.md) · [Auditoría de Lean](AUDITORIA.md) · [Plan LeanMarathon](LEANMARATHON.md) · [Cuaderno](Erdos688.ipynb)
+**Rama:** Teoría analítica de números · **Estado:** Abierto · **Lean:** Verificación parcial
+
+[Problema original](https://www.erdosproblems.com/688) · [Estado matemático](docs/STATE.md) · [Reducción a 0.36](research/packets/umbral_filas/informe.md) · [Auditoría de Lean](AUDITORIA.md)
 
 **Estado a 28 de diciembre de 2026.** Las dos preguntas siguen abiertas. La mejor cota general verificada en este proyecto es $\limsup\varepsilon_n\le 1/e$. La demostramos localmente en [Baseline.lean](Baseline.lean). La mejora a $0.36$ sigue siendo un objetivo intermedio.
 
@@ -9,6 +11,9 @@
 Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el trabajo, elaboró argumentos y desarrolló comprobaciones con otros agentes de IA. Las revisiones independientes son lecturas internas por agentes distintos de los autores. Una prueba verificada por Lean se identifica por el módulo y su enunciado. Los informes escritos pueden tener un alcance distinto.
 
 ## Qué leer primero
+
+<details>
+<summary>Historial de sesiones y reducciones (abrir)</summary>
 
 **[Propuesta de las dos franjas](docs/propuesta-dos-franjas/README.md) · Pendiente de aprobación.** Los cuatro participantes recomiendan estudiar cómo se reparten las visitas entre las dos mitades de cada bloque. Se ha revisado por escrito la implicación condicional. La estimación que permitiría bajar de $1/e$ sigue abierta.
 
@@ -30,7 +35,7 @@ Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el traba
 
 La [ronda 33](RONDA_33.md) describe qué observación bastaría para descartar el caso límite. Si se alcanzara $1/e$, en ciertos intervalos largos todos los primos hasta $M^{3/20}$ pasarían simultáneamente la prueba del apartado inicial. No sabemos forzar un fallo en cada intervalo.
 
-La [ronda 32](RONDA_32.md) estudia el divisor común de los valores de un polinomio con raíces enteras distintas. Para bajar de $1/e$ basta una [cota inferior para todos los conjuntos de un solo tamaño](FixedSlice.lean). La cota es una hipótesis abierta. Además, la [conexión con el problema 1204](research/packets/primos_cofactores/alcance.md) implica que alcanzar $1/e$ exigiría tuplas admisibles de diámetro inferior a $0.8612\,k\log k$ para infinitos $k$.
+La [ronda 32](RONDA_32.md) estudia el divisor común de los valores de un polinomio con raíces enteras distintas. Para bajar de $1/e$ basta una [cota inferior para todos los conjuntos de un solo tamaño](FixedSlice.lean). La cota es una hipótesis abierta. Además, la [conexión con el problema 1204](research/packets/primos_cofactores/alcance.md) implica que alcanzar $1/e$ exigiría tuplas admisibles de diámetro inferior a $`0.8612\,k\log k`$ para infinitos $k$.
 
 La [ronda 31](RONDA_31.md) se centra en obtener una mejora estricta en $1/e$. La [exclusión de la dimensión tres](research/packets/anclas_rigidas/alcance.md) deja una configuración geométrica por estudiar en las franjas próximas al corte. [La formalización de la reducción](RowFraction.lean) permite fijar, entre otras, la franja $(M^{7/12},M^{59/100}]$ y buscar cualquier densidad positiva uniforme para la unión auxiliar. La premisa sigue abierta.
 
@@ -39,6 +44,8 @@ La [ronda 31](RONDA_31.md) se centra en obtener una mejora estricta en $1/e$. La
 1. [La reducción a una séptima parte](research/packets/umbral_filas/informe.md) cuenta cada visita posterior a la primera y completa aleatoriamente algunos primos en un intervalo auxiliar. Si para $N=2^j$ toda elección de una clase por primo $N^2<q\le N^3$ ocupa al menos $(1/7-o(1))N^3$ puntos de $[1,N^3]$, entonces $\limsup\varepsilon_n\le0.35999$. Falta probar la hipótesis. [Alcance de la revisión](research/packets/umbral_filas/alcance.md).
 2. [Cruces en dos tramos](research/packets/reciprocidad_cruces/informe.md) estudia qué tendría que ocurrir en dos partes separadas del intervalo si la pérdida de cobertura tendiese a cero. [Alcance](research/packets/reciprocidad_cruces/alcance.md).
 3. [Cuotas simultáneas](research/packets/traslado_unico/informe.md) permite seleccionar subconjuntos de los sitios después del reparto. [Alcance](research/packets/traslado_unico/alcance.md).
+
+</details>
 
 ## Comprobaciones
 
@@ -60,17 +67,20 @@ Para comprobar todo el proyecto de Lean, sigue las instrucciones de la sección 
 
 ## Resultados anteriores
 
+<details>
+<summary>Resultados y rondas anteriores (abrir)</summary>
+
 **Visitas en las filas.** [B-347](research/packets/pares_activos/alcance.md) permite escoger un testigo favorable en cada cruce y [B-348](research/packets/variacion_filas/alcance.md) reduce una mejora estricta en $1/e$ a una cota para la variación media. Los dos pasos que faltan y la [corrección de B-349](research/packets/muestras_forzadas/alcance.md) están explicados en la [ronda 30](RONDA_30.md). El [cuaderno](Erdos688.ipynb) reproduce la cuenta condicional y el caso de control que falló.
 
 **Tramos cortos y fases coherentes.** La [ronda 29](RONDA_29.md) compara la energía de las frecuencias exactas con la pérdida y precisa qué se conserva al acortar la ventana por debajo del producto de dos primos. [B-270](research/packets/multiplicador_primos/alcance.md) da una condición suficiente para mejorar $1/e$. [B-273](research/packets/energia_breve/alcance.md) y [B-274](research/packets/ventanas_farey/alcance.md) descartan varias formas de satisfacerla con una selección previa. El [cuaderno](Erdos688.ipynb) reproduce dos perfiles con 174.345 recuentos por parejas idénticos y pérdidas distintas. La parte de Lean no cambia.
 
-**Potencia exacta formalizada.** En la [ronda 28](RONDA_28.md) conseguimos la separación con $\delta=3/e-1$. Para todo $n$ suficientemente grande y $V=10^{-20}n^{-\delta}$, Lean demuestra $\varepsilon_n^*-\varepsilon_n>V$. Cada corte de $[\varepsilon_n^*-V,\varepsilon_n^*)$ permite cubrir con fracciones y cada elección entera deja más de $40nV$ huecos. [Enunciado](EdgeResult.lean) · [Prueba](research/packets/potencia_limite/informe.md) · [Lectura de los cuantificadores](research/statement_checks/lectura28b/contraste.md). El [método escrito de las copias](research/packets/copias_filas/alcance.md) cubre el intervalo de razón dos requerido por la variante con ternas. El límite de primer orden se mantiene.
+**Potencia exacta formalizada.** En la [ronda 28](RONDA_28.md) conseguimos la separación con $\delta=3/e-1$. Para todo $n$ suficientemente grande y $V=10^{-20}n^{-\delta}$, Lean demuestra $`\varepsilon_n^*-\varepsilon_n>V`$. Cada corte de $`[\varepsilon_n^*-V,\varepsilon_n^*)`$ permite cubrir con fracciones y cada elección entera deja más de $40nV$ huecos. [Enunciado](EdgeResult.lean) · [Prueba](research/packets/potencia_limite/informe.md) · [Lectura de los cuantificadores](research/statement_checks/lectura28b/contraste.md). El [método escrito de las copias](research/packets/copias_filas/alcance.md) cubre el intervalo de razón dos requerido por la variante con ternas. El límite de primer orden se mantiene.
 
-**Primera separación cuantitativa formalizada.** En la [ronda 27](RONDA_27.md) comparamos el corte $\varepsilon_n$ del problema con el corte $\varepsilon_n^*$ que permite repartir la unidad de cada primo entre sus clases. Para cualquier $\rho>3/e-1$ fijo, [GapProof](GapProof.lean) demuestra que $\varepsilon_n^*-\varepsilon_n>n^{-\rho}$ para todo $n$ suficientemente grande. En $c=\varepsilon_n^*-n^{-\rho}$ se puede cubrir con fracciones y cada elección de una clase por primo deja más de $n^{1-\rho}$ enteros sin cubrir. [Enunciado con los cuantificadores](GapResult.lean) · [Prueba paso a paso](research/packets/brecha_lean/informe.md) · [Revisión independiente](research/statement_checks/lectura27b/contraste.md). El límite fraccionario también está [demostrado en Lean](GapRange.lean). La cota de la diferencia tiende a cero.
+**Primera separación cuantitativa formalizada.** En la [ronda 27](RONDA_27.md) comparamos el corte $\varepsilon_n$ del problema con el corte $`\varepsilon_n^*`$ que permite repartir la unidad de cada primo entre sus clases. Para cualquier $\rho>3/e-1$ fijo, [GapProof](GapProof.lean) demuestra que $`\varepsilon_n^*-\varepsilon_n>n^{-\rho}`$ para todo $n$ suficientemente grande. En $`c=\varepsilon_n^*-n^{-\rho}`$ se puede cubrir con fracciones y cada elección de una clase por primo deja más de $n^{1-\rho}$ enteros sin cubrir. [Enunciado con los cuantificadores](GapResult.lean) · [Prueba paso a paso](research/packets/brecha_lean/informe.md) · [Revisión independiente](research/statement_checks/lectura27b/contraste.md). El límite fraccionario también está [demostrado en Lean](GapRange.lean). La cota de la diferencia tiende a cero.
 
-**Qué tamaños se pueden certificar por escrito.** Para $\log n\ge1000$, [B-240](research/packets/efectivo/alcance.md) demuestra $\varepsilon_n^*-\varepsilon_n>0{,}0007 n^{-(3/e-1)}$. Para el ejemplo de Lean con $\rho=0{,}10364$ basta $\log n\ge4\,600\,000$. La cuenta de ternas de [B-241](research/packets/curvatura/alcance.md) permite tomar $\rho=0{,}067$ desde $\log n\ge1000$. Los umbrales pertenecen a la prueba escrita.
+**Qué tamaños se pueden certificar por escrito.** Para $\log n\ge1000$, [B-240](research/packets/efectivo/alcance.md) demuestra $`\varepsilon_n^*-\varepsilon_n>0{,}0007 n^{-(3/e-1)}`$. Para el ejemplo de Lean con $\rho=0{,}10364$ basta $`\log n\ge4\,600\,000`$. La cuenta de ternas de [B-241](research/packets/curvatura/alcance.md) permite tomar $\rho=0{,}067$ desde $\log n\ge1000$. Los umbrales pertenecen a la prueba escrita.
 
-**Qué se pierde al elegir una sola clase.** La [ronda 26](RONDA_26.md) compara los óptimos exactos en el mismo intervalo. [B-228](research/packets/brecha_entera/alcance.md) demuestra por escrito que, para todo $n$ suficientemente grande, el exponente fraccionario supera al entero en más de $0{,}09520\,n^{-(3/e-1)/2}/\sqrt{\log n}$. La diferencia mínima garantizada tiende a cero. No se conoce el límite de la diferencia real.
+**Qué se pierde al elegir una sola clase.** La [ronda 26](RONDA_26.md) compara los óptimos exactos en el mismo intervalo. [B-228](research/packets/brecha_entera/alcance.md) demuestra por escrito que, para todo $n$ suficientemente grande, el exponente fraccionario supera al entero en más de $`0{,}09520\,n^{-(3/e-1)/2}/\sqrt{\log n}`$. La diferencia mínima garantizada tiende a cero. No se conoce el límite de la diferencia real.
 
 **Dónde tienen que aparecer las parejas.** En el corte $n^{1/e}$, antes de emplear los primos mayores que $n/2$, [B-222](research/packets/paresfinales/alcance.md) exige más de $0{,}53728n/\log n$ huecos. Con todos los primos, si se deja una cantidad $o(n/\log n)$, hace falta cubrir dos sitios distintos con muchos de los primos de la mitad superior. [B-226](research/statement_checks/lectura26b/contraste.md) formaliza la transferencia desde dos perfiles de pesos y [B-230](research/reviews/contraste_compresion/alcance.md) localiza la primera pareja.
 
@@ -144,6 +154,8 @@ Bajo la raíz, [PackResult.lean](PackResult.lean) permite comparar varias famili
 
 Para el modelo de centro medio hasta un sexto, la [revisión de la cuenta de cadenas](research/packets/transferencia/resultados.md) propone $1,130513712$ en lugar de $1,1167$ con más tipos de distancias. La transferencia depende de resultados analíticos externos y todavía no se ha formalizado. El [dual](research/packets/dual/dual.md) corresponde exclusivamente a ese modelo.
 
+</details>
+
 ## Cómo seguimos la investigación
 
 [Estado y objetivos](docs/STATE.md) · [Procedimiento](autoresearch.md) · [Registro de encargos](docs/research/priority-state.json) · [Mapa de lemas](research/maps/688_map.md) · [Diario](research/journal.md) · [Antecedentes](research/prior_work/688.md)
@@ -158,7 +170,7 @@ Cada investigador mantiene [su hoja de trabajo](research/pares/README.md), compa
 
 ## 1. Qué hay que demostrar
 
-Para $n\ge 2$ y $c>0$, escribimos $P_c(n)=\{p\text{ primo}:n^c<p\le n\}$. Se elige una clase $a_p$ por primo. Sea $C(n,c)$ la existencia de una elección que cubra todos los enteros de $[1,n]$. El parámetro $\varepsilon_n$ es el supremo de los exponentes admisibles, con la convención de la formalización para el conjunto vacío.
+Para $n\ge 2$ y $c>0$, escribimos $`P_c(n)=\{p\text{ primo}:n^c<p\le n\}`$. Se elige una clase $a_p$ por primo. Sea $C(n,c)$ la existencia de una elección que cubra todos los enteros de $[1,n]$. El parámetro $\varepsilon_n$ es el supremo de los exponentes admisibles, con la convención de la formalización para el conjunto vacío.
 
 * **Parte I.** Dar una escala explícita y significativa $f(n)$ tal que $\varepsilon_n=\Theta(f(n))$.
 * **Parte II.** Decidir si $\varepsilon_n=o(1)$. La vía afirmativa exige probar que para cada $c>0$ existe $N(c)$ tal que para todo $n\ge N(c)$ y **toda** elección de residuos queda al menos un entero sin cubrir. La vía negativa exige un $c>0$ fijo y coberturas para una sucesión no acotada de $n$.
@@ -180,29 +192,39 @@ La equivalencia de la formulación afirmativa con el límite usa monotonía en $
 
 Una clase módulo $p$ cubre a lo sumo $\lceil n/p\rceil$ enteros. Para $0<c<1$ fijo, Mertens y $\pi(n)=o(n)$ dan la condición necesaria
 
-$$1\le \frac{1}{n}\sum_{p\in P_c(n)}\lceil n/p\rceil
-=\log(1/c)+o(1).$$
+```math
+1\le \frac{1}{n}\sum_{p\in P_c(n)}\lceil n/p\rceil
+=\log(1/c)+o(1).
+```
 
 Esto explica la constante $1/e$. Para mejorarla interesa cuantificar cuántas incidencias se pierden por solapamiento. Las [notas de una formalización previa](https://github.com/acikgozibrahim032-hub/erdos688-lean4-proof/blob/main/notes/erdos688_analysis.md) identifican el riesgo de concentración. No se asume que sus afirmaciones de imposibilidad cubran todas las técnicas.
 
 Sea $Q=P_c(n)\cap[1,\sqrt n]$ con $0<c<1/2$. Para cada $m$, sean $t_m$ el número total de clases que lo cubren y $d_m$ el número que procede de $Q$. Para un entero $K\ge1$ definimos
 
-$$T=\sum_{m=1}^n d_m(d_m-1),\qquad
-E_K=\sum_{m=1}^n(d_m-K)_+(d_m-1)_+,\qquad x_+=\max(x,0).$$
+```math
+T=\sum_{m=1}^n d_m(d_m-1),\qquad
+E_K=\sum_{m=1}^n(d_m-K)_+(d_m-1)_+,\qquad x_+=\max(x,0).
+```
 
 **Verificado localmente en Lean.** Si hay cobertura, entonces
-$$T\le K\left(\sum_m t_m-n\right)+E_K.$$
+```math
+T\le K\left(\sum_m t_m-n\right)+E_K.
+```
 En cada punto se tiene $d_m\le t_m$ y $t_m\ge1$. Si $d_m\le K$, los pares ordenados cuestan a lo sumo $K(t_m-1)$. Si $d_m>K$, la parte que falta está acotada por el sumando de $E_K$. Esta desigualdad se aplica incluso a módulos compuestos.
 
 **Límite verificado en Lean.** [PairLimit.lean](PairLimit.lean) comprueba el límite uniforme de los pares para el corte 9/25. [MassLower.lean](MassLower.lean) y [Capacity.lean](Capacity.lean) dan cotas unilaterales. Cada par ordenado de primos distintos de $Q$ prescribe por el teorema chino del resto una clase módulo $pq$, con $n/(pq)+O(1)$ representantes. El error total es $O(\pi(\sqrt n)^2)=o(n)$, uniforme en los residuos. La diagonal se elimina porque $\sum_{p>n^c}p^{-2}=o(1)$. Así,
 
-$$\frac{T}{n}=\left(\sum_{p\in Q}1/p\right)^2+o(1)
-=\log^2(1/(2c))+o(1).$$
+```math
+\frac{T}{n}=\left(\sum_{p\in Q}1/p\right)^2+o(1)
+=\log^2(1/(2c))+o(1).
+```
 
 Como $\sum_m t_m/n\le\log(1/c)+o(1)$, **toda cobertura** con $c=9/25$ y $K=4$ obligaría a
 
-$$E_4/n \ge \log^2(25/18)-4(\log(25/9)-1)+o(1)
-=0.021309931889\ldots+o(1).$$
+```math
+E_4/n \ge \log^2(25/18)-4(\log(25/9)-1)+o(1)
+=0.021309931889\ldots+o(1).
+```
 
 **Hipótesis por investigar.** Bastaría probar $E_4\le 0.020n$ uniformemente para todas las elecciones y todo $n$ suficientemente grande. Una versión restringida a supuestas coberturas también bastaría. Se obtendría $\limsup\varepsilon_n\le0.36$. La cifra 0.020 deja margen estricto y no procede de un ajuste a ejemplos. El objetivo completo sigue exigiendo todos los $c>0$.
 
@@ -251,3 +273,12 @@ bash verificar.sh
 El [cuaderno](Erdos688.ipynb) funciona por separado y reproduce el lema inicial de Lean, los ejemplos de 43 y 71, el barrido de residuos alineados y una selección de experimentos de las distintas rondas. Las pruebas asintóticas requieren el proyecto completo. Los [ejemplos de uniones pequeñas](concentracion/ronda2/union/ejemplos/README.md) incluyen residuos comprimidos que `verificar.sh` vuelve a leer y contar. La búsqueda original en C++17 es opcional. El cuaderno está en el espacio de trabajo local. No se creó una copia remota en Colab.
 
 Claude Code se configuró con `claude-opus-5-6` en las dos primeras rondas. Los registros de uso mencionan también `claude-opus-5-5`, por lo que la atribución exclusiva a 5.6 no está confirmada. En las rondas tercera a séptima participaron tres agentes GPT-6.3 Astra. Las rondas octava y novena utilizaron el seguimiento de Orca y las comprobaciones de Mining Science Erdős Swarm. La organización actual sigue el [procedimiento de investigación](docs/research/agent-procedure.md) y no requiere estos servicios. Los informes indican qué resultados han pasado revisión entre familias. La verificación de Lean se hizo localmente.
+
+## Archivo de rondas
+
+<details>
+<summary>Rondas 1–33, formalización y cuaderno</summary>
+
+[**Ronda 33**](RONDA_33.md) · [Ronda 32](RONDA_32.md) · [Ronda 31](RONDA_31.md) · [Ronda 30](RONDA_30.md) · [Ronda 29](RONDA_29.md) · [Ronda 28](RONDA_28.md) · [Ronda 27](RONDA_27.md) · [Ronda 26](RONDA_26.md) · [Ronda 25](RONDA_25.md) · [Ronda 24](RONDA_24.md) · [Ronda 23](RONDA_23.md) · [Ronda 22](RONDA_22.md) · [Ronda 21](RONDA_21.md) · [Ronda 20](RONDA_20.md) · [Ronda 19](RONDA_19.md) · [Ronda 18](RONDA_18.md) · [Ronda 17](RONDA_17.md) · [Decimosexta ronda](RONDA_16.md) · [Decimoquinta ronda](RONDA_15.md) · [Decimocuarta ronda](RONDA_14.md) · [Decimotercera ronda](RONDA_13.md) · [Duodécima ronda](RONDA_12.md) · [Undécima ronda](RONDA_11.md) · [Décima ronda](RONDA_10.md) · [Novena ronda](RONDA_09.md) · [Octava ronda](RONDA_08.md) · [Séptima ronda](RONDA_07.md) · [Sexta ronda](RONDA_06.md) · [Quinta ronda](RONDA_05.md) · [Cuarta ronda](RONDA_04.md) · [Tercera ronda](RONDA_03.md) · [Segunda ronda](RONDA_02.md) · [Primera ronda](RONDA_01.md) · [Auditoría de Lean](AUDITORIA.md) · [Plan LeanMarathon](LEANMARATHON.md) · [Cuaderno](Erdos688.ipynb)
+
+</details>

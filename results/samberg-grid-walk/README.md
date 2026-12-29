@@ -1,6 +1,18 @@
 # The longest grid walk with isolated revisits
 
-**[Paper (PDF)](paper/grid-walk.pdf) · [LaTeX](paper/grid-walk.tex) · [Lean proofs](../../lean/Conjectures/Samberg/) · [Checks and review](review.md) · [Prior work](sources.md)**
+**Field:** Enumerative combinatorics · **Result:** Resolved · **Verification:** ✅ Full Lean verification
+
+The maximum length of a grid walk with isolated revisits is determined in every positive dimension and side length, refuting both later predictions in OEIS A387494.
+
+## Artifacts
+
+- [Research paper (PDF)](paper/grid-walk.pdf) · [LaTeX source](paper/grid-walk.tex)
+- [Lean source](../../lean/Conjectures/Samberg/)
+- [Interactive walk viewer](walk.html)
+- [Reproducible checks](check.py)
+- [Review and verification](verification/review.md) · [Sources and prior work](verification/sources.md)
+
+## Statement and result
 
 Start at a corner of a grid with `n` vertices in each of `k` directions. Each step changes one coordinate by one unit. Every return to a visited vertex must immediately lead to a first visit, so a walk cannot end with a return. The start counts as visited at time zero.
 
@@ -33,4 +45,4 @@ To attain the bound, group the vertices by coordinate sum. A reflected ordering 
 python3 -I -B results/samberg-grid-walk/check.py
 ```
 
-Samberg posed the problem. Andrew Howroyd supplied values for two grids. OpenAI Codex agents carried out the mathematical research, formalization, writing and separate reviews for Nicolás Muñoz García’s mathematics project. The [review record](review.md) distinguishes the mathematical and formal checks. [Tracking issue](https://github.com/mugar123/math/issues/3).
+Samberg posed the problem. Andrew Howroyd supplied values for two grids. OpenAI Codex agents carried out the mathematical research, formalization, writing and separate reviews for Nicolás Muñoz García’s mathematics project. The [review record](verification/review.md) distinguishes the mathematical and formal checks. [Tracking issue](https://github.com/mugar123/math/issues/3).

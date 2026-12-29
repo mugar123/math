@@ -1,6 +1,6 @@
 # Independent checks of finite paw inducibility
 
-[Result](README.md) · [Paper](paper/paw.pdf) · [Sources](sources.md) · [Tracking issue](https://github.com/mugar123/math/issues/6)
+[Result](../README.md) · [Paper](../paper/paw.pdf) · [Sources](sources.md) · [Tracking issue](https://github.com/mugar123/math/issues/6)
 
 ## Mathematical review on 29 December 2026 UTC
 
@@ -19,29 +19,29 @@ The reviewers found no unresolved mathematical gap. The finite numerical compari
 
 ## Local verification
 
-[The first checker](certificates/check.py) uses symmetric elimination and direct multiplication of Bernstein polynomials. [The independent checker](certificates/verify.py) uses traces of powers, Newton identities and interpolation. They share only the rational input files. Both passed all 36 matrix checks and 4,128 residual entries. Each file covers 34 unmarked, 90 singly marked and 220 triangle-marked types. The order-13 file applies to every order at least 13.
+[The first checker](../certificates/check.py) uses symmetric elimination and direct multiplication of Bernstein polynomials. [The independent checker](../certificates/verify.py) uses traces of powers, Newton identities and interpolation. They share only the rational input files. Both passed all 36 matrix checks and 4,128 residual entries. Each file covers 34 unmarked, 90 singly marked and 220 triangle-marked types. The order-13 file applies to every order at least 13.
 
 | Orders | Positive definite matrices | Entries | Minimum among required strict entries |
 | --- | --- | --- | --- |
-| [11](certificates/tri11.json) | 8 | 344 | 127453487785777 / 2143588810000000000 |
-| [12](certificates/tri12.json) | 8 | 344 | 181066775269 / 2949120000000000 |
-| [13 and above](certificates/tri13.json) | 20 | 3,440 | 30110687059 / 87609600000000000 |
+| [11](../certificates/tri11.json) | 8 | 344 | 127453487785777 / 2143588810000000000 |
+| [12](../certificates/tri12.json) | 8 | 344 | 181066775269 / 2949120000000000 |
+| [13 and above](../certificates/tri13.json) | 20 | 3,440 | 30110687059 / 87609600000000000 |
 
 Only the first two Bernstein indices in the last row permit zeros. The numbers of zeros there are 325 and 263. Every coefficient at index nine is strictly positive, which ensures strictness even at the upper parameter endpoint. No rounding tolerance enters the checks.
 
-The [unrestricted check](small.py) produced 1, 2, 5, 13, 16, 56, 152, 144 and 144 retained labeled extensions, with repeats, at orders 4 through 12. Each maximum and complete set of winning isomorphism classes agrees with the source. The [tuple check](table.py) includes unbalanced and empty parts and matches all the conjectural rows from 13 through 50.
+The [unrestricted check](../small.py) produced 1, 2, 5, 13, 16, 56, 152, 144 and 144 retained labeled extensions, with repeats, at orders 4 through 12. Each maximum and complete set of winning isomorphism classes agrees with the source. The [tuple check](../table.py) includes unbalanced and empty parts and matches all the conjectural rows from 13 through 50.
 
 ## Partial formalization
 
-[Odd](../../lean/Conjectures/Paw/PawOdd.lean) and [Even](../../lean/Conjectures/Paw/PawEven.lean) treat the two parities. [Family](../../lean/Conjectures/Paw/PawFamily.lean) combines them and excludes small totals. [Tuples](../../lean/Conjectures/Paw/PawTuples.lean) compares all normalized choices. A triple of integers $`(s,a,c)`$ represents the four sizes $`(a,s-a,c,n-s-c)`$. The formal objective is eight times the count. For every integer order above ten, `Paw.family_iff` proves that two distinct maximizing tuples exist exactly at the predicted orders.
+[Odd](../../../lean/Conjectures/Paw/PawOdd.lean) and [Even](../../../lean/Conjectures/Paw/PawEven.lean) treat the two parities. [Family](../../../lean/Conjectures/Paw/PawFamily.lean) combines them and excludes small totals. [Tuples](../../../lean/Conjectures/Paw/PawTuples.lean) compares all normalized choices. A triple of integers $`(s,a,c)`$ represents the four sizes $`(a,s-a,c,n-s-c)`$. The formal objective is eight times the count. For every integer order above ten, `Paw.family_iff` proves that two distinct maximizing tuples exist exactly at the predicted orders.
 
-On 29 December 2026, Lean 4.35.0 with Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` passed the [shared build and kernel replay](../../scripts/verify_lean.sh) on all eight project proof modules. The [audit](../../lean/ProofAudit.lean) required seven paw lemmas. Across the project, 364 theorem declarations and 164 others used only `propext`, `Classical.choice` and `Quot.sound`. The standalone four-module audit had 164 theorem declarations including generated lemmas and 31 others. The graph counting interpretation, classification, global bound and rational checkers are outside Lean.
+On 29 December 2026, Lean 4.35.0 with Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` passed the [shared build and kernel replay](../../../scripts/verify_lean.sh) on all eight project proof modules. The [audit](../../../lean/ProofAudit.lean) required seven paw lemmas. Across the project, 364 theorem declarations and 164 others used only `propext`, `Classical.choice` and `Quot.sound`. The standalone four-module audit had 164 theorem declarations including generated lemmas and 31 others. The graph counting interpretation, classification, global bound and rational checkers are outside Lean.
 
 ## Hosted verification
 
 All six checks passed on the [mathematical revision a2138be](https://github.com/mugar123/math/commit/a2138bebeb7f93825dd04c23d32c119e8ffa8c51/checks). See [Lean](https://github.com/mugar123/math/actions/runs/52452951787), [exact verification](https://github.com/mugar123/math/actions/runs/52452951844) and [documentation, ranking and catalogue](https://github.com/mugar123/math/actions/runs/52452951808). The [catalogue artifact](https://github.com/mugar123/math/actions/runs/52452951808/artifacts/18115574910) had SHA-256 `45294cf2a880c0d14384332bf8d26cfe40dcd2a28c83bb039b87e7aa877fb568`. Its manifests and HTML identified the paw theorem at rank one with partial formalization and computation. The proof files identified below are unchanged.
 
-The [tracking issue](https://github.com/mugar123/math/issues/6) records the publication revision, PR and run links. The [exact checks](../../.github/workflows/verify.yml) run both rational verifiers and the table computation. The [Lean workflow](../../.github/workflows/lean.yml) runs the shared package.
+The [tracking issue](https://github.com/mugar123/math/issues/6) records the publication revision, PR and run links. The [exact checks](../../../.github/workflows/verify.yml) run both rational verifiers and the table computation. The [Lean workflow](../../../.github/workflows/lean.yml) runs the shared package.
 
 ## SHA-256 digests
 

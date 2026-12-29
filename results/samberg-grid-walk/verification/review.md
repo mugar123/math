@@ -1,6 +1,6 @@
 # Independent checks of Samberg’s grid walk
 
-[Paper](paper/grid-walk.pdf) · [Sources](sources.md) · [Tracking issue](https://github.com/mugar123/math/issues/3)
+[Paper](../paper/grid-walk.pdf) · [Sources](sources.md) · [Tracking issue](https://github.com/mugar123/math/issues/3)
 
 ## Mathematical review on 29 December 2026 UTC
 
@@ -18,18 +18,18 @@ The reviewers reported no unresolved gap. The tests on small instances supplemen
 
 ## Formal scope
 
-[Grid.lean](../../lean/Conjectures/Samberg/Grid.lean) models a direct discovery or a discovery through an old neighbor. It counts every edge. Its invariant bounds the heights of all discovered vertices by the number of direct discoveries. This gives another proof of the bound in the paper. A recursive family of paths supplies both endpoints of each layer and their behavior as the height changes.
+[Grid.lean](../../../lean/Conjectures/Samberg/Grid.lean) models a direct discovery or a discovery through an old neighbor. It counts every edge. Its invariant bounds the heights of all discovered vertices by the number of direct discoveries. This gives another proof of the bound in the paper. A recursive family of paths supplies both endpoints of each layer and their behavior as the height changes.
 
 - `Samberg.exact_max` gives both attainment and the upper bound. The parameter `b` is the side length minus one. Positive dimensions are included. The statement even allows dimension zero.
 - `Samberg.refutation` and `Samberg.three_refutation` refute the two revision 68 formulas.
-- In [Raw.lean](../../lean/Conjectures/Samberg/Raw.lean), `Samberg.Raw.correspondence` proves equality of attainable lengths between the two models. The input list consists of positions **after** the initial corner. The checker validates coordinate bounds, adjacency, first appearances and any discovery owed at the end. `Samberg.Raw.raw_max` transfers the exact optimum to this model.
+- In [Raw.lean](../../../lean/Conjectures/Samberg/Raw.lean), `Samberg.Raw.correspondence` proves equality of attainable lengths between the two models. The input list consists of positions **after** the initial corner. The checker validates coordinate bounds, adjacency, first appearances and any discovery owed at the end. `Samberg.Raw.raw_max` transfers the exact optimum to this model.
 - `Samberg.Raw.binaryFiveLegal`, `Samberg.Raw.sideFourLegal` and `Samberg.Raw.alternateLegal` check the three literal examples by kernel reduction.
 
 The paper proves separately that every maximizing walk visits every vertex. Its classification of when the earlier formulas agree with the answer is also a written consequence. The interpretation of the original wording, including the choice of a corner by coordinate reflection, was checked by the reviewers.
 
 ## Reproduction
 
-Run from the repository root using the [project setup](../../docs/setup.md).
+Run from the repository root using the [project setup](../../../docs/setup.md).
 
 ```bash
 python3 -I -B results/samberg-grid-walk/check.py
@@ -37,15 +37,15 @@ scripts/compute.sh cache
 scripts/compute.sh lean
 ```
 
-The local [Python check](check.py) passed. It compares all vertex lists with the Lean literals and the offline viewer, expands both tables in the TeX source and tests legal and illegal controls. Squared distance one checks each individual move. First occurrence indices check the revisit rule.
+The local [Python check](../check.py) passed. It compares all vertex lists with the Lean literals and the offline viewer, expands both tables in the TeX source and tests legal and illegal controls. Squared distance one checks each individual move. First occurrence indices check the revisit rule.
 
 | Walk | Edges | Discoveries | Revisits | One-edge gaps |
 | --- | ---: | ---: | ---: | ---: |
-| [Binary](walks/binary.txt) | 57 | 32 | 26 | 5 |
-| [Cube](walks/cube.txt) | 117 | 64 | 54 | 9 |
-| [Alternate](walks/alternate.txt) | 57 | 32 | 26 | 5 |
+| [Binary](../walks/binary.txt) | 57 | 32 | 26 | 5 |
+| [Cube](../walks/cube.txt) | 117 | 64 | 54 | 9 |
+| [Alternate](../walks/alternate.txt) | 57 | 32 | 26 | 5 |
 
-The local Lean 4.35.0 build and [axiom audit](../../lean/ProofAudit.lean) passed. At initial publication the project had 176 audited theorems and 124 other declarations. Only `propext`, `Classical.choice` and `Quot.sound` were allowed. The pinned kernel replay passed for both Samberg modules and the installation test. A standalone check under Lean 4.37.1 also passed with Lean4Lean and Nanoda before the module import was qualified for this repository.
+The local Lean 4.35.0 build and [axiom audit](../../../lean/ProofAudit.lean) passed. At initial publication the project had 176 audited theorems and 124 other declarations. Only `propext`, `Classical.choice` and `Quot.sound` were allowed. The pinned kernel replay passed for both Samberg modules and the installation test. A standalone check under Lean 4.37.1 also passed with Lean4Lean and Nanoda before the module import was qualified for this repository.
 
 Hosted verification of [the reviewed files](https://github.com/mugar123/math/commit/a5ddabf18c8a7ff436445c8a7ec16d6f11bdddc8) passed in [Lean verification](https://github.com/mugar123/math/actions/runs/52420116714), [Reproducible checks](https://github.com/mugar123/math/actions/runs/52420116657) and [Documentation and catalogue](https://github.com/mugar123/math/actions/runs/52420116644). The hashes below identify the mathematical files independently of subsequent documentation updates. The tracking issue records the final publication.
 

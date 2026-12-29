@@ -78,4 +78,4 @@ The distinction from the printed product matters even on three predictors. With 
 
 Section 3 of the [paper](paper/redundancy.pdf) gives an explicit improving design. It assigns $`19/140`$ to each of the seven support points and $`1/20`$ to the triple. The [arithmetic check](check.py) constructs both Fisher matrices from the settings and verifies the determinant ratio $`980953664731/933120000000>1`$ by rational elimination. The specified weights and ratio are a separate calculation from the Lean existence proof.
 
-See the [verification commands](formalization.md#reproducing-the-checks), [independent reviews](review.md) and [source record](sources.md).
+See the [verification commands](formalization.md#reproducing-the-checks), [independent reviews](verification/review.md) and [source record](verification/sources.md).
