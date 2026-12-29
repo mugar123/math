@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=31mm,top=30mm,bottom=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153F54}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={The maximum number of induced paws at every finite order},
+pdfauthor={Mathematics project of Nicolas Munoz Garcia, with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sq}{\sqcup}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KK}{\mathrm{KK}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bin}[1]{\left\lfloor #1^2/4\right\rfloor}
+\newcommand{\ps}{P_3\sq K_1}
+\newcommand{\bst}[2]{b_{#1,#2}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\title{\textbf{The maximum number of induced paws\\at every finite order}}
+\author{Mathematics project of Nicol\'as Mu\~noz Garc\'ia\\[3pt]
+\small Mathematical research, formalization and drafting by OpenAI Codex}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the maximum number of four-vertex sets inducing a triangle with a pendant edge. For every $n>10$, the complement of each extremal graph is a disjoint union of two complete bipartite graphs, both balanced internally. We give the exact orders of the two components. For $n>10$ the extremal graph is unique up to isomorphism except at $n=2k^2-1,2k^2+1,2k^2+2$ with $k\ge3$, when there are exactly two. This proves the prediction of von Br\"omssen in OEIS A352667. An exact rational certificate for a graph with a marked triangle forces the complement to be triangle-free. A comparison over induced matchings then gives the sharp integer bound and the equality cases.
+\end{abstract}
+
+\section{Statement and background}
+A \emph{paw} is a triangle with one pendant edge. All graphs are finite and simple. An induced copy is counted once per vertex set. Let $a(n)$ denote the largest possible number of induced paws in an $n$-vertex graph. Define
+\[
+ \KK(a,b;c,d)=\overline{K_{a,b}\sq K_{c,d}},\qquad
+ B(u)=\frac{u-2}{2}\bin{u},\qquad
+ F(s,t)=tB(s)+sB(t).
+\]
+We allow a part of size zero. Call a bipartition balanced if the two sizes differ by at most one.
+
+\begin{theorem}\label{thm:main}
+Let $n>10$. Choose $s\le t$ by the following rule.
+\begin{enumerate}
+\item If $n=2h+1$, let $k=\lfloor\sqrt{h+1}\rfloor$. Take
+$(s,t)=(h-j,h+j+1)$ for $j=k$. Also take $j=k-1$ exactly when $k^2\ge h$.
+\item If $n=2h$, take $(s,t)=(h-x,h+x)$ for every integer $x$ of the same parity as $h$ nearest to $\sqrt{h-1}$.
+\end{enumerate}
+Then $a(n)=F(s,t)$. The full list of optimizers up to isomorphism is
+\[
+ \KK\big(\lfloor s/2\rfloor,\lceil s/2\rceil;
+         \lfloor t/2\rfloor,\lceil t/2\rceil\big)
+\]
+for the listed choices. Exactly two occur if $n=2k^2+i$ with $k\ge3$ and $i\in\{-1,1,2\}$, and exactly one otherwise.
+\end{theorem}
+
+Pontus von Br\"omssen \cite{oeis} predicted these exceptional orders for the existence of multiple optimal $\KK$ graphs and gave a conjectural continuation for $13\le n\le50$ under a structural assumption. The theorem removes the assumption and determines even the optimizers outside the scope of the multiplicity question. For completeness, Section~\ref{sec:small} recalls the values at smaller orders and gives a short independent check.
+
+Hirst \cite[Theorem 4.1]{hirst} proved that $a(n)/\binom n4$ tends to $3/8$. Pikhurko, Slia\v{c}an and Tyros \cite[Theorem 1.10 and Section 8.1]{pst} proved perfect stability. In particular every extremizer of sufficiently large order has the required four-part structure. In a study of the paw together with an isolated fifth vertex, Liu \cite[Section 3.1.3]{liu} gives the internal balancing, the quartic loss up to a parity correction and a separation of the two totals of $\sqrt{2n}+O(1)$ in a component of order $n$. We use this quartic explicitly. Our results concern the four-vertex pattern itself, with no unspecified threshold and with exact integer equality conditions.
+
+Write $G$ for the complement of a candidate graph and $H=H(G)$ for the number of induced $\ps$ in $G$. This counts the desired paws. Throughout the proof of Theorem~\ref{thm:main} let
+\[
+ m=n/2,\qquad U=\frac{m^2(m-1)^2}{4},\qquad
+ F_*=\max_{s+t=n} F(s,t)
+\]
+with nonnegative integer totals. The key separation is
+\[
+ \underbrace{H(G)}_{\text{if $G$ has a triangle}}
+ < U-\frac{n^2}{32}< F_*.
+\]
+The right inequality is a rounding estimate. The left one uses a finite certificate with a distinguished triangle. For triangle-free $G$ we compare a maximizer with a different pair of totals at each edge. A signed count over induced matchings controls the discrepancies between those comparisons.
+
+\section{Integer optimization}\label{sec:integer}
+In $K_{a,b}\sq K_{c,d}$ with $s=a+b$, $t=c+d$, a three-vertex path meets both sides of one block. Its isolate must belong to the other block. Thus
+\[
+ 2H=ab(s-2)t+cd(t-2)s.
+\]
+For a total $u\ge3$ with positive opposite total, the corresponding product must be maximized, hence the split must be balanced. Total two allows either split, total one has a unique split up to order, and a zero total gives $H=0$. Thus the fixed-total maximum is $F(s,t)$. In particular $F_*>0$, by taking $s=1$.
+
+Let $\eps_u$ be the remainder of $u$ modulo two. Take $s\le t$ and write $x=(t-s)/2$. Using $st=m^2-x^2$ in $st(s^2+t^2-2n)$ gives
+\begin{equation}\label{eq:loss}
+ 8(U-F(s,t))=2(x^2-m)^2+\eps_s(s-2)t+\eps_t(t-2)s .
+\end{equation}
+
+\paragraph{Odd orders.}
+Let $n=2h+1$ and $F_j=F(h-j,h+j+1)$ for $0\le j\le h$. Then
+\begin{equation}\label{eq:odd}
+ F_j-F_{j-1}=j(h+\eps_{h-j}-j^2)\qquad(1\le j\le h).
+\end{equation}
+Indeed set $u=j(j+1)-h$, $\delta=(-1)^{h-j}$. The parity correction in \eqref{eq:loss} is $st-n+\delta(2j+1)$, where $st=h^2-u$ and $x^2-m=u-1/4$. The varying terms in $8F_j$ are $-2u^2+2u-\delta(2j+1)$. Replacing $j$ by $j-1$ sends $u$ to $u-2j$ and $\delta$ to $-\delta$, proving \eqref{eq:odd}.
+
+The difference is positive for $j^2<h$, zero for $j^2=h,h+1$ by parity, and negative for $j^2>h+1$. This proves the stated rule for odd orders within the family. Since $(h-2)^2>h+1$ for $h\ge5$, the smaller total is at least three. The ties occur exactly at $2k^2\pm1$ with $k\ge3$.
+
+\paragraph{Even orders.}
+For $n=2h$ we have $x\in\{0,\ldots,h\}$. Minimize
+\[
+ R(x)=4(U-F(h-x,h+x))=(x^2-h)^2+\eps_{h-x}(h^2-x^2-2h).
+\]
+If $h-x$ is odd, $R(x)\ge h(h-3)$ by $v(v-1)\ge0$ for $v=x^2-h$. Choose an integer of parity $h$ within one of $y=\sqrt{h-1}$. Then $|x^2-h|\le 2y$, so $R(x)\le4(h-1)<h(h-3)$ for $h\ge7$. For $h=6$ use $x=2$ to obtain $R=4<18$. On the remaining parity class $x\equiv h\pmod 2$,
+\[
+ R(x+2)-R(x)=8(x+1)((x+1)^2-(h-1)).
+\]
+The sign change selects precisely the points nearest to $y$. A tie occurs exactly if $h-1=k^2$, when $k$ has the opposite parity to $h$ and $k-1,k+1$ both win. Here $k\ge3$. Again $s\ge3$, since $\sqrt{h-1}+1<h-2$ for $h\ge6$.
+
+In both cases each winning split has $|s-m|>1$. Indeed $x\ge2$ in the even case, and $x=j+1/2$ with $j\ge1$ in the odd case. The balanced blocks are connected. Their orders recover the unordered totals, so distinct winning indices give distinct isomorphism classes.
+
+\begin{lemma}\label{lem:round}
+For every $n\ge11$, $F_*>U-n^2/32$.
+\end{lemma}
+\begin{proof}
+At even orders the above loss $U-F_*$ is at most $h-1<h^2/8$ for $h\ge7$, and at most one for $h=6$. For $n=2h+1$, take $k=\lfloor\sqrt h\rfloor$ and $x=k+1/2$. Since $k^2\le h\le k^2+2k$, we have $|x^2-m|\le k+1/4$. The single parity term is at most $m^2-x^2-2m+2x$. Now
+\[
+ 2m-2x+x^2-2(k+1/4)^2\ge k(k-2)+1/8>0.
+\]
+Thus $8(U-F)<m^2$ for these totals by \eqref{eq:loss}.
+\end{proof}
+
+\section{The cost of a triangle}\label{sec:triangle}
+\begin{proposition}\label{prop:triangle}
+For $n\ge11$, if $G$ contains a triangle, then $H(G)<U-n^2/32$.
+\end{proposition}
+
+The proof is computer-assisted. We give the finite test, including the conventions for the rational data in the accompanying files \texttt{tri11.json}, \texttt{tri12.json} and \texttt{tri13.json}. Its two ingredients are conditional quadratic forms as in flag algebras \cite{raz} and a change of sampling law. Conditioning on a particular triangle lets the test detect even a single triangle.
+
+\subsection{Five positions}
+First take $n\ge13$, $r=1/n$, $z=13r$ and write
+\[
+ \bst{j}{d}(z)=\binom dj z^j(1-z)^{d-j}.
+\]
+Use \texttt{tri13.json}. Matrix and row indices in the data begin at zero. Sample five vertices independently and uniformly with replacement. The graph on positions is simple, with no edge between repeated occurrences of a vertex. Denote the adjacency bits for
+\[
+ 01,02,03,04,12,13,14,23,24,34
+ \quad\text{by}\quad a,b,c,d,t,f,h,j,l,p
+\]
+respectively. Put
+\[
+ W=\tfrac12 ab(1-c)(1-t)(1-f)(1-j),\qquad J=\tfrac12 a(1-b)(1-t).
+\]
+If $I_3$ counts triples inducing $K_2\sq K_1$, then
+\[
+ \E W=(H+I_3)/n^4,\qquad \E J=I_3/n^3.
+\]
+Indeed $W$ tests positions $0,1,2,3$ for a path with center 0 and isolate 3. The two orders of its leaves cancel the factor $1/2$. The only collision possible is of the two leaves, giving two orientations of the edge in an edge-plus-isolate triple. In $J$ no collision is possible. Thus $\E(W-rJ)=H/n^4$.
+
+For three bits $u,v,w$, put $g=2uv-(u+v)/2+1/8$ and $e_i=[u+2v+4w=i]$, using brackets for an indicator. Define column vectors by their entries
+\begin{align*}
+ X&=(g-r/4,\ w/2-1/8-g,\ (u+v)w/2-uv,\ uvw),\\
+ Z_1&=(e_2-e_1,e_3,e_4-e_0,e_5,e_6,e_7),\\
+ Z_3&=(e_2,e_3,e_4,e_5,e_6-e_1,e_7),\\
+ Z_7&=(e_0,e_1,\ldots,e_7).
+\end{align*}
+Use three lists of vector functions $(V_0,V_1,V_3,V_7)$, indexed by $q$. For $q=2$ the list is $((1,X),Z_1,Z_3,Z_7)$, with the first vector obtained by prepending a one. For $q=1$ it is $(X,Z_1,Z_3,Z_7)$. For $q=0$, numbering the coordinates of $X$ from one, use
+\begin{align*}
+ V_0&=(X_1-X_4,X_2+X_4/2,X_3),\\
+ V_1&=(e_2-e_1,e_4-e_0,e_5,e_6,e_7),\\
+ V_3&=(e_2+e_6-e_1,e_3,e_4+e_6-e_1,e_5,e_7),\\
+ V_7&=(e_1,e_2,e_3,e_4,e_5,e_6).
+\end{align*}
+For each $q$ take $Q_0,Q_1,Q_3,Q_7$ in that order from indices $4q$ through $4q+3$ of the \texttt{matrices} array and set
+\begin{align*}
+ R_q={}&V_0(a,b,t)^T Q_0 V_0(c,d,p)\\
+ &+\sum_{i\in\{1,3,7\}} [a+2b+4t=i]\, V_i(c,f,j)^T Q_i V_i(d,h,l).
+\end{align*}
+All the matrices are positive definite, as checked below. Hence $\E R_q\ge0$. For the first product condition on the actual vertex at 0, and for the other products on the vertices at $0,1,2$. In each case the two vectors are then independent with the same conditional mean $\mu$. The expected product is $\mu^T Q_i\mu$, and any indicator multiplying it is fixed.
+
+Let $A$ be the average over all $120$ permutations of the five positions of
+\begin{equation}\label{eq:A}
+ (1-2r)\left(\frac{(1-2r)^2}{64}-\frac{r^2}{32}-W+rJ\right)
+ -\sum_{q=0}^2 \bst{q}{2}(z) R_q .
+\end{equation}
+By exchangeability and the preceding signs,
+\[
+ \E A\le (1-2r)\frac{U-n^2/32-H}{n^4}.
+\]
+It suffices to show that $\E A>0$.
+
+\subsection{The marked triangle}
+Fix one triangle $T$ in $G$. Outside draws are independent uniform vertices of $V(G)\setminus T$, with replacement. Consider the following laws on graphs of sample positions, retaining the indicated marks.
+\begin{itemize}
+\item $P_0$ uses five outside draws.
+\item $P_1$ uses one distinguished uniform vertex of $T$ and four outside draws.
+\item $P_2$ uses the three vertices of $T$ marked as a set and three outside draws.
+\end{itemize}
+The choice from $T$ in $P_1$ is independent of the outside draws. Types identify graphs under permutations preserving marks. There are respectively $34,90,220$ types when all simple graphs respecting the mandatory triangle in $P_2$ are allowed.
+
+Put $q_i=\binom5i(3r)^i(1-3r)^{5-i}$. Define a function $D$ on the disjoint union of these type spaces. On $P_0$ and $P_1$ use $q_0 A$ and $q_1 A$ respectively, ignoring the mark in evaluating $A$. On $P_2$ use
+\[
+ D=\sum_{i=2}^5 q_i\, \E_i A .
+\]
+Here $\E_i$ selects $i$ marked positions independently with replacement and a uniform subset of $5-i$ of the three outside positions. Compute $A$ on the resulting five positions, using zero diagonal entries for repeated indices. Their order is immaterial. The selected outside \emph{indices} are distinct, so their original independent draws have the required product law, allowing equal vertices. Conditioning the five original draws on the number in $T$ now gives
+\begin{equation}\label{eq:law}
+ \E A=\sum_{\nu=0}^2 \E_{P_\nu}D.
+\end{equation}
+
+Two kinds of functions adjust $D$ without increasing this sum of expectations. First define a vector $L$ of 31 signed marginal probabilities. Each selection of positions below is uniform. Use zero on laws without a specified contribution.
+\begin{enumerate}
+\item For each of the 20 four-position types with one distinguished position, use its probability from selecting one triangle vertex as distinguished and all three outside positions in $P_2$. Subtract its probability from keeping the distinguished vertex and selecting three outside positions in $P_1$.
+\item For each of the 11 unmarked four-position types, use its probability after \emph{deleting} the distinguished position from $P_1$. Subtract its probability from choosing four positions in $P_0$.
+\end{enumerate}
+The two constructions in each difference have the same marginal law. Therefore $\sum_\nu \E_{P_\nu} L=0$ coordinatewise. To fix the order of coordinates, encode the pairs in lexicographic order starting with the least significant bit, with a distinguished vertex first. In each of the two groups use increasing least masks over allowed relabelings.
+
+Second, on $P_2$ order the triangle, and let $M(x)$ encode the neighbors of an outside position $x$ in this order with weights $1,2,4$. For a list of four $16\times16$ matrices $B_a$ in order $a=0,1,3,7$, average
+\[
+ \sum_{a\in\{0,1,3,7\}}[M(x)=a]\,
+ (B_a)_{M(y)+8[xy\in E],\,M(w)+8[xw\in E]}
+\]
+over all six orders of the triangle and all six orders $x,y,w$ of the outside positions. The indices start at zero. Denote the result by $C$, extended by zero on $P_0,P_1$. Conditional on the triangle order and the actual vertex at $x$, the row and column indices are independent with identical distribution. For a probability vector $\mu$ the conditional mean of the indicated matrix entry is $\mu^T B_a\mu$. Thus $\E_{P_2} C\ge0$ for positive semidefinite matrices. Let $C_0,C_1$ use matrices 12 through 15 and 16 through 19 respectively.
+
+\subsection{Exact finite test}\label{sec:test}
+For each type form the polynomial
+\begin{equation}\label{eq:residual}
+ D-r^2\left((1-z)C_0+zC_1+
+        \sum_{i=0}^7\bst{i}{7}(z) L\cdot v_i\right),
+\end{equation}
+with $v_i$ the rows of \texttt{transport}. Each $R_q$ has degree at most two in $z$, so $A$ has degree at most four. The $q_i$ have degree at most five. Thus \eqref{eq:residual} has degree at most nine. The finite test verifies that its degree-nine Bernstein coefficients are nonnegative, and strictly positive at indices 2 through 9. Since $\bst{9}{9}(z)=z^9>0$, each residual is positive. Summing expectations, the terms involving $L$ cancel, and those involving $C_0,C_1$ were subtracted with nonnegative weights. Equation~\eqref{eq:law} yields $\E A>0$.
+
+For $k=11,12$ use the file of the same order and set $n=k$, $r=1/k$, $z=1$. In \eqref{eq:A} use only $R_2$, now with matrices 0 through 3. In \eqref{eq:residual} use a single $C$ with matrices 4 through 7 and $L\cdot v_0$ with the sole row of \texttt{transport}. The test checks strict positivity directly on each type.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Order & Matrices & Residual entries & Lower bound on strict entries\\
+\midrule
+$11$ & 8 & 344 & $5\cdot10^{-5}$\\
+$12$ & 8 & 344 & $6\cdot10^{-5}$\\
+$\ge13$ & 20 & 3440 & $3\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The data consist of rational numbers. The following details specify how to reproduce the test in \texttt{check.py}.
+\begin{enumerate}
+\item Check matrix dimensions, symmetry and strict positivity of all successive pivots under symmetric elimination. At pivot $p$ with remaining column $v$ and trailing block $B$, replace $B$ by $B-vv^T/p$.
+\item Enumerate all adjacency masks, keeping a representative of each orbit under permutations within marked and unmarked positions. Require the marked triple to be a clique. The orbit unions for the three laws cover $2^{10},2^{10},2^{12}$ masks. Generate the two four-position lists in the same fashion.
+\item Average the terms of \eqref{eq:A} over orders. To obtain the degree-two Bernstein entries of a quadratic taking values $u,v,w$ at $0,1/2,1$, use $(u,2v-(u+w)/2,w)$. Multiply and elevate degrees using
+\[
+ \bst{i}{a}\bst{j}{b}=
+ \frac{\binom ai\binom bj}{\binom{a+b}{i+j}}\bst{i+j}{a+b},
+ \qquad 1=\sum_{i=0}^a\bst{i}{a}.
+\]
+The degree-five coefficient of $q_i$ at index $j\ge i$ is $\binom ji(3/13)^i(1-3/13)^{j-i}$, with earlier entries zero, by the binomial theorem.
+\item For each type compute $D,L,C$ by the finite selections above and subtract as in \eqref{eq:residual}. Multiplying a degree-seven polynomial by $r^2$ shifts index $i$ to $i+2$ and multiplies its entry by $\binom{i+2}2/(36\cdot13^2)$. Check all entries with rational arithmetic. At the two fixed orders use scalars throughout.
+\end{enumerate}
+An independent implementation, \texttt{verify.py}, checks the matrices by traces of powers and Newton identities, and obtains the coefficients by interpolation. Both computations give the signs above. The numerical semidefinite optimization that suggested the rational witnesses plays no role in the inference. This proves Proposition~\ref{prop:triangle}.
+
+\section{Comparison in triangle-free graphs}\label{sec:free}
+We now give a separate, elementary argument. All local letters from Section~\ref{sec:triangle} are reset. Take a triangle-free graph $G$ maximizing $H$ among triangle-free graphs of order $n\ge11$. In particular $H\ge F_*$, and deleting any edge cannot increase $H$. Let $I$ be the number of edges, $S=2I-m^2$ and $d_u$ the degree of $u$.
+
+For each edge $e=uv$, write
+\[
+ a=d_u,\ b=d_v,\ s=a+b,\ r=s-2,\ c=n-s,\ d=|a-b|,\quad
+ J=rc,\ K=(c-2)s.
+\]
+We use an edge subscript when needed. The open neighborhoods $N(u),N(v)$ are disjoint independent sets. Let $C$ be the $c$ vertices outside their union and put
+\[
+ B_e=|E(G[C])|,\qquad W=\bin{c}-B_e\ge0 .
+\]
+The inequality is Mantel's theorem. Let $p_e,f_e$ count induced four-vertex paths with $e$ as middle edge and as an end edge respectively. A missing edge between the neighborhoods gives precisely such a path with middle edge $e$. An edge from their union to $C$ gives one with end edge $e$. These correspondences are bijections. Thus
+\begin{equation}\label{eq:edges}
+ I=ab-p_e+f_e+B_e,\qquad 2H=\sum_e (J_e-f_e).
+\end{equation}
+For the second identity, extend $e$ to a path in one of $r$ ways and choose a prospective isolate in $C$. The choices fail precisely when the two new vertices are adjacent. Each successful copy uses two edges.
+
+Deletion of $e$ destroys $J-f_e$ copies. It creates copies from induced stars with center $u$ or $v$ and leaf at the other endpoint, giving $\binom{a-1}2+\binom{b-1}2$ copies. Each induced four-vertex path with end edge $e$ gives another, disjoint from the star cases. By optimality,
+\begin{equation}\label{eq:deletion}
+ f_e\le J/2-\frac{r(r-2)+d^2}{8}.
+\end{equation}
+Here $r(r-2)+d^2\ge0$ since it is four times the star count. As $J\le(m-1)^2$, Lemma~\ref{lem:round} and \eqref{eq:edges} give
+\[
+ 2I(m-1)^2\ge4H>m^2(m-1)^2-m^2/2>(m^2-1)(m-1)^2
+\]
+for $m\ge11/2$. It follows that $S\ge0$ at even orders and $S\ge-1/4$ at odd orders, since in the latter case $m^2$ is an integer plus $1/4$.
+
+\subsection{Induced matchings}
+At edge $e$ compare $H$ with the construction of totals $s,c$. Write $F_e=F(s,c)$ and $\Delta_e=d^2$. The balanced products give
+\begin{equation}\label{eq:comparison}
+ 2F_e=abJ+B_e K+(\Delta_e-\eps_s)J/4+WK.
+\end{equation}
+Let $P,L,R$ count induced $P_4,2K_2\sq K_1,P_5$ on unordered subsets. Call two edges compatible when they induce $2K_2$. Then $B_e$ counts edges compatible with $e$. Summing over unordered compatible pairs gives
+\begin{equation}\label{eq:matching}
+ \sum_e B_e(K_e-J_e)=\sum_{\{e,g\}}4(n-s_e-s_g)=4L-4R .
+\end{equation}
+Indeed $K_e-J_e=2(n-2s_e)$. For a compatible pair $n-s_e-s_g$ counts vertices outside both neighborhood unions minus vertices in both. The former give an isolated fifth vertex. A vertex in both has exactly one neighbor on each edge by triangle-freeness, giving an induced five-vertex path. In either graph the induced matching of size two is unique.
+
+Substitute $ab=I+p_e-f_e-B_e$ in \eqref{eq:comparison} and use \eqref{eq:edges}, \eqref{eq:matching} and $\sum_e f_e=2P$. The terms $\sum_e(p_e-f_e)J_e$ can be grouped by paths to give
+\begin{align}
+ 2\sum_e(F_e-H)
+ &=\sum_e\big((\Delta_e-\eps_s)J/4+WK\big)+4L-4R \notag\\
+ &\quad+\sum_{uvwx\cong P_4}(2I+J_{vw}-J_{uv}-J_{wx}). \label{eq:paths}
+\end{align}
+Take each path once, in either orientation. Every induced five-vertex path is obtained twice by extending a four-vertex path at an end, so $2R\le\sum_{uvwx}(d_u+d_x-2)$. For $\lambda=(m+2)/2$, expansion of $J_e=(m-1)^2-(s_e-m-1)^2$ gives
+\begin{align*}
+ &2I+J_{vw}-J_{uv}-J_{wx}-2(d_u+d_x-2)\\
+ &\qquad=S+2(d_u-\lambda)^2+2(d_x-\lambda)^2
+        +\Delta_{vw}-\Delta_{uv}-\Delta_{wx}.
+\end{align*}
+Define
+\[
+ A_e=\frac S2+2\min\{(a-\lambda)^2,(b-\lambda)^2\}
+     =\frac S2+\frac{(d-|s-m-2|)^2}{2}.
+\]
+This is nonnegative. At odd orders every integer degree has distance at least $1/4$ from $\lambda$, offsetting $S/2\ge-1/8$. Assign half of $S$ and one square to each end edge of each path. Then \eqref{eq:paths} implies
+\begin{align}
+ 2\sum_e(F_e-H)&\ge4L+\sum_e D_e,\label{eq:global}\\
+ D_e&=\frac{(d^2-\eps_s)J}{4}+WK+p_e d^2+f_e(A_e-d^2).\notag
+\end{align}
+The left side is nonpositive, as $F_e\le F_*\le H$. We show that every term on the right is nonnegative.
+
+\subsection{Local signs}
+Suppress the edge subscript and set $y=f-p$. We have $WK\ge0$, since $W=0$ for $c\le1$. Also $d\le r$, and $d,r,s$ have the same parity. Thus
+\begin{equation}\label{eq:simple}
+ D=\frac{(d^2-\eps_s)J}{4}+WK-yd^2+fA
+\end{equation}
+is nonnegative if $y\le0$ or $d=0$.
+
+Assume $y>0$ and $d\ge1$. By \eqref{eq:edges},
+\[
+ \frac S2=y+\frac{2(s-m)^2-d^2-\eps_c}{4}-W.
+\]
+Put $\ell=c-r$, so $s-m=1-\ell/2$, and introduce
+\[
+ B=\tfrac34 d^2+d|1+\ell/2|-\ell^2/4-1+\eps_c/4 .
+\]
+Here $B$ is a local scalar distinct from $B_e$ in \eqref{eq:edges} and the function $B(u)$ of Section~\ref{sec:integer}. Substitution gives $d^2-A=B-y+W$, so
+\begin{equation}\label{eq:local}
+ D=\frac{(d^2-\eps_s)J}{4}+(K-y)W-y(B-y)+pA.
+\end{equation}
+For $c\ge4$, $K\ge J/2\ge f\ge y$ by \eqref{eq:deletion}. For $c=3$ the same bound on $f$ gives $y\le3r/2-r(r-2)/8<r+2=K$. Thus $(K-y)W\ge0$ except possibly at $c=2$.
+
+\paragraph{Unit degree difference.}
+If $d=1$ then $r$ is odd. For $\ell\ge-2$,
+\[
+ B=1+\frac{\eps_c-(\ell-1)^2}{4}\le1
+\]
+by parity of $c$ and $\ell-1$, with equality possible only at $\ell=0,1,2$. For $\ell<-2$, $B=-5/4-\ell/2-\ell^2/4+\eps_c/4<0$. Since $y$ is a positive integer, \eqref{eq:local} gives $D\ge0$ when $c\ne2$, strictly unless $\ell\in\{0,1,2\}$. When $c=2$, $r\ge7$, so $\ell\le-5$, $B<0$ and $W\le1$. Hence $D\ge y(y-B-W)>0$.
+
+\paragraph{Larger degree differences.}
+For $d\ge2$ we prove strict positivity. If $c=2$, then $r\ge7$ and \eqref{eq:deletion} gives $y\le f\le(10r-r^2-4)/8\le17/8$, hence $y\le2$. Now $J\ge14$ and \eqref{eq:simple} gives $D\ge(d^2-\eps_s)J/4-yd^2>0$.
+
+Assume $c\ne2$. Then $J\ge2f>0$. By \eqref{eq:local} and $y(B-y)\le\max\{B,0\}^2/4$ it suffices to prove
+\begin{equation}\label{eq:sqrt}
+ B<\sqrt{(d^2-\eps_s)J}.
+\end{equation}
+If $J\ge(d+1)^2$, completing the square in $|\ell|$ gives $B\le d^2+d-3/4$. This gives \eqref{eq:sqrt} immediately for even $d$. For odd $d\ge3$ use
+\[
+ (d^2-1)(d+1)^2-(d^2+d-3/4)^2=(d^2-d)/2-25/16>0.
+\]
+
+It remains to treat $J<(d+1)^2$. In some cases we use the alternative sufficient condition
+\begin{equation}\label{eq:alt}
+ f<(1-\eps_s/d^2)J/4 ,
+\end{equation}
+which implies $D>0$ directly by \eqref{eq:simple}.
+
+\smallskip\noindent
+\emph{Case 1.} If $\ell\ge-1$, then $r=d$, since $r\ge d+2$ would give $(d+1)^2\le(r-1)^2\le rc$. Now $d(d+\ell)<(d+1)^2$ implies $\ell\le2$, and $r+c\ge9$ gives $d\ge4$. Using $d\le d^2/4$ we get
+\[
+ B\le d^2+\ell d/2-(\ell^2+3)/4 .
+\]
+Subtracting the square of this positive upper bound from $(d^2-1)d(d+\ell)$ gives
+\[
+ d^2(\ell^2/4+1/2)+d\ell(\ell^2-1)/4-(\ell^2+3)^2/16
+ \ \ge\ 8-49/16>0 .
+\]
+This proves \eqref{eq:sqrt}.
+
+\smallskip\noindent
+\emph{Case 2.} If $-4\le\ell\le-2$, then $B\le3d^2/4+d-7/4$. For $d=r$, \eqref{eq:deletion} gives
+\[
+ f\le J/4-r(r-c-1)/4\le J/4-r/4<(1-\eps_s/d^2)J/4,
+\]
+since $J/d^2=c/r<1$. Otherwise $r\ge d+2$ and $J\ge d^2-4$. For $d\ge5$, $B\le d^2-3$ and $(d^2-3)^2<(d^2-1)(d^2-4)$, giving \eqref{eq:sqrt}. For $d=2,3,4$ we have $J\ge18$. Indeed $r+c=9$ forces $r-c=3$, and for $r+c\ge10$ one has $4J\ge100-16$. The respective upper bounds $13/4,8,57/4$ are strictly less than $\sqrt{18(d^2-1)}$.
+
+\smallskip\noindent
+\emph{Case 3.} If $\ell\le-5$, then $r\ge7$ since $r+c\ge9$. By \eqref{eq:deletion},
+\[
+ 8(J/4-f)\ge d^2-r(2c-r+2).
+\]
+As $d^2>J-2d-1$, the right side exceeds $r(r-c-2)-2d-1\ge r-1\ge6$. On the other hand $2J/d^2<2(d+1)^2/d^2\le9/2$. This proves \eqref{eq:alt}, finishing the local inequality.
+
+\subsection{Equality and conclusion}
+By \eqref{eq:global}, $L=0$, every $D_e=0$ and every $F_e=H=F_*$, since $H>0$ ensures the existence of an edge. From Section~\ref{sec:integer} both totals at every edge are at least three and $|s-m|>1$. In particular $K>0$.
+
+No edge can have $y>0$. For $d\ge2$ we proved strictness. For $d=1$ equality requires $\ell\in\{0,1,2\}$, contradicting $|s-m|=|1-\ell/2|>1$. For $d=0$ equality in $D=WK+fA$ would force $W=A=0$ since $f>0$. But then $S/2=y+(s-m)^2/2-\eps_c/4>0$, impossible for $A=0$.
+
+As $\sum_e y_e=P$, there is no induced four-vertex path. A shortest odd cycle would be induced and would either be a triangle or contain such a path. Hence $G$ is bipartite. In any connected component, a missing cross-edge gives a shortest path of length at least three, whose first four vertices induce a path. All nontrivial components are therefore complete bipartite. Two components with edges permit no third component, since $L=0$. One component with edges and any remaining isolated vertices can also be represented by two blocks by allowing a zero part.
+
+This places every triangle-free maximizer in the family. Proposition~\ref{prop:triangle} and Lemma~\ref{lem:round} exclude all other graphs from global optimality. The equality analysis of Section~\ref{sec:integer} now proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Small orders and the predicted table}\label{sec:small}
+For $n\le3$ every graph has count zero. The first entries through order 12 and the optimizers at orders 4 through 12 are recorded in \cite{oeis}. Here is a short check independent of the triangle certificate.
+
+Set $c_{12}=224$ from $\KK(2,2;4,4)$ and recursively set $c_{n-1}=\lceil(n-4)c_n/n\rceil$. A graph with $H\ge c_n$ has some one-vertex deletion with at least $c_{n-1}$ copies, by averaging. Start at order four with the unique qualifying graph in the complement, $\ps$. At each step add one vertex with each possible neighborhood and keep every graph with $H\ge c_n$, including duplicates. This retains a representative of every qualifying isomorphism class. To update $H$, count triples of old vertices that together with the new vertex have sorted induced degrees $(0,1,1,2)$. The computation in \texttt{small.py} gives
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$n$&4&5&6&7&8&9&10&11&12\\
+\midrule
+$c_n$&1&3&8&17&33&58&96&150&224\\
+Retained&1&2&5&13&16&56&152&144&144\\
+$a(n)$&1&4&9&18&36&60&97&152&224\\
+Classes at maximum&1&1&1&3&2&3&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The retained list is nonempty at each step, so its maximum is global. Each winner is recognized by its complete bipartite components and number of isolated vertices. This also distinguishes a block of two isolates from a single edge.
+
+For $13\le n\le50$ the table below gives the maximum and every smaller total $s$. Take $t=n-s$ and balance both blocks. For instance, at $n=17$ both $\KK(2,3;6,6)$ and $\KK(3,3;5,6)$ give $1008$. The script \texttt{table.py} compares all the predicted values and tuples with the rule and direct enumeration inside the family.
+\begin{center}
+\begin{tabular}{@{}rrl@{\qquad\qquad}rrl@{}}
+\toprule
+$n$ & $a(n)$ & $s$ & $n$ & $a(n)$ & $s$\\
+\midrule
+13 & 316 & $4$ & 32 & 14400 & $12$ \\
+14 & 440 & $4$ & 33 & 16320 & $12,13$ \\
+15 & 590 & $5$ & 34 & 18480 & $12,14$ \\
+16 & 780 & $6$ & 35 & 20812 & $13$ \\
+17 & 1008 & $5,6$ & 36 & 23408 & $14$ \\
+18 & 1296 & $6$ & 37 & 26166 & $14$ \\
+19 & 1620 & $6,7$ & 38 & 29232 & $14$ \\
+20 & 2016 & $6,8$ & 39 & 32496 & $15$ \\
+21 & 2478 & $7$ & 40 & 36096 & $16$ \\
+22 & 3024 & $8$ & 41 & 39904 & $16$ \\
+23 & 3632 & $8$ & 42 & 44096 & $16$ \\
+24 & 4352 & $8$ & 43 & 48516 & $17$ \\
+25 & 5152 & $9$ & 44 & 53352 & $18$ \\
+26 & 6080 & $10$ & 45 & 58446 & $18$ \\
+27 & 7100 & $10$ & 46 & 64008 & $18$ \\
+28 & 8280 & $10$ & 47 & 69832 & $19$ \\
+29 & 9558 & $11$ & 48 & 76160 & $20$ \\
+30 & 11016 & $12$ & 49 & 82800 & $19,20$ \\
+31 & 12600 & $11,12$ & 50 & 90000 & $20$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Reproducibility}
+\paragraph{Finding the witnesses.}
+The coefficients of \eqref{eq:residual} are affine in the matrix entries and transport rows. One can therefore impose the requisite signs together with positive semidefiniteness in a single semidefinite program. At the limiting endpoint $z=0$ there can be tight constraints. For the parametric file we used linear equations for tight coefficients, rounded free coordinates and recovered dependent coordinates by rational elimination. The floating-point search used Clarabel. All numerical guesses can be discarded once the files pass the exact tests.
+
+\paragraph{Checking the witnesses.}
+From the supplement directory, run the following commands with Python 3.10 or later. Only the standard library is needed.
+\begin{verbatim}
+python3 -I -B certificates/check.py
+python3 -I -B certificates/verify.py
+python3 -I -B table.py
+\end{verbatim}
+The first two programs read the same three data files. They separately enumerate graph types, implement the sampling rules and calculate the residuals. The last command includes the unrestricted small-order check.
+
+\paragraph{Verification scope.}
+The accompanying Lean theorem \texttt{Paw.family\_iff} proves the all-orders multiplicity criterion for the integer optimization on normalized four-tuples with $n>10$. The graph interpretation, the reduction to the family, and the rational verification of Proposition~\ref{prop:triangle} are outside that formalization. The
+\href{https://github.com/mugar123/math/tree/main/results/paw-inducibility}{electronic supplement} contains the exact certificate data, both verifiers, the table checks, and instructions for reproducing the calculations.
+
+\begin{thebibliography}{9}
+\bibitem{hirst}
+J.~Hirst.
+\href{https://doi.org/10.1002/jgt.21733}{The inducibility of graphs on four vertices}.
+\emph{Journal of Graph Theory} \textbf{75} (2014), 231--243.
+
+\bibitem{liu}
+X.~Liu.
+\href{https://hexagonmath.org/pdf/2612.04793v2}{Flag Algebras, Codex, and an Expensive Workstation}.
+Hexagon 2612.04793v2, 22 December 2026.
+
+\bibitem{pst}
+O.~Pikhurko, J.~Slia\v{c}an and K.~Tyros.
+\href{https://doi.org/10.1016/j.jctb.2018.08.001}{Strong forms of stability from flag algebra calculations}.
+\emph{Journal of Combinatorial Theory, Series B} \textbf{135} (2019), 129--178.
+
+\bibitem{raz}
+A.~A.~Razborov.
+Flag algebras.
+\emph{Journal of Symbolic Logic} \textbf{72} (2007), 1239--1282.
+
+\bibitem{oeis}
+P.~von Br\"omssen.
+\href{https://oeis.org/history/view?seq=A352667&v=22}{A352667, Maximum number of induced copies of the paw graph in an $n$-node graph}.
+\emph{The On-Line Encyclopedia of Integer Sequences}, revision 22, 2022.
+\end{thebibliography}
+\end{document}

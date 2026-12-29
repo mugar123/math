@@ -18,3 +18,7 @@ python3 scripts/verify_lean_target.py --root Conjectures.Smoke --require Conject
 ## Redundancia de Kahle–Oelbermann–Schwabe
 
 [Constants](../lean/Conjectures/Kahle/Constants.lean) comprueba 24 declaraciones aritméticas del artículo; la demostración general permanece escrita. Véase la [revisión](../results/kahle-poisson-redundancy/review.md).
+
+## Máximo de copias inducidas del grafo paw
+
+[Los cuatro módulos](../lean/Conjectures/Paw/) demuestran el criterio de multiplicidad para la optimización entera de A352667. El teorema [Paw.family_iff](../lean/Conjectures/Paw/PawTuples.lean) incluye todos los tamaños mayores que diez. La [demostración completa](../results/paw-inducibility/paper/paw.pdf) incluye la interpretación de las tuplas, la reducción estructural y los certificados racionales fuera de Lean. Véase la [revisión](../results/paw-inducibility/review.md).

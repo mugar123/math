@@ -7,13 +7,19 @@
 
 ## Catalogue
 
-### 1. [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/)
+### 1. [The maximum number of induced paws](results/paw-inducibility/)
+
+Pontus von Brömssen’s [OEIS A352667](https://oeis.org/A352667). The exact maximum and all extremal graphs are determined at every order. Above ten vertices, there are exactly two optimal isomorphism classes at the predicted orders and one elsewhere. The proof uses rational certificates. Lean verifies the integer multiplicity criterion.
+
+[Paper](results/paw-inducibility/paper/paw.pdf) · [LaTeX](results/paw-inducibility/paper/paw.tex) · [Lean](lean/Conjectures/Paw/) · [Exact checks](results/paw-inducibility/certificates/) · [Review](results/paw-inducibility/review.md)
+
+### 2. [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/)
 
 Conjecture 3.5 from arXiv:1510.05261v1. A finite cutoff exists for every interaction order in the normalized displayed polynomial system, and the order-two cutoff is exactly five. The paper distinguishes the unnormalized formula and corrected intensity ratios.
 
 [Paper](results/kahle-poisson-redundancy/paper/redundancy.pdf) · [LaTeX](results/kahle-poisson-redundancy/paper/redundancy.tex) · [Lean arithmetic](lean/Conjectures/Kahle/Constants.lean) · [Independent checks](results/kahle-poisson-redundancy/review.md)
 
-### 2. [Samberg’s grid walk](results/samberg-grid-walk/)
+### 3. [Samberg’s grid walk](results/samberg-grid-walk/)
 
 [OEIS A387494](https://oeis.org/A387494) asks for the longest corner walk in a grid when every revisit must immediately lead to a new vertex. The exact length in every positive dimension refutes both proposals in revision 68 and proves the earlier dimension-three formula. One entry covers the entire family.
 

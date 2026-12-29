@@ -16,11 +16,13 @@ run_cmd do
     `Samberg.Raw.correspondence, `Samberg.Raw.raw_max, `Samberg.Raw.binaryFiveLegal,
     `Samberg.Raw.sideFourLegal, `Samberg.Raw.alternateLegal,
     `KahleChecks.witness3, `KahleChecks.witness4, `KahleChecks.witness5,
-    `KahleChecks.m6_surplus, `KahleChecks.unnormalized6, `KahleChecks.source_corrected]
+    `KahleChecks.m6_surplus, `KahleChecks.unnormalized6, `KahleChecks.source_corrected,
+    `Paw.odd_step, `Paw.odd_tie, `Paw.even_tie, `Paw.interior,
+    `Paw.split_tie, `Paw.wins_iff, `Paw.family_iff]
   for name in required do
     let _ ← getConstInfo name
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let prefixes := #["Conjectures.Smoke.", "Samberg.", "KahleChecks."]
+  let prefixes := #["Conjectures.Smoke.", "Samberg.", "KahleChecks.", "Paw."]
   let env ← getEnv
   let mut theorems : Nat := 0
   let mut others : Nat := 0

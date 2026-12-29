@@ -28,6 +28,10 @@ modules=(
   Conjectures.Samberg.Grid
   Conjectures.Samberg.Raw
   Conjectures.Kahle.Constants
+  Conjectures.Paw.PawOdd
+  Conjectures.Paw.PawEven
+  Conjectures.Paw.PawFamily
+  Conjectures.Paw.PawTuples
 )
 # Build proof modules one at a time so independent certificate reductions do
 # not compete for memory. The final package build checks root imports too.

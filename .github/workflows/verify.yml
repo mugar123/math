@@ -28,3 +28,9 @@ jobs:
       - name: Kahle–Oelbermann–Schwabe exact arithmetic
         if: ${{ !contains(steps.scope.outputs.skip, ',v003,') }}
         run: python3 -I -B results/kahle-poisson-redundancy/check.py
+      - name: Paw inducibility certificates, independent verification and exact tables
+        if: ${{ !contains(steps.scope.outputs.skip, ',v004,') }}
+        run: |
+          python3 -I -B results/paw-inducibility/certificates/check.py
+          python3 -I -B results/paw-inducibility/certificates/verify.py
+          python3 -I -B results/paw-inducibility/table.py
