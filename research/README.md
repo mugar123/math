@@ -4,6 +4,8 @@ Create a directory per question with the issue number, source and exact statemen
 
 ## Erdős 688
 
+[Sampling, marked paths and a barrier for weighted residue classes](erdos-688-muestreo/README.md). The limit bound is unchanged.
+
 [Four approaches and a sampling criterion for sums](erdos-688-revision-estrategia/README.md). D11 is paused. The strict improvement over 1/e remains open.
 
 [Second session on deterministic transport in D11](erdos-688-estrategia-global/sesion2/README.md). The polynomial case is proved under a complexity condition. General transport remains open.
