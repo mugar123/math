@@ -28,6 +28,37 @@ modules=(
   Conjectures.Samberg.Grid
   Conjectures.Samberg.Raw
   Conjectures.Kahle.Constants
+  Conjectures.Kahle.Basic
+  Conjectures.Kahle.Source
+  Conjectures.Kahle.Regression
+  Conjectures.Kahle.BlocksDecay
+  Conjectures.Kahle.Blocks
+  Conjectures.Kahle.Deletion
+  Conjectures.Kahle.Products
+  Conjectures.Kahle.PrintedBounds
+  Conjectures.Kahle.Printed
+  Conjectures.Kahle.PrintedEstimate
+  Conjectures.Kahle.Thresholds
+  Conjectures.Kahle.Manuscript
+  Conjectures.Kahle.Ratio
+  Conjectures.Kahle.Symmetry
+  Conjectures.Kahle.Witnesses
+  Conjectures.Kahle.Table
+  Conjectures.Kahle.CornerMatrix
+  Conjectures.Kahle.MatrixSupport
+  Conjectures.Kahle.Matrix
+  Conjectures.Kahle.Cutoffs
+  Conjectures.Kahle.DetBound
+  Conjectures.Kahle.DetDirection
+  Conjectures.Kahle.CompactHull
+  Conjectures.Kahle.KieferWolfowitz
+  Conjectures.Kahle.FiniteDesign
+  Conjectures.Kahle.DesignMeasure
+  Conjectures.Kahle.ProbabilityDesign
+  Conjectures.Kahle.WeightedRegression
+  Conjectures.Kahle.Inclusion
+  Conjectures.Kahle.CornerOptimal
+  Conjectures.Kahle.PoissonOptimal
   Conjectures.Paw.PawOdd
   Conjectures.Paw.PawEven
   Conjectures.Paw.PawFamily
