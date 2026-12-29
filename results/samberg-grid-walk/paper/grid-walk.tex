@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=31mm,top=30mm,bottom=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153F54}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={The longest grid walk with isolated revisits},
+pdfauthor={Mathematics project of Nicolas Munoz Garcia, with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\title{\textbf{The longest grid walk with isolated revisits}}
+\author{Mathematics project of Nicol\'as Mu\~noz Garc\'ia\\[3pt]
+\small Mathematical research, formalization and drafting by OpenAI Codex}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A walk starts at a corner of a grid with $n$ vertices in each of $k$ directions.
+It may return to a visited vertex only if the next step reaches a new one.
+We prove that its maximum length is $2n^k-2-k(n-1)$. The upper bound
+charges one direct step for each new distance from the origin. A reflected
+ordering of bounded compositions attains the bound by visiting successive
+distance layers. This disproves both conjectures in revision 68 of OEIS
+A387494 and proves an earlier conjecture of Samberg in dimension three.
+\end{abstract}
+
+\section{The problem}
+Let $n,k$ be positive integers. In the graph on $\{0,\ldots,n-1\}^k$,
+two vertices are adjacent when they differ by one unit in a single coordinate.
+A walk starts at the origin. Reflecting any subset of the coordinates shows
+that the choice of starting corner makes no difference.
+
+Call the first appearance of a vertex a \emph{discovery}. The origin is a discovery at time zero. We require every other appearance of a vertex to be immediately followed by a discovery. In particular a walk ends at a discovery. A vertex may serve as an intermediate point any number of times.
+
+Write $T(n,k)$ for the maximum number of edges traversed. For $n>1$,
+Samberg's general conjecture \cite{oeis} gives the value
+\begin{equation}\label{eq:guess}
+  2n^k-kn+\lfloor k/n\rfloor-[k=1]-[n=2,\ k=2],
+\end{equation}
+where a bracket is the indicator of its contents. The same entry proposes
+$2n^3-3n+\lfloor3/n\rfloor$ separately for dimension three.
+
+\begin{theorem}\label{thm:main}
+For every $n,k\ge1$,
+\[
+  \boxed{T(n,k)=2n^k-2-k(n-1).}
+\]
+Every maximizing walk visits every vertex.
+\end{theorem}
+
+\noindent The five-dimensional binary cube already separates the two answers. A legal walk of length $57$ on $32$ vertices exceeds the prediction $56$.
+Section~\ref{sec:examples} gives this walk and a three-dimensional example.
+
+\newpage
+\section{The upper bound}
+Put $b=n-1$, $N=n^k$ and $D=kb$. The \emph{height} of a vertex $v$ is
+$h(v)=v_1+\cdots+v_k$, its distance from the origin.
+Every edge changes height by one in absolute value.
+
+Between successive discoveries a legal walk uses either one edge or two.
+In the latter case the intermediate vertex has already appeared. Let $s$
+count the one-edge gaps and $q$ the discoveries. The final vertex is a
+discovery, so the length is exactly
+\begin{equation}\label{eq:length}
+       L=s+2(q-1-s)=2(q-1)-s.
+\end{equation}
+
+\begin{lemma}\label{lem:upper}
+If the greatest height reached is $H$, then $s\ge H$ and $N-q\ge D-H$.
+Consequently $L\le 2N-2-D$, with equality only if $q=N$ and $s=D$.
+\end{lemma}
+\begin{proof}
+For each $r=0,\ldots,H$ mark the first time at which the walk attains
+height $r$. These times are strictly increasing because the walk cannot
+skip a height. Each mark is a discovery. From one mark to the next the
+net change in height is one, so the elapsed time is odd. This interval
+consists of whole discovery gaps and hence contains at least one one-edge
+gap. The $H$ intervals share no gaps.
+
+A path that increases coordinates one at a time to the opposite corner meets
+every height from $0$ to $D$. At least one vertex is missing from the walk
+for each height above $H$. Now \eqref{eq:length} gives
+\[
+  2N-2-D-L=(N-q)+\bigl(N-q-(D-H)\bigr)+(s-H).
+\]
+All three terms are nonnegative. Equality forces $q=N$ and then $s=D$.
+\end{proof}
+
+This argument allows the walk to stop short of the opposite corner.
+It also explains the cost of omitting vertices. Missing the last $D-H$
+levels can save at most $D-H$ obligatory one-edge gaps, while each missing
+discovery removes two units from the first term of \eqref{eq:length}.
+
+\section{Ordering vertices of equal height}
+Write $V_{k,r}$ for the layer of height $r$. Its elements are the weak
+compositions of $r$ into $k$ parts bounded by $b$. Equivalently, each
+is a selection of $r$ objects from $k$ types with $b$ copies of each.
+Changing the type of one selected object transfers one unit between
+coordinates. Such orders belong to the theory of Gray codes for multiset
+combinations \cite{rs}. We give the construction in full because the walk
+also needs the endpoints of different layers to line up.
+
+\newpage
+\begin{lemma}\label{lem:orders}
+For $0\le r\le kb$ there are lists $P(k,r)$ of all elements of $V_{k,r}$,
+each appearing exactly once, with the following simultaneous properties.
+\begin{enumerate}
+\item Consecutive entries of a list differ by a unit transfer.
+\item As $r$ increases by one, the first entry increases by one in exactly
+one coordinate. The same holds for the last entry.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $k=1$ the only entry is $(r)$. Suppose the lists are available
+in dimension $k-1$ and put $d=(k-1)b$. In layer $r$ take the possible
+first coordinates $c$ in increasing order from
+\[
+        \ell(r)=\max(0,r-d) \qquad\text{to}\qquad u(r)=\min(b,r).
+\]
+For each $c$, prefix $c$ to every entry of $P(k-1,r-c)$, reading the
+suffix list forward for even $c$ and backward for odd $c$. Concatenate
+the blocks. This partitions the layer by its first coordinate.
+
+Within a block the first property follows by induction. At the change
+from $c$ to $c+1$, the adjoining suffixes are the last entries of their
+respective lists if $c$ is even, and the first entries if $c$ is odd.
+The suffix height falls from $r-c$ to $r-c-1$. By the second inductive
+property exactly one suffix coordinate drops by one. The prefix rises
+by one, giving a transfer.
+
+For the first entries in successive layers, if $\ell(r)$ stays fixed,
+the suffix orientation stays fixed and the second inductive property
+applies. If $\ell(r)$ rises, both suffixes have height $d$ and hence
+are all $b$. For the last entries, an unchanged $u(r)$ works the same
+way, while a rise forces both suffixes to be all zero. This proves the
+second property and completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Traverse the lists for $r=0,\ldots,D$, reversing the odd layers.
+At each layer boundary, two first entries or two last entries of the
+original lists become consecutive. Lemma~\ref{lem:orders} gives an edge.
+
+For two successive entries $x,y$ within a layer insert the vertex
+$z_i=\min(x_i,y_i)$, $1\le i\le k$. The transfer property makes $z$
+adjacent to both and places it one layer below, already visited. The
+next vertex $y$ is new. Thus every revisit is legal and no inserted
+vertex preempts a later discovery. The walk ends at the opposite corner.
+
+There are $N$ discoveries and exactly $D$ one-edge gaps. Equation
+\eqref{eq:length} attains the bound in Lemma~\ref{lem:upper}. For $n=1$
+the sole list is the origin and the length is zero.
+\end{proof}
+
+\newpage
+\section{Consequences and certificates}\label{sec:examples}
+
+Subtracting \eqref{eq:guess} from Theorem~\ref{thm:main} gives, for $n>1$,
+\[
+  k-2-\lfloor k/n\rfloor+[k=1]+[n=2,\ k=2].
+\]
+The two formulae agree for $k=1,2$ and for $(n,k)=(2,3),(3,3),(2,4)$.
+For $k\ge5$ the difference is at least $\lceil k/2\rceil-2>0$. This
+accounts for agreement on the entire published initial table.
+For $n=1$ the original conjecture specifies zero separately.
+
+\begin{corollary}
+In dimension three $T(n,3)=2n^3-3n+1$. For every $n\ge4$, this is
+one more than the proposed $2n^3-3n+\lfloor3/n\rfloor$.
+\end{corollary}
+
+Samberg proposed the correct three-dimensional expression in an earlier
+revision \cite{earlier}. The following certificates allow direct checks
+of the two counterexamples without using the upper bound.
+
+Each word gives the coordinates of a discovery. Read the rows in order.
+Between successive words on the same row insert their coordinatewise
+minimum. Move from one row to the next by a single edge. For example,
+the first two words of the second row in the binary case give
+$10000\to00000\to01000$.
+
+\paragraph{Five binary coordinates.}
+There are 32 words and five row changes, giving $5+2\cdot26=57$ steps
+against a prediction of $56$.
+\begin{small}
+\begin{verbatim}
+00000
+10000 01000 00100 00010 00001
+00011 00110 00101 01100 01010 01001 11000 10100 10010 10001
+10011 10110 10101 11100 11010 11001 01011 01110 01101 00111
+01111 11011 11110 11101 10111
+11111
+\end{verbatim}
+\end{small}
+
+\paragraph{A cube of side four.}
+There are 64 words and nine row changes, giving $9+2\cdot54=117$ steps
+against a prediction of $116$.
+\begin{small}
+\begin{verbatim}
+000
+100 010 001
+002 011 020 110 101 200
+300 210 201 102 111 120 030 021 012 003
+013 022 031 130 121 112 103 202 211 220 310 301
+302 311 320 230 221 212 203 113 122 131 032 023
+033 132 123 213 222 231 330 321 312 303
+313 322 331 232 223 133
+233 332 323
+333
+\end{verbatim}
+\end{small}
+
+\newpage
+\section{Formal verification}
+
+The accompanying Lean files \cite{code} prove the exact maximum and
+refute the two conjectures. They use the standard library. The repository
+pins Lean 4.35.0.
+
+\paragraph{Discovery gaps.}
+The inductive predicate \texttt{Walk} in \texttt{Grid.lean} starts with the
+origin and extends by a direct discovery or a discovery through an old
+vertex. The formal bound uses a local version of the parity argument.
+After $s$ direct discoveries the current height has parity $s$ and every
+height seen is at most $s$. Both assertions hold initially. A direct
+discovery flips parity and can raise the maximum by at most one. For a
+two-edge gap, the old intermediate vertex has opposite parity and hence
+height at most $s-1$. The new endpoint has height at most $s$ and parity
+$s$. This proves the invariant, which gives $H\le s$ as before.
+
+The formal construction builds the lists with their two endpoint
+properties and checks the walk through all layers. The theorem
+\texttt{Samberg.exact\_max} asserts both attainment and the upper bound.
+The coverage assertion for every optimum follows in the written proof
+from Lemma~\ref{lem:upper}.
+
+\paragraph{Individual steps.}
+In \texttt{Raw.lean} the input is a list of positions after the initial
+corner, so its length is the number of steps. A flag records whether the
+last arrival was a revisit. The checker rejects an invalid edge, a vertex
+outside the grid, a second consecutive revisit, or an outstanding flag
+at the end. The theorem \texttt{Samberg.Raw.correspondence} proves equality
+of attainable lengths with the discovery model in both directions. The
+theorem \texttt{Samberg.Raw.raw\_max} gives the maximum for this checker.
+The two displayed walks and a second binary walk are verified separately
+by kernel reduction.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+B. Samberg, \emph{OEIS A387494}, with contributions by A. Howroyd.
+The On-Line Encyclopedia of Integer Sequences,
+\href{https://oeis.org/history/view?seq=A387494&v=68}{revision 68}, 18 September 2025.
+
+\bibitem{earlier}
+B. Samberg, \emph{OEIS A387494},
+\href{https://oeis.org/history/view?seq=A387494&v=41}{revision 41}, 2 September 2025.
+
+\bibitem{rs}
+F. Ruskey and C. D. Savage,
+\href{https://doi.org/10.1006/eujc.1996.0043}{A Gray code for combinations of a multiset},
+\emph{European Journal of Combinatorics} \textbf{17} (1996), 493--500.
+
+\bibitem{code}
+\href{https://github.com/mugar123/math/tree/main/results/samberg-grid-walk}{Source files, Lean proofs and verification instructions for this paper},
+\texttt{mugar123/math}, 2026.
+\end{thebibliography}
+\end{document}

@@ -10,3 +10,7 @@ La versión fijada de Lean es 4.35.0. Conserva el manifiesto de Mathlib. Sigue [
 ```bash
 python3 scripts/verify_lean_target.py --root Conjectures.Smoke --require Conjectures.Smoke.distribute --out .local/smoke
 ```
+
+## Recorridos de Samberg
+
+[Grid](../lean/Conjectures/Samberg/Grid.lean) demuestra la cota, construye un recorrido óptimo para todo tamaño y refuta ambas conjeturas. [Raw](../lean/Conjectures/Samberg/Raw.lean) prueba que la lectura paso a paso da las mismas longitudes posibles y comprueba tres recorridos concretos. Véanse la [revisión y reproducción con Lean 4.35.0](../results/samberg-grid-walk/review.md) y el [flujo de verificación](https://github.com/mugar123/math/actions/workflows/lean.yml).

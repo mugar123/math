@@ -22,3 +22,6 @@ jobs:
       - name: Exact checks for Erdős 688 and 810
         if: ${{ !contains(steps.scope.outputs.skip, ',v001,') }}
         run: bash scripts/check_erdos.sh
+      - name: Samberg grid walk certificates and paper tables
+        if: ${{ !contains(steps.scope.outputs.skip, ',v002,') }}
+        run: python3 -I -B results/samberg-grid-walk/check.py

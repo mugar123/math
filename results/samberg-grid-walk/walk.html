@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Walk through the counterexamples · A387494</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f39;--shade:#4c6570;--blue:#17485c;--green:#00695a;--mint:#d0ede2;--ochre:#95450c;--orange:#fbe2c7;--line:#cbd8d5}
+body{margin:0 auto;padding:32px 22px;max-width:1000px;background:#fafbf8;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+header,.flex,.buttons,.legend,.slider{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.flex{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+small,.small{font-size:13px;color:var(--shade)}
+.brand{font:bold 12px/1.6 system-ui;letter-spacing:1.55px;text-transform:uppercase;color:var(--green)}
+h1,h2,p{margin:0}h1{font:normal clamp(27px,4.4vw,40px)/1.18 Georgia,serif;letter-spacing:-.7px;margin:6px 0 0}
+h2{font-size:17px;font-weight:650}p{margin-top:7px}b{font-weight:650}
+button,select{cursor:pointer;background:white;border:1px solid #b1c6c1;border-radius:6px;font:inherit;color:var(--ink);padding:7px 12px;min-height:38px}
+button:hover:enabled,select:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+button:disabled{color:#79898d;background:#f4f6f5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7274b4;outline-offset:3px}
+#choose{display:block;width:100%;margin-top:4px;padding-right:25px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0}
+.stat{border-left:1px solid var(--line);padding-left:20px}
+.stat:first-child{padding-left:0;border-left:none}
+.stat strong{font:normal 30px Georgia,serif;display:block;font-variant-numeric:tabular-nums}
+.stat:first-child strong{color:var(--green)}
+.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 20px}
+#timeline{display:grid;grid-template-columns:1fr .4fr 1fr .4fr 1fr;align-items:center;text-align:center;padding:1px 5% 7px}
+.event{padding:9px 5px;border-radius:8px}#current{background:var(--mint);color:var(--green)}
+#current.old{background:var(--orange);color:var(--ochre)}
+.event strong{display:block;font:600 clamp(18px,4vw,26px)/1.4 monospace;letter-spacing:.08em}
+.event span,.event small{display:block;font-size:13px;color:inherit}
+.arrow{font:normal 24px Georgia,serif;color:#779499}
+#explain{min-height:26px;margin:5px 0 10px;text-align:center;font-size:15px}
+.buttons{justify-content:center;gap:7px}.buttons button{font-size:14px;min-height:35px}
+#play{background:var(--blue);color:white;min-width:76px;border-color:var(--blue)}
+.slider{flex-wrap:nowrap;font:14px monospace;margin:7px 0 13px;color:var(--green)}
+input{accent-color:var(--green);width:100%;min-width:20px;cursor:pointer}
+#grid{display:flex;gap:5px;flex-direction:column;margin:12px 0}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding-left:34px;position:relative}
+.rank{position:absolute;left:2px;top:6px;font:14px monospace;color:var(--shade);width:20px;text-align:right}
+.cell{font:14px monospace;min-height:31px;padding:6px 9px;border-radius:5px;letter-spacing:.04em;border:1px solid #d6dfdd;background:#fff;color:#5a7078}
+.past{background:var(--mint);color:#125447;border-color:transparent}
+.present{background:var(--green);color:white;border-color:transparent}
+.repeat{background:var(--ochre);color:white;border-color:transparent}
+.legend{gap:15px;font-size:13px;color:var(--shade)}
+.legend span:before{content:"";width:12px;height:12px;display:inline-block;border:1px solid #c0d0cc;border-radius:3px;background:white;vertical-align:-2px;margin-right:5px}
+.legend span:nth-child(2):before{background:var(--mint)}
+.legend span:nth-child(3):before{background:var(--green)}
+.legend span:nth-child(4):before{background:var(--ochre)}
+section{margin-top:22px}
+aside{border-top:1px solid var(--line);margin-top:19px;padding-top:13px;color:var(--shade);font-size:14px}
+@media (max-width:670px){body{padding:18px 14px}header{gap:13px}.stat{padding-left:12px}.stat strong{font-size:25px}.stats{grid-template-columns:repeat(2,1fr);gap:10px 0}.stat:nth-child(3){border:0;padding:0}.card{padding:12px 7px}#timeline{padding:0;grid-template-columns:1fr .2fr 1fr .2fr 1fr}.arrow{font-size:18px}.event{padding:8px 0}.event small,.event span{font-size:11px}.buttons button{padding:5px 8px;font-size:13px}#play{min-width:55px}#explain{font-size:14px}.row{padding-left:25px;gap:4px}.cell{font-size:13px;padding:6px 7px}.rank{left:-3px}.legend{gap:8px}#grid{gap:7px}}
+</style>
+<header>
+<div><div class="brand">Samberg’s grid walk &nbsp; / &nbsp; OEIS A387494</div><h1>Walk through the counterexamples</h1></div>
+<label class="small">Choose a walk
+<select id="choose"><option>Five binary coordinates</option><option>Cube of side four</option><option>Alternate binary walk</option></select></label>
+</header>
+<div class="stats">
+<div class="stat"><strong id="step"></strong><small>Steps taken</small></div>
+<div class="stat"><strong id="count"></strong><small>Vertices reached</small></div>
+<div class="stat"><strong id="old"></strong><small>Revisits</small></div>
+<div class="stat"><strong id="prediction"></strong><small>Predicted maximum</small></div>
+</div>
+<main>
+<div class="card">
+<div id="timeline">
+<div id="previous" class="event"></div><div class="arrow">→</div>
+<div id="current" class="event" aria-live="polite"></div><div class="arrow">→</div>
+<div id="next" class="event"></div>
+</div>
+<p id="explain"></p>
+<div class="slider"><span>0</span><input id="scrub" aria-label="Step" type="range" min="0" step="1"><span id="last"></span></div>
+<div class="buttons">
+<button id="first">Start</button><button id="back" aria-label="Previous step">← Back</button>
+<button id="play">Play</button><button id="forward" aria-label="Next step">Next →</button><button id="end">Finish</button>
+</div>
+</div>
+<section>
+<div class="flex">
+<h2>First visits by height</h2>
+<div class="legend"><span>Unseen</span><span>Seen</span><span>First visit now</span><span>Revisit now</span></div>
+</div>
+<p class="small">Each row groups vertices by coordinate sum. Select a vertex to jump to its first visit.</p>
+<div id="grid"></div>
+</section>
+</main>
+<aside>Each move changes one coordinate by one unit. A revisit must be followed immediately by a first visit. The starting corner is already visited at step zero. The predicted maximum comes from revision 68. All three walks run locally and end one step beyond that prediction.</aside>
+<noscript>Enable local JavaScript to inspect the walks, or use the printed tables in the accompanying paper.</noscript>
+<script>
+'use strict';
+const data = ["00000 10000 00000 01000 00000 00100 00000 00010 00000 00001 00011 00010 00110 00100 00101 00100 01100 01000 01010 01000 01001 01000 11000 10000 10100 10000 10010 10000 10001 10011 10010 10110 10100 10101 10100 11100 11000 11010 11000 11001 01001 01011 01010 01110 01100 01101 00101 00111 01111 01011 11011 11010 11110 11100 11101 10101 10111 11111", "000 100 000 010 000 001 002 001 011 010 020 010 110 100 101 100 200 300 200 210 200 201 101 102 101 111 110 120 020 030 020 021 011 012 002 003 013 012 022 021 031 030 130 120 121 111 112 102 103 102 202 201 211 210 220 210 310 300 301 302 301 311 310 320 220 230 220 221 211 212 202 203 103 113 112 122 121 131 031 032 022 023 033 032 132 122 123 113 213 212 222 221 231 230 330 320 321 311 312 302 303 313 312 322 321 331 231 232 222 223 123 133 233 232 332 322 323 333", "00000 00001 00000 00010 00000 00100 00000 01000 00000 10000 10001 00001 00011 00001 00101 00001 01001 01000 01010 00010 00110 00100 01100 00100 10100 10000 10010 10000 11000 11001 01001 01011 01001 01101 00101 00111 00110 01110 01010 11010 10010 10011 10001 10101 10100 10110 10100 11100 11101 01101 01111 00111 10111 10011 11011 11010 11110 11111"];
+const el = id => document.getElementById(id);
+let path,events,cells,step=0,timer,limit;
+function pause(){
+  clearInterval(timer); timer=undefined; el('play').textContent='Play';
+}
+function setup(index){
+  pause();
+  path=data[index].split(' ');
+  let seen=new Map(),layers=[],owed=false;
+  const n=index===1?4:2,k=index===1?3:5;
+  limit=2*n**k-k*n+Math.floor(k/n);
+  events=path.map((word,i)=>{
+    const digits=Array.from(word, Number);
+    const height=digits.reduce((a,b)=>a+b,0);
+    const old=seen.has(word);
+    const changes=i?digits.map((v,j)=>v-Number(path[i-1][j])):[];
+    const axis=changes.findIndex(x=>x!==0);
+    if(word.length!==k||!digits.every(v=>Number.isInteger(v)&&v>=0&&v<n)||
+       (i?changes.reduce((a,v)=>a+Math.abs(v),0)!==1:height!==0)||(old&&owed))throw Error('Incorrect walk at step '+i);
+    owed=old;
+    if(!old){seen.set(word,i);(layers[height]??=[]).push(word)}
+    return {word,i,old,first:seen.get(word),count:seen.size,axis,delta:changes[axis]};
+  });
+  if(owed||seen.size!==n**k||path.length!==limit+2)throw Error('Incorrect end of walk');
+  el('grid').replaceChildren();cells=new Map();
+  layers.forEach((words,r)=>{
+    const row=document.createElement('div');row.className='row';
+    const rank=document.createElement('span');rank.textContent=r;rank.className='rank';row.append(rank);
+    words.forEach(w=>{
+      const button=document.createElement('button');button.textContent=w;
+      button.title='First reached at step '+seen.get(w);
+      button.onclick=()=>jump(seen.get(w));cells.set(w,button);row.append(button)
+    });
+    el('grid').append(row)
+  });
+  el('scrub').max=path.length-1;el('last').textContent=path.length-1;el('prediction').textContent=limit;
+  jump(2)
+}
+function describe(name,e){
+  const node=el(name);
+  node.className='event'+(e?.old?' old':'');
+  if(!e){node.textContent='—';return}
+  node.innerHTML='<small>Step '+e.i+'</small><strong>'+e.word+'</strong><span>'+
+    (e.i===0?'Origin':e.old?'Revisit':'First visit')+'</span>';
+}
+function show(i){
+  step=Math.min(Math.max(0,i),path.length-1);
+  const a=events[step],last=step===path.length-1;
+  describe('previous',events[step-1]);describe('current',a);describe('next',events[step+1]);
+  el('step').textContent=step+' / '+(path.length-1);
+  el('count').textContent=a.count+' / '+cells.size;
+  el('old').textContent=step+1-a.count;
+  el('back').disabled=el('first').disabled=step===0;
+  el('forward').disabled=el('end').disabled=last;
+  el('scrub').value=step;
+  el('explain').textContent=last?'All '+a.count+' vertices reached. The walk ends on a first visit, one step beyond '+limit+'.':
+    step===0?'The starting corner counts as visited. No steps have been taken.':
+    a.old?'First seen at step '+a.first+'. The next move must reach a new vertex. It does at '+path[step+1]+'.':
+    'Coordinate '+(a.axis+1)+(a.delta===1?' increases':' decreases')+' by one.'+(events[step-1].old?' This first visit completes the required move.':' Both endpoints are first visits.');
+  for(const [w,cell] of cells){
+    const t=path.indexOf(w);
+    cell.className='cell '+(w===a.word?(a.old?'repeat':'present'):t<=step?'past':'');
+    cell.setAttribute('aria-label',w+', first visit at step '+t+(w===a.word?', current vertex':''))
+  }
+  if(last){pause();el('play').textContent='Replay'}
+}
+function jump(i){pause();show(i)}
+el('choose').onchange=e=>setup(e.target.selectedIndex);
+el('scrub').oninput=e=>jump(Number(e.target.value));
+el('first').onclick=()=>jump(0);el('end').onclick=()=>jump(path.length-1);
+el('back').onclick=()=>jump(step-1);el('forward').onclick=()=>jump(step+1);
+el('play').onclick=()=>{
+  if(timer){pause();return}
+  if(step===path.length-1)show(0);
+  el('play').textContent='Pause';timer=setInterval(()=>show(step+1),650)
+};
+setup(0);
+</script>
+</html>
