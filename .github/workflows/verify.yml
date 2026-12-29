@@ -25,3 +25,6 @@ jobs:
       - name: Samberg grid walk certificates and paper tables
         if: ${{ !contains(steps.scope.outputs.skip, ',v002,') }}
         run: python3 -I -B results/samberg-grid-walk/check.py
+      - name: Kahle–Oelbermann–Schwabe exact arithmetic
+        if: ${{ !contains(steps.scope.outputs.skip, ',v003,') }}
+        run: python3 -I -B results/kahle-poisson-redundancy/check.py

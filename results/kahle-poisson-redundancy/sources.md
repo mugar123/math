@@ -1,0 +1,12 @@
+# Prior art and exact target
+
+Checked 29 December 2026 UTC, before attempting the conjecture and again after the proof.
+
+- Primary source: [arXiv:1510.05261v1](https://arxiv.org/pdf/1510.05261), pp. 6–8, Theorem 3.3, equation (3.1), Conjecture 3.5, Remark 2.6. Source journal citation: [Journal of Algebraic Statistics 7 (2016), 29–44](https://doi.org/10.18409/jas.v7i1.43). The IIT repository indexed the journal version and printed formulas; direct PDF access failed. The exact target and numbering in this result are the preprint version.
+- [Kahle 2016 conference follow-up](https://arxiv.org/abs/1605.00265) explicitly addresses Question 3.7 on other saturated designs, not Conjecture 3.5.
+- [Graßhoff, Holling and Schwabe](https://arxiv.org/abs/1810.03893) treats the no-interaction model and mentions failure of cutoff four for interactions, not the general redundancy or sharp cut-off proof.
+- [Freise et al.](https://arxiv.org/abs/2006.04656) concerns continuous predictor regression designs; [Kahle, Röttger and Schwabe](https://arxiv.org/abs/1901.02375) addresses Bradley–Terry designs. These are distinct statements.
+- Searches on exact arXiv ID, title, DOI, authors, “Rasch Poisson corner design interaction redundancy”, “c(2)=5 Poisson regression”, and conjecture statement number in GitHub code, issues and PRs, OEIS, arXiv, web and indexed mathematical/AI result registries (including Zenodo, figshare, Hexagon, aiXiv, Palomar, Omega, Open Math Agents, MathDB, Prove2Me, Conjectures.io and EulerSolve) produced no exact prior proof or active claim located. Global code hits on the numerical arXiv ID were unrelated or bibliographic. Source authors' publication lists and an accessible citation index were checked. Direct comprehensive forward-citation and registry APIs were not accessible; non-default/private/unindexed repositories cannot be exhaustively ruled out. This is a bounded novelty check, not a proof of absolute priority.
+- Both branches of this repository, catalogue, issues and PRs were inspected. No overlapping exact target found. The result is distinct from the existing OEIS grid-walk entry and the two Erdős investigations.
+
+The source's printed polynomial and intensity-ratio formula are not identical, as explained and exactly checked in the paper. We resolve the normalized printed conjecture in its full stated generality and separately refute the cutoff-five claim if the printed intercept is left strictly below one.

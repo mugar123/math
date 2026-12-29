@@ -14,11 +14,13 @@ run_cmd do
     `Conjectures.Smoke.distribute,
     `Samberg.exact_max, `Samberg.refutation, `Samberg.three_refutation,
     `Samberg.Raw.correspondence, `Samberg.Raw.raw_max, `Samberg.Raw.binaryFiveLegal,
-    `Samberg.Raw.sideFourLegal, `Samberg.Raw.alternateLegal]
+    `Samberg.Raw.sideFourLegal, `Samberg.Raw.alternateLegal,
+    `KahleChecks.witness3, `KahleChecks.witness4, `KahleChecks.witness5,
+    `KahleChecks.m6_surplus, `KahleChecks.unnormalized6, `KahleChecks.source_corrected]
   for name in required do
     let _ ← getConstInfo name
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let prefixes := #["Conjectures.Smoke.", "Samberg."]
+  let prefixes := #["Conjectures.Smoke.", "Samberg.", "KahleChecks."]
   let env ← getEnv
   let mut theorems : Nat := 0
   let mut others : Nat := 0
