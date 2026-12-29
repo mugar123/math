@@ -58,6 +58,18 @@ modules=(
   Conjectures.JointEntropy.QuantumDomain
   Conjectures.JointEntropy.QuantumUnitary
   Conjectures.JointEntropy.QuantumObservables
+  Conjectures.JointEntropy.CovMatrix
+  Conjectures.JointEntropy.CovTransform
+  Conjectures.JointEntropy.CovMoments
+  Conjectures.JointEntropy.CovQuantum
+  Conjectures.JointEntropy.CovMarginal
+  Conjectures.JointEntropy.CovBounds
+  Conjectures.JointEntropy.CovLimit
+  Conjectures.JointEntropy.MetaUnitary
+  Conjectures.JointEntropy.MetaDomain
+  Conjectures.JointEntropy.MetaIntertwine
+  Conjectures.JointEntropy.MetaMeasured
+  Conjectures.JointEntropy.MetaLimit
 )
 # Build proof modules one at a time so independent certificate reductions do
 # not compete for memory. The final package build checks root imports too.

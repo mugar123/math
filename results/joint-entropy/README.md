@@ -29,7 +29,7 @@ The state uses coherence between the vacuum and the three-photon level to reduce
 
 ## Verification and reproduction
 
-The proof is analytical. The [measured-observable theorem](../../lean/Conjectures/JointEntropy/QuantumObservables.lean) and [phase-space theorem](../../lean/Conjectures/JointEntropy/Resolution.lean) each prove the existence claim with no hypotheses. The catalogue marks the paper as partially formalized because the full covariance classification and sharp energy estimates have written proofs. [Independent internal reviews](review.md) cover both theorems.
+The proof is analytical. The [measured-observable theorem](../../lean/Conjectures/JointEntropy/QuantumObservables.lean) and [phase-space theorem](../../lean/Conjectures/JointEntropy/Resolution.lean) each prove the existence claim with no hypotheses. The [general construction](../../lean/Conjectures/JointEntropy/MetaLimit.lean) gives such states at every admissible covariance and at every positive mean energy. It approaches the predicted marginal supremum. The necessity and optimality arguments and the full energy asymptotic have written proofs, so the catalogue marks the paper as partially formalized. [Independent internal reviews](review.md) cover both theorems.
 
 Use Python 3 and the [shared Lean setup](../../docs/setup.md) from the repository root.
 

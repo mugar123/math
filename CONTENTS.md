@@ -15,7 +15,7 @@ Pontus von Brömssen’s [OEIS A352667](https://oeis.org/A352667). The exact max
 
 ### 2. [Simultaneous violations of Wigner and quadrature entropy bounds](results/joint-entropy/)
 
-[Walborn and Cerf, Sec. V](https://arxiv.org/pdf/2612.43831v1#page=9) leave open whether the same Wigner-positive state can violate both proposed bounds. A rank-three state does. The paper classifies all possible one-mode covariances and proves a sharp low-energy law. Lean verifies the explicit counterexample, including its measured quadratures.
+[Walborn and Cerf, Sec. V](https://arxiv.org/pdf/2612.43831v1#page=9) leave open whether the same Wigner-positive state can violate both proposed bounds. A rank-three state does. The paper classifies all possible one-mode covariances and proves a sharp low-energy law. Lean verifies the construction at every admissible covariance, including its measured quadratures.
 
 [Paper](results/joint-entropy/paper/joint.pdf) · [LaTeX](results/joint-entropy/paper/joint.tex) · [Lean](lean/Conjectures/JointEntropy/) · [Exact check](results/joint-entropy/check.py) · [Review](results/joint-entropy/review.md)
 

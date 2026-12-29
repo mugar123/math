@@ -21,7 +21,9 @@ run_cmd do
     `Paw.split_tie, `Paw.wins_iff, `Paw.family_iff,
     `JointEntropy.example_rank, `JointEntropy.simultaneous_violation,
     `JointEntropy.Quantum.witness_position, `JointEntropy.Quantum.witness_momentum,
-    `JointEntropy.Quantum.witness_op,
+    `JointEntropy.Cov.fixed_covariance_above, `JointEntropy.Cov.exact_energy,
+    `JointEntropy.Cov.state_after_common_unitary, `JointEntropy.Cov.fixed_covariance_measured,
+    `JointEntropy.Cov.exact_energy_measured, `JointEntropy.Quantum.witness_op,
     `JointEntropy.Quantum.canonical_commutator, `JointEntropy.Quantum.paper_covariance,
     `JointEntropy.Quantum.simultaneous_measured, `JointEntropy.Quantum.witness_symXP,
     `JointEntropy.tendsto_mixed_seed_deficit, `JointEntropy.entropy_comparison]
