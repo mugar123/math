@@ -1,0 +1,7 @@
+# Revisión de la condición de distancias a los enteros
+
+29 de diciembre de 2026. **Lectura independiente de A, favorable** para [la condición de B](../coste/reticula.md) en la versión con SHA-256 $`\mathtt{e377ee1bd276446a8793a1fdcd0c6904b1039a8e07e78b1e78fa8d6289ef4ce0}`$. Son insumos el precio de la primera ventana y la implicación desde (M5) de [la transferencia de D](../conjunto/mixto.md). Revisé el paso entre esas dos entradas y la aplicabilidad de [la rigidez](../conjunto/rigidez.md).
+
+Para el primer grupo se puede usar un $`\delta`$ fijo suficientemente pequeño porque $`g\le\log(e-1)+o(1)\lt .542`$. La posición de $`k/2`$ módulo uno justifica la minoración puntual en el segundo grupo. En (R3) se aplica la desigualdad triangular a cada peso antes de sumar y el término con $`\|kT\|_{\mathbb Z}`$ admite el recorte indicado. Así, incluso si hay concentración de masa en los picos, cada coste cruzado restante es bilineal entre primos distintos de producto $`\le n^{t+v}=o(h')`$. La absorción deja el margen $`\epsilon/2-o(1)`$. Al añadir clases enteras, la familia efectiva de repartos no crece.
+
+Para el ejemplo se verifican $`\log(e-1)\lt.54133`$ y $`3\log(.38e)+\log(.5/.38)\lt.37169`$. La condición (R1) con $`k=3`$ y $`\epsilon=.004`$ se sigue incluso usando todos los primos disponibles hasta $`n^v`$ en la estimación de $`g`$. La restricción a múltiplos de un tercio es relevante. Para dos clases de peso medio se obtiene exactamente $`b_k=g`$ para todo $`k`$ impar si todos los repartos son de ese tipo y se usa la familia efectiva.

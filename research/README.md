@@ -4,6 +4,8 @@ Create a directory per question with the issue number, source and exact statemen
 
 ## Erdős 688
 
+[Fractional weights up to a prime cutoff and the integrality gap](erdos-688-residuos/README.md). The limit bound is unchanged.
+
 [Sampling, marked paths and a barrier for weighted residue classes](erdos-688-muestreo/README.md). The limit bound is unchanged.
 
 [Four approaches and a sampling criterion for sums](erdos-688-revision-estrategia/README.md). D11 is paused. The strict improvement over 1/e remains open.

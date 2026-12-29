@@ -1,0 +1,11 @@
+# Revisión interna de la conservación de la cola
+
+**29 de diciembre de 2026. B.** Dictamen favorable para [la prueba de C](../espectro/conservar.md), SHA-256 `0e51693b2d63dbbcb78466742108df937366810a9e64b25524f8c033c4f5b702`. Cotejé los usos de [la nota de A](../recurrencia/cola.md), [B-228, (17)](../../../erdos/688/research/packets/brecha_entera/informe.md) y [B-222](../../../erdos/688/research/packets/paresfinales/alcance.md).
+
+Para (C8), $`1-\kappa/\alpha\gt17/30`$ y la partición conserva margen en ambos extremos de (17). En (C10), la suma de cuadrados cuesta $`O(|T|n/L)`$ porque cada par de módulos distintos del bloque de la raíz aporta a lo sumo un punto por intervalo de longitud $`n`$. Cauchy da entonces $`\gg |T||J|^2/(nL)`$ aristas. El signo por mitad asegura que el posible compañero es único, y si queda fuera del intervalo no se pierde la arista.
+
+En (C11), $`hM/m=o(M\mu)`$ por $`\beta+2\kappa\lt\alpha`$, mientras que $`2\beta+\kappa\lt\alpha\lt1`$ basta para $`h^2`$. Para (C12) sigue habiendo $`\gg m/L`$ primos por mitad tras excluir los divisores de diferencias con $`R`$. En (C13) omitir un primo afecta a lo sumo a $`H`$ obligaciones por disjunción. Sumadas todas las omisiones, cada éxito se paga a lo sumo dos veces. Las dos esperanzas de (C14) antes de aplicar Chebyshev dominan $`H`$ por las mismas restricciones sobre $`\beta`$. La unión de fallos entre requisitos solo presupone independencia entre los grupos de primos nuevos.
+
+Cada excepcional queda cubierto por un bajo nuevo o por una clase retenida. En (C15) el testigo de cada punto de $`X`$ pertenece a $`B\setminus F`$, y no puede atender a otro punto pendiente porque la clase tiene longitud a lo sumo dos y toca $`S\setminus A`$. Esto da la inyección necesaria. Para completar desde el emparejamiento máximo en $`B`$, cada aumento conserva todos los vértices ya emparejados y añade solo un primo, de modo que como máximo $`d`$ primos adicionales de $`F\setminus B`$ cambian de clase. Cuando $`J=B_0\cup O`$ se tiene $`F\subseteq B`$ y no se cambia ninguno fuera de $`B`$.
+
+En el §6, $`.53728-.01/\alpha\gt.5100`$ deja el margen anunciado. La proposición presupone una cobertura completa inicial y no garantiza su existencia.
