@@ -55,11 +55,7 @@ This leaves the case of few octahedra open. The spectral estimate still allows a
 
 ## What survives when we select a few labels?
 
-The [extension to unequal part sizes](notes/unbalanced-octahedra.md) lets us retain any growing number $s$ of colours, rows or columns, even when the sizes of the other two parts grow arbitrarily fast compared with $s$. If $d_x$ counts the entries incident with a retained label $x$, the octahedron count on the restriction is
-
-```math
-o\left(s^2\sum_x d_x^2\right).
-```
+The [extension to unequal part sizes](notes/unbalanced-octahedra.md) lets us retain any growing number $s$ of colours, rows or columns, even when the sizes of the other two parts grow arbitrarily fast compared with $s$. If $d_x$ counts the entries incident with a retained label $x$, the octahedron count on the restriction is $`o\left(s^2\sum_x d_x^2\right)`$.
 
 The note also proves a weighted version and a comparison with an arbitrary second partial Latin table. The [fourth review](review/unbalanced.md) checks the estimates and gives an example in which the largest singular value of the weighted operator remains one. This is a partial result with a separate Codex review. Lean covers only the first paper.
 
