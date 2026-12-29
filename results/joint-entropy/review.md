@@ -86,8 +86,8 @@ The Git tree object of the proof directory is `814a234136d41669878cce808bb12eb44
 
 | Material | SHA-256 |
 | --- | --- |
-| [LaTeX](paper/joint.tex) | `75cd7d2fbdcf0d226be32807290a2deba2af86d0eecc403b28b12dfcf44b0d72` |
-| [PDF](paper/joint.pdf) | `2977fc9df7e0f93d4cbbac0b858fe8f5cfd25777adb309c73e20339bcd2f7857` |
+| [LaTeX](paper/joint.tex) | `c3b488321e0d4298685531b7c3eeb49cbecd0003e14b2ebe9547aed69dc64116` |
+| [PDF](paper/joint.pdf) | `754436970b215e31275c61fb7b9d3efd728312913bfb0a3d1cdbf2ab7440ec27` |
 | [Python](check.py) | `6a549f23c0004d101731cd0d7880529346ac8cb70df80be5908d8acb512d140a` |
 | Lean source list | `78f6ed4d8004f14f754ec2ad5a5f2bc6e2bfce2030da542b0f58d0301d85369f` |
 | [Manifest](../../lean/lake-manifest.json) | `02e7d705d4ea86c9cfdc22f5eceb2b5bbe5a2c14806c1f3b0f6f1c251c6f2953` |

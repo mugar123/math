@@ -27,7 +27,7 @@ D_3=\log(\pi e)+\frac12\log\frac{\gamma_{11}\gamma_{22}}{\det\gamma}-h(X)-h(P).
 
 ## Scope and credit
 
-The seed and cubic certificate specialize [He’s Appendix B.3](https://arxiv.org/pdf/2609.13312v2#page=15). The higher-level family also appears in [Van Herstraeten, Cerf and Chabaud](https://arxiv.org/abs/2609.24670v1). Walborn and Cerf established the region for the marginal violation alone and developed the rare-displacement construction. Their revised (29) follows from [Lian’s weighted quadrature theorem](https://hexagonmath.org/pdf/2612.01035v1). The paper gives an independent differential proof. See the [source comparison](sources.md) for the exact parameter change and the limits of the priority search.
+The seed and cubic certificate specialize [He’s Appendix B.3](https://arxiv.org/pdf/2609.13312v2#page=15). The higher-level family also appears in [Van Herstraeten, Cerf and Chabaud](https://arxiv.org/abs/2609.24670v1). [He’s Theorem 1 and Corollary 2](https://worldresearchstate.com/research/papers/WRS-P000009/v/1/) give the sharp marginal bound at fixed covariance, including for Wigner-positive states. Walborn and Cerf establish the region for marginal violation alone. Both works use rare displacements. Here the same marginal optimum persists under a simultaneous strict Wigner entropy violation. Walborn and Cerf’s revised inequality (29) follows from [Lian’s weighted quadrature theorem](https://hexagonmath.org/pdf/2612.01035v1). The paper gives an independent differential proof. See the [source comparison](sources.md) for the exact parameter change and the limits of the priority search.
 
 ## Verification and reproduction
 
