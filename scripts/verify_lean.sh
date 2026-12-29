@@ -25,6 +25,8 @@ PY
 lake() { command lake -f "$verification_config" "$@"; }
 modules=(
   Conjectures.Smoke
+  Conjectures.Samberg.Grid
+  Conjectures.Samberg.Raw
 )
 # Build proof modules one at a time so independent certificate reductions do
 # not compete for memory. The final package build checks root imports too.

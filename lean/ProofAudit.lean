@@ -10,11 +10,15 @@ Definitions count too: an equivalence or a subtype value can carry a proof, and
 the build only warns when one contains sorry. -/
 open Lean Elab Command in
 run_cmd do
-  let required : Array Name := #[`Conjectures.Smoke.distribute]
+  let required : Array Name := #[
+    `Conjectures.Smoke.distribute,
+    `Samberg.exact_max, `Samberg.refutation, `Samberg.three_refutation,
+    `Samberg.Raw.correspondence, `Samberg.Raw.raw_max, `Samberg.Raw.binaryFiveLegal,
+    `Samberg.Raw.sideFourLegal, `Samberg.Raw.alternateLegal]
   for name in required do
     let _ ← getConstInfo name
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let prefixes := #["Conjectures.Smoke."]
+  let prefixes := #["Conjectures.Smoke.", "Samberg."]
   let env ← getEnv
   let mut theorems : Nat := 0
   let mut others : Nat := 0

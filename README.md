@@ -11,11 +11,12 @@ Research notes, reproducible experiments and formal proofs by Nicolás Muñoz Ga
 
 [Inicio con Codex y Claude Code](docs/setup.md) · [Verification](docs/verification.md) · [Contents](CONTENTS.md) · [History](HISTORY.md)
 
-The projects above are open investigations. The catalogue below is reserved for reviewed results.
+The projects above are open investigations. The catalogue below records results after independent internal review. Its symbols describe Lean verification. Journal peer review is a separate process.
 
-**Lean proofs of the 0 ranked results:** ✅ 0 verified · 🟡🟢 0 partial · ⬜ 0 none
+**Lean proofs of the 1 ranked results:** ✅ 1 verified · 🟡🟢 0 partial · ⬜ 0 none
 
 ## Results
 
 | Problem | Lean verification status | Problem | Lean verification status |
 | :--- | :---: | :--- | :---: |
+| **1.** [Samberg’s grid walk](results/samberg-grid-walk/) | ✅ |  |  |
