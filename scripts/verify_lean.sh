@@ -32,6 +32,32 @@ modules=(
   Conjectures.Paw.PawEven
   Conjectures.Paw.PawFamily
   Conjectures.Paw.PawTuples
+  Conjectures.JointEntropy.Certificate
+  Conjectures.JointEntropy.Comparison
+  Conjectures.JointEntropy.Gauss
+  Conjectures.JointEntropy.GaussSeed
+  Conjectures.JointEntropy.GaussMoments
+  Conjectures.JointEntropy.GaussShift
+  Conjectures.JointEntropy.Entropy
+  Conjectures.JointEntropy.EntropyVacuum
+  Conjectures.JointEntropy.EntropySeed
+  Conjectures.JointEntropy.EntropyMarginal
+  Conjectures.JointEntropy.Joint
+  Conjectures.JointEntropy.QuantumMoments
+  Conjectures.JointEntropy.QuantumWave
+  Conjectures.JointEntropy.QuantumHermite
+  Conjectures.JointEntropy.QuantumWigner
+  Conjectures.JointEntropy.Quantum
+  Conjectures.JointEntropy.QuantumRank
+  Conjectures.JointEntropy.QuantumMomentum
+  Conjectures.JointEntropy.QuantumMarginals
+  Conjectures.JointEntropy.Violation
+  Conjectures.JointEntropy.Resolution
+  Conjectures.JointEntropy.EntropyLimit
+  Conjectures.JointEntropy.QuantumCovariance
+  Conjectures.JointEntropy.QuantumDomain
+  Conjectures.JointEntropy.QuantumUnitary
+  Conjectures.JointEntropy.QuantumObservables
 )
 # Build proof modules one at a time so independent certificate reductions do
 # not compete for memory. The final package build checks root imports too.
