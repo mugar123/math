@@ -21,7 +21,7 @@ Pontus von Brömssen’s [OEIS A352667](https://oeis.org/A352667). The exact max
 
 ### 3. [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/)
 
-Conjecture 3.5 from arXiv:1510.05261v1. Lean proves a common finite cutoff at every positive interaction order. At order two the least cutoffs are five for the normalized printed polynomial, three for the model's intensity ratios and seven uniformly for the literal printed polynomial. The Kiefer–Wolfowitz equivalence theorem identifies the ratio test with D-optimality for the corner design. Lean proves the characterization for all interaction orders and the sharp triple test at order two.
+Conjecture 3.5 from arXiv:1510.05261v1. The paper and Lean proofs give a common finite cutoff at every positive interaction order. At order two the least cutoffs are five for the normalized polynomial, three for the model's intensity ratios and seven uniformly for the unnormalized polynomial. Kiefer–Wolfowitz identifies the ratio test with D-optimality at every order. The triple test suffices at order two for nonpositive nonconstant coefficients. A three-predictor example passes the printed test while admitting a strict determinant improvement.
 
 [Paper](results/kahle-poisson-redundancy/paper/redundancy.pdf) · [LaTeX](results/kahle-poisson-redundancy/paper/redundancy.tex) · [Lean theorems](lean/Conjectures/Kahle/PoissonOptimal.lean) · [D-optimality](results/kahle-poisson-redundancy/optimality.md) · [Proof map](results/kahle-poisson-redundancy/formalization.md) · [Independent checks](results/kahle-poisson-redundancy/review.md)
 

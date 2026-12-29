@@ -1,235 +1,472 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=31mm,top=30mm,bottom=30mm]{geometry}
+\usepackage[margin=28mm,top=30mm,bottom=28mm,headheight=14pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
-\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor,fancyhdr}
 \definecolor{ink}{HTML}{153F54}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+\definecolor{accent}{HTML}{006862}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=accent,
 pdftitle={Finite redundancy in the Poisson corner-design inequalities},
-pdfauthor={Mathematics project of Nicolas Munoz Garcia, with OpenAI}]{hyperref}
+pdfsubject={Three sharp cutoffs and D-optimality},
+pdfauthor={Mathematics project of Nicolas Munoz Garcia, with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Poisson corner designs}
+\fancyhead[R]{\small\color{ink}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\emp}{\varnothing}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\del}[1]{C\setminus\{#1\}}
+\newcommand{\code}[1]{\texttt{#1}}
 \setlength{\emergencystretch}{1.5em}
-\allowdisplaybreaks[2]
-\title{\textbf{Finite redundancy in the Poisson corner-design inequalities}}
+\raggedbottom
+\title{\textbf{\color{ink}Finite redundancy in the Poisson\\corner-design inequalities}\\[5pt]
+\large Three sharp cutoffs and D-optimality}
 \author{Mathematics project of Nicol\'as Mu\~noz Garc\'ia\\[3pt]
-\small Mathematical research and drafting by OpenAI's assistant and subagents}
+\small Mathematical research, formalization and drafting by OpenAI Codex and subagents}
 \date{29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Kahle, Oelbermann and Schwabe conjectured that their polynomial inequality
-system for a fixed interaction order admits a cutoff independent of the
-number of predictors, and that the cutoff for order two is five. We prove
-both assertions for the displayed normalized system in their 2015 preprint.
-Disjoint blocks yield exponential decay with the size of the test set;
-a deletion inequality and an exact rational witness establish the sharp
-order-two cutoff. We distinguish the displayed system, its unnormalized
-version, and the intensity-ratio system obtained directly from the
-statistical model.
+Consider Poisson regression on the binary cube with pairwise interactions
+and assume every nonconstant regression coefficient is nonpositive.
+One can decide D-optimality of the corner design by testing just the
+settings with three active predictors. This cutoff is sharp.
+The polynomial printed by Kahle, Oelbermann and Schwabe has a different
+answer. Its least cutoff is five with the intercept normalized and seven
+uniformly over negative log intercepts. We prove all three results,
+exhibit a design on three predictors that separates the tests, and
+establish a common finite cutoff at each positive interaction order.
+We derive the statistical criterion from Kiefer--Wolfowitz.
+The main theorems are formalized in Lean~4 with Mathlib.
 \end{abstract}
 
-\section{Statement and normalization}
-Fix integers $k\ge d\ge1$. For each nonempty $A\subseteq[k]$ with
-$|A|\le d$ choose $0<\mu_A\le1$ and set $\mu_\varnothing=1$.
-For $C\subseteq[k]$ of cardinality $m>d$, write
-\[
- P(C)=\prod_{\substack{\varnothing\ne A\subseteq C\\|A|\le d}}\mu_A,\qquad
- F_d(C)=P(C)\sum_{\substack{B\subseteq C\\|B|\le d}}
- \binom{m-|B|-1}{d-|B|}^{\!2}\frac{1}{\mu_B}.
-\]
-This is equation (3.1) of \cite{kos}, in the normalization of Remark 2.6
-and Example 3.4. The conjecture (Conjecture 3.5 in the preprint) assumes
-strictly negative nonempty regression coefficients, corresponding to
-$\mu_A<1$. Our upper bounds also allow equality at one.
+\section{Three readings of the cutoff problem}\label{sec:problem}
+Kahle, Oelbermann and Schwabe ask in \cite[Conjecture~3.5]{kos} whether,
+at fixed interaction order, inequalities indexed by small sets force
+all the others independently of the number of predictors. They propose
+a cutoff of five at order two.
 
-\begin{theorem}\label{thm:main}
-For every $d\ge1$ there is an integer $c(d)\ge d+1$ such that, for every
-$k\ge d$ and all the parameters above, the inequalities $F_d(C)\le1$
-with $d<|C|\le c(d)$ imply every inequality $F_d(C)\le1$ with $|C|>d$.
-The least such cutoff for $d=2$ is five, even under the strict
-hypothesis $\mu_A<1$.
+Fix $k\ge d\ge1$. Identify each binary setting with its active predictors
+$C\subseteq[k]=\{1,\ldots,k\}$. The features are indexed by
+$\calI=\{A\subseteq[k]:|A|\le d\}$. For real coefficients $\beta_A$ let
+$r=e^{\beta_\emp}$ and $\mu_A=e^{\beta_A}$ for $A\ne\emp$. Put
+\[
+ P(C)=\prod_{\substack{\emp\ne A\subseteq C\\ |A|\le d}}\mu_A,
+ \qquad \lambda(C)=rP(C).
+\]
+Here $\lambda$ is the Poisson intensity and $P(\emp)=1$. For $m=|C|>d$
+write $W_j=\binom{m-j-1}{d-j}^{\!2}$ for $0\le j\le d$. With both sums over nonempty
+$B\in\calI$ contained in $C$, define
+\begin{align*}
+ G_{d,r}(C)&=P(C)\biggl(W_0+r\sum_B\frac{W_{|B|}}{\mu_B}\biggr),
+ &F_d(C)&=G_{d,1}(C),\\
+ H_d(C)&=P(C)\biggl(W_0+\sum_B\frac{W_{|B|}}{P(B)}\biggr).
+\end{align*}
+Equation (3.1) of \cite{kos} omits just the factor indexed by $B$.
+For $B=\emp$ this removes $r$, giving the first term of $G_{d,r}$.
+Example 3.4 sets $r=1$, whereas the all-negative hypothesis of
+Conjecture 3.5 includes $\beta_\emp<0$. The distinction affects the
+printed polynomial. The design criterion uses the full intensity ratio
+$\lambda(C)/\lambda(B)=P(C)/P(B)$, giving $H_d$.
+\newpage
+
+\section{Cutoffs and the equivalence theorem}\label{sec:kw}
+A test for $J$ at $C$ means $J(C)\le1$. A natural number $c$ is a
+\emph{cutoff} if, for every $k\ge d$ and every allowed assignment,
+\[
+ \bigl(\forall C,\ d<|C|\le c\ \Longrightarrow\ J(C)\le1\bigr)
+ \ \Longrightarrow\
+ \bigl(\forall C,\ |C|>d\ \Longrightarrow\ J(C)\le1\bigr).
+\]
+We allow $c\le d$, in which case there are no tests in the premise.
+
+\begin{theorem}[Sharp cutoffs]\label{thm:main}
+For every $d\ge1$ a single finite $c(d)\ge d+1$ works for all three
+systems below. Their least cutoffs at $d=2$ are as follows.
+\begin{center}\normalfont
+\begin{tabular}{@{}llc@{}}
+\toprule
+System & Intercept factor & Least cutoff\\
+\midrule
+Normalized polynomial $F_d$ & $r=1$ & \textbf{5}\\
+Intensity ratios $H_d$ & Arbitrary $r>0$ & \textbf{3}\\
+Unnormalized polynomial $G_{d,r}$ & Uniformly for $0<r<1$ & \textbf{7}\\
+\bottomrule
+\end{tabular}
+\end{center}
+These assertions hold both for $0<\mu_A\le1$ and for $0<\mu_A<1$
+on nonempty indices. In the last row one cutoff must work for every
+allowed $r$. This does not assert minimality for each fixed $r$.
 \end{theorem}
 
-\section{Existence for arbitrary interaction order}
-For every set $D$ of size $d+1$, every binomial coefficient in $F_d(D)$ is
-one. There are $Q=2^{d+1}-1$ summands; since $\mu_B\le1$,
-\[
- 1\ge F_d(D)\ge QP(D).
-\]
-Now fix $C$ of size $m>d$ and one summand indexed by $B$. Inside $C\setminus B$
-choose $r=\lfloor (m-|B|)/(d+1)\rfloor$ pairwise disjoint sets
-$D_1,\ldots,D_r$ of size $d+1$. Every nonempty factor in each $P(D_i)$
-occurs in $P(C)/\mu_B$; all these factors are distinct, and the remaining
-factors are at most one. Hence
-\[
- \frac{P(C)}{\mu_B}\le\prod_{i=1}^{r}P(D_i)
- \le Q^{-r}\le Q^{-\lfloor(m-d)/(d+1)\rfloor}.
-\]
-The sum of the binomial weights is at most
-\[
- \sum_{j=0}^d\binom mj\binom{m-j-1}{d-j}^{\!2}
- \le (d+1)m^{2d}.
-\]
-Thus $F_d(C)\le(d+1)m^{2d}Q^{-\lfloor(m-d)/(d+1)\rfloor}$.
-For fixed $d$ this upper bound tends to zero as $m\to\infty$.
-Choose $c(d)\ge d+1$ so that it is at most one for every $m>c(d)$.
-This choice depends only on $d$, proving the first assertion.
+We first identify the statistical test. We use the following matrix
+form of the Kiefer--Wolfowitz equivalence theorem~\cite{kw}.
+Let $A(x)$ be a continuous real symmetric positive semidefinite
+$p\times p$ matrix on a compact space $\mathcal X$ with measurable open
+sets, where $p\ge1$. A design $\xi$ is a probability measure with
+information $M_\xi=\int A\,d\xi$. A finite discrete space gives the
+usual probability vectors.
 
-\section{The deletion inequality in order two}
-For $d=2$, put
+\begin{theorem}[Equivalence]\label{thm:kw}
+Let $M=M_\xi$ be nonsingular and put $v_M(x)=\tr(M^{-1}A(x))$.
+The design maximizes the determinant over all designs (D-optimality)
+if and only if $v_M\le p$ everywhere. This is equivalent both to
+$\max_x v_M(x)=p$ and to minimizing this maximum over nonsingular
+designs (G-optimality).
+Both optima are attained. At an optimum $v_M=p$ throughout the support.
+\end{theorem}
+\begin{proof}
+Since $M$ is positive semidefinite and nonsingular, it is positive definite.
+Mix $\xi$ with a point mass at $x$. Factoring out $M$ and taking
+the linear term of $\det(I+tB)$ with $B=M^{-1}A(x)-I$ gives
 \[
- a_t=\binom{t-1}{2},\quad b_t=t-2,\quad
- L_t=a_t^2+t b_t^2+\binom t2.
+ \left.\frac{d}{dt}\det\bigl(M+t(A(x)-M)\bigr)\right|_{t=0}
+ =\det M\,\bigl(v_M(x)-p\bigr).
 \]
-Write $P=P(C)$ and, for $v\in C$,
-$R_v=\mu_{\{v\}}\prod_{j\in C\setminus\{v\}}\mu_{\{v,j\}}$.
-We abbreviate singleton and pair indices by $i$ and $ij$. For $m=|C|$,
-\[
- \frac{F_2(C)}P=a_m^2+b_m^2\sum_i\frac1{\mu_i}
-                 +\sum_{i<j}\frac1{\mu_{ij}}.
-\]
-If $F_2(D)\le1$, then $P(D)\le1/L_{|D|}$, since each reciprocal
-in its expansion is at least one.
+At a maximum the right derivative is nonpositive, proving the bound.
+Conversely, integrate the bound against any competitor with information
+$N$. The matrix $S=M^{-1/2}NM^{-1/2}$ has trace at most $p$. AM--GM
+on its nonnegative eigenvalues gives
+$\det N/\det M=\det S\le(\tr S/p)^p\le1$, including for singular $N$.
 
-\begin{lemma}
-Suppose $m\ge6$ and $F_2(D)\le1$ for every proper subset $D\subset C$ with
-$|D|\ge3$. Then
+The attainable matrices form the convex hull of $A(\mathcal X)$.
+Indeed, this hull is compact by Carath\'eodory's theorem, hence contains
+all the integrals, and finite mixtures realize the hull. A determinant
+maximizer therefore exists and has positive determinant.
+Every nonsingular design satisfies $\int v_M\,d\xi=\tr(M^{-1}M)=p$,
+so the smallest possible maximum is $p$, attained exactly at the
+D-optima. There $p-v_M$ is continuous, nonnegative and of integral
+zero, hence vanishes on the support.
+\end{proof}
+\newpage
+
+\section{The Poisson corner design}\label{sec:model}
+In the model of \cite[eqs.~(2.1)--(2.4)]{kos}, let
+$f(C)=(\mathbf 1_{\{A\subseteq C\}})_{A\in\calI}$ and $p=|\calI|$.
+For any probability vector $w$ on the full binary cube,
 \[
- F_2(C)\le\frac1m\sum_{v\in C} F_2(C\setminus\{v\})\le1.
+ \lambda(C)=\exp\bigl(f(C)^\top\beta\bigr)=rP(C),\qquad
+ M(w)=\sum_{C\subseteq[k]}w_C\lambda(C)f(C)f(C)^\top.
+\]
+The corner design $w^*$ assigns $1/p$ to each $B\in\calI$ and zero
+elsewhere. Changing $r$ scales every determinant by the same factor.
+
+\begin{theorem}[Corner criterion]\label{thm:criterion}
+For arbitrary real coefficients, $w^*$ is D-optimal if and only if
+$H_d(C)\le1$ for every $|C|>d$. When all nonconstant coefficients are
+nonpositive, a finite cutoff suffices at every order. Under this sign
+condition at order two, it suffices to test all triples, and three is
+the least uniform cutoff.
+\end{theorem}
+\begin{proof}
+Let $L_{B,A}=\mathbf1_{\{A\subseteq B\}}$ for $A,B\in\calI$. Ordering by
+cardinality makes $L$ unit lower triangular. We have
+\[
+ M_*:=M(w^*)=p^{-1}L^\top\diag\bigl(\lambda(B)\bigr)_{B\in\calI} L.
+\]
+Thus $M_*$ is positive definite. Put $q=L^{-\top}f(C)$. In
+Theorem~\ref{thm:kw}, taking $A(C)=\lambda(C)f(C)f(C)^\top$ gives
+the normalized sensitivity
+\[
+ \frac{\lambda(C)}p f(C)^\top M_*^{-1}f(C)
+ =\sum_{B\in\calI}q_B^2\,\frac{\lambda(C)}{\lambda(B)}.
+\]
+On the support $q=e_C$, giving equality to one. For $m=|C|>d$ use
+$(L^{-1})_{A,B}=(-1)^{|A|-|B|}\mathbf1_{\{B\subseteq A\}}$,
+as follows by summing alternating signs on each inclusion interval.
+Then $q_B=0$ for $B\nsubseteq C$, and otherwise Pascal's identity gives
+\[
+ q_B=\sum_{j=0}^{d-|B|}(-1)^j\binom{m-|B|}{j}
+ =(-1)^{d-|B|}\binom{m-|B|-1}{d-|B|}.
+\]
+Since $\lambda(C)/\lambda(B)=P(C)/P(B)$, the normalized sensitivity
+equals $H_d(C)$. The cutoff assertions now follow from
+Theorem~\ref{thm:main}, proved below, for every real log intercept.
+When $k=d$, all settings are on the support and no tests are required.
+\end{proof}
+
+\topic{A strict determinant improvement.}
+The diagonal in the proof of \cite[Theorem~3.3]{kos} uses individual
+parameters. The required entry for a pair is
+$\lambda(\{i,j\})=r\mu_{\{i\}}\mu_{\{j\}}\mu_{\{i,j\}}$.
+Take $k=3$, $d=2$, $r=1$ and all six nonempty factors equal to $2/3$.
+For the only off-support setting $T=[3]$,
+\[
+ F_2(T)=\frac{640}{729}<1<\frac{1000}{729}=H_2(T).
+\]
+Give $T$ mass $t=1/20$ and each of the seven support points mass
+$(1-t)/7=19/140$. Applying the rank-one determinant formula to
+$M(w)=(1-t)M_*+t\lambda(T)f(T)f(T)^\top$ gives
+\[
+ \frac{\det M(w)}{\det M_*}
+ =(1-t)^6\bigl(1-t+7tH_2(T)\bigr)
+ =\frac{980953664731}{933120000000}>1.
+\]
+Thus even at $r=1$ the printed test can accept a suboptimal design.
+\newpage
+
+\section{A finite cutoff at every order}\label{sec:blocks}
+We now prove the existence assertion of Theorem~\ref{thm:main}.
+Assume $0<\mu_A\le1$ for each nonempty index and let $J$ be any one
+of the three expressions in the table. We use tests only for that system.
+A single block size works for all three.
+
+\begin{lemma}\label{lem:block}
+If all $(d+2)$-element subsets of $C$ pass the test for $J$ and
+$m=|C|>d$, then
+\[
+ J(C)\le(d+1)m^{2d}\,4^{-\lfloor(m-d)/(d+2)\rfloor}.
 \]
 \end{lemma}
 \begin{proof}
-The deletion products satisfy $P(C\setminus\{v\})=P/R_v$.
-Since each singleton occurs in $m-1$ deletion products and each pair
-in $m-2$, their product is at least $P^{m-1}$. On the other hand it is at
-most $L_{m-1}^{-m}$, so $P\le L_{m-1}^{-m/(m-1)}$.
-Also $\prod_vR_v\le P$.
-By AM--GM,
+On a block $D$ of size $d+2$, the empty-index term alone gives
 \[
- \frac1m\sum_v R_v^{-1}\ge L_{m-1}^{1/(m-1)}.
+ 1\ge J(D)\ge\binom{d+1}{d}^{\!2}P(D)=(d+1)^2P(D).
 \]
-For a nonempty index $B$ of size one or two, all factors belonging to
-$P(C\setminus B)$ occur at least once in $\prod_{v\notin B}R_v$.
-The extra factors are at most one. This gives
-\[
- \frac{1}{m-|B|}\sum_{v\notin B}R_v^{-1}
- \ge L_{m-|B|}^{1/(m-|B|)}.
-\]
-Expanding the average of all deletion inequalities after division by $P$,
-we obtain the following lower bounds on the coefficients of the
-constant, each singleton reciprocal and each pair reciprocal:
-\begin{align*}
- A_m&=a_{m-1}^2 L_{m-1}^{1/(m-1)},\\
- B_m&=\frac{m-1}{m}b_{m-1}^2L_{m-1}^{1/(m-1)},\\
- D_m&=\frac{m-2}{m}L_{m-2}^{1/(m-2)}.
-\end{align*}
-If $m=6$, then $L_5=91$ and $L_4=31$.
-The exact inequalities $91>(12/5)^5$ and $31>(7/3)^4$ yield
-$A_6>432/5$, $B_6>18$, $D_6>14/9$.
-Subtract $F_2(C)/P$, whose coefficients are $100,16,1$.
-Using all reciprocals $\ge1$, the difference is greater than
-\[
- -68/5+6\cdot2+15\cdot(5/9)=101/15>0.
-\]
+In particular $P(D)\le1/4$. The estimate uses no lower bound on $r$.
 
-For $m\ge7$ we show each coefficient individually dominates.
-Put $t=m-1\ge6$. We have
+Fix a summation index $B\subseteq C$ with $|B|\le d$, including
+$B=\emp$. Pack $\ell=\lfloor(m-|B|)/(d+2)\rfloor$ disjoint blocks
+$D_1,\ldots,D_\ell$ into $C\setminus B$. In the ratio expression,
+division by $P(B)$ cancels only factors indexed within $B$.
+For the printed polynomials only the factor at $B$ is removed,
+and the remaining intercept multiplier, if present, is at most one.
+Consequently every nonempty factor belonging to a block survives.
+The blocks use disjoint families of such factors. All other factors
+are at most one, so the summand is bounded by
 \[
- L_t\ge \left(\frac{t}{t-2}\right)^{2t}.
+ W_{|B|}\prod_{\nu=1}^\ell P(D_\nu)
+ \le W_{|B|}\,4^{-\lfloor(m-d)/(d+2)\rfloor}.
 \]
-Indeed, $L_6=211>(3/2)^{12}$. For $t\ge7$, using
-$(1+2/(t-2))^{2(t-2)}\le e^4$ and $e<3$,
-the right-hand side is at most $e^4(7/5)^4<421=L_7\le L_t$.
-The formula for $L_t$ makes its monotonicity for $t\ge3$ immediate.
-Consequently
+It remains to sum the weights. For $0\le j\le d$ the contribution
+from indices of size $j$ is bounded by
 \[
- A_m\ge a_m^2,\qquad
- B_m\ge \frac{(m-1)^3}{m}\ge(m-2)^2.
+ \binom mj\binom{m-j-1}{d-j}^{\!2}
+ \le m^j m^{2(d-j)}\le m^{2d}.
 \]
-The last comparison follows from $(m-1)^3-m(m-2)^2=m^2-m-1>0$.
-Finally $L_{m-2}\ge L_5=91>e^2>
-(m/(m-2))^{m-2}$, so $D_m\ge1$.
-This establishes the deletion inequality in both ranges.
+Summing the $d+1$ bounds proves the lemma.
 \end{proof}
-Strong induction on the size of $C$, starting with the constraints for
-sizes three, four and five, gives $c(2)\le5$.
 
-\section{An exact witness for sharpness}
-Take $k=5$ and equal singleton parameters $s=9/25$ and equal pair
-parameters $t=499/500$. Then for an $m$-element subset,
-\[
- F_2(C)=s^m t^{\binom m2}
- \left(a_m^2+\frac{m b_m^2}{s}+\frac{\binom m2}{t}\right).
-\]
-For $s=S/25$, $t=T/500$, $S=9$, $T=499$, a common positive
-denominator is $q_m=25^m500^{\binom m2}$. The numerator $p_m$ is
-\[
- a_m^2 S^mT^{\binom m2}
- +25 m b_m^2 S^{m-1}T^{\binom m2}
- +500\binom m2 S^mT^{\binom m2-1}.
-\]
-Direct integer multiplication gives
-\[
-\begin{array}{c|r}
- m&p_m-q_m\\\hline
- 3&-835435207304\\
- 4&-81076462279430029351\\
- 5&129662285363223896338318283566889
-\end{array}
-\]
-Thus every size-three and size-four constraint holds strictly, but
-the size-five constraint fails. Both parameters are strictly between zero
-and one. Therefore $c(2)\ge5$, completing Theorem~\ref{thm:main}.
+For fixed $d$ the bound tends to zero as $m$ grows. Choose $c(d)\ge d+2$
+so that it is at most one for every $m>c(d)$. Tests through $c(d)$
+include the required blocks, so every larger set passes. This choice
+is independent of the number of predictors, the parameters and
+the system. We claim no sharp value for $d>2$.
 
-\section{Scope: intercept and the statistical interpretation}
-The normalized convention matters for the displayed equation. If instead
-one literally takes $\mu_\varnothing=r<1$ in (3.1), all nonempty-index
-summands gain a factor $r$, while the empty-index summand is unchanged.
-For $k=6$, take $r=1/1000$, $s=480/1000$, $t=990/1000$. Then
+\topic{Notation for order two.}
+From now on $d=2$. Write $\mu_i=\mu_{\{i\}}$, $\mu_{ij}=\mu_{\{i,j\}}$ and
 \[
- G_m=s^m t^{\binom m2}
- \left(a_m^2+r\frac{m b_m^2}{s}
-               +r\frac{\binom m2}{t}\right).
+ a_m=\binom{m-1}{2},\qquad b_m=m-2,\qquad
+ z_i=\frac{P(\del{i})}{P(C)}
+     =\frac{1}{\mu_i\prod_{j\in\del{i}}\mu_{ij}}.
 \]
-Exact rational arithmetic gives $G_3,G_4,G_5<1<G_6$ (the integer
-comparison is supplied in the companion verification program).
-Thus the literal unnormalized assertion of cutoff five is false.
-General existence still holds for that system: use blocks of size $d+2$;
-the empty-index term on each block is $(d+1)^2P(D)$, so
-$P(D)\le(d+1)^{-2}$. The same disjoint-block bound applies.
+We keep these deletion ratios fixed on the ambient set $C$ even when
+averaging over its subsets. For instance, for $i\in T\subseteq C$ we
+have $z_i\ge P(T\setminus\{i\})/P(T)$ because each additional reciprocal
+is at least one.
 
-There is also a separate issue in interpreting the polynomial as a
-statistical criterion. In the model (2.3) of \cite{kos} the intensity at $B$
-is $\lambda(B)=\prod_{A\subseteq B, |A|\le d}\mu_A$. The diagonal matrix in
-the equivalence theorem comes from these intensities, not just individual
-parameters $\mu_B$. Consequently its intensity ratio is
-$P(C)/P(B)$, not $P(C)/\mu_B$, with the global factor cancelling.
-The corrected normalized polynomial is
+In the next two sections we compare a test value with the mean of its
+one-point deletions. The constant term survives every deletion, a
+singleton survives $m-1$ and a pair survives $m-2$. The pair terms
+will distinguish the two proofs.
+\newpage
+
+\section{Why triples suffice for intensity ratios}\label{sec:ratio}
+For $U\subseteq C$ set
 \[
- \widetilde F_d(C)=P(C)\sum_{\substack{B\subseteq C\\|B|\le d}}
-       \binom{m-|B|-1}{d-|B|}^2/P(B).
+ u_i=\frac1{\mu_i},\quad y_{ij}=\frac1{\mu_i\mu_j\mu_{ij}},\qquad
+ X_U=\sum_{i\in U}u_i,\quad Y_U=\sum_{\substack{i<j\\i,j\in U}}y_{ij}.
 \]
-For example, at $d=2$, $m=3$ and every nonempty $\mu_A=2/3$, the
-printed polynomial is $640/729$ whereas this ratio polynomial is
-$1000/729$. They are not equivalent conditions.
+In particular $X=X_C\ge m$ and $Y=Y_C\ge\binom m2$. For $m\ge3$,
+\[
+ H_2(C)=P(C)\bigl(a_m^2+b_m^2X+Y\bigr).
+\]
 
-Our block and deletion arguments also prove a finite cutoff and the
-upper bound five for the ratio polynomial: disjoint blocks in
-$C\setminus B$ avoid every factor of $P(B)$, and each reciprocal
-$1/P(B)$ is unchanged by deleting a vertex outside $B$ and is at least one.
-The displayed sharpness witness, however, concerns the printed polynomial
-only. We make no assertion about the least cutoff for the ratio polynomial.
-The exact target resolved here is the polynomial redundancy conjecture
-as written in (3.1), with the intercept convention stated above.
+\begin{lemma}\label{lem:ratio}
+If $m\ge4$ and $H_2(T)\le1$ on every triple $T\subseteq C$, then
+\[
+ mH_2(C)<\sum_{i\in C}H_2(\del{i}).
+\]
+\end{lemma}
+\begin{proof}
+Each triple $T=\{i,j,\ell\}$ gives two estimates involving the pair
+opposite $i$. First, $1/z_i\le\mu_i\mu_{ij}\mu_{i\ell}=P(T)y_{j\ell}$.
+Summing cyclically gives $\sum_{i\in T}1/z_i\le P(T)Y_T\le1$.
+Cauchy--Schwarz implies $\sum_{i\in T}z_i\ge9$.
+Averaging over the triples in $U$ therefore gives
+\begin{equation}\label{eq:meanz}
+ \sum_{i\in U}z_i\ge3|U| \qquad(U\subseteq C,\ |U|\ge3).
+\end{equation}
+Second, $z_i y_{j\ell}$ includes the reciprocal of every factor of $P(T)$.
+Since $a_3=b_3=1$, the triple test gives
+\begin{equation}\label{eq:opposite}
+ z_i y_{j\ell}\ge\frac1{P(T)}\ge1+X_T+Y_T.
+\end{equation}
+
+Divide the sum of the deletion values by $P(C)$. By \eqref{eq:meanz}
+the constant part is at least $3m a_{m-1}^2$. The term $u_j$ survives
+exactly when $i\ne j$. Taking $U=\del{j}$ in \eqref{eq:meanz} bounds
+the singleton part below by $3(m-1)b_{m-1}^2X$. In the pair part,
+a deleted vertex and a surviving pair form a triple. There are three
+choices of the deleted vertex, so \eqref{eq:opposite} gives
+\[
+ \sum_{i\in C}z_iY_{\del{i}}\ge
+ 3\sum_{\substack{T\subseteq C\\ |T|=3}}(1+X_T+Y_T)
+ =3\left[\binom m3+\binom{m-1}2 X+(m-2)Y\right].
+\]
+After subtracting $mH_2(C)/P(C)$ the lower bound is $A+BX+DY$, where
+\begin{align*}
+ A&=3m a_{m-1}^2+3\binom m3-m a_m^2,\qquad D=2m-6,\\
+ B&=3(m-1)(m-3)^2+3\binom{m-1}2-m(m-2)^2.
+\end{align*}
+At $m=4,5$ the triples $(A,B,D)$ are $(-12,2,2)$ and $(-15,21,4)$.
+The bounds on $X,Y$ give at least $8$ and $130$, respectively.
+For $m\ge6$ we have $a_m/a_{m-1}=(m-1)/(m-3)\le5/3<\sqrt3$.
+Also $3\frac{m-1}{m}(\frac{m-3}{m-2})^2\ge3\cdot\frac56(\frac34)^2>1$.
+Thus all three coefficients are positive in this range.
+\end{proof}
+
+Induction from the triple tests now gives $H_2(C)<1$ whenever $m\ge4$.
+The triple in Section~\ref{sec:model} violates $H_2\le1$ with strictly
+negative nonconstant coefficients and no smaller tests. This proves
+sharpness for the ratios and hence for D-optimality.
+\newpage
+
+\section{The two printed polynomials}\label{sec:printed}
+Write $G=G_{2,r}$ and $V_C=\sum_{i<j,\ i,j\in C}1/\mu_{ij}$.
+The pair contribution now contains only the individual reciprocals,
+so the opposite-pair estimate \eqref{eq:opposite} is unavailable. Instead use
+\[
+ G(C)=P(C)\bigl(a_m^2+r b_m^2X_C+rV_C\bigr),\qquad
+ M_t=\begin{cases}
+ L_t:=a_t^2+t b_t^2+\binom t2 & (r=1),\\
+ a_t^2 & (0<r<1).
+ \end{cases}
+\]
+If $G(D)\le1$ and $t=|D|\ge3$, then $P(D)\le M_t^{-1}$ since every
+reciprocal is at least one. Write $h_t=M_t^{1/t}$.
+
+\begin{lemma}\label{lem:printed}
+Suppose $m\ge6$ for $r=1$, or $m\ge8$ for $0<r<1$. If every proper
+subset of $C$ of size at least three passes the test for $G$, then
+\[
+ G(C)\le\frac1m\sum_{i\in C}G(\del{i})\le1.
+\]
+\end{lemma}
+\begin{proof}
+Every singleton occurs in $m-1$ deletion products and every pair in
+$m-2$. Since all factors are at most one,
+\[
+ P(C)^{m-1}\le\prod_{i\in C}P(\del{i})\le M_{m-1}^{-m}.
+\]
+It follows that $\prod_i z_i\ge1/P(C)\ge h_{m-1}^m$. For a singleton
+or pair $B\subseteq C$, every reciprocal from $P(C\setminus B)^{-1}$
+occurs at least once in $\prod_{i\in C\setminus B}z_i$. Thus the latter
+product is at least $M_{m-|B|}$. Applying AM--GM to each product and
+counting the deletions that preserve each index gives
+\begin{equation}\label{eq:root}
+ \frac{\sum_i G(\del{i})}{mP(C)}
+ \ge a_{m-1}^2 h_{m-1}
+ +r\frac{m-1}m (m-3)^2h_{m-1}X_C+r\frac{m-2}m h_{m-2}V_C.
+\end{equation}
+This dominates $G(C)/P(C)$ coefficient by coefficient whenever
+\begin{equation}\label{eq:threshold}
+ h_{m-1}\ge\left(\frac{m-1}{m-3}\right)^2,\qquad
+ h_{m-2}\ge\frac{m}{m-2}.
+\end{equation}
+For the singleton term use $(m-1)^3-m(m-2)^2=m^2-m-1>0$.
+
+For $t>2$ the function $f(t)=(t/(t-2))^{2t}$ decreases, since
+$(\log f)'=2\log(1+2/(t-2))-4/(t-2)<0$. Both choices of $M_t$ increase
+for integers $t\ge3$. We have
+\[
+ L_6=211>(3/2)^{12}=f(6),\qquad a_7^2=225>(7/5)^{14}=f(7).
+\]
+Thus the first bound in \eqref{eq:threshold} holds from $m=7$ and
+$m=8$, respectively. For the second, $(m/(m-2))^{m-2}<e^2<9$,
+while $L_5=91$ and $a_6^2=100$.
+
+It remains to treat $m=6$, $r=1$. Since $91>(12/5)^5$ and
+$L_4=31>(7/3)^4$, the three coefficients in \eqref{eq:root} exceed
+$432/5,18,14/9$. Subtracting $100+16X_C+V_C$ leaves more than
+$-68/5+2\cdot6+(5/9)\cdot15=101/15>0$.
+The upper bound on the mean follows from the hypothesis.
+\end{proof}
+Strong induction gives sufficiency of five for $F_2$ and seven uniformly for $G_{2,r}$.
+\newpage
+
+\section{Sharpness and verification}\label{sec:witness}
+Symmetry is needed only for the examples. Set all singleton factors to
+$s$ and all pair factors to $t$. Every $m$-element subset then has
+the same printed value, with $q=\binom m2$,
+\[
+ G_m=s^m t^q\left(a_m^2+r\,m b_m^2/s+r\,q/t\right).
+\]
+Use $(r,s,t)=(R,S,T)/1000$ componentwise. The entries are the exact
+integers $\lfloor10^6 G_m\rfloor$. A dash means $m>k$.
+\begin{center}
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+$k$ & $(R,S,T)$ & $m=3$ & $4$ & $5$ & $6$ & $7$\\
+\midrule
+5 & $(1000,360,998)$ & 572257 & 986716 & \textbf{1013596} & --- & ---\\
+7 & $(1,464,999)$ & 100540 & 416540 & 768840 & 985264 & \textbf{1022001}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry can be reproduced by integer division of
+\[
+ 10^6 S^{m-1}T^{q-1}\bigl(STa_m^2+RTm b_m^2+RSq\bigr)
+ \quad\text{by}\quad 1000^{m+q}.
+\]
+Thus all tested proper subsets pass strictly, while the full set fails.
+The first row rules out every cutoff below five for $F_2$.
+The second rules out every uniform cutoff below seven for $G_{2,r}$
+using the single value $r=1/1000$.
+In particular the proposed five fails under the literal all-negative
+reading of Conjecture 3.5. Both examples have $0<s,t<1$, so they also
+give the necessary lower bounds on the larger domain. Together with
+Sections~\ref{sec:blocks}--\ref{sec:printed} this proves Theorem~\ref{thm:main}.
+
+\topic{Formal verification.}
+The \href{https://github.com/mugar123/math/tree/6db5e3289d22159444a081992fd91052d63a3cc6/lean/Conjectures/Kahle}{formal proofs}
+use Lean~4.35.0 and Mathlib. The following files contain the main results.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \code{Cutoffs.lean} gives the common finite cutoff and all three least
+cutoffs on both parameter domains. \code{Table.lean} proves the two rows
+of the witness table by integer comparisons.
+\item \code{KieferWolfowitz.lean}, \code{FiniteDesign.lean} and
+\code{ProbabilityDesign.lean} prove the equivalence theorem, attainment
+and equality on the support.
+\item \code{PoissonOptimal.lean} identifies the corner criterion at every
+order, proves the sharp triple test and establishes the existence of a
+strict determinant improvement in Section~\ref{sec:model}.
+\end{itemize}
+The \href{https://github.com/mugar123/math/tree/main/results/kahle-poisson-redundancy}{companion materials}
+give the theorem names, axiom checks and kernel replay commands.
+The exact weights and determinant ratio in Section~\ref{sec:model}
+are a separate rational calculation, checked by \code{check.py}.
+
 \begin{thebibliography}{9}
 \bibitem{kos}
-T. Kahle, K.-F. Oelbermann, and R. Schwabe,
+T. Kahle, K.-F. Oelbermann and R. Schwabe,
 \emph{Algebraic geometry of Poisson regression},
-Journal of Algebraic Statistics 7 (2016), 29--44.
-\href{https://arxiv.org/abs/1510.05261}{arXiv:1510.05261v1} (2015),
-Theorem 3.3, Conjecture 3.5.
+Journal of Algebraic Statistics \textbf{7} (2016), 29--44.
 \href{https://doi.org/10.18409/jas.v7i1.43}{doi:10.18409/jas.v7i1.43}.
+Numbering follows \href{https://arxiv.org/abs/1510.05261v1}{arXiv:1510.05261v1} (2015).
+\bibitem{kw}
+J. Kiefer and J. Wolfowitz,
+\emph{The equivalence of two extremum problems},
+Canadian Journal of Mathematics \textbf{12} (1960), 363--366.
+\href{https://doi.org/10.4153/CJM-1960-030-4}{doi:10.4153/CJM-1960-030-4}.
 \end{thebibliography}
 \end{document}

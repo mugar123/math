@@ -61,3 +61,11 @@ The pinned Lean, Mathlib and dependency revisions, the initial 24 comparisons an
 ## Hosted verification
 
 The [checks for PR #10](https://github.com/mugar123/math/pull/10/checks) run the [shared Lean verifier](../../.github/workflows/lean.yml), the arithmetic checks and the documentation checks. The module counts and hashes above refer to the local runs. After [PR #9](https://github.com/mugar123/math/pull/9) the shared replay includes 77 registered modules.
+
+## Revised paper
+
+The [paper](paper/redundancy.pdf) now includes all three cutoffs, Kiefer–Wolfowitz and the Poisson application. Its Lean references point to [the verified sources at 6db5e32](https://github.com/mugar123/math/tree/6db5e3289d22159444a081992fd91052d63a3cc6/lean/Conjectures/Kahle). The [hosted replay at that revision](https://github.com/mugar123/math/actions/runs/52498797034) passed for all 77 modules, including the 32 Kahle modules.
+
+Independent internal reviewers compared the revised statements with the preprint and Lean, checked the deletion arguments and both parameter domains, and confirmed the distinction between the determinant test and the printed equation. Direct evaluation verified all 115 eligible subsets in the two examples of Section 7. The review also covered the singular determinant competitors in Theorem 2 and the unrestricted coefficients in the full criterion of Theorem 3.
+
+The [extended arithmetic check](check.py) passed locally. It verifies both rows of the table, the small-size coefficient bounds and the explicit determinant comparison of Section 3. It computes the determinants by rational elimination on the two information matrices. Lean proves the existence of a strict improvement independently. The [LaTeX source](paper/redundancy.tex) compiled twice with pdfLaTeX, and all seven pages were visually inspected. See the [reproduction commands](README.md#reproducing-the-paper).

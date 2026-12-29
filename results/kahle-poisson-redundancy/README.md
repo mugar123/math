@@ -1,6 +1,6 @@
 # Finite redundancy in the Poisson corner-design inequalities
 
-**[D-optimality](optimality.md) · [Lean cutoffs](../../lean/Conjectures/Kahle/Cutoffs.lean) · [Proof map and reproduction](formalization.md) · [Manuscript](paper/redundancy.pdf) · [LaTeX](paper/redundancy.tex) · [Review](review.md) · [Prior-art search](sources.md)**
+**[Paper](paper/redundancy.pdf) · [LaTeX](paper/redundancy.tex) · [D-optimality](optimality.md) · [Lean cutoffs](../../lean/Conjectures/Kahle/Cutoffs.lean) · [Proof map and reproduction](formalization.md) · [Review](review.md) · [Prior-art search](sources.md)**
 
 [Conjecture 3.5 of Kahle, Oelbermann and Schwabe](https://arxiv.org/abs/1510.05261v1) asks whether, for fixed interaction order, the small-set tests imply all larger tests independently of the number of predictors. It proposes five at order two.
 
@@ -14,7 +14,7 @@ Lean proves a **finite cutoff for every positive order**. At order two the least
 
 The three upper bounds allow nonempty parameters equal to one. Each lower bound uses parameters strictly below one. The proof of seven uses one specific intercept to exclude smaller uniform cutoffs.
 
-The [manuscript](paper/redundancy.tex) proves the normalized result and identifies the distinction between the systems. The formalization also covers both supplementary proofs.
+The [paper](paper/redundancy.pdf) proves all three results. Sections 2–3 derive the statistical criterion and give an explicit design with a larger determinant. Section 4 proves the common finite bound. Sections 5–7 give the two deletion arguments and exact witnesses for sharpness.
 
 ## Which test determines D-optimality?
 
@@ -23,3 +23,16 @@ The **intensity ratio** gives the criterion for maximizing the determinant over 
 The [Kiefer–Wolfowitz proof](optimality.md) covers finite settings and probability measures on compact spaces. [PoissonOptimal.lean](../../lean/Conjectures/Kahle/PoissonOptimal.lean) applies it to the model. The same file gives a three-predictor counterexample in which all normalized printed tests pass and another design has a strictly larger determinant.
 
 The research, formalization and separate internal reviews used OpenAI Codex and subagents for Nicolás Muñoz García’s mathematics project. The [verification guide](formalization.md#reproducing-the-checks) includes the original arithmetic checks, the shared audit, and the scoped theorem and kernel checks.
+
+## Reproducing the paper
+
+From the repository root, run the [exact arithmetic check](check.py) and compile the paper twice to resolve cross-references. The commands below put the output in a temporary directory.
+
+```bash
+python3 -I -B results/kahle-poisson-redundancy/check.py
+cd results/kahle-poisson-redundancy/paper
+out=$(mktemp -d)
+pdflatex -halt-on-error -output-directory="$out" redundancy.tex
+pdflatex -halt-on-error -output-directory="$out" redundancy.tex
+printf '%s\n' "$out/redundancy.pdf"
+```

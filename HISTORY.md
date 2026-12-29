@@ -17,3 +17,5 @@ The historical withdrawals mentioned in the imported bibliography belong to [the
 The [Kahle formalization](results/kahle-poisson-redundancy/formalization.md) extends the 24 arithmetic checks to arbitrary finite predictor sets and real parameters. It proves all three sharp cutoffs, uniform finite redundancy at every positive order, and the order-two sensitivity identity. The catalogue retains the existing entry at rank three.
 
 The [D-optimality proof](results/kahle-poisson-redundancy/optimality.md) formalizes Kiefer–Wolfowitz and applies it to the Poisson corner design at every order. The corrected ratio test has sharp cutoff three at order two for nonpositive nonempty log coefficients. A determinant counterexample separates it from the printed equation.
+
+The [revised Poisson corner-design paper](results/kahle-poisson-redundancy/paper/redundancy.pdf) brings the three sharp cutoffs and the Kiefer–Wolfowitz argument together. It gives explicit weights for an improving design on three predictors. The [arithmetic verifier](results/kahle-poisson-redundancy/check.py) now checks the determinant ratio and both rows of the sharpness table.
