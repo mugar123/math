@@ -6,6 +6,8 @@ The historical withdrawals mentioned in the imported bibliography belong to [the
 
 ## 29 December 2026
 
+Catalogue maintenance: unified the ranked results and unranked open investigations in one field-labelled index, standardized result landing pages, and grouped check and source documentation under each result’s verification directory. Preserved the mathematical artifacts, instructions, rankings and proof scope.
+
 [Samberg’s grid walk](results/samberg-grid-walk/) is the first ranked resolution. A sharp bound and an explicit construction determine the maximum in all dimensions. The paper corrects both conjectures in revision 68 of A387494. The shared Lean package verifies the result and its equivalence to a step-by-step checker.
 
 [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/) resolves the 2015 normalized polynomial conjecture, including the sharp cutoff five. The written proof was independently reviewed and finite arithmetic checked in Lean. Inserted ahead of Samberg because it resolves a decade-old unbounded family of algebraic-statistics inequalities rather than a recently posed walk formula.
@@ -20,6 +22,6 @@ The [D-optimality proof](results/kahle-poisson-redundancy/optimality.md) formali
 
 The [revised Poisson corner-design paper](results/kahle-poisson-redundancy/paper/redundancy.pdf) brings the three sharp cutoffs and the Kiefer–Wolfowitz argument together. It gives explicit weights for an improving design on three predictors. The [arithmetic verifier](results/kahle-poisson-redundancy/check.py) now checks the determinant ratio and both rows of the sharpness table.
 
-The [joint entropy revision](results/joint-entropy/) completes the Lean proofs of both theorems, including the sharp low-energy constant for the smaller deficit. It tightens both certified example margins and makes the overlaps with He, Van Herstraeten, Cerf, Chabaud, Walborn and Lian explicit. The [source investigation](results/joint-entropy/sources.md) distinguishes the simultaneous conclusions from earlier single-inequality results. The existing entry stays at rank two.
+The [joint entropy revision](results/joint-entropy/) completes the Lean proofs of both theorems, including the sharp low-energy constant for the smaller deficit. It tightens both certified example margins and makes the overlaps with He, Van Herstraeten, Cerf, Chabaud, Walborn and Lian explicit. The [source investigation](results/joint-entropy/verification/sources.md) distinguishes the simultaneous conclusions from earlier single-inequality results. The existing entry stays at rank two.
 
 The [joint entropy paper](results/joint-entropy/paper/joint.pdf) now credits [Zixuan He](https://worldresearchstate.com/research/papers/WRS-P000009/v/1/) for the sharp marginal entropy bound at fixed covariance. The simultaneous result preserves that optimum while requiring strict violation of the Wigner entropy bound.

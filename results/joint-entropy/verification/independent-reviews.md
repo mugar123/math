@@ -1,6 +1,6 @@
 # Independent reviews
 
-[Paper](paper/joint.pdf) · [Lean proof map](formalization.md) · [Axiom and replay report](review.md) · [Source investigation](sources.md)
+[Paper](../paper/joint.pdf) · [Lean proof map](../formalization.md) · [Axiom and replay report](review.md) · [Source investigation](sources.md)
 
 Three OpenAI Codex reviewers independently examined the mathematics, attribution and formal statements of the revision on 29 December 2026. The reports below present their checks and conclusions, edited for this publication. The mathematics and citation reviewers reached their judgments before consulting the earlier reports. The formal reviewer checked source correspondence independently of the authors of the Lean modules. These were internal reviews. No reviewer’s reading of a theorem statement is counted as a kernel check.
 

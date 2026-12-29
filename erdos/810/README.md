@@ -1,5 +1,7 @@
 # Erdős problem 810 · Rainbow four-cycles
 
+**Field:** Extremal graph theory · **Status:** Open · **Lean:** Partial verification
+
 **Partial result.** A simple graph on $n$ vertices with at most $Cn$ colours, all of whose four-cycles are rainbow, has at most $(1/4+o(1))n^2$ edges for any fixed $C\ge1$. The argument also bounds the number of ordered adjacent pairs between every two vertex sets. It allows colours to repeat at a vertex.
 
 [Revised article (PDF)](paper/two-potentials.pdf) · [LaTeX](paper/two-potentials.tex) · [Lean 4 verification](lean/README.md) · [Review](review/two-potentials.md) · [Research log](RESEARCH.md)
@@ -31,6 +33,11 @@ $$
 $$
 
 For $2/3<c<1$ the first term improves the limiting coefficient obtained from [Gyárfás and Sárközy, Theorem 2.2](https://doi.org/10.1556/012.2023.01539) by $(1-c)/(2c)$. The original paper explains the comparison and its range.
+
+## Research developments
+
+<details>
+<summary>Detailed history of partial theorems, models and reviews (expand)</summary>
 
 ## A further result for nested Latin squares
 
@@ -325,6 +332,8 @@ $$
 $$
 
 In particular the excess above $1/4$ in the number of edges divided by $n^2$ is at most $\exp(-cL)/2$. The maximization chooses column weights and a scale for the excess at each round of the partition argument. The [thirty-eighth review](review/variational.md) includes [exact tests](outputs/variational-review.txt) of an example with 90 rows and 81 certified block optima among the checks. The [numerical experiment](experiments/variational_bound.py) uses a separate iterative method. The proof is in this note, outside the article and the formalized estimates. The question below the threshold is open.
+
+</details>
 
 ## Reproduction
 

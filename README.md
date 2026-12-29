@@ -1,23 +1,30 @@
 # Mathematics
 
-Research notes, reproducible experiments and formal proofs by Nicolás Muñoz García, with assistance from OpenAI Codex. Each project records the division of work and review status.
+Proofs, counterexamples and reproducible research by [Nicolás Muñoz García](https://github.com/mugar123), with assistance from OpenAI Codex. Each entry links to its precise mathematical statement, source, proof and verification record.
 
-| Problem | Result | Files |
-| --- | --- | --- |
-| [Erdős 688 · Prime residue coverings](erdos/688/) | Open. General bound $\limsup \varepsilon_n\le 1/e$. A sufficient condition for $0.36$ remains unproved. | [Reduction](erdos/688/research/packets/umbral_filas/informe.md) · [Checks](erdos/688/#comprobaciones) |
-| [Erdős 810 · Rainbow four-cycles](erdos/810/) | Partial progress. At most $(1/4+o(1))n^2$ edges for a fixed linear colour budget. Positive density remains open. | [Paper](erdos/810/paper/rainbow.pdf) · [Lean 4](erdos/810/lean/) · [Review](erdos/810/review/responses.md) |
-
-## Research workflow
-
-[Inicio con Codex y Claude Code](docs/setup.md) · [Verification](docs/verification.md) · [Contents](CONTENTS.md) · [History](HISTORY.md)
-
-The projects above are open investigations. The catalogue below records results after independent internal review. Its symbols describe Lean verification. Journal peer review is a separate process.
+[Full catalogue](CONTENTS.md) · [Verification](docs/verification.md) · [Lean status](docs/lean-status.md) · [Project history](HISTORY.md) · [Research setup](docs/setup.md)
 
 **Lean proofs of the 4 ranked results:** ✅ 3 verified · 🟡🟢 1 partial · ⬜ 0 none
 
 ## Results
 
-| Problem | Lean verification status | Problem | Lean verification status |
-| :--- | :---: | :--- | :---: |
-| **1.** [The maximum number of induced paws](results/paw-inducibility/) | 🟢 | **3.** [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/) | ✅ |
-| **2.** [Simultaneous violations of Wigner and quadrature entropy bounds](results/joint-entropy/) | ✅ | **4.** [Samberg’s grid walk](results/samberg-grid-walk/) | ✅ |
+The ranked entries are reviewed resolutions, ordered by mathematical significance. Unranked entries are open investigations with partial results; they are not included in the resolved count.
+
+| Problem | Field | Result status | Lean verification status |
+| :--- | :--- | :--- | :---: |
+| **1.** [The maximum number of induced paws](results/paw-inducibility/) | Extremal graph theory | Resolved | 🟢 |
+| **2.** [Simultaneous violations of Wigner and quadrature entropy bounds](results/joint-entropy/) | Mathematical physics · Quantum information | Resolved | ✅ |
+| **3.** [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/) | Algebraic statistics · Optimal design | Resolved | ✅ |
+| **4.** [Samberg’s grid walk](results/samberg-grid-walk/) | Enumerative combinatorics | Resolved | ✅ |
+| [Erdős 688 · Prime residue coverings](erdos/688/) | Analytic number theory | Open · partial results | 🟡 |
+| [Erdős 810 · Rainbow four-cycles](erdos/810/) | Extremal graph theory | Open · partial results | 🟡 |
+
+✅ Full Lean verification · 🟢 Partial Lean verification plus a computer-assisted proof · 🟡 Partial Lean verification · ⬜ No Lean verification
+
+The badges describe the formal coverage of the documented claims, not peer review. Independent internal review and mathematical scope are recorded on each result page. Journal peer review is a separate process.
+
+## Checking a proof
+
+Each result has a landing page with its exact statement, paper, Lean sources, reproducible checks and review. Published proofs are in [results](results/); the shared formalizations are in [lean](lean/). The open Erdős campaigns retain their own research packages and mathematical history.
+
+Follow the [setup guide](docs/setup.md) to run the [reproducible checks](docs/verification.md). For precise formal coverage, see the [fully verified statements](docs/lean-status.md), [partial formalizations](docs/lean-status-partial.md) and [written proofs](docs/lean-status-written.md).

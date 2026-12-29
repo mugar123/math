@@ -13,7 +13,7 @@ The source's printed polynomial and intensity-ratio formula are not identical, a
 
 ## Lean sources for the verification
 
-The shared package at `5538afc0dc7c5aea3506a651d60ba91a1a1dbac0` and the Kahle review branch had the original [integer checks](../../lean/Conjectures/Kahle/Constants.lean). The research branch had no general Kahle proof. The checks were retained, including the normalized and literal numerators and the strict comparisons. The [formalization guide](formalization.md) explains the real-valued reductions.
+The shared package at `5538afc0dc7c5aea3506a651d60ba91a1a1dbac0` and the Kahle review branch had the original [integer checks](../../../lean/Conjectures/Kahle/Constants.lean). The research branch had no general Kahle proof. The checks were retained, including the normalized and literal numerators and the strict comparisons. The [formalization guide](../formalization.md) explains the real-valued reductions.
 
 The direct dependencies come from pinned Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. In particular we reused `Finset.card_powersetCard`, `Finset.card_filter_powersetCard_subset`, `Nat.cast_choose_two`, `Nat.choose_le_pow`, `Finset.prod_le_prod_of_subset_of_le_one₀`, `Real.geom_mean_le_arith_mean`, `one_add_mul_le_pow`, `tendsto_pow_const_mul_const_pow_of_lt_one`, `Matrix.BlockTriangular.det` and `Matrix.mul_nonsing_inv`. No external proof files or extra package dependencies were added.
 
@@ -21,7 +21,7 @@ A bounded code search on 29 December 2026 used the public identifiers `1510.0526
 
 ## Sources for Kiefer–Wolfowitz and the determinant comparison
 
-The classical reference is J. Kiefer and J. Wolfowitz, [The Equivalence of Two Extremum Problems](https://doi.org/10.4153/CJM-1960-030-4), *Canadian Journal of Mathematics* **12** (1960), 363–366. The [guide](optimality.md) states the exact setting, including the positive semidefinite matrix version. The Poisson definitions follow [arXiv:1510.05261v1](https://arxiv.org/pdf/1510.05261v1), equations (2.1)–(2.4), Definition 3.1 and the inclusion calculation in Section 3.1.
+The classical reference is J. Kiefer and J. Wolfowitz, [The Equivalence of Two Extremum Problems](https://doi.org/10.4153/CJM-1960-030-4), *Canadian Journal of Mathematics* **12** (1960), 363–366. The [guide](../optimality.md) states the exact setting, including the positive semidefinite matrix version. The Poisson definitions follow [arXiv:1510.05261v1](https://arxiv.org/pdf/1510.05261v1), equations (2.1)–(2.4), Definition 3.1 and the inclusion calculation in Section 3.1.
 
 The initial formalization of the cutoffs established the order-two sensitivity identity. A search of the shared package and pinned Mathlib for `KieferWolfowitz` and `DOptimal` found no equivalence proof there. The extension retains the polynomial statements and specializes a common inclusion-matrix proof to order two.
 

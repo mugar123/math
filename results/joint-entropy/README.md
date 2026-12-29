@@ -1,6 +1,20 @@
 # Simultaneous violations of Wigner and quadrature entropy bounds
 
-[Paper](paper/joint.pdf) · [LaTeX](paper/joint.tex) · [Lean](../../lean/Conjectures/JointEntropy/) · [Proof map](formalization.md) · [Verification](review.md) · [Independent reviews](independent-reviews.md) · [Sources](sources.md) · [Issue 8](https://github.com/mugar123/math/issues/8)
+**Field:** Mathematical physics · Quantum information · **Result:** Resolved · **Verification:** ✅ Full Lean verification
+
+A single Wigner-positive one-mode state can violate both entropy bounds. The paper determines the exact admissible covariance region and the sharp low-energy asymptotic for the smaller deficit.
+
+## Artifacts
+
+- [Research paper (PDF)](paper/joint.pdf) · [LaTeX source](paper/joint.tex)
+- [Lean source](../../lean/Conjectures/JointEntropy/)
+- [Claim-by-claim formalization map](formalization.md)
+- [Independent mathematical reviews](verification/independent-reviews.md)
+- [Tracking issue #8](https://github.com/mugar123/math/issues/8)
+- [Reproducible checks](check.py)
+- [Review and verification](verification/review.md) · [Sources and prior work](verification/sources.md)
+
+## Statement and result
 
 **How large can both violations be at low energy?** For one mode with a nonnegative Wigner function and mean photon number at most E, the best value of the smaller of the two deficits satisfies
 
@@ -27,7 +41,7 @@ D_3=\log(\pi e)+\frac12\log\frac{\gamma_{11}\gamma_{22}}{\det\gamma}-h(X)-h(P).
 
 ## Scope and credit
 
-The seed and cubic certificate specialize [He’s Appendix B.3](https://arxiv.org/pdf/2609.13312v2#page=15). The higher-level family also appears in [Van Herstraeten, Cerf and Chabaud](https://arxiv.org/abs/2609.24670v1). [He’s Theorem 1 and Corollary 2](https://worldresearchstate.com/research/papers/WRS-P000009/v/1/) give the sharp marginal bound at fixed covariance, including for Wigner-positive states. Walborn and Cerf establish the region for marginal violation alone. Both works use rare displacements. Here the same marginal optimum persists under a simultaneous strict Wigner entropy violation. Walborn and Cerf’s revised inequality (29) follows from [Lian’s weighted quadrature theorem](https://hexagonmath.org/pdf/2612.01035v1). The paper gives an independent differential proof. See the [source comparison](sources.md) for the exact parameter change and the limits of the priority search.
+The seed and cubic certificate specialize [He’s Appendix B.3](https://arxiv.org/pdf/2609.13312v2#page=15). The higher-level family also appears in [Van Herstraeten, Cerf and Chabaud](https://arxiv.org/abs/2609.24670v1). [He’s Theorem 1 and Corollary 2](https://worldresearchstate.com/research/papers/WRS-P000009/v/1/) give the sharp marginal bound at fixed covariance, including for Wigner-positive states. Walborn and Cerf establish the region for marginal violation alone. Both works use rare displacements. Here the same marginal optimum persists under a simultaneous strict Wigner entropy violation. Walborn and Cerf’s revised inequality (29) follows from [Lian’s weighted quadrature theorem](https://hexagonmath.org/pdf/2612.01035v1). The paper gives an independent differential proof. See the [source comparison](verification/sources.md) for the exact parameter change and the limits of the priority search.
 
 ## Verification and reproduction
 
@@ -41,6 +55,6 @@ scripts/compute.sh cache
 scripts/compute.sh lean
 ```
 
-The [Python check](check.py) uses rational arithmetic and the standard library. The [audit guide](review.md) explains the pinned kernel replay, transitive axioms, [Lean4Lean and Nanoda checks](audit.sh) and PDF build.
+The [Python check](check.py) uses rational arithmetic and the standard library. The [audit guide](verification/review.md) explains the pinned kernel replay, transitive axioms, [Lean4Lean and Nanoda checks](audit.sh) and PDF build.
 
 This is a result of the mathematics project of Nicolás Muñoz García. OpenAI Codex performed the source search, mathematical work, formalization, separate agent reviews and writing.

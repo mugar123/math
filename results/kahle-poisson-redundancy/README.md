@@ -1,6 +1,19 @@
 # Finite redundancy in the Poisson corner-design inequalities
 
-**[Paper](paper/redundancy.pdf) · [LaTeX](paper/redundancy.tex) · [D-optimality](optimality.md) · [Lean cutoffs](../../lean/Conjectures/Kahle/Cutoffs.lean) · [Proof map and reproduction](formalization.md) · [Review](review.md) · [Prior-art search](sources.md)**
+**Field:** Algebraic statistics · Optimal design · **Result:** Resolved · **Verification:** ✅ Full Lean verification
+
+The corner-design inequalities admit a finite cutoff at every positive interaction order. At order two, the sharp cutoffs are five for the normalized polynomial, three for the intensity ratios and seven for the free negative log intercept.
+
+## Artifacts
+
+- [Research paper (PDF)](paper/redundancy.pdf) · [LaTeX source](paper/redundancy.tex)
+- [Lean source](../../lean/Conjectures/Kahle/)
+- [Claim-by-claim formalization map](formalization.md)
+- [D-optimality supplement](optimality.md)
+- [Reproducible checks](check.py)
+- [Review and verification](verification/review.md) · [Sources and prior work](verification/sources.md)
+
+## Statement and result
 
 [Conjecture 3.5 of Kahle, Oelbermann and Schwabe](https://arxiv.org/abs/1510.05261v1) asks whether, for fixed interaction order, the small-set tests imply all larger tests independently of the number of predictors. It proposes five at order two.
 

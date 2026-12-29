@@ -1,6 +1,8 @@
 # Erdős 688 · Plan de investigación
 
-[**Ronda 33**](RONDA_33.md) · [Ronda 32](RONDA_32.md) · [Ronda 31](RONDA_31.md) · [Ronda 30](RONDA_30.md) · [Ronda 29](RONDA_29.md) · [Ronda 28](RONDA_28.md) · [Ronda 27](RONDA_27.md) · [Ronda 26](RONDA_26.md) · [Ronda 25](RONDA_25.md) · [Ronda 24](RONDA_24.md) · [Ronda 23](RONDA_23.md) · [Ronda 22](RONDA_22.md) · [Ronda 21](RONDA_21.md) · [Ronda 20](RONDA_20.md) · [Ronda 19](RONDA_19.md) · [Ronda 18](RONDA_18.md) · [Ronda 17](RONDA_17.md) · [Decimosexta ronda](RONDA_16.md) · [Decimoquinta ronda](RONDA_15.md) · [Decimocuarta ronda](RONDA_14.md) · [Decimotercera ronda](RONDA_13.md) · [Duodécima ronda](RONDA_12.md) · [Undécima ronda](RONDA_11.md) · [Décima ronda](RONDA_10.md) · [Novena ronda](RONDA_09.md) · [Octava ronda](RONDA_08.md) · [Séptima ronda](RONDA_07.md) · [Sexta ronda](RONDA_06.md) · [Quinta ronda](RONDA_05.md) · [Cuarta ronda](RONDA_04.md) · [Tercera ronda](RONDA_03.md) · [Segunda ronda](RONDA_02.md) · [Primera ronda](RONDA_01.md) · [Auditoría de Lean](AUDITORIA.md) · [Plan LeanMarathon](LEANMARATHON.md) · [Cuaderno](Erdos688.ipynb)
+**Rama:** Teoría analítica de números · **Estado:** Abierto · **Lean:** Verificación parcial
+
+[Problema original](https://www.erdosproblems.com/688) · [Estado matemático](docs/STATE.md) · [Reducción a 0.36](research/packets/umbral_filas/informe.md) · [Auditoría de Lean](AUDITORIA.md)
 
 **Estado a 28 de diciembre de 2026.** Las dos preguntas siguen abiertas. La mejor cota general verificada en este proyecto es $\limsup\varepsilon_n\le 1/e$. La demostramos localmente en [Baseline.lean](Baseline.lean). La mejora a $0.36$ sigue siendo un objetivo intermedio.
 
@@ -9,6 +11,9 @@
 Nicolás Muñoz García inició y dirigió el proyecto. Codex coordinó el trabajo, elaboró argumentos y desarrolló comprobaciones con otros agentes de IA. Las revisiones independientes son lecturas internas por agentes distintos de los autores. Una prueba verificada por Lean se identifica por el módulo y su enunciado. Los informes escritos pueden tener un alcance distinto.
 
 ## Qué leer primero
+
+<details>
+<summary>Historial de sesiones y reducciones (abrir)</summary>
 
 **[Propuesta de las dos franjas](docs/propuesta-dos-franjas/README.md) · Pendiente de aprobación.** Los cuatro participantes recomiendan estudiar cómo se reparten las visitas entre las dos mitades de cada bloque. Se ha revisado por escrito la implicación condicional. La estimación que permitiría bajar de $1/e$ sigue abierta.
 
@@ -40,6 +45,8 @@ La [ronda 31](RONDA_31.md) se centra en obtener una mejora estricta en $1/e$. La
 2. [Cruces en dos tramos](research/packets/reciprocidad_cruces/informe.md) estudia qué tendría que ocurrir en dos partes separadas del intervalo si la pérdida de cobertura tendiese a cero. [Alcance](research/packets/reciprocidad_cruces/alcance.md).
 3. [Cuotas simultáneas](research/packets/traslado_unico/informe.md) permite seleccionar subconjuntos de los sitios después del reparto. [Alcance](research/packets/traslado_unico/alcance.md).
 
+</details>
+
 ## Comprobaciones
 
 En el repositorio de GitHub, entra en `erdos/688/`. Los siguientes controles rápidos usan Python 3.11 o posterior con su biblioteca estándar.
@@ -59,6 +66,9 @@ El control ordinario imprime `CONTROL_OK`. El adversario debe detectar las modif
 Para comprobar todo el proyecto de Lean, sigue las instrucciones de la sección 5. Los identificadores de commits en los informes documentan el historial local de investigación. Las publicaciones en GitHub reúnen los archivos en instantáneas y conservan sus rutas relativas. Las fuentes y revisiones están en [research/packets](research/packets/) y [research/reviews](research/reviews/).
 
 ## Resultados anteriores
+
+<details>
+<summary>Resultados y rondas anteriores (abrir)</summary>
 
 **Visitas en las filas.** [B-347](research/packets/pares_activos/alcance.md) permite escoger un testigo favorable en cada cruce y [B-348](research/packets/variacion_filas/alcance.md) reduce una mejora estricta en $1/e$ a una cota para la variación media. Los dos pasos que faltan y la [corrección de B-349](research/packets/muestras_forzadas/alcance.md) están explicados en la [ronda 30](RONDA_30.md). El [cuaderno](Erdos688.ipynb) reproduce la cuenta condicional y el caso de control que falló.
 
@@ -143,6 +153,8 @@ Bajo la raíz, [PackResult.lean](PackResult.lean) permite comparar varias famili
 **Construcciones.** [Exact71.lean](Exact71.lean) prueba $\varepsilon_{71}=\log 3/\log 71$. La [construcción con centro hasta un sexto](concentracion/ronda3/cadenas.md) obtiene por escrito $\varepsilon_n\ge1/\rho^{-1}(1.1167/\log n)$ para $n$ suficientemente grande, donde $\rho$ es la función de Dickman. Ese exponente sigue tendiendo a cero. [La cuarta ronda](RONDA_04.md) explica qué parte depende de pruebas analíticas y qué parte se ha verificado por ordenador.
 
 Para el modelo de centro medio hasta un sexto, la [revisión de la cuenta de cadenas](research/packets/transferencia/resultados.md) propone $1,130513712$ en lugar de $1,1167$ con más tipos de distancias. La transferencia depende de resultados analíticos externos y todavía no se ha formalizado. El [dual](research/packets/dual/dual.md) corresponde exclusivamente a ese modelo.
+
+</details>
 
 ## Cómo seguimos la investigación
 
@@ -251,3 +263,12 @@ bash verificar.sh
 El [cuaderno](Erdos688.ipynb) funciona por separado y reproduce el lema inicial de Lean, los ejemplos de 43 y 71, el barrido de residuos alineados y una selección de experimentos de las distintas rondas. Las pruebas asintóticas requieren el proyecto completo. Los [ejemplos de uniones pequeñas](concentracion/ronda2/union/ejemplos/README.md) incluyen residuos comprimidos que `verificar.sh` vuelve a leer y contar. La búsqueda original en C++17 es opcional. El cuaderno está en el espacio de trabajo local. No se creó una copia remota en Colab.
 
 Claude Code se configuró con `claude-opus-5-6` en las dos primeras rondas. Los registros de uso mencionan también `claude-opus-5-5`, por lo que la atribución exclusiva a 5.6 no está confirmada. En las rondas tercera a séptima participaron tres agentes GPT-6.3 Astra. Las rondas octava y novena utilizaron el seguimiento de Orca y las comprobaciones de Mining Science Erdős Swarm. La organización actual sigue el [procedimiento de investigación](docs/research/agent-procedure.md) y no requiere estos servicios. Los informes indican qué resultados han pasado revisión entre familias. La verificación de Lean se hizo localmente.
+
+## Archivo de rondas
+
+<details>
+<summary>Rondas 1–33, formalización y cuaderno</summary>
+
+[**Ronda 33**](RONDA_33.md) · [Ronda 32](RONDA_32.md) · [Ronda 31](RONDA_31.md) · [Ronda 30](RONDA_30.md) · [Ronda 29](RONDA_29.md) · [Ronda 28](RONDA_28.md) · [Ronda 27](RONDA_27.md) · [Ronda 26](RONDA_26.md) · [Ronda 25](RONDA_25.md) · [Ronda 24](RONDA_24.md) · [Ronda 23](RONDA_23.md) · [Ronda 22](RONDA_22.md) · [Ronda 21](RONDA_21.md) · [Ronda 20](RONDA_20.md) · [Ronda 19](RONDA_19.md) · [Ronda 18](RONDA_18.md) · [Ronda 17](RONDA_17.md) · [Decimosexta ronda](RONDA_16.md) · [Decimoquinta ronda](RONDA_15.md) · [Decimocuarta ronda](RONDA_14.md) · [Decimotercera ronda](RONDA_13.md) · [Duodécima ronda](RONDA_12.md) · [Undécima ronda](RONDA_11.md) · [Décima ronda](RONDA_10.md) · [Novena ronda](RONDA_09.md) · [Octava ronda](RONDA_08.md) · [Séptima ronda](RONDA_07.md) · [Sexta ronda](RONDA_06.md) · [Quinta ronda](RONDA_05.md) · [Cuarta ronda](RONDA_04.md) · [Tercera ronda](RONDA_03.md) · [Segunda ronda](RONDA_02.md) · [Primera ronda](RONDA_01.md) · [Auditoría de Lean](AUDITORIA.md) · [Plan LeanMarathon](LEANMARATHON.md) · [Cuaderno](Erdos688.ipynb)
+
+</details>

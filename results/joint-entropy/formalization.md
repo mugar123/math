@@ -1,6 +1,6 @@
 # Mathematical proof map
 
-[Paper](paper/joint.pdf) · [Source](paper/joint.tex) · [Verification and review](review.md) · [Origins](sources.md)
+[Paper](paper/joint.pdf) · [Source](paper/joint.tex) · [Verification and review](verification/review.md) · [Origins](verification/sources.md)
 
 The [shared Lean project](../../lean/) uses the namespace `JointEntropy`. Each link below gives the file containing the named declaration. The names in the tables are local to those files. The [audit](audit.sh) generates a module, full name, theorem flag and transitive axiom list for every declaration, including private helper lemmas. The proofs work with real entropies in nats and Lebesgue densities. Integrability and the operator domains matter because Lean totalizes integration, division and logarithms.
 
@@ -119,4 +119,4 @@ The Lean proof includes the sharp ordinary entropy inequality. It combines ortho
 
 ## Scope of this map
 
-Bibliographic assertions, the chronology of prior work and statements about the contents of other papers are checked against sources in the [source investigation](sources.md). A kernel cannot certify historical priority. Neither the formal results nor the paper assert attainment of the joint supremum, minimal rank or a formula for the joint optimum at arbitrary positive energy.
+Bibliographic assertions, the chronology of prior work and statements about the contents of other papers are checked against sources in the [source investigation](verification/sources.md). A kernel cannot certify historical priority. Neither the formal results nor the paper assert attainment of the joint supremum, minimal rank or a formula for the joint optimum at arbitrary positive energy.

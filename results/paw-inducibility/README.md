@@ -1,6 +1,17 @@
 # The maximum number of induced paws
 
-[Paper](paper/paw.pdf) · [LaTeX](paper/paw.tex) · [Exact certificates](certificates/) · [Lean](../../lean/Conjectures/Paw/) · [Review and verification](review.md) · [Prior work](sources.md)
+**Field:** Extremal graph theory · **Result:** Resolved · **Verification:** 🟢 Partial Lean verification + computer-assisted proof
+
+An exact answer to OEIS A352667: the maximum number of induced paws and every extremal graph are determined for each finite order.
+
+## Artifacts
+
+- [Research paper (PDF)](paper/paw.pdf) · [LaTeX source](paper/paw.tex)
+- [Lean source](../../lean/Conjectures/Paw/)
+- [Reproducible checks](certificates/)
+- [Review and verification](verification/review.md) · [Sources and prior work](verification/sources.md)
+
+## Statement and result
 
 A paw is a triangle with one pendant edge. Count each four-vertex subset once. This resolves the prediction of Pontus von Brömssen in [OEIS A352667, revision 22](https://oeis.org/history/view?seq=A352667&v=22), including every conjectural value and example through 50.
 

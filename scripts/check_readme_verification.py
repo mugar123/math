@@ -1,4 +1,4 @@
-"""Check the public README's ranked, emoji-only, four-column results tables."""
+"""Check the public README's unified ranked results and open-project catalogue."""
 
 from collections import Counter
 from pathlib import Path
@@ -6,7 +6,7 @@ import re
 import sys
 
 
-HEADINGS = ["Problem", "Lean verification status"] * 2
+HEADINGS = ["Problem", "Field", "Result status", "Lean verification status"]
 DIVIDER = re.compile(r":?-+:?")
 PROBLEM = re.compile(
     r"\*\*([1-9][0-9]*)\.\*\*\s+\[(?:\\\||[^|])+\]\("
@@ -14,6 +14,7 @@ PROBLEM = re.compile(
     r"https://github\.com/mugar123/math/blob/main/results/([a-z0-9-]+)/README\.md)\)"
 )
 STATUS = {"✅", "🟢", "🟡", "⬜"}
+OPEN_PROBLEM = re.compile(r"\[(?:\\\||[^|])+\]\((erdos/[1-9][0-9]*/|research/[a-z0-9-]+/)\)")
 
 
 def cells(line: str) -> list[str]:
@@ -27,11 +28,10 @@ VISIBLE = 50
 
 
 def parse_results(readme: str) -> list[tuple[int, str, str]]:
-    """Return (rank, slug, emoji) in reading order.
+    """Return (rank, slug, emoji) for resolved entries only, in rank order.
 
-    Ranks run 1, 2, 3, ... with no ties. The Results section holds a visible table with
-    the top-ranked entries and, when more entries exist, a second table inside a <details>
-    dropdown. Each table is read down its left half, then its right half.
+    Open campaigns follow the resolved results, without ranks; their partial
+    checks do not contribute to the resolved-result verification totals.
     """
     if re.search(r"^ {0,3}#{1,6}[ \t]+Selected[ \t]+results[ \t#]*$", readme, re.I | re.M):
         raise ValueError("Keep results in the ranked table. Do not restore the Selected results section.")
@@ -49,35 +49,48 @@ def parse_results(readme: str) -> list[tuple[int, str, str]]:
         else:
             index += 1
     if not heading or not blocks or len(blocks) > 2:
-        raise ValueError("README.md needs a ranked four-column Results table, optionally followed by one more in a dropdown.")
+        raise ValueError("README.md needs the unified four-column Results catalogue, optionally followed by one dropdown after 50 ranked results.")
 
     entries = []
     seen = set()
     sizes = []
+    seen_open = set()
+    open_started = False
     for _, table in blocks:
         if (
             len(table) < (2 if len(blocks) == 1 else 3)
             or cells(table[0]) != HEADINGS
             or not all(DIVIDER.fullmatch(cell) for cell in cells(table[1]))
         ):
-            raise ValueError("README.md needs ranked four-column Results tables.")
+            raise ValueError("README.md needs Problem, Field, Result status and Lean verification status columns.")
         rows = [cells(row) for row in table[2:]]
         before = len(entries)
-        for offset in (0, 2):
-            for row_index, row in enumerate(rows):
-                problem, status = row[offset:offset + 2]
-                if not problem and not status and offset == 2 and row_index == len(rows) - 1:
-                    continue
-                match = PROBLEM.fullmatch(problem)
-                if not match or status not in STATUS:
-                    raise ValueError(f"Each result needs a bold rank, result link and one verification emoji: {table[row_index + 2]}")
-                rank, slug = int(match[1]), match[2] or match[3]
-                if slug in seen:
-                    raise ValueError(f"Duplicate README result: {slug}")
-                if rank != len(entries) + 1:
-                    raise ValueError(f"Invalid rank {rank} for {slug} at position {len(entries) + 1}; ties are not allowed")
-                seen.add(slug)
-                entries.append((rank, slug, status))
+        for row_index, row in enumerate(rows):
+            problem, field, result, status = row
+            if not field or field in {"—", "-", "TBD"} or status not in STATUS:
+                raise ValueError(f"Every entry needs a mathematical field and one verification emoji: {table[row_index + 2]}")
+            if result == "Open · partial results" or result == "Open":
+                match = OPEN_PROBLEM.fullmatch(problem)
+                if not match or status == "✅":
+                    raise ValueError(f"Open campaigns need an unranked research link and non-complete verification status: {table[row_index + 2]}")
+                path = match[1]
+                if path in seen_open:
+                    raise ValueError(f"Duplicate open project: {path}")
+                seen_open.add(path)
+                open_started = True
+                continue
+            if result != "Resolved" or open_started:
+                raise ValueError("Ranked resolutions must precede all unranked open campaigns.")
+            match = PROBLEM.fullmatch(problem)
+            if not match:
+                raise ValueError(f"Each resolution needs a bold rank and result link: {table[row_index + 2]}")
+            rank, slug = int(match[1]), match[2] or match[3]
+            if slug in seen:
+                raise ValueError(f"Duplicate README result: {slug}")
+            if rank != len(entries) + 1:
+                raise ValueError(f"Invalid rank {rank} for {slug} at position {len(entries) + 1}; ties are not allowed")
+            seen.add(slug)
+            entries.append((rank, slug, status))
         sizes.append(len(entries) - before)
 
     expected = min(VISIBLE, len(entries))

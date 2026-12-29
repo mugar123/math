@@ -19,7 +19,7 @@ Los proyectos en curso conservan sus propios formatos. El control de estilo com�
 
 La [verificación de Kahle–Oelbermann–Schwabe](../results/kahle-poisson-redundancy/formalization.md#reproducing-the-checks) incluye los tres umbrales, el teorema de Kiefer–Wolfowitz y la [caracterización de la optimalidad D](../results/kahle-poisson-redundancy/optimality.md). El [script específico](../results/kahle-poisson-redundancy/verify_lean.sh) guarda las firmas, los términos de prueba y los axiomas en `.local/kahle/`.
 
-La [auditoría de las dos desigualdades de entropía](../results/joint-entropy/review.md) incluye la compilación completa, los axiomas transitivos y la reproducción del núcleo. Para repetir las comprobaciones adicionales de Lean4Lean y Nanoda tras la verificación del paquete, usa [audit.sh](../results/joint-entropy/audit.sh) con un directorio de salida nuevo. El [mapa](../results/joint-entropy/formalization.md) vincula cada afirmación con sus declaraciones de Lean.
+La [auditoría de las dos desigualdades de entropía](../results/joint-entropy/verification/review.md) incluye la compilación completa, los axiomas transitivos y la reproducción del núcleo. Para repetir las comprobaciones adicionales de Lean4Lean y Nanoda tras la verificación del paquete, usa [audit.sh](../results/joint-entropy/audit.sh) con un directorio de salida nuevo. El [mapa](../results/joint-entropy/formalization.md) vincula cada afirmación con sus declaraciones de Lean.
 
 ## Registrar resultados
 
