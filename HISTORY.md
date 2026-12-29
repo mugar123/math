@@ -7,3 +7,5 @@ The historical withdrawals mentioned in the imported bibliography belong to [the
 ## 29 December 2026
 
 [Samberg’s grid walk](results/samberg-grid-walk/) is the first ranked resolution. A sharp bound and an explicit construction determine the maximum in all dimensions. The paper corrects both conjectures in revision 68 of A387494. The shared Lean package verifies the result and its equivalence to a step-by-step checker.
+
+[Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/) resolves the 2015 normalized polynomial conjecture, including the sharp cutoff five. The written proof was independently reviewed and finite arithmetic checked in Lean. Inserted ahead of Samberg because it resolves a decade-old unbounded family of algebraic-statistics inequalities rather than a recently posed walk formula.

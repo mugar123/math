@@ -13,10 +13,10 @@ Research notes, reproducible experiments and formal proofs by Nicolás Muñoz Ga
 
 The projects above are open investigations. The catalogue below records results after independent internal review. Its symbols describe Lean verification. Journal peer review is a separate process.
 
-**Lean proofs of the 1 ranked results:** ✅ 1 verified · 🟡🟢 0 partial · ⬜ 0 none
+**Lean proofs of the 2 ranked results:** ✅ 1 verified · 🟡🟢 1 partial · ⬜ 0 none
 
 ## Results
 
 | Problem | Lean verification status | Problem | Lean verification status |
 | :--- | :---: | :--- | :---: |
-| **1.** [Samberg’s grid walk](results/samberg-grid-walk/) | ✅ |  |  |
+| **1.** [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/) | 🟡 | **2.** [Samberg’s grid walk](results/samberg-grid-walk/) | ✅ |
