@@ -20,9 +20,15 @@ KINDS = {"axiom", "definition", "theorem", "opaque", "quotient",
 MARKER = "ALL-OWNED-JSON "
 
 
+# A Lean declaration can have subscript digits in the body of an
+# identifier, as in Physical.B₃_pos. Keep the module path grammar separate.
+_DECL_SEGMENT = r"[A-Za-z0-9_][A-Za-z0-9_₀-₉]*"
+DECLARATION = re.compile(rf"{_DECL_SEGMENT}(?:\.{_DECL_SEGMENT})*'*")
+
+
 def _names(body):
     # Primed declarations in the additive check also enter the full registry.
-    pattern = chr(96) + "(" + MODULE.pattern + "'*)"
+    pattern = chr(96) + "(" + DECLARATION.pattern + ")"
     tokens = re.findall(pattern, body)
     remainder = re.sub(pattern, "", body)
     if re.sub(r"[\s,]", "", remainder) or len(tokens) != len(set(tokens)):
@@ -65,7 +71,7 @@ def audit_source(modules, required, legacy_prefixes, *, allowed=ALLOWED):
     if len(modules) != len(set(modules)) or len(required) != len(set(required)):
         raise ValueError("Duplicate audit obligation")
     if (any(not MODULE.fullmatch(name) for name in (*modules, *allowed))
-            or any(not MODULE.fullmatch(name.rstrip("'")) for name in required)):
+            or any(not DECLARATION.fullmatch(name) for name in required)):
         raise ValueError("Unsupported audited name")
     imports = "\n".join("import " + name for name in sorted(modules))
     names = lambda values: ", ".join(chr(96) + name for name in values)
