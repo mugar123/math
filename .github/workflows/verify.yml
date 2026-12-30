@@ -37,3 +37,6 @@ jobs:
       - name: Wigner and quadrature entropy moment and margin checks
         if: ${{ !contains(steps.scope.outputs.skip, ',v005,') }}
         run: python3 -I -B results/joint-entropy/check.py
+      - name: Optical qudit fusion identities and gap constants
+        if: ${{ !contains(steps.scope.outputs.skip, ',v006,') }}
+        run: python3 -I -B results/qudit-fusion/verify.py

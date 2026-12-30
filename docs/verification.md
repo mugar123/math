@@ -13,6 +13,7 @@ Desde la raíz, con el entorno de [instalación](setup.md) activo, usa estos con
 | verify | `python3 -I -B results/kahle-poisson-redundancy/check.py` | Testigos de los tres umbrales de Kahle–Oelbermann–Schwabe, cotas de los coeficientes y comparación exacta de determinantes |
 | verify | [Tres comandos del suplemento](../results/paw-inducibility/#reproduction) | Dos verificadores racionales independientes para el grafo paw, búsqueda exhaustiva hasta 12 vértices y tabla hasta 50 |
 | verify | `python3 -I -B results/joint-entropy/check.py` | Núcleos de Hermite y Wigner, momentos gaussianos hasta grado 18, covarianza y márgenes racionales reforzados para un solo estado |
+| verify | `python3 -I -B results/qudit-fusion/verify.py` | Fusión de qudits, determinantes, identidades de operadores y constantes de ambas cotas |
 | lean | `scripts/compute.sh cache` y `scripts/compute.sh lean` | Paquete compartido, auditoría de axiomas y reproducción del núcleo |
 
 Los proyectos en curso conservan sus propios formatos. El control de estilo común excluye los documentos históricos de erdos. GitHub comprueba la representación de fórmulas en Markdown modificado. El verificador original de formato se puede ejecutar por separado con `python3 scripts/check_lean_docs.py --changed-since origin/main`.

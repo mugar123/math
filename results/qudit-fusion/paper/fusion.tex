@@ -1,0 +1,723 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153F54}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={A uniform gap for linear-optical qudit fusion with minimal ancillas},
+pdfauthor={OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\title{\textbf{A uniform gap for linear-optical qudit fusion\\with minimal ancillas}}
+\author{OpenAI Codex\\[3pt]\small Mathematics project \enspace$\cdot$\enspace \texttt{mugar123/math}}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a passive interferometer fuse two single-photon $d$-rail qudits
+with probability $1/d$ using exactly $d-2$ auxiliary photons?
+For each $d\ge3$ we prove a strict gap below this bound, uniform in
+the number of modes and the auxiliary state, even with optimal stochastic
+local correction. We show that near saturation of the single-mode
+completion inequalities forces projected detector directions to
+concentrate in small caps. Within a cap, the bosonic exchange term
+forces a loss of success probability. A second proof uses random caps
+in complex dimension three. Determinant estimates give separate
+bounds of $27\cdot 2^{2/3}/160$ and $\sqrt{5/6}/4$ for $d=3,4$.
+\end{abstract}
+
+\section{The sharpness question}
+
+\"Ust\"un and Gullans \cite[Theorem~1 and eqs.~(18), (23)]{ug}
+bounded the success probability of full-dimensional type-II fusion by
+$1/d$ at the minimum ancillary photon count. Their conclusion
+\cite[pp.~5--6]{ug} leaves attainability open. Since the number of
+vacuum ports is unrestricted, ruling out equality for each fixed
+interferometer would still allow arbitrarily close approximation. We
+show that even this is impossible above dimension two.
+
+\begin{theorem}\label{thm:main}
+In the model of Section~\ref{sec:model}, take the suprema $P_d^{\rm dir}$
+and $P_d^{\rm corr}$ of direct and optimally corrected success over all
+finite devices and independent ancillary states of exactly $d-2$ photons.
+For each integer $d\ge3$,
+\begin{equation}\label{eq:main}
+ P_d^{\rm dir}\le P_d^{\rm corr}\le
+ \frac1d\left(1-\frac{1}{6400d(d-1)^2}\right)<\frac1d.
+\end{equation}
+In addition,
+\[
+ P_3^{\rm corr}\le\frac{27\cdot 2^{2/3}}{160},\qquad
+ P_4^{\rm corr}\le\frac14\sqrt{\frac56}.
+\]
+At $d=2$ both suprema equal $1/2$ and are attained.
+\end{theorem}
+
+Calsamiglia \cite[note~22]{cal} stated the Schmidt-rank obstruction
+in terms of the total particle count. See also Rimock and Oz
+\cite[Theorems~4--5]{ro} on qudit fusion. With $d-2$ auxiliary photons, Bharos, Markovich and
+Borregaard \cite[Supplement~B, eqs.~(15)--(21)]{bmb} achieve $2/d^2$ for even $d$. The
+odd-dimensional embedding of \"Ust\"un et al.\ \cite[Table~I,
+Protocol~III.3 and Theorem~III.4]{urs} achieves $2/[d(d+1)]$ using
+$d-1$ auxiliary photons. Qian's public construction \cite{qian}
+achieves $2/d^2$ with $d-2$ auxiliary photons for odd $d\ge5$.
+Its record-dependent unitary corrections are allowed here. In that
+teleportation formulation one can take the input to be half of a
+maximally entangled pair, giving precisely a fusion experiment.
+The converse there requires bin-preserving optics. Our bound allows
+arbitrary mixing. To our knowledge, the exact optima above dimension two and their
+asymptotic order remain open.
+
+We first recall the record normalization and the completion inequality.
+Section~\ref{sec:three} marks two more positions in a residual record.
+Sections~\ref{sec:plane} and~\ref{sec:groups} prove \eqref{eq:main}.
+Section~\ref{sec:small} handles the sharper small-dimensional estimates.
+Appendix~\ref{sec:caps} gives a shorter independent route from the marked
+identities to a uniform gap, with a weaker numerical bound.
+\section{The optical model}\label{sec:model}
+
+Two independent maximally entangled pairs each have one photon sent
+to the device and one surviving system, called a parent. Only the
+$d$-dimensional Schmidt support in each parent is needed.  The incident
+photons have disjoint blocks of $d$ rails.  The ancillary state is
+independent of the pairs, has exactly $d-2$ photons, and uses disjoint
+input modes.  It may be entangled across those modes.  Vacuum modes are
+free.  A single fixed passive interferometer acts on all $m$ input modes
+and ideal number-resolving detectors measure all outputs.  We always take
+$m$ finite, with no common upper limit.
+
+A direct success prepares a maximally entangled parent state of Schmidt
+rank $d$, up to local unitaries known from the record.  A corrected success
+allows arbitrary record-dependent stochastic local operations and classical
+communication on the parents, with no other shared entanglement.  The
+success probability includes both the detection probability and the
+probability that the local conversion succeeds.  It bounds what is possible
+with any restricted implementation of the extra-dimensional corrections
+in \cite{ug}.
+
+Let $x_i,y_i\in\mathbb C^d$ be the transposes of output row $i$ of the two
+signal blocks of the unitary.  Write $c_i^\dagger$ for the output creators
+and $A_a^\dagger=\sum_i(x_i)_a c_i^\dagger$,
+$B_b^\dagger=\sum_i(y_i)_b c_i^\dagger$ for the transformed signal creators.
+Column orthonormality gives
+\begin{equation}\label{eq:parseval}
+ \sum_i x_ix_i^\dagger=\sum_i y_i y_i^\dagger=I_d,\qquad
+ \sum_i x_i y_i^\dagger=0 .
+\end{equation}
+For now let the ancillary input be pure.  Denote its output with both
+signal blocks in vacuum by $\ket{\alpha}$.  Thus
+$A_a\ket{\alpha}=B_b\ket{\alpha}=0$ for every $a,b$.
+Put $\chi^A=(A_a^\dagger\ket{\alpha})_a$ and define $\chi^B$ likewise.
+By the canonical commutation relations each component has norm one.
+
+Use normalized number states $\ket{n}=\prod_i(c_i^\dagger)^{n_i}
+\ket{0}/\sqrt{\prod_i n_i!}$.  We write $n+i$ for addition of a single
+photon in mode $i$ and identify occupations without repetitions with
+sets.  In the notation of \cite[eqs.~(2)--(4)]{ug}, define
+\begin{equation}\label{eq:mat}
+ (C_n)_{ab}=\bra{n}A_a^\dagger B_b^\dagger\ket{\alpha},
+ \qquad \lambda_n=\sigma_{\min}(C_n)^2,\qquad
+ L=\sum_{|n|=d}\lambda_n .
+\end{equation}
+The expansion
+\[
+ C_n=\sum_{i:n_i>0}\sqrt{n_i}\,(\bra{n-i}\chi^A)\,y_i^T
+    =\sum_{i:n_i>0}\sqrt{n_i}\,x_i(\bra{n-i}\chi^B)^T
+\]
+uses ordinary transposes.  In particular a repeated mode forces rank
+less than $d$, hence $\lambda_n=0$.
+
+\begin{lemma}\label{lem:conversion}
+For this device with pure ancillary input, the optimal corrected
+probability is $L/d$. Direct success counts just the terms $\lambda_n/d$
+for which $C_n$ is a nonzero scalar multiple of a unitary.
+\end{lemma}
+\begin{proof}
+The unnormalized parent matrix is $C_n/d$ from the two pair
+normalizations.  Thus the probability of the record is
+$\|C_n\|_F^2/d^2$.  Discard zero probability records.  The smallest
+Schmidt coefficient of the normalized parent ket is
+$s=\sqrt{\lambda_n}/\|C_n\|_F$. By the pure-state conversion rule
+\cite[eq.~(3)]{vidal}, the optimal conditional probability is $ds^2$, as used in
+\cite[End Matter, eq.~(23)]{ug}.
+
+Here is a direct argument.  Delete one smallest Schmidt term.  The
+remainder has rank at most $d-1$, and the deleted vector has squared
+norm $s^2$.  Refine successful local operations into product Kraus
+branches, including the local corrections and the disposal of any local
+ancillas.  Purity forces all nonzero successful outputs into the target
+ray.  On a branch of probability $r$ the image of the remainder still has
+rank at most $d-1$.  Project on a unit left target direction orthogonal
+to its left support.  The squared norm of the projected successful
+output is $r/d$, so the squared norm of the image of the deleted vector
+is at least $r/d$.  Summing and using trace nonincrease bounds the
+conditional success probability by $ds^2$.  The argument applies to any
+separable success map, hence also to limits of local protocols by closure
+of the finite-dimensional separable cone.  When $s>0$, a one-party filter
+with Schmidt-basis diagonal entries $s/s_j$ for the Schmidt coefficients
+$s_j$ attains the bound.  If $s=0$ no conversion is possible. Multiplying
+by the record probability proves both assertions.
+\end{proof}
+
+All upper bounds below extend to independent mixed ancillary inputs.
+Decompose such a state into pure components in the same photon sector.
+A branch producing the prescribed pure target must produce that same ray
+on every component with positive branch probability, by positivity.
+Averaging therefore preserves the bound.  We will work with pure inputs.
+
+\subsection{Completing a record}
+
+For a set $T$ of $d-1$ modes and a unit $g$ orthogonal to all $y_i$ for
+$i\in T$, the expansion of $C$ gives
+\begin{equation}\label{eq:complete}
+ C_{T+k}\overline g=(g^\dagger y_k)\bra T\chi^A,\quad k\notin T,\qquad
+ \sum_k\lambda_{T+k}\le\|\bra T\chi^A\|^2 .
+\end{equation}
+Indeed, test the least singular value on $\overline g$ and use
+\eqref{eq:parseval} with the same $g$ for all $k$.  The inequality also
+holds when $T$ has repetitions, since then its left side vanishes.
+Transposition gives the version with $A,B$ interchanged.  This is the
+residual estimate from \cite[eqs.~(15)--(18), (20)--(22)]{ug}.
+Summation over all $T$ gives $dL\le d$.  Our task is to exclude near
+equality for fixed $d\ge3$.
+
+For $d=2$, take $x_{a,\pm}=e_a/\sqrt2$ and
+$y_{a,\pm}=\pm e_a/\sqrt2$ for $a=1,2$, using two balanced beam splitters.
+Each of the four records with one click at each rail label has an
+antidiagonal matrix with both entries of modulus $1/2$.  Their
+$\lambda$'s sum to one.  This gives probability $1/2$ even without
+stochastic conversion.
+\section{Two marked positions}\label{sec:three}
+
+Fix $d\ge3$. Write $\delta=1-L$, $D=d(d-1)$ and $N=D(d-2)$.
+For each occupation $R$ of size $d-3$, including repetitions, define
+\begin{align*}
+ m_i&=\bra R c_i\ket\alpha,&
+ W^A_{ij}&=\bra R c_i c_j\chi^A,&
+ W^B_{ij}&=\bra R c_i c_j\chi^B,\\
+ F_{ij}&=\sum_k\lambda_{R+i+j+k},&
+ e^A_{ij}&=\|W^A_{ij}\|^2-F_{ij},&
+ e^B_{ij}&=\|W^B_{ij}\|^2-F_{ij}.
+\end{align*}
+The vectors $W$ are symmetric in the mode indices. The normalized
+occupation factors in $m_i$ and $W_{ij}$ are respectively $\sqrt{R_i+1}$
+and $\sqrt{(R_i+1)(R_j+1+\mathbf1_{i=j})}$, multiplying the corresponding
+amplitudes at $R+i$ and $R+i+j$. Both errors are nonnegative by
+\eqref{eq:complete} on a set $R+i+j$, and trivially otherwise.
+
+For this $R$, let
+\[
+ M=\sum_i|m_i|^2,\quad h_i=\sum_j\|W^A_{ij}\|^2,\quad
+ H=\sum_i h_i,\qquad E_A(i)=\sum_j e^A_{ij},\quad E_A=\sum_i E_A(i)
+\]
+and define $E_B(i),E_B$ analogously. For a set $C$ write
+$E_A(C)=\sum_{i\in C}E_A(i)$ and similarly for $B$. The global sums are
+\begin{equation}\label{eq:tot}
+ \sum_R M=d-2=N/D,\qquad \sum_R H=N,\qquad
+ \sum_R E_A=\sum_R E_B=N\delta .
+\end{equation}
+Indeed one annihilation gives the particle number on summing squared
+norms. Two give its second falling factorial, counting ordered choices
+of different particles, including those occupying the same mode.
+The $d$ components of $\chi^A$ or $\chi^B$ have $d-1$ photons each.
+Every nonzero $\lambda$ occurs $N$ times in the sum of $F$, once for
+each ordered choice of the last three modes.
+
+Choose any three-dimensional subspace orthogonal to the $y$-vectors
+on the support of $R$. In orthonormal coordinates let $z_i$ be the
+projection of $y_i$ and write $z_i=\sqrt{p_i}\,u_i$, with $u_i$ a unit
+vector chosen arbitrarily at a zero projection. Set
+$f_{ij}=1-|u_i^\dagger u_j|^2$. By \eqref{eq:parseval},
+$\sum_i p_i u_i u_i^\dagger=I_3$ and $\sum_i p_i=3$.
+
+\begin{lemma}\label{lem:rows}
+For each residual $R$,
+\begin{align}
+ F_{ij}&\le p_i f_{ij} h_j,\qquad
+ d|m_i|^2\le h_i\le p_i H+E_A(i),\label{eq:row}\\
+ 3|m_i|^2&\le\sum_j F_{ij}+E_B(i).\label{eq:single}
+\end{align}
+For $0\le r_i\le1$ and every set of modes $C$,
+\begin{equation}\label{eq:exchange}
+ 2\left(\sum_{i\in C}r_i p_i\right)
+  \left(\sum_{i\in C}r_i |m_i|^2\right)
+ \le\sum_{i,j\in C}r_i r_j F_{ij}+E_B(C).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In each term of $F_{ij}$ use $i$ as completing mode and choose a unit
+test in the three-space perpendicular to $z_j,z_k$. For $p_j>0$ the
+squared overlap with $z_i$ is at most $p_i f_{ij}$. If any of the
+three projections vanishes, a nonzero test orthogonal to all three
+exists and the record is singular. Repeated records cost zero.
+The test may vary with $k$, since we sum the separate bounds
+$p_i f_{ij}\|W^A_{jk}\|^2$. Summation over $j$ gives the upper bound
+on $h_i$.
+
+For the lower bound commute $c_j$ past $A_a^\dagger$ in each
+component of $W^A_{ij}$. This gives $x_jm_i$ plus the vector with
+components $\bra R c_i A_a^\dagger c_j\ket\alpha$. The cross term
+sums to zero over $j$ since $\sum_j\overline{(x_j)_a} c_j=A_a$
+annihilates $\ket\alpha$. Now $\sum_j\|x_j\|^2=d$.
+
+Project $W^B_{ij}$ into the three-space. Commuting the two
+annihilators past the creator gives $z_i m_j+z_j m_i$. The term with
+the creator at the far left vanishes under projection because its
+coefficient vector lies in the span of the $y$-vectors on the support
+of $R$. The sum of squared projected norms along a whole row is
+$p_i M+3|m_i|^2$, since $\sum_j z_j\overline{m_j}=0$ by
+$B_b\ket\alpha=0$. This proves \eqref{eq:single}. On the weighted
+square $C\times C$ the exchange term instead gives
+\[
+ 2\left\|\sum_{i\in C}r_i \overline{m_i}z_i\right\|^2\ge0 .
+\]
+Dropping this term and bounding the weighted errors by $E_B(C)$
+gives \eqref{eq:exchange}.
+\end{proof}
+\section{Concentration in a projected plane}\label{sec:plane}
+
+Fix $R$ throughout. The diagonal tests in \eqref{eq:complete} have a
+useful off-diagonal counterpart. We exploit it in the plane obtained
+by fixing one more mode $k$.
+
+Choose orthonormal coordinates in the plane of the three-space
+perpendicular to $u_k$. The projection of $u_i$ has coordinates
+$\sqrt{f_{ik}}\,\xi_i$, where the unit vector $\xi_i$ is determined
+including its phase when $f_{ik}>0$, even if $p_i=0$. Choose it
+arbitrarily at $f_{ik}=0$. Write
+\[
+ v_i=\sqrt{q_i}\,\xi_i,\quad q_i=p_i f_{ik},\quad
+ t_{ij}=\xi_i^\dagger\xi_j,\quad b_{ij}=1-|t_{ij}|^2.
+\]
+Here $v_i$ represents the plane projection of $y_i$, so
+$\sum_i q_i\xi_i\xi_i^\dagger=I_2$. In this section abbreviate
+\[
+ w_i=W^A_{ik},\qquad s_i=\|w_i\|^2,\qquad h=\sum_i s_i=h_k,\qquad
+ G_{ij}=\lambda_{R+i+j+k}.
+\]
+Define $\varepsilon_{ij}=s_i q_j b_{ij}-G_{ij}$.
+
+\begin{lemma}\label{lem:compression}
+The entries $\varepsilon_{ij}$ are nonnegative, and
+\begin{equation}\label{eq:compression}
+ \left|G_{ij}t_{ij}+\sqrt{q_iq_j}\,b_{ij}w_i^\dagger w_j\right|
+ \le\sqrt{\varepsilon_{ij}\varepsilon_{ji}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Q:\mathbb C^2\to\mathbb C^d$ be the plane isometry,
+$J(a,b)=(-b,a)$ and $g_i=QJ\overline{\xi_i}$.
+If $S=R+i+j+k$ has distinct modes, the two right tests give
+\[
+ C_S\overline{g_i}=\sqrt{q_j}\det[\xi_i,\xi_j]\,w_i,\qquad
+ C_S\overline{g_j}=-\sqrt{q_i}\det[\xi_i,\xi_j]\,w_j.
+\]
+Indeed $g_i$ annihilates the $y$-directions of $R,k,i$ by orthogonality,
+and similarly for $g_j$. The input inner product
+$(\overline{g_i})^\dagger\overline{g_j}$ is $t_{ij}$.
+The Gram matrix of these tests in the positive semidefinite form
+$C_S^\dagger C_S-G_{ij}I$ has diagonals $\varepsilon_{ij}$ and
+$\varepsilon_{ji}$, and off-diagonal equal to the negative of the
+expression inside the modulus. This proves the claims. For repetitions
+$G_{ij}=0$ and ordinary Cauchy--Schwarz suffices.
+\end{proof}
+
+Put $e_i=\sum_j\varepsilon_{ij}$, $e_i'=\sum_j\varepsilon_{ji}$ and
+$e=\sum_i e_i=\sum_i e_i'$. The plane frame gives
+$\sum_j q_j b_{ij}=1$, so $e_i=e^A_{ik}$ and $e=E_A(k)$.
+
+\begin{lemma}\label{lem:disc}
+The row weights obey
+\begin{equation}\label{eq:disc}
+ \sum_i |s_i-hq_i/2|\le
+ \tfrac12\sum_{i,j}|s_iq_j-s_jq_i|\le 2e .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first step uses $\sum q_i=2$ and the triangle inequality.
+Let $T_{ij}=|t_{ij}|^2-1/2$ and $K_{ij}=\min(s_iq_j,s_jq_i)$.
+The real Gram matrix $T$ of $\xi_i\xi_i^\dagger-I_2/2$ in the
+Hilbert--Schmidt inner product satisfies $Tq=0$. Also $K$ is the Gram
+matrix of the functions $q_i\mathbf1_{[0,s_i/q_i]}$ on the positive
+half-line, using the zero function for $q_i=0$. Hence
+\[
+ \sum_{i,j}T_{ij}|s_iq_j-s_jq_i|=-2\tr(TK)\le0 .
+\]
+Since $b_{ij}=1/2-T_{ij}$, half the sum of the absolute differences
+is at most their sum weighted by $b_{ij}$. Symmetry of $G$ makes
+the latter sum $\sum_{i,j}|\varepsilon_{ij}-\varepsilon_{ji}|\le2e$.
+\end{proof}
+
+Fix $0<a<1$. Call $i$ \emph{bad for $k$} if
+$Q_i=\sum_{j:b_{ij}\le a}q_j<1/3$, and good otherwise. These
+definitions depend on the fixed plane, including its zero-length
+conventions. Our next estimate bounds the weight of directions for
+which a small cap has little frame mass.
+
+\begin{lemma}\label{lem:bad}
+For a fixed $k$, $\sum_{i\ \mathrm{bad\ for}\ k}s_i\le(3+6/a)e$.
+Consequently
+\begin{equation}\label{eq:transfer}
+ \sum_{k,i:\ i\ \mathrm{bad\ for}\ k} h_i p_k f_{ik}
+ \le(8+12/a)E_A .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $\sum_j w_j v_j^\dagger=0$, since $B_b$ annihilates each
+component of $\chi^A$ and commutes with $c_k$. Pairing this identity
+on the left with $w_i^\dagger$ and on the right with $\xi_i$, and using
+$\sum_j q_j|t_{ij}|^2=1$, gives
+\[
+ s_i=\sum_j\overline{t_{ij}}
+  \left(s_i q_j t_{ij}+\sqrt{q_iq_j}\,w_i^\dagger w_j\right).
+\]
+For $b_{ij}>a$, multiply inside by $b_{ij}$ and use
+$s_iq_j b_{ij}=G_{ij}+\varepsilon_{ij}$. By
+\eqref{eq:compression} the modulus of the summand is at most
+$(3\varepsilon_{ij}+\varepsilon_{ji})/(2a)$. For $b_{ij}\le a$ use
+\[
+ s_iq_j+\sqrt{s_iq_j s_jq_i}
+ \le 2s_iq_j+\tfrac12(s_jq_i-s_iq_j)_+ .
+\]
+Summed over all ordered pairs the last term is at most $e$ by
+\eqref{eq:disc}, since reversing the pair exchanges positive and
+negative parts. Summing over bad $i$ therefore bounds their total $S$
+by $2S/3+e+2e/a$, as claimed.
+
+To switch the fixed index, note that $s_i$ and $hq_i/2$ have equal
+sums, so \eqref{eq:disc} bounds either one-sided discrepancy over any
+subset by $e$. Fix $i$ instead of $k$ and apply this to the set of
+$k$ for which $i$ is bad for $k$. The projected weight of $k$ is now
+$p_k f_{ik}$. Thus the left side of \eqref{eq:transfer} is at most
+\[
+ 2\sum_{k,i:\ i\ \mathrm{bad\ for}\ k}\|W^A_{ki}\|^2+2E_A
+ \le 2(3+6/a)E_A+2E_A ,
+\]
+by symmetry of $W^A$ and the first part with $k$ fixed.
+\end{proof}
+\section{Combining two planes}\label{sec:groups}
+
+We can now exploit the concentration from Lemma~\ref{lem:bad}.
+For each ordered pair $k,l$ put $r_i=|\det[u_i,u_k,u_l]|^2$.
+By the unit lengths and the frame identity,
+\begin{equation}\label{eq:volume}
+ 0\le r_i\le1,\qquad
+ \sum_l p_l r_i=f_{ik},\qquad \sum_{k,l}p_kp_l r_i=2 .
+\end{equation}
+Indeed, with $u_i,u_k$ fixed, the determinant is a linear functional of
+$u_l$ of squared norm $f_{ik}$. Next sum over $k$ using $\sum p_k=3$.
+
+In each of the two planes use superscripts $(k),(l)$ on the quantities
+of Section~\ref{sec:plane}. Select independent center indices with
+probabilities $q_j^{(k)}/2$ and $q_j^{(l)}/2$. In each plane use the
+metric on rays
+\[
+ \rho(u,v)=\sqrt{1-|u^\dagger v|^2}
+          =\|uu^\dagger-vv^\dagger\|_F/\sqrt2
+\]
+for unit representatives. Consider only indices good for both planes.
+The probability that such an $i$ lies within distance $\sqrt a$ of its
+respective center in both planes is
+$\pi_i=Q_i^{(k)} Q_i^{(l)}/4\ge1/36$. Given this event, retain $i$
+with probability $1/(36\pi_i)$. This gives a random set $C$ with
+common inclusion probability $1/36$ on the doubly good indices and zero
+elsewhere. The law is finite, and no independence of inclusions is needed.
+
+For $i,j\in C$ the two projected ray distances are at most $2\sqrt a$.
+In particular $|\det[u_k,u_i,u_j]|\le2\sqrt a$, since it is the area of
+the two plane projections, whose lengths are at most one. The same
+holds with $l$ in place of $k$. We claim
+\begin{equation}\label{eq:cramer}
+ r_j f_{ij}\le16a .
+\end{equation}
+If $r_j>0$, expand $u_i$ in the basis $u_j,u_k,u_l$. By Cramer's
+rule each of the last two coefficients has modulus at most
+$2\sqrt{a/r_j}$. The distance from $u_i$ to the line of $u_j$ is thus
+at most $4\sqrt{a/r_j}$. If $r_j=0$ the claim holds directly.
+
+Let $P_C=\sum_{i\in C}r_i p_i$ and $M_C=\sum_{i\in C}r_i|m_i|^2$.
+Equations \eqref{eq:row}, \eqref{eq:exchange} and \eqref{eq:cramer}
+give
+\[
+ dM_C\le P_C H+E_A(C),\qquad
+ 2P_C M_C\le16a P_C\sum_{j\in C}h_j+E_B(C).
+\]
+The second inequality follows by bounding $r_j F_{ij}$ by
+$16a p_i h_j$. For $\beta>0$, use the first estimate when $P_C<\beta$
+and the second otherwise. In either case
+\[
+ M_C\le \beta H/d+E_A(C)/d+8a\sum_{j\in C}h_j+E_B(C)/(2\beta).
+\]
+
+Take expectations and multiply by $36$. The total $r_i |m_i|^2$ on
+the doubly good indices is at most
+\[
+ (36\beta/d+8a)H+E_A/d+E_B/(2\beta).
+\]
+Sum over the ordered pair with weights $p_kp_l$ of total mass nine.
+By \eqref{eq:volume}, including all indices would give $2M$. The
+part omitted because $i$ is bad for $k$ is at most
+\[
+ \sum_{k,i:\ i\ \mathrm{bad\ for}\ k}p_k f_{ik}|m_i|^2
+ \le (8+12/a)E_A/d
+\]
+by \eqref{eq:row} and \eqref{eq:transfer}. The other plane costs
+at most the same amount. Thus
+\begin{equation}\label{eq:cover}
+ 2M\le (72a+324\beta/d)H+
+ \frac{25+24/a}{d}E_A+\frac9{2\beta}E_B .
+\end{equation}
+
+Choose $a=1/(144D)$ and $\beta=1/[648(d-1)]$. Sum
+\eqref{eq:cover} over $R$, apply \eqref{eq:tot} and divide by $N$.
+This gives
+\[
+ \frac2D\le\frac1D+\left(6372(d-1)+\frac{25}{d}\right)\delta .
+\]
+Since $D\ge6$, the coefficient of $\delta$ is less than $6400(d-1)$.
+Using Lemma~\ref{lem:conversion} and taking suprema proves
+\eqref{eq:main}. In particular, the number of modes never enters
+the gap estimate.
+\section{Determinant bounds in small dimensions}\label{sec:small}
+
+Let $a_T=\langle T\mid\alpha\rangle$. On a $d$-set $S$ let $X_S,Y_S$
+have columns $x_i,y_i$ indexed by $S$. Expanding the two creators gives
+\begin{equation}\label{eq:hollow}
+ C_S=X_S H_S Y_S^T,\qquad (H_S)_{ij}=
+ \begin{cases}a_{S\setminus\{i,j\}}&i\ne j,\\0&i=j.\end{cases}
+\end{equation}
+In particular $H_S$ is symmetric with zero diagonal. We use
+$\lambda_S\le|\det C_S|^{2/d}$, the geometric mean of the squared
+singular values. By Cauchy--Binet,
+$\sum_S|\det X_S|^2=\sum_S|\det Y_S|^2=1$.
+
+\subsection{Three rails}
+
+Now $\det H_S=2\prod_{i\in S}a_{\{i\}}$. H\"older with three equal
+exponents gives the quick estimate $L^3\le4/6$, since
+$\sum_i|a_{\{i\}}|^2=1$. We improve it by taking account of the geometry
+of the columns.
+
+\begin{lemma}\label{lem:volume}
+For a probability vector $(b_i)$ and unit columns $u_i\in\mathbb C^3$,
+\[
+ V=\sum_{i,j,k} b_i b_j b_k\,|\det[u_i,u_j,u_k]|^{4/3}\le 27/80 .
+\]
+\end{lemma}
+\begin{proof}
+First, in complex dimension $r=2$ or $3$ we have
+\begin{equation}\label{eq:pair}
+ \sum_{i,j} b_i b_j(1-|u_i^\dagger u_j|^2)^{2/3}
+ \le\frac{r-1}{r-1+2/3}.
+\end{equation}
+Indeed the coefficients of $1-(1-x)^{2/3}$ in positive degrees are
+positive by the binomial formula. Their sum is one by monotone
+convergence as $x\uparrow1$. For every $n\ge1$, the $n$th moment of
+$|u_i^\dagger u_j|^2$ is the squared Hilbert--Schmidt norm of the
+trace-one mixture of projectors onto $u_i^{\otimes n}$ with weights
+$b_i$. Its rank is at most $\binom{n+r-1}{n}$, the number of degree
+$n$ monomials in $r$ variables. Cauchy--Schwarz on its eigenvalues
+therefore bounds the moment below by the reciprocal of this number.
+This is the $n$th moment of the probability density
+$(r-1)(1-x)^{r-2}$ on $[0,1]$, by direct integration. Comparing the
+positive series term by term and integrating $(1-x)^{2/3}$ against this
+density proves \eqref{eq:pair}.
+
+For fixed columns, maximize $V$ over the compact probability simplex.
+At a maximizing vector, holding the first slot $i$ fixed and summing
+over $j,k$ with weights $b_j b_k$ gives $V$ for every active $i$.
+Indeed these sums are one third of the partial derivatives, equal on
+the support by moving mass between active indices, and their weighted
+average is $V$. Project the two other columns off $u_i$ and factor
+their lengths out of the determinant. Apply \eqref{eq:pair} in
+dimension two to the normalized projections with weights proportional
+to $b_j(1-|u_i^\dagger u_j|^2)^{2/3}$. This gives
+\[
+ \sqrt V\le \sqrt{3/5}\sum_j b_j(1-|u_i^\dagger u_j|^2)^{2/3}
+\]
+including the trivial case of zero total weight. Average over $i$ and
+use \eqref{eq:pair} in dimension three to get
+$V\le(3/5)(3/4)^2=27/80$.
+\end{proof}
+
+Put $t_i=\|x_i\|^{4/3}|a_{\{i\}}|^{2/3}$. H\"older gives
+$\sum_i t_i\le3^{2/3}$. Apply Lemma~\ref{lem:volume} to the normalized
+nonzero columns with weights proportional to $t_i$. Dividing the ordered
+sum by six gives
+\[
+ J_X=\sum_{|S|=3}|\det X_S|^{4/3}
+       \prod_{i\in S}|a_{\{i\}}|^{2/3}
+ \le\frac96\,\frac{27}{80}=\frac{81}{160}.
+\]
+The conclusion is immediate if the weights sum to zero. The same
+holds for $Y$. From \eqref{eq:hollow} and Cauchy--Schwarz,
+$L\le2^{2/3}\sqrt{J_X J_Y}$, as required after division by three.
+
+\subsection{Four rails}
+
+H\"older with exponents $4,4,2$ gives $L^2\le\sum_S|\det H_S|$.
+Write $a_{ij}=a_{\{i,j\}}$ for $i\ne j$. We can assume
+$\sum_{i<j}|a_{ij}|^2=1$ for this last estimate by homogeneity, since
+the original sum is at most one. If it is zero then $L=0$.
+
+For each four-set $S$ let $z_S\in\mathbb C^3$ list the products
+$a_{ij}a_{kl}$ for the three pairings. The three double transpositions
+and six four-cycles in the determinant give, with $J$ the all-ones matrix,
+\[
+ \det H_S=z_S^T(2I-J)z_S,\qquad
+ |\det H_S|\le2\|z_S\|^2-\tfrac13|\mathbf1^T z_S|^2.
+\]
+For the inequality take real orthonormal coordinates starting with
+$\mathbf1/\sqrt3$ and apply the triangle inequality to the squares
+with coefficients $-1,2,2$. Put $U=\sum_S\|z_S\|^2$. Then $2U\le1$
+is the disjointness probability for two independent draws of a pair
+with probabilities $|a_{ij}|^2$.
+
+Define $K^\dagger=\sum_{i<j}a_{ij}c_i^\dagger c_j^\dagger$ and
+$L_i^\dagger=\sum_{j\ne i}a_{ij}c_j^\dagger$. Commuting annihilators
+past creators gives
+\[
+ [K,K^\dagger]=I+\sum_i L_i^\dagger L_i .
+\]
+Indeed contracting both indices gives $\sum_{i<j}|a_{ij}|^2 I$,
+and contracting one shared index $i$ leaves $L_i^\dagger L_i$.
+Since $KK^\dagger\ket0=\ket0$, evaluation on the unit vector
+$K^\dagger\ket0$ gives $\|(K^\dagger)^2\ket0\|^2\ge2$.
+On four-sets the amplitudes are $2\mathbf1^T z_S$. For one shared
+index $i$ the amplitudes are $2\sqrt2\,a_{ij}a_{ik}$ for unordered
+$j,k$, and for a doubled pair they are $2a_{ij}^2$. Thus the squared
+norm on repeated occupations is four times the overlap probability.
+Consequently
+\[
+ 2\le4\sum_S|\mathbf1^T z_S|^2+4(1-2U),\qquad
+ L^2\le2U-\tfrac13(2U-\tfrac12)\le\tfrac56.
+\]
+This proves the four-rail bound for arbitrary phases.
+\section{Scope and outlook}
+
+The result decides sharpness of the $1/d$ bound for both success
+criteria. It applies to exact fusion to a maximally entangled state of Schmidt rank $d$ with
+a fixed passive network. It makes no assertion about adaptive interferometers,
+additional photons, external shared entanglement or approximate targets.
+The difference in order between known constructions and the upper
+bound persists. A sharper converse would have to control the probability
+farther from saturation than the estimates used here.
+
+The accompanying Lean proofs check finite inequalities, including
+the transfer of bad mass from the discrepancy and row estimates,
+the two-threshold averaging bound and the numerical conclusion, and
+the finite argument in the appendix given its cap law. The physical
+reduction, derivation of the geometric inputs and the separate
+determinant estimates are written proofs. The accompanying exact
+calculations check selected identities. None of the bounds relies on
+numerical simulation.
+
+\appendix
+\section{A shorter uniform-gap proof}\label{sec:caps}
+
+Here is an alternative route from Section~\ref{sec:three}, avoiding
+the two-plane estimates. It gives
+\[
+ \delta>1/(32768D^3)
+\]
+for each pure-input device. We work with the same $R$-dependent
+quantities as in Lemma~\ref{lem:rows}. For $0<t<1$ form a band of
+indices satisfying $tHp_i\le|m_i|^2<4tHp_i$. Let $C$ be any subset of
+this band with $f_{ij}\le t$ throughout $C\times C$. Write
+$p_C=\sum_{i\in C}p_i$ and $M_C=\sum_{i\in C}|m_i|^2$ in this appendix.
+By \eqref{eq:row} and \eqref{eq:exchange} with unit weights,
+\[
+ 2p_C M_C\le t p_C(p_C H+E_A(C))+E_B(C).
+\]
+Since $t p_C H\le M_C\le4t p_C H$ and $p_C\le3$,
+\begin{equation}\label{eq:cap}
+ p_C M_C\le3E_A(C)+E_B(C),\qquad
+ M_C^2\le4tH(3E_A(C)+E_B(C)).
+\end{equation}
+
+Choose a uniform unit vector $u$ in $\mathbb C^3$ and retain in $C$
+those band indices with $\rho(u,u_i)\le\sqrt t/2$.
+The triangle inequality gives the required pair condition. For every
+index in the band the inclusion probability is $b=t^2/16$.
+Indeed, normalize three independent standard complex Gaussians in
+coordinates with first axis $u_i$. By rotational invariance this gives
+a uniform unit vector and the squared magnitudes before normalization
+are independent unit exponentials $X,Y,Z$. For $s=t/4$, the event
+$X\ge (1-s)(Y+Z)/s$ has probability
+$\EE\exp(-(1-s)(Y+Z)/s)=s^2$.
+This induces a finite probability law on subsets. The construction
+works on any set of positive-$p_i$ indices.
+
+If $M(t)$ is the mass of the band, \eqref{eq:cap} gives
+\[
+ b^2 M(t)^2\le\EE M_C^2\le4tHb(3E_A+E_B),\qquad
+ tM(t)^2\le64H(3E_A+E_B).
+\]
+Sum over $R$ using Cauchy--Schwarz and \eqref{eq:tot} to obtain
+$t(\sum_R M(t))^2\le256N^2\delta$.
+
+Suppose $\delta\le1/(32768D^3)$. Indices with $|m_i|^2<Hp_i/(12D)$
+cost at most $H/(4D)$ in total. Those with $|m_i|^2\ge Hp_i$ cost at
+most $E_B/2$ by \eqref{eq:single} and $\sum_j F_{ij}\le p_i H$.
+This includes all zero products $Hp_i=0$. Cover the rest with the
+bands $t_k=4^k/(12D)<1$, $k\ge0$. Overlap with the high group does
+no harm. The preceding squared estimate implies
+$\sum_R M(t_k)\le N2^{-k}/(3D)$ since $256\cdot12/32768<1/9$.
+Sum these bounds and use $\delta<1/(6D)$ to get
+\[
+ N/D\le N/(4D)+N\delta/2+2N/(3D)<N/D,
+\]
+a contradiction.
+
+\begin{thebibliography}{9}
+\bibitem{ug}
+G.~\"Ust\"un and M.~J. Gullans,
+\emph{Limits on linear-optical qudit fusion with minimal ancillas},
+\source{2612.43102v1}{arXiv:2612.43102v1} (2026).
+
+\bibitem{cal}
+J.~Calsamiglia, \emph{Generalized measurements by linear elements},
+Phys. Rev. A \textbf{65}, 030301(R) (2002),
+\source{quant-ph/0108108v1}{arXiv:quant-ph/0108108v1}.
+
+\bibitem{ro}
+N.~Rimock and Y.~Oz,
+\emph{Generalized fusion of qudit graph states},
+\source{2510.16623v2}{arXiv:2510.16623v2} (2026).
+
+\bibitem{bmb}
+N.~Bharos, L.~Markovich and J.~Borregaard,
+\emph{Efficient high-dimensional entangled state analyzer with linear
+optics}, Quantum \textbf{9}, 1711 (2025),
+\source{2401.15066v3}{arXiv:2401.15066v3}.
+
+\bibitem{urs}
+G.~\"Ust\"un, E.~G. Rieffel, S.~J. Devitt and J.~Saied,
+\emph{Fusion for high-dimensional linear optical quantum computing
+with improved success probability}, Phys. Rev. Applied \textbf{24},
+044024 (2025), \source{2505.16816v2}{arXiv:2505.16816v2}.
+
+\bibitem{qian}
+Q.~Qian, \emph{Heralded qudit teleportation at $2/d^2$ for every odd
+$d$ at least five with $d$ minus two auxiliary photons},
+\href{https://github.com/QingyunQian/OpenProblemHunter/blob/88acf2e98ee99ebb73b04f6c58bae908d70ef1ed/problems/PC-015463-result/proof.md}{proof at revision \texttt{88acf2e}},
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7405}{Physics Commons PC-15463}
+and the earlier \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6941}{PC-15936 submission} (2026).
+
+\bibitem{vidal}
+G.~Vidal, \emph{Entanglement of pure states for a single copy},
+\href{https://doi.org/10.1103/PhysRevLett.83.1046}{Phys. Rev. Lett.
+\textbf{83}, 1046--1049 (1999)},
+\source{quant-ph/9902033v2}{arXiv:quant-ph/9902033v2}.
+\end{thebibliography}
+\end{document}

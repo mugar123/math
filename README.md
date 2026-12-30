@@ -4,7 +4,7 @@ Proofs, counterexamples and reproducible research by [Nicolás Muñoz García](h
 
 [Full catalogue](CONTENTS.md) · [Verification](docs/verification.md) · [Lean status](docs/lean-status.md) · [Project history](HISTORY.md) · [Research setup](docs/setup.md)
 
-**Lean proofs of the 4 ranked results:** ✅ 3 verified · 🟡🟢 1 partial · ⬜ 0 none
+**Lean proofs of the 5 ranked results:** ✅ 3 verified · 🟡🟢 2 partial · ⬜ 0 none
 
 ## Results
 
@@ -15,7 +15,8 @@ The ranked entries are reviewed resolutions, ordered by mathematical significanc
 | **1.** [The maximum number of induced paws](results/paw-inducibility/) | Extremal graph theory | Resolved | 🟢 |
 | **2.** [Simultaneous violations of Wigner and quadrature entropy bounds](results/joint-entropy/) | Mathematical physics · Quantum information | Resolved | ✅ |
 | **3.** [Kahle–Oelbermann–Schwabe redundancy](results/kahle-poisson-redundancy/) | Algebraic statistics · Optimal design | Resolved | ✅ |
-| **4.** [Samberg’s grid walk](results/samberg-grid-walk/) | Enumerative combinatorics | Resolved | ✅ |
+| **4.** [A uniform gap for linear-optical qudit fusion with minimal ancillas](results/qudit-fusion/) | Mathematical physics · Quantum optics | Resolved | 🟡 |
+| **5.** [Samberg’s grid walk](results/samberg-grid-walk/) | Enumerative combinatorics | Resolved | ✅ |
 | [Erdős 688 · Prime residue coverings](erdos/688/) | Analytic number theory | Open · partial results | 🟡 |
 | [Erdős 810 · Rainbow four-cycles](erdos/810/) | Extremal graph theory | Open · partial results | 🟡 |
 

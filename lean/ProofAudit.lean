@@ -12,6 +12,13 @@ open Lean Elab Command in
 run_cmd do
   let required : Array Name := #[
     `Conjectures.Smoke.distribute,
+    `FusionGap.Slice.single_le, `FusionGap.CapLaw.average, `FusionGap.Slice.mass_on_cap,
+    `FusionGap.Slice.band_bound, `FusionGap.Slice.split_mass, `FusionGap.terminal,
+    `FusionGap.uniform_gap, `FusionGap.probability_bound,
+    `FusionGap.Plane.bad_mass, `FusionGap.Plane.bad_transfer, `FusionGap.Groups.threshold,
+    `FusionGap.Groups.total, `FusionGap.Cover.bound, `FusionGap.cover_deficit,
+    `FusionGap.plane_ceiling, `FusionGap.Marked.miss_bound, `FusionGap.Marked.total_mass,
+    `FusionGap.Marked.retained, `FusionGap.Marked.probability,
     `Samberg.exact_max, `Samberg.refutation, `Samberg.three_refutation,
     `Samberg.Raw.correspondence, `Samberg.Raw.raw_max, `Samberg.Raw.binaryFiveLegal,
     `Samberg.Raw.sideFourLegal, `Samberg.Raw.alternateLegal,
@@ -386,7 +393,7 @@ run_cmd do
   for name in required do
     let _ ← getConstInfo name
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let prefixes := #["Conjectures.Smoke.", "Samberg.", "KahleChecks.", "Kahle.", "Paw.", "JointEntropy."]
+  let prefixes := #["Conjectures.Smoke.", "Samberg.", "KahleChecks.", "Kahle.", "Paw.", "JointEntropy.", "FusionGap."]
   let env ← getEnv
   let mut theorems : Nat := 0
   let mut others : Nat := 0
