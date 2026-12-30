@@ -57,3 +57,5 @@ import Conjectures.JointEntropy.NumberGraph
 import Conjectures.JointEntropy.SymplecticRoot
 import Conjectures.JointEntropy.LowSupplementWigner
 import Conjectures.JointEntropy.WeightedLawReduction
+import Conjectures.FusionGap.Gap
+import Conjectures.FusionGap.Marked

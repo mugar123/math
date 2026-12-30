@@ -4,6 +4,10 @@ Added the shared research infrastructure while keeping the independent packages 
 
 The historical withdrawals mentioned in the imported bibliography belong to [the upstream collection](https://github.com/1337isnot1337/solved-conjectures/blob/1bd45cfaf4303a400273f7f3372e959df70439a0/HISTORY.md).
 
+## 30 December 2026
+
+[Linear-optical qudit fusion](results/qudit-fusion/) settles the attainability question of Üstün and Gullans at the minimum ancillary photon count. A uniform gap above dimension two holds even with optimal stochastic local conversion. The exact higher-dimensional optima remain open. The result enters at rank four, between the sharp redundancy thresholds for Poisson designs and Samberg’s grid walk.
+
 ## 29 December 2026
 
 Catalogue maintenance: unified the ranked results and unranked open investigations in one field-labelled index, standardized result landing pages, and grouped check and source documentation under each result’s verification directory. Preserved the mathematical artifacts, instructions, rankings and proof scope.

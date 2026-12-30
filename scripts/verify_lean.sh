@@ -285,6 +285,15 @@ modules=(
   Conjectures.JointEntropy.LowSupplementWigner
   Conjectures.JointEntropy.WeightedLaw
   Conjectures.JointEntropy.WeightedLawReduction
+  Conjectures.FusionGap.Caps
+  Conjectures.FusionGap.Split
+  Conjectures.FusionGap.Bands
+  Conjectures.FusionGap.Terminal
+  Conjectures.FusionGap.Gap
+  Conjectures.FusionGap.Plane
+  Conjectures.FusionGap.Cluster
+  Conjectures.FusionGap.Ceiling
+  Conjectures.FusionGap.Marked
 )
 # Build proof modules one at a time so independent certificate reductions do
 # not compete for memory. The final package build checks root imports too.
