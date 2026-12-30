@@ -51,11 +51,13 @@ The source reviewer compared the resource assumptions and success criteria, chec
 The main formal endpoint is `FusionGap.Marked.probability`. For arbitrary finite types of modes, outcomes and residuals, it takes a `Marked` structure for each residual and the four totals in Eq. (5). In this application $`P=L/d`$ is the corrected probability for a pure auxiliary input. The same arrays cannot be used with an arbitrarily smaller direct probability in the error identities.
 
 ```math
-\begin{gathered}
-d\ge3,\qquad \sum_R M=d-2,\qquad \sum_R H=N,\qquad
-\sum_R E_A=\sum_R E_B=N(1-dP)\\
-\Longrightarrow\qquad P\le\frac{1-1/[6400d(d-1)^2]}{d}.
-\end{gathered}
+d\ge3,\qquad \sum_R M=d-2,\qquad \sum_R H=N,\qquad \sum_R E_A=\sum_R E_B=N(1-dP).
+```
+
+Under these conditions the theorem gives
+
+```math
+P\le\frac{1-1/[6400d(d-1)^2]}{d}.
 ```
 
 The hypothesis that the data satisfy the structure fields is essential.
